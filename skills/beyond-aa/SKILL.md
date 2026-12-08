@@ -115,6 +115,10 @@ Under an AA target, a confirmed AAA finding is normally `obligation:
 aspirational`, not `advisory`. A project may elevate a specific criterion using
 a recorded local policy, making it `required`.
 
+Topic skills use Serious/Moderate/Minor for the middle levels; map
+Serious→High, Moderate→Medium, and Minor→Low when recording canonical findings
+(see `ACCESSIBILITY-general`).
+
 ## Verification and reporting
 
 - Keep baseline and enhanced axe results separate; preserve `incomplete`.

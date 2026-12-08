@@ -21,6 +21,7 @@ When contributing to or using this repository, always follow these principles:
 Before working on a topic area, read the relevant skill file:
 
 - General accessibility work: read `skills/ACCESSIBILITY-general/SKILL.md`
+- Accessibility beyond the AA baseline: read `skills/beyond-aa/SKILL.md`
 - Anchor links: read `skills/anchor-links/SKILL.md`
 - ARIA live regions: read `skills/aria-live-regions/SKILL.md`
 - Audio / video: read `skills/audio-video/SKILL.md`

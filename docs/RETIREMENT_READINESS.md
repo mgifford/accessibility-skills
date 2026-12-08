@@ -1,7 +1,8 @@
 # Retirement Readiness Review
 
 - **Date:** 2026-12-08
-- **Status:** **Not ready to archive — one skill review remains**
+- **Status:** **Code and synchronization verified — archive after branch and
+  worktree cleanup**
 - **Scope:** `mgifford/accessibility-skills` against the canonical
   `mgifford/ACCESSIBILITY.md` default branch
 
@@ -15,39 +16,45 @@ This is a review record, not an announcement that the repository is retired.
 | Canonical BEYOND_AA guide commit | `20135f4` — “docs: add beyond-AA defaults and limits to topic guides” |
 | Canonical AA/AAA policy commit | `f669de9` — “docs: adopt AA baseline with an explicit AAA stretch goal” |
 | Canonical assessment/reporting commit | `c731096` — “docs: extend assessment, reporting and CI to enhanced accessibility” |
-| Skills default branch | `origin/main` at `ad6a3c6` |
-| Review branch | `docs/retirement-review` |
-| Skills remote branches | `main` only at review time |
+| Skills default branch | `origin/main` at `db8f95d` — PR #28 |
+| Merged review branches | `docs/then-unmerged` (#26), `docs/retirement-review` (#27), `docs/beyond-aa-sync` (#28) |
+| Skills remote branches | `main` only |
 | Open skills pull requests | None |
-| Skills working tree | The isolated review worktree is clean at `origin/main`. The primary checkout has uncommitted `skills/ACCESSIBILITY-general/SKILL.md` changes from a separate agent; this review did not touch them. |
+| Stale sync report | Issue #29 closed as resolved |
+| Skills working tree | Primary checkout clean; the review worktree is clean on merged `docs/retirement-review` |
 
 ## Synchronization result
 
-After this review, the working state reports:
+`npm run sync:validate` against canonical `0248c31` reports:
 
-- **28 synced**
-- **1 review required** (`ACCESSIBILITY-general`)
+- **30 synced**
+- **0 review required**
 - **1 not applicable** (`cli-audit`)
 - **1 external** (`upstream-first`)
 
-The shared vocabulary source `examples/ACCESSIBILITY_FINDING_TRACKING.md` was
-reviewed and its recorded commit advanced. The earlier “29 synced” result is
-still stale and must not be reused as evidence.
+The shared vocabulary check reports **3 synced, 0 review required**.
+
+`npm test` passes, `npm run validate:evals` validates 28 manifests, and the
+latest `main` CI run at `db8f95d` succeeded. Issue #29 reported the earlier
+`ACCESSIBILITY-general` drift; PR #28 resolved it, and the issue was closed.
 
 ## Review results
 
 ### Reviewed and updated
 
-The following skills received a concise pointer to the canonical Beyond AA
-guidance and their `SYNC.md` review records were advanced:
+Sixteen topic skills received a concise pointer to the canonical Beyond AA
+guidance, and their `SYNC.md` records were advanced:
 
 `anchor-links`, `audio-video`, `axe-rules`, `behavioral-a11y`, `bug-reporting`,
 `ci-cd`, `color-contrast`, `content-design`, `forms`, `keyboard`,
 `light-dark-mode`, `manual-testing`, `navigation`, `plain-language`,
 `touch-pointer`, `user-personalization`.
 
-`bug-reporting` also records the enhanced-accessibility regression boundary from
-`ACCESSIBILITY_FINDING_TRACKING.md`.
+`ACCESSIBILITY-general` was reviewed and updated in PR #28 for the AA baseline,
+AAA stretch policy, enhanced defaults, severity mapping, and current sync
+workflow. The optional `beyond-aa` skill was added with all 31 WCAG 2.2 Level AAA
+criteria grouped into preferred defaults, contextual decisions, and specialist
+investments.
 
 ### Resolved shared vocabulary
 
@@ -58,38 +65,35 @@ and the new commit.
 
 ### Remaining review
 
-- `ACCESSIBILITY-general` — canonical `AGENTS.md` advanced to `f669de9`, but the
-  primary checkout has uncommitted AAA changes to this skill from another
-  agent. This review did not touch them. The skill review and its `SYNC.md`
-  update remain with that agent.
+None. Every skill now records a current review decision.
 
-## Blocking conditions
+## Remaining cleanup before archive
 
-1. **`ACCESSIBILITY-general` is unresolved** and has concurrent uncommitted
-   work in the primary checkout.
-2. The merged local branch `docs/then-unmerged` still exists in the primary
-   checkout even though its remote branch is gone. Delete it only after
-   confirming it is merged and no one is using it.
-3. Retirement cannot be based on the earlier “29 synced” result. Re-run
-   `npm run sync:status` against canonical `origin/main` immediately before any
-   archive decision.
+1. Local `main` is behind `origin/main` by six commits (`ad6a3c6` to
+   `db8f95d`); fast-forward it.
+2. The merged local branches `docs/then-unmerged`, `docs/retirement-review`, and
+   `docs/beyond-aa-sync` remain even though their remote branches are gone.
+   Delete them after confirming no one is using them.
+3. The separate review worktree is clean on merged `docs/retirement-review`;
+   remove it after confirming it is no longer needed.
+4. Issue #29 is closed. No stale sync report should remain open.
 
 ## Minimum wrap-up sequence
 
-1. Finish or hand off the uncommitted `ACCESSIBILITY-general` work.
-2. Record its review decision and update its `SYNC.md`.
-3. Run `npm run sync:validate` and `npm test`; both must pass.
-4. Confirm the skills tree is clean, only `main` remains, no pull requests are
-   open, and every recorded canonical commit is reachable from canonical
+1. Fast-forward local `main` and remove the merged branches and review
+   worktree.
+2. Re-run `npm run sync:validate`, `npm test`, and `npm run validate:evals`.
+3. Confirm the tree is clean, only `main` remains, no pull requests are open,
+   and every recorded canonical commit is reachable from canonical
    `origin/main`.
-5. Update the final status in this file and in `docs/LEARNINGS.md`.
-6. Archive the repository rather than deleting it. Keep the skills, `SYNC.md`
+4. Update the final date in this file and in `docs/LEARNINGS.md`.
+5. Archive the repository rather than deleting it. Keep the skills, `SYNC.md`
    records, `VOCABULARY_SYNC.md`, and `docs/` for external install links and
    audit history.
 
 ## Decision
 
-**Do not archive yet.** Sixteen topic skills and the shared vocabulary source
-have been reviewed. `ACCESSIBILITY-general` remains blocked by concurrent,
-uncommitted work. The repository is close to retirement-ready, but the final
-general-skill review and a clean validation run are still required.
+**Do not archive until branch and worktree cleanup is complete.** No code or
+synchronization blocker remains: the current result is 30 synced, 0 review
+required, 1 not applicable, and 1 external against canonical `0248c31` and
+skills `db8f95d`.

@@ -87,17 +87,20 @@ Retirement readiness is evidence, not an announcement:
   2026-12-08 review first measured a checkout on `docs/follow-ups`; after the
   BEYOND_AA work merged to canonical `main` (`0248c31`, topic-guide commit
   `20135f4`), the same check reported 12 synced, 17 review required,
-  1 not applicable, and 1 external. The earlier “29 synced” measurement was
-  valid only before BEYOND_AA merged and must not be reused as retirement
+  1 not applicable, and 1 external. After the follow-up reviews in PR #27 and
+  PR #28, `npm run sync:validate` against `0248c31` reports 30 synced,
+  0 review required, 1 not applicable, and 1 external. The earlier “29 synced”
+  and “12/17” measurements are historical and must not be reused as retirement
   evidence.
 - The BEYOND_AA changes are substantive preferred-practice additions, not
   editorial churn. Each affected skill needs a real review decision. Clearing
   the report by advancing `last_synced_commit` would make the records less
   truthful, not more.
-- The follow-up review updated 16 topic skills with a concise Beyond AA pointer
-  and resolved the shared-vocabulary review. One general skill remains blocked
-  by concurrent, uncommitted AAA work. “Nearly ready” is not ready; keep the
-  blocker visible.
+- The follow-up review updated 16 topic skills, `ACCESSIBILITY-general`, and the
+  optional `beyond-aa` skill, and resolved the shared-vocabulary review. Issue
+  #29 was closed when the final sync passed. No skill review remains; only local
+  branch and worktree cleanup remains before archive. “Nearly ready” was not
+  ready, and “ready” still requires a current run rather than a past snapshot.
 - Confirm every recorded `last_synced_commit` exists in canonical history and
   is reachable from the canonical default branch. A short SHA is acceptable
   only when it resolves unambiguously.
