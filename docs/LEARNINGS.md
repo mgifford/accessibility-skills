@@ -71,6 +71,37 @@ maintenance does not create false review work.
 - Delete merged branches. A long-lived branch list hides the real work and makes
   retirement harder.
 
+## Cross-repository retirement
+
+Retirement is a two-repository operation. The canonical guidance in
+`mgifford/ACCESSIBILITY.md` remains the source of truth; this repository is a
+derived distribution of skills and can be archived once its records are
+verified. Do not build a replacement synchronization system for retirement.
+Keep `scripts/sync.mjs`, `scripts/sync-check.sh`, and the per-skill `SYNC.md`
+records as the audit trail.
+
+Retirement readiness is evidence, not an announcement:
+
+- Compare against the canonical **default branch**. A canonical checkout
+  sitting on an unmerged feature branch is not the canonical state. On
+  2026-12-08, a checkout on `docs/follow-ups` (carrying the unmerged
+  BEYOND_AA commit `f669de9`) reported 17 review items; canonical `main`
+  (`1d06162`, and `origin/main` at `3b43b25`) reported 29 synced,
+  1 not applicable, and 1 external, with 0 review items.
+- Confirm every recorded `last_synced_commit` exists in canonical history and
+  is reachable from the canonical default branch. A short SHA is acceptable
+  only when it resolves unambiguously.
+- Require a clean skills tree, no open pull requests, and only the `main`
+  branch before archiving.
+- Keep `VOCABULARY_SYNC.md` and `sync.config.example.yaml` at the repository
+  root; the tooling resolves them there.
+
+Do not advance `SYNC.md` metadata merely because a newer canonical commit
+exists. A recorded revision is a reviewed revision, and retirement does not
+make stale review records true. Archive rather than delete: external install
+links, the per-skill source records, and the `docs/` operating model remain
+useful after active maintenance stops.
+
 ## What to preserve if this work is retired
 
 - `skills/*/SYNC.md` as the source-to-skill record.
