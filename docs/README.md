@@ -15,8 +15,8 @@ maintained and how it relates to `ACCESSIBILITY.md`.
   skills versus scanners during an audit.
 - [Project learnings](./LEARNINGS.md) — durable maintenance lessons from this
   work, including cross-repository retirement.
-- [Retirement readiness review](./RETIREMENT_READINESS.md) — current evidence,
-  blockers, and the wrap-up sequence.
+- [Retirement readiness review](./RETIREMENT_READINESS.md) — final evidence
+  and archive decision.
 
 For the installable skills, see [`../skills/`](../skills/). For evaluation
 fixtures, see [`../evals/`](../evals/). The root

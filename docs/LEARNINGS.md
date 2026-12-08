@@ -99,9 +99,9 @@ Retirement readiness is evidence, not an announcement:
 - The follow-up review updated 16 topic skills, `ACCESSIBILITY-general`, and the
   optional `beyond-aa` skill, and resolved the shared-vocabulary review. Issue
   #29 was closed when the final sync passed. No skill review or local
-  branch/worktree cleanup remains; merging the status PR is the last step before
-  archive. “Nearly ready” was not ready, and “ready” still requires a current run
-  rather than a past snapshot.
+  branch/worktree cleanup remains; the final documentation wrap-up PR is the
+  last step before archive. “Nearly ready” was not ready, and “ready” still
+  requires a current run rather than a past snapshot.
 - Confirm every recorded `last_synced_commit` exists in canonical history and
   is reachable from the canonical default branch. A short SHA is acceptable
   only when it resolves unambiguously.
@@ -115,6 +115,51 @@ exists. A recorded revision is a reviewed revision, and retirement does not
 make stale review records true. Archive rather than delete: external install
 links, the per-skill source records, and the `docs/` operating model remain
 useful after active maintenance stops.
+
+## Final wrap-up lessons
+
+The retirement pass added lessons that outlast the repository.
+
+### Measure the default branch, not whatever is checked out
+
+The sync engine compares against the canonical checkout's current `HEAD`. A
+developer branch carrying the BEYOND_AA work produced 17 review items; canonical
+`main` produced 0. Record the branch and commit with every result. A clean run
+against a feature branch says nothing about `main`.
+
+### Treat status documents as code
+
+`docs/RETIREMENT_READINESS.md` merged with a 28-synced, 1-review status. PR #28
+cleared that blocker within hours, leaving the merged record wrong. Status
+documents must name the date and revision they describe, and the merge that
+changes the state should update them.
+
+### Verify recorded revisions; do not advance them
+
+Every `last_synced_commit` resolved and was reachable from canonical `main`; no
+metadata needed to move. The count changed from 29 to 30 because a skill was
+added, not because the canonical source changed. Re-run the check instead of
+editing `SYNC.md` to make a number match.
+
+### Map vocabularies instead of bulk-renaming them
+
+Canonical findings use `critical`/`high`/`medium`/`low`; 29 topic skills use
+Critical/Serious/Moderate/Minor. A 386-occurrence rename would have changed
+natural-language prose as well as labels. An explicit mapping plus a corrected
+`manual-testing` bug template resolved the contradiction in a reviewable diff.
+
+### Clean branches only after merge and idle confirmation
+
+Merged branches and a separate review worktree were removed only after their
+commits were ancestors of `main`, the worktree was clean, and no process
+referenced it. “Merged” is necessary but not sufficient: the worktree may belong
+to another agent.
+
+### Structural green is not accessibility proof
+
+30 synced and 0 review required prove that the records agree with the recorded
+canonical revisions. They do not prove the guidance is correct, complete, or
+tested with assistive technology. Keep that distinction in the archive notice.
 
 ## What to preserve if this work is retired
 
