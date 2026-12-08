@@ -31,4 +31,5 @@ notes: >
 
 ## Review history
 
-- 2026-12-08 reviewed 20135f40782c739be5afe78bba21a14c7eba1daf: updated - Adds AAA language criteria and corrects the Grade 8 overstatement.
+- 2026-12-08 reviewed 20135f40782c739be5afe78bba21a14c7eba1daf: updated - Added a concise pointer to the canonical Beyond AA guidance; AA requirements are unchanged.
+- 2026-12-08 reviewed 20135f40782c739be5afe78bba21a14c7eba1daf: updated - Expanded the concise Beyond AA pointer into criteria-specific defaults, decisions and limits; AA requirements unchanged.

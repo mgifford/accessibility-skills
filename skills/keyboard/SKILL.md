@@ -493,6 +493,8 @@ keyboard walkthroughs for every new or changed interaction pattern.
 
 ## Beyond AA (enhanced accessibility)
 
+Canonical reference: [Beyond AA guide](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/BEYOND_AA_BEST_PRACTICES.md).
+
 AA is the baseline. Prefer these defaults and record what you did not test.
 
 | Criterion | Preferred default | Limit |
@@ -560,3 +562,4 @@ individual criteria does not establish Level AAA conformance.
 > development; keyboard and focus requirements are expected to be broadly
 > compatible with 2.2.
 > Monitor: <https://www.w3.org/TR/wcag-3.0/>
+

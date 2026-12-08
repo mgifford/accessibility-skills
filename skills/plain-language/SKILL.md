@@ -299,6 +299,8 @@ Run these checks before publishing:
 
 ## Beyond AA (enhanced accessibility)
 
+Canonical reference: [Beyond AA guide](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/BEYOND_AA_BEST_PRACTICES.md).
+
 AA is the baseline. Prefer these defaults and record what you did not test.
 
 | Criterion | Preferred default | Limit |
@@ -357,3 +359,4 @@ criteria does not establish Level AAA conformance.
 > **Standards horizon:** WCAG 3.0 is in development. Plain language requirements
 > are expected to expand, not contract, particularly around cognitive accessibility.
 > Monitor: <https://www.w3.org/TR/wcag-3.0/>
+

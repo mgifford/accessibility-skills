@@ -402,6 +402,8 @@ token tests don't cover.
 
 ## Beyond AA (enhanced accessibility)
 
+Canonical reference: [Beyond AA guide](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/BEYOND_AA_BEST_PRACTICES.md).
+
 AA is the baseline. When creating or revising a palette, token set, or
 component, prefer the enhanced ratio rather than landing just above the AA
 minimum.
@@ -464,3 +466,4 @@ do not substitute APCA for a WCAG 2.2 decision.
 > luminance-ratio model with a perceptual contrast model. Do not apply APCA
 > to production conformance work until WCAG 3.0 is a published standard.
 > Monitor: <https://www.w3.org/TR/wcag-3.0/> and <https://git.apcacontrast.com/>
+

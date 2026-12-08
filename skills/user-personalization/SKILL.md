@@ -446,6 +446,8 @@ personalization/AT features in usability testing.
 
 ## Beyond AA (enhanced accessibility)
 
+Canonical reference: [Beyond AA guide](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/BEYOND_AA_BEST_PRACTICES.md).
+
 AA is the baseline. Prefer these defaults; escalate changes to stored
 preferences, density, or security. Record what you did not test.
 
@@ -506,3 +508,4 @@ preferences, density, or security. Record what you did not test.
 > **Standards horizon:** WCAG 3.0 is in development; personalization
 > requirements are expected to expand, not contract.
 > Monitor: <https://www.w3.org/TR/wcag-3.0/>
+

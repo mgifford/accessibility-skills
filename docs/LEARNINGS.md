@@ -83,11 +83,21 @@ records as the audit trail.
 Retirement readiness is evidence, not an announcement:
 
 - Compare against the canonical **default branch**. A canonical checkout
-  sitting on an unmerged feature branch is not the canonical state. On
-  2026-12-08, a checkout on `docs/follow-ups` (carrying the then-unmerged
-  BEYOND_AA commit `f669de9`) reported 17 review items; canonical `main`
-  (`1d06162`, and `origin/main` at `3b43b25`) reported 29 synced,
-  1 not applicable, and 1 external, with 0 review items.
+  sitting on an unmerged feature branch is not the canonical state. The
+  2026-12-08 review first measured a checkout on `docs/follow-ups`; after the
+  BEYOND_AA work merged to canonical `main` (`0248c31`, topic-guide commit
+  `20135f4`), the same check reported 12 synced, 17 review required,
+  1 not applicable, and 1 external. The earlier “29 synced” measurement was
+  valid only before BEYOND_AA merged and must not be reused as retirement
+  evidence.
+- The BEYOND_AA changes are substantive preferred-practice additions, not
+  editorial churn. Each affected skill needs a real review decision. Clearing
+  the report by advancing `last_synced_commit` would make the records less
+  truthful, not more.
+- The follow-up review updated 16 topic skills with a concise Beyond AA pointer
+  and resolved the shared-vocabulary review. One general skill remains blocked
+  by concurrent, uncommitted AAA work. “Nearly ready” is not ready; keep the
+  blocker visible.
 - Confirm every recorded `last_synced_commit` exists in canonical history and
   is reachable from the canonical default branch. A short SHA is acceptable
   only when it resolves unambiguously.

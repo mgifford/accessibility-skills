@@ -278,6 +278,8 @@ different check.
 
 ## Beyond AA (enhanced accessibility)
 
+Canonical reference: [Beyond AA guide](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/BEYOND_AA_BEST_PRACTICES.md).
+
 The checks above are required-baseline evidence. The same infrastructure can
 produce evidence for enhanced opportunities; treat it as review material, not a
 pass/fail WCAG result.
@@ -342,3 +344,4 @@ reviewed regressions unless a criterion is locally required.
 
 > **Standards horizon:** These rules target WCAG 2.2 AA.
 > Monitor: <https://www.w3.org/TR/wcag-3.0/>
+

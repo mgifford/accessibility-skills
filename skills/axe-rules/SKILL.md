@@ -210,6 +210,8 @@ test('No WCAG 2.x AA violations', async ({ page }) => {
 
 ## Beyond AA (enhanced accessibility)
 
+Canonical reference: [Beyond AA guide](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/BEYOND_AA_BEST_PRACTICES.md).
+
 Axe-core 4.11 has three Level AAA rules, all disabled by default. Run them
 separately from the AA baseline and retain incomplete results.
 
@@ -262,3 +264,4 @@ do not treat a clean scan as conformance.
 
 > **Standards horizon:** These rules target WCAG 2.2 AA.
 > Monitor: <https://www.w3.org/TR/wcag-3.0/>
+

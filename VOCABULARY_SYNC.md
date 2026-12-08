@@ -73,18 +73,6 @@ false review item.
 
 ## Review log
 
-### 2026-12-08: `ACCESSIBILITY_FINDING_TRACKING.md` (123c1f6 -> c731096)
-
-The canonical guide added a "Regressions from Enhanced Accessibility" section.
-It reuses the existing obligation, evidence, severity and lifecycle vocabulary;
-it adds no new term, status, field, fingerprint or enum. Reviewed consumers:
-`bug-reporting` (updated with enhanced-finding reporting), `axe-rules` and
-`ci-cd` (updated with separate AAA rule results), `cli-audit`,
-`upstream-first`, `workflows/decision-states.md` and
-`workflows/end-to-end.md`. No consumer needed a terminology change beyond the
-AA/AAA reporting distinctions already added. The recorded commit was advanced
-after that review.
-
 ### 2026-11-11: `ACCESSIBILITY_FINDING_TRACKING.md` (f2c89d7 -> 123c1f6)
 
 The canonical guide added an evidence-artifact reference and a tool/session
@@ -109,6 +97,26 @@ Consumer decisions:
 The only intervening change was a `package-lock.json` dependency bump. No
 schema, example, or README change. No consumer review was required; the
 directory-source check now ignores lockfiles and reports this source synced.
+
+### 2026-12-08: `ACCESSIBILITY_FINDING_TRACKING.md` (123c1f6 -> c731096)
+
+The canonical guide added enhanced-accessibility regression guidance: an
+AA-passing change can still regress previously achieved enhanced accessibility.
+It requires the existing evidence, obligation, severity, and lifecycle fields to
+describe the regression; it does not add a new status, schema field, fingerprint,
+or score.
+
+Consumer decisions:
+
+| Consumer | Decision |
+| --- | --- |
+| `skills/bug-reporting/SKILL.md` | Updated: added the regression-reporting boundary to the new Beyond AA section. |
+| `skills/axe-rules/SKILL.md` | Reviewed; no change needed. It reports automated results and does not own regression policy. |
+| `skills/ci-cd/SKILL.md` | Reviewed; no change needed. Its Beyond AA pointer covers the policy at a high level. |
+| `skills/cli-audit/SKILL.md` | Reviewed; no change needed. It does not define enhanced-accessibility regression policy. |
+| `skills/upstream-first/SKILL.md` | Reviewed; no change needed. It does not own finding classification. |
+| `workflows/decision-states.md` | Reviewed; no change needed. The new guidance uses existing states. |
+| `workflows/end-to-end.md` | Reviewed; no change needed. The new guidance does not alter workflow order or ownership. |
 
 ## How to update
 

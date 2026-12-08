@@ -37,4 +37,5 @@ When the canonical source changes and CI flags drift:
 ## Review history
 
 - 2026-11-12: added a concise reference to the reviewed `<theme-switcher>` component. The canonical `USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.md` source did not change, so no source revision was advanced; the registry entry records the component metadata.
-- 2026-12-08 reviewed 20135f40782c739be5afe78bba21a14c7eba1daf: updated - Adds AAA personalization defaults and limitations.
+- 2026-12-08 reviewed 20135f40782c739be5afe78bba21a14c7eba1daf: updated - Added a concise pointer to the canonical Beyond AA guidance; AA requirements are unchanged.
+- 2026-12-08 reviewed 20135f40782c739be5afe78bba21a14c7eba1daf: updated - Expanded the concise Beyond AA pointer into criteria-specific defaults, decisions and limits; AA requirements unchanged.

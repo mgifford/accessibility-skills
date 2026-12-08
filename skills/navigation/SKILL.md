@@ -471,6 +471,8 @@ keyboard, screen reader, magnification, and touch testing.
 
 ## Beyond AA (enhanced accessibility)
 
+Canonical reference: [Beyond AA guide](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/BEYOND_AA_BEST_PRACTICES.md).
+
 AA is the baseline. Prefer these defaults and record what you did not test.
 
 | Criterion | Preferred default | Limit |
@@ -539,3 +541,4 @@ AA is the baseline. Prefer these defaults and record what you did not test.
 > **Standards horizon:** These rules target WCAG 2.2 AA. No breaking changes
 > to navigation requirements are anticipated in WCAG 3.0.
 > Monitor: <https://www.w3.org/TR/wcag-3.0/>
+

@@ -495,6 +495,8 @@ client-side validation.
 
 ## Beyond AA (enhanced accessibility)
 
+Canonical reference: [Beyond AA guide](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/BEYOND_AA_BEST_PRACTICES.md).
+
 AA is the baseline. Prefer these defaults; escalate privacy, security, and
 data-retention decisions. Record what you did not test.
 
@@ -565,3 +567,4 @@ data-retention decisions. Record what you did not test.
 > choices but core labelling, grouping, and error requirements are expected to
 > carry forward.
 > Monitor: <https://www.w3.org/TR/wcag-3.0/>
+

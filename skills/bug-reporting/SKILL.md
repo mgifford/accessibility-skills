@@ -804,6 +804,8 @@ Thank you.
 
 ## Reporting enhanced accessibility
 
+Canonical reference: [Beyond AA guide](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/BEYOND_AA_BEST_PRACTICES.md).
+
 AA is the baseline. Report enhanced findings and broader inclusive-design
 opportunities separately from required failures.
 
@@ -818,6 +820,11 @@ opportunities separately from required failures.
 - Never present a collection of enhanced findings as Level AAA conformance.
 
 ---
+
+An AA-passing change can still regress previously achieved enhanced
+accessibility. Record that regression through the existing evidence, severity,
+and lifecycle fields; do not add a new status or infer user impact from the WCAG
+level alone.
 
 ## Pre-Filing Quality Checklist
 
@@ -873,3 +880,4 @@ For the complete list, see the [WCAG 2.2 Quick Reference](https://www.w3.org/WAI
 * [EARL 1.0 Schema](https://www.w3.org/TR/EARL10-Schema/) — non-normative W3C Working Group Note, not required for routine reports
 * [ACT Rules Format 1.1](https://www.w3.org/TR/act-rules-format/)
 * [WCAG 2.2 Quick Reference](https://www.w3.org/WAI/WCAG22/quickref/)
+

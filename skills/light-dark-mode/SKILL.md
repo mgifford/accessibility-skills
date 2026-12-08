@@ -814,6 +814,8 @@ existing approach.
 
 ## Beyond AA (enhanced accessibility)
 
+Canonical reference: [Beyond AA guide](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/BEYOND_AA_BEST_PRACTICES.md).
+
 AA is the baseline. Prefer these defaults and measure the rendered result in
 each resolved theme.
 
@@ -883,3 +885,4 @@ Satisfying individual criteria does not establish Level AAA conformance.
 > differently. This will directly affect light/dark mode contrast targets.
 > Do not apply APCA to production work until WCAG 3.0 is a published standard.
 > Monitor: <https://www.w3.org/TR/wcag-3.0/> and <https://git.apcacontrast.com/>
+

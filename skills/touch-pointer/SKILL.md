@@ -463,6 +463,8 @@ understandable. Manual testing remains required.
 
 ## Beyond AA (enhanced accessibility)
 
+Canonical reference: [Beyond AA guide](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/BEYOND_AA_BEST_PRACTICES.md).
+
 AA is the baseline. Prefer these defaults and record what you did not test.
 
 | Criterion | Preferred default | Limit |
@@ -528,3 +530,4 @@ Level AAA conformance.
 > **Standards horizon:** WCAG 2.5.x criteria are recent additions (2.1 and 2.2).
 > WCAG 3.0 is expected to extend pointer and touch requirements further.
 > Monitor: <https://www.w3.org/TR/wcag-3.0/>
+

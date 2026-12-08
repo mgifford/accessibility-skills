@@ -55,8 +55,8 @@ notes: >
 ## Review history
 
 - 2026-11-11 sync (a4ccf27 -> 9368ef6): canonical added "Beyond axe-core" behavioral interaction contracts (Tab reachability, disclosure/dialog state, post-submit error linkage, repeated-component contracts), fixture/failure cautions, and the Intopia Playwright reference. Added the concise "Behavior a rule scan cannot settle" subsection to SKILL.md. Did not copy the full canonical section or its test code.
-- 2026-12-08 reviewed c73109664569b19ba46a108197bbeecea9a5106f: updated - Adds baseline/enhanced scan separation, wcag21a, and non-blocking enhanced policy.
 - 2026-12-08 reviewed c73109664569b19ba46a108197bbeecea9a5106f: updated - Added a concise pointer to the canonical Beyond AA guidance; AA requirements are unchanged.
+- 2026-12-08 reviewed c73109664569b19ba46a108197bbeecea9a5106f: updated - Expanded the concise Beyond AA pointer into criteria-specific defaults, decisions and limits; AA requirements unchanged.
 
 ## How to Update This Skill
 

@@ -525,6 +525,8 @@ deterministic tooling before AI when it can answer the question.
 
 ## Beyond AA (enhanced accessibility)
 
+Canonical reference: [Beyond AA guide](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/BEYOND_AA_BEST_PRACTICES.md).
+
 AA is the baseline. Keep required and enhanced results separate.
 
 | Criterion or check | Preferred default | Limit |
@@ -591,3 +593,4 @@ theme, and viewport. A clean scan is not AA or AAA conformance.
 
 > **Standards horizon:** These rules target WCAG 2.2 AA.
 > Monitor: <https://www.w3.org/TR/wcag-3.0/>
+

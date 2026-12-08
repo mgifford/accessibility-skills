@@ -453,6 +453,8 @@ delivery quality. Manual content and interaction review is required.
 
 ## Beyond AA (enhanced accessibility)
 
+Canonical reference: [Beyond AA guide](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/BEYOND_AA_BEST_PRACTICES.md).
+
 The media criteria above are the AA baseline. These Level AAA criteria need
 production resources and specialist review; identify them during planning.
 
@@ -515,3 +517,4 @@ production resources and specialist review; identify them during planning.
 > **Standards horizon:** WCAG 3.0 is expected to preserve the substance of
 > 1.2.x time-based media requirements.
 > Monitor: <https://www.w3.org/TR/wcag-3.0/>
+

@@ -212,6 +212,8 @@ load `skills/tables/SKILL.md`.)
 
 ## Beyond AA (enhanced accessibility)
 
+Canonical reference: [Beyond AA guide](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/BEYOND_AA_BEST_PRACTICES.md).
+
 AA is the baseline. Prefer these defaults and record what you did not test.
 
 | Criterion | Preferred default | Limit |
@@ -265,3 +267,4 @@ AA is the baseline. Prefer these defaults and record what you did not test.
 > **Standards horizon:** WCAG 3.0 is in development. Content design
 > requirements are not expected to change substantially.
 > Monitor: <https://www.w3.org/TR/wcag-3.0/>
+

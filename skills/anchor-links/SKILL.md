@@ -415,6 +415,8 @@ clearance, motion behavior, or whether the destination is understandable.
 
 ## Beyond AA (enhanced accessibility)
 
+Canonical reference: [Beyond AA guide](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/BEYOND_AA_BEST_PRACTICES.md).
+
 WCAG 2.2 AA is the baseline, not the ceiling. Prefer these defaults, and record
 any criterion you do not test. Satisfying individual criteria does not establish
 Level AAA conformance.
@@ -473,3 +475,4 @@ is Level AAA). The guard is still required as a progressive enhancement baseline
 > **Standards horizon:** These rules target WCAG 2.2 AA. No breaking changes
 > anticipated in WCAG 3.0 for anchor link patterns.
 > Monitor: <https://www.w3.org/TR/wcag-3.0/>
+

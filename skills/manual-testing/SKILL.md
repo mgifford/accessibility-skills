@@ -408,6 +408,8 @@ alone; light and dark modes; forced colors mode.
 
 ## Beyond AA (enhanced accessibility)
 
+Canonical reference: [Beyond AA guide](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/BEYOND_AA_BEST_PRACTICES.md).
+
 AA is the baseline. These checks are optional under an AA target but often cheap
 and high value. Record each as tested, not tested, or not applicable.
 
@@ -477,3 +479,4 @@ Each row is a prompt for evaluation, not proof that the criterion is satisfied.
 
 > **Standards horizon:** These rules target WCAG 2.2 AA.
 > Monitor: <https://www.w3.org/TR/wcag-3.0/>
+
