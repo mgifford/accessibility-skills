@@ -94,6 +94,10 @@ Retirement readiness is evidence, not an announcement:
   editorial churn. Each affected skill needs a real review decision. Clearing
   the report by advancing `last_synced_commit` would make the records less
   truthful, not more.
+- The follow-up review updated 16 topic skills with a concise Beyond AA pointer
+  and resolved the shared-vocabulary review. One general skill remains blocked
+  by concurrent, uncommitted AAA work. “Nearly ready” is not ready; keep the
+  blocker visible.
 - Confirm every recorded `last_synced_commit` exists in canonical history and
   is reachable from the canonical default branch. A short SHA is acceptable
   only when it resolves unambiguously.

@@ -549,3 +549,13 @@ client-side validation.
 > choices but core labelling, grouping, and error requirements are expected to
 > carry forward.
 > Monitor: <https://www.w3.org/TR/wcag-3.0/>
+
+---
+
+## Beyond AA
+
+Applicable WCAG 2.2 AAA criteria are a preferred stretch goal, not a
+conformance requirement. Consider the relevant criteria in the canonical
+[Beyond AA guide](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/BEYOND_AA_BEST_PRACTICES.md)
+and the corresponding topic guide. Do not claim AAA conformance from satisfying
+individual criteria.
