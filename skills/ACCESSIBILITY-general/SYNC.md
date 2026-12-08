@@ -2,10 +2,10 @@
 
 ```yaml
 canonical_source: AGENTS.md
-last_synced_commit: "e861c8223658dfaf8203b55b593b279025d717f6"
-last_synced_date: "2026-11-12"
-last_reviewed_commit: "e861c8223658dfaf8203b55b593b279025d717f6"
-review_decision: no-update-needed
+last_synced_commit: "f669de99655001b986aa0e7cbc6bb5f63772ea1c"
+last_synced_date: "2026-12-08"
+last_reviewed_commit: "f669de99655001b986aa0e7cbc6bb5f63772ea1c"
+review_decision: updated
 skill_maintainer: ""
 notes: >
   This is a general entry-point skill for projects that contain an
@@ -26,6 +26,7 @@ notes: >
 - 2026-11-12 reviewed 8f95228f0012fc2a165c033fa851b28c46fe489e: no-update-needed - Canonical follow-up was rebased onto main; AGENTS.md content is unchanged from the previously reviewed revision.
 - 2026-11-12 reviewed 25a354624bc81bb54d0cf80a88d92de24db6b326: no-update-needed - AGENTS.md added component curation guidance; the general skill already routes agents to the registry and does not need component-specific instructions.
 - 2026-11-12 reviewed e861c8223658dfaf8203b55b593b279025d717f6: no-update-needed - Canonical AGENTS.md advanced during the merged component-reference work; the general routing skill does not need component-specific instructions.
+- 2026-12-08 reviewed f669de99655001b986aa0e7cbc6bb5f63772ea1c: updated - Adds AA baseline and AAA stretch policy, enhanced defaults, severity clarification, and the current sync workflow.
 
 ## How to Update This Skill
 

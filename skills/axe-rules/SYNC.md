@@ -2,8 +2,10 @@
 
 ```yaml
 canonical_source: examples/AXE_RULES_REFERENCE.md
-last_synced_commit: "bb235f3"
-last_synced_date: "2026-07-21"
+last_synced_commit: "c73109664569b19ba46a108197bbeecea9a5106f"
+last_synced_date: "2026-12-08"
+review_decision: updated
+last_reviewed_commit: "c73109664569b19ba46a108197bbeecea9a5106f"
 skill_maintainer: ""
 notes: >
   DIVERGENCE: The canonical AXE_RULES_REFERENCE.md and AXE_RULES_COVERAGE.md
@@ -36,3 +38,8 @@ When the canonical source changes and CI flags drift:
 3. Update `SKILL.md` to reflect new requirements, changed patterns, or removed guidance
 4. Set `last_synced_commit` to the current commit SHA of `mgifford/ACCESSIBILITY.md`
 5. Rebuild: `cd skills && zip -r axe-rules.skill axe-rules/`
+
+## Review history
+
+- 2026-12-08 reviewed c73109664569b19ba46a108197bbeecea9a5106f: updated - Documents the three AAA rules and baseline/enhanced separation.
+- 2026-12-08 reviewed c73109664569b19ba46a108197bbeecea9a5106f: updated - Added a concise pointer to the canonical Beyond AA guidance; AA requirements are unchanged.

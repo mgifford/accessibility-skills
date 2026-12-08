@@ -413,6 +413,22 @@ clearance, motion behavior, or whether the destination is understandable.
 
 ---
 
+## Beyond AA (enhanced accessibility)
+
+WCAG 2.2 AA is the baseline, not the ceiling. Prefer these defaults, and record
+any criterion you do not test. Satisfying individual criteria does not establish
+Level AAA conformance.
+
+| Criterion | Preferred default | Limit |
+| --- | --- | --- |
+| 2.4.9 Link Purpose (Link Only) (AAA) | Table-of-contents, permalink, and back-to-top text names the destination. | The narrow "ambiguous to users in general" exception is not a licence for repeated generic labels. |
+| 2.3.3 Animation from Interactions (AAA) | Scroll immediately; enable smooth scrolling only when reduced motion is not requested. | Essential motion may remain with an equivalent non-motion presentation. |
+| 2.4.12 Focus Not Obscured (Enhanced) (AAA) | Keep the whole target and indicator visible under sticky headers and overlays. | Stricter than 2.4.11, which only prohibits complete hiding. |
+| 2.4.13 Focus Appearance (AAA) | Use a persistent indicator with sufficient area and a 3:1 focused/unfocused pixel change. | A 3 px outline is a default, not proof for every component. |
+| 2.4.8 Location (AAA) | Mark the current section in a table of contents with `aria-current`. | Location still matters in a long single page. |
+
+---
+
 ## Definition of Done Checklist
 
 * [ ] All link text descriptive and meaningful out of context

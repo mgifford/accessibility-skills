@@ -469,6 +469,20 @@ keyboard, screen reader, magnification, and touch testing.
 
 ---
 
+## Beyond AA (enhanced accessibility)
+
+AA is the baseline. Prefer these defaults and record what you did not test.
+
+| Criterion | Preferred default | Limit |
+| --- | --- | --- |
+| 2.4.8 Location (AAA) | Provide breadcrumbs, step indicators, and a current state not conveyed by colour alone. | A single-page site may satisfy it differently; orientation still matters. |
+| 2.4.10 Section Headings (AAA) | Use real headings to organise navigation content. | Headings serve sections of writing, not every control. |
+| 2.4.9 Link Purpose (Link Only) (AAA) | Navigation link text identifies its destination without surrounding context. | The narrow ambiguity exception is not permission for repeated generic labels. |
+| 1.3.6 Identify Purpose (AAA) | Native landmarks and named repeated regions expose purpose programmatically. | Covers programmatic purpose, not visual clarity. |
+| 3.2.5 Change on Request (AAA) | Open submenus, redirects, and new windows only on request, or allow the change to be turned off. | A turn-off mechanism is permitted. |
+
+---
+
 ## Definition of Done Checklist
 
 * [ ] `<nav>` landmark wraps every major navigation region (not incidental link lists)

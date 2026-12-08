@@ -493,6 +493,22 @@ client-side validation.
 
 ---
 
+## Beyond AA (enhanced accessibility)
+
+AA is the baseline. Prefer these defaults; escalate privacy, security, and
+data-retention decisions. Record what you did not test.
+
+| Criterion | Preferred default | Limit |
+| --- | --- | --- |
+| 3.3.5 Help (AAA) | Provide context-sensitive help beside the field or step, not only on a separate page. | The form of help depends on the service. |
+| 3.3.6 Error Prevention (All) (AAA) | Make every submission reversible, checked with correction, or reviewable and confirmable. | At least one of those must hold; confirmation must allow correction. |
+| 2.2.5 Re-authenticating (AAA) | Preserve safely storable entered data across session expiry. | Requires a privacy and security decision; some values must not be retained. |
+| 2.2.6 Timeouts (AAA) | Warn about inactivity that could cause data loss, or preserve data for more than 20 hours. | Privacy or legal requirements may limit retention; warn clearly. |
+| 3.3.9 Accessible Authentication (Enhanced) (AAA) | Support passkeys or another method that avoids a cognitive function test, and keep password managers and paste working. | Stricter than 3.3.8: the object-recognition and user-provided-content allowances do not apply. |
+| 2.5.5 Target Size (Enhanced) (AAA) | Use at least 44 by 44 CSS pixels for pointer-operated controls. | Inline-text and other defined exceptions apply. |
+
+---
+
 ## Definition of Done Checklist
 
 * [ ] All controls have programmatically associated `<label>`

@@ -210,6 +210,22 @@ load `skills/tables/SKILL.md`.)
 
 ---
 
+## Beyond AA (enhanced accessibility)
+
+AA is the baseline. Prefer these defaults and record what you did not test.
+
+| Criterion | Preferred default | Limit |
+| --- | --- | --- |
+| 2.4.10 Section Headings (AAA) | Break longer content into descriptive, real headings. | Very short content may not need headings. |
+| 2.4.9 Link Purpose (Link Only) (AAA) | Link text names the destination without the surrounding sentence. | The narrow ambiguity exception is not permission for repeated generic labels. |
+| 1.4.9 Images of Text (No Exception) (AAA) | Publish words as text, including quotes, tables, and screenshots. | Pure decoration and essential presentation are permitted; logotypes count as essential. |
+| 3.1.3 Unusual Words (AAA) | Define jargon, idioms, and restricted terms on first use or in a linked glossary. | Only unusual or restricted usage needs a definition. |
+| 3.1.4 Abbreviations (AAA) | Expand abbreviations and acronyms on first use and keep a glossary. | Widely understood forms may not need expansion in context. |
+| 3.1.5 Reading Level (AAA) | Provide a simpler version or supplemental content when reading ability beyond lower secondary education is required. | Proper names and titles are excluded. Grade 8 is a common local target, not an exact universal requirement. |
+| 3.1.6 Pronunciation (AAA) | Give a pronunciation guide, phonetic spelling, or audio sample where meaning depends on pronunciation. | Applies only where meaning is ambiguous without it. |
+
+---
+
 ## Definition of Done Checklist
 
 * [ ] Reading level checked (Grade 8 or lower for general audiences)
@@ -232,7 +248,7 @@ load `skills/tables/SKILL.md`.)
 * 2.4.4 Link Purpose in Context (AA) — **Serious if links are ambiguous**
 * 2.4.6 Headings and Labels (AA)
 * 2.4.2 Page Titled (A)
-* 3.1.5 Reading Level (AAA — target for general audiences)
+* 3.1.5 Reading Level (AAA — supplemental or simpler content above lower secondary education)
 
 ---
 

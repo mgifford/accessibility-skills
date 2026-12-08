@@ -812,6 +812,22 @@ existing approach.
 
 ---
 
+## Beyond AA (enhanced accessibility)
+
+AA is the baseline. Prefer these defaults and measure the rendered result in
+each resolved theme.
+
+| Criterion | Preferred default | Limit |
+| --- | --- | --- |
+| 1.4.6 Contrast (Enhanced) (AAA) | 7:1 normal text and 4.5:1 large text in both themes and in every preset. | Incidental text and logotypes are excepted. |
+| 1.4.8 Visual Presentation (AAA) | Preserve or provide a mechanism to select foreground and background colours. | The mechanism may come from the browser or operating system. The maximum line width is 80 characters (40 for CJK). |
+| 2.4.13 Focus Appearance (AAA) | Keep the indicator area and pixel contrast sufficient in every theme. | User-agent-controlled indicators are excepted. |
+| 1.4.9 Images of Text (No Exception) (AAA) | Use theme-aware real text; keep images of text for decoration or essential presentation. | Logotypes count as essential. |
+
+Satisfying individual criteria does not establish Level AAA conformance.
+
+---
+
 ## Definition of Done Checklist
 
 * [ ] All text/UI elements meet WCAG 2.2 AA contrast in **light** mode

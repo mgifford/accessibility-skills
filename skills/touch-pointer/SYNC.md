@@ -2,8 +2,10 @@
 
 ```yaml
 canonical_source: examples/TOUCH_POINTER_ACCESSIBILITY_BEST_PRACTICES.md
-last_synced_commit: "bb235f3"
-last_synced_date: "2026-07-22"
+last_synced_commit: "20135f40782c739be5afe78bba21a14c7eba1daf"
+last_synced_date: "2026-12-08"
+review_decision: updated
+last_reviewed_commit: "20135f40782c739be5afe78bba21a14c7eba1daf"
 skill_maintainer: ""
 notes: >
   Fixed filename mismatch: this file previously pointed to
@@ -28,3 +30,7 @@ notes: >
 2. Update SKILL.md
 3. Set last_synced_commit to current SHA of mgifford/ACCESSIBILITY.md
 4. Rebuild: `cd skills && zip -r touch-pointer.skill touch-pointer/`
+
+## Review history
+
+- 2026-12-08 reviewed 20135f40782c739be5afe78bba21a14c7eba1daf: updated - Adds enhanced target and concurrent-input defaults with the actual exceptions.

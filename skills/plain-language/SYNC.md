@@ -2,8 +2,10 @@
 
 ```yaml
 canonical_source: examples/PLAIN_LANGUAGE_ACCESSIBILITY_BEST_PRACTICES.md
-last_synced_commit: "bb235f3"
-last_synced_date: "2026-07-22"
+last_synced_commit: "20135f40782c739be5afe78bba21a14c7eba1daf"
+last_synced_date: "2026-12-08"
+review_decision: updated
+last_reviewed_commit: "20135f40782c739be5afe78bba21a14c7eba1daf"
 skill_maintainer: ""
 notes: >
   Fixed stale metadata: this file previously referenced a nonexistent
@@ -26,3 +28,7 @@ notes: >
 2. Update SKILL.md
 3. Set last_synced_commit to current SHA of mgifford/ACCESSIBILITY.md
 4. Rebuild: `cd skills && zip -r plain-language.skill plain-language/`
+
+## Review history
+
+- 2026-12-08 reviewed 20135f40782c739be5afe78bba21a14c7eba1daf: updated - Adds AAA language criteria and corrects the Grade 8 overstatement.

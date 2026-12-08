@@ -2,8 +2,10 @@
 
 ```yaml
 canonical_source: examples/ANCHOR_LINKS_ACCESSIBILITY_BEST_PRACTICES.md
-last_synced_commit: "bb235f3"
-last_synced_date: "2026-07-21"
+last_synced_commit: "20135f40782c739be5afe78bba21a14c7eba1daf"
+last_synced_date: "2026-12-08"
+review_decision: updated
+last_reviewed_commit: "20135f40782c739be5afe78bba21a14c7eba1daf"
 skill_maintainer: ""
 notes: >
   Canonical example file exists in mgifford/ACCESSIBILITY.md.
@@ -28,3 +30,7 @@ When the canonical source changes and CI flags drift:
 3. Update `SKILL.md` to reflect new requirements, changed patterns, or removed guidance
 4. Set `last_synced_commit` to the current commit SHA of `mgifford/ACCESSIBILITY.md`
 5. Rebuild: `cd skills && zip -r anchor-links.skill anchor-links/`
+
+## Review history
+
+- 2026-12-08 reviewed 20135f40782c739be5afe78bba21a14c7eba1daf: updated - Adds AAA defaults for link purpose, reduced motion, fully visible focus, focus appearance, and location.

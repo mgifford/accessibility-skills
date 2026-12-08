@@ -208,6 +208,24 @@ test('No WCAG 2.x AA violations', async ({ page }) => {
 
 ---
 
+## Beyond AA (enhanced accessibility)
+
+Axe-core 4.11 has three Level AAA rules, all disabled by default. Run them
+separately from the AA baseline and retain incomplete results.
+
+| Rule | Relevant criterion | What it does not establish |
+| --- | --- | --- |
+| `color-contrast-enhanced` | 1.4.6 Contrast (Enhanced) (AAA) | Background images, gradients, overlays, and states can prevent a reliable result. |
+| `identical-links-same-purpose` | 2.4.9 Link Purpose (Link Only) (AAA) | A human must decide whether identical text and destinations are genuinely equivalent in context. |
+| `meta-refresh-no-exceptions` | 2.2.4 Interruptions and 3.2.5 Change on Request (AAA) | Timing and interruption behavior still need manual review. |
+
+`withRules([...])` runs the named rules even when disabled by default;
+`withTags(['wcag2aaa'])` runs every rule tagged AAA. Confirm rule IDs and tags
+against the installed version. Do not block merges on every enhanced result and
+do not treat a clean scan as conformance.
+
+---
+
 ## Definition of Done Checklist
 
 * [ ] axe-core scans run on every PR with `wcag2a`, `wcag2aa`, `wcag21aa`, `wcag22aa` tags

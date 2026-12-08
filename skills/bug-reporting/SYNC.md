@@ -2,9 +2,9 @@
 
 ```yaml
 canonical_source: examples/ACCESSIBILITY_BUG_REPORTING_BEST_PRACTICES.md
-last_synced_commit: "45d6b464fadc4986a74d78244df9526a1a27ad9d"
-last_synced_date: "2026-11-11"
-last_reviewed_commit: "45d6b464fadc4986a74d78244df9526a1a27ad9d"
+last_synced_commit: "c73109664569b19ba46a108197bbeecea9a5106f"
+last_synced_date: "2026-12-08"
+last_reviewed_commit: "c73109664569b19ba46a108197bbeecea9a5106f"
 review_decision: updated
 skill_maintainer: ""
 notes: >
@@ -116,6 +116,8 @@ notes: >
 ## Review history
 
 - 2026-11-11 sync (a4ccf27 -> 45d6b46): the canonical guide added a link to the Technical Evidence guide, the evidence-artifact and tool/session node reference rows, and the explicit observed / potential / verified / unsupported-assumption states under "Automation and AI Guardrails". Updated the skill with the session-identifier boundary and the four evidence states. Kept the skill concise; did not copy the canonical section.
+- 2026-12-08 reviewed c73109664569b19ba46a108197bbeecea9a5106f: updated - Adds enhanced-finding reporting, obligation, severity, and regression rules.
+- 2026-12-08 reviewed c73109664569b19ba46a108197bbeecea9a5106f: updated - Added a concise Beyond AA pointer and the enhanced-accessibility regression reporting boundary; AA requirements are unchanged.
 
 ## Sync-check methodology
 

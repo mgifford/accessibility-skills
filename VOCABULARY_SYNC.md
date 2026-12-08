@@ -61,7 +61,7 @@ canonical source.
 # Recorded sync points for shared vocabulary sources.
 # Update after reviewing every listed consumer skill, not just one.
 vocab_sync:
-  examples/ACCESSIBILITY_FINDING_TRACKING.md: "123c1f66d764d6ee4b5b44bb8656abf549727a82"
+  examples/ACCESSIBILITY_FINDING_TRACKING.md: "c73109664569b19ba46a108197bbeecea9a5106f"
   examples/schemas/: "6d9d2967daee194658265bc2f57373fa126ae7f5"
   examples/fingerprints/: "b87a2994aba52de491340490fb969df954180e18"
 ```
@@ -72,6 +72,18 @@ not a vocabulary change. This prevents dependency maintenance from creating a
 false review item.
 
 ## Review log
+
+### 2026-12-08: `ACCESSIBILITY_FINDING_TRACKING.md` (123c1f6 -> c731096)
+
+The canonical guide added a "Regressions from Enhanced Accessibility" section.
+It reuses the existing obligation, evidence, severity and lifecycle vocabulary;
+it adds no new term, status, field, fingerprint or enum. Reviewed consumers:
+`bug-reporting` (updated with enhanced-finding reporting), `axe-rules` and
+`ci-cd` (updated with separate AAA rule results), `cli-audit`,
+`upstream-first`, `workflows/decision-states.md` and
+`workflows/end-to-end.md`. No consumer needed a terminology change beyond the
+AA/AAA reporting distinctions already added. The recorded commit was advanced
+after that review.
 
 ### 2026-11-11: `ACCESSIBILITY_FINDING_TRACKING.md` (f2c89d7 -> 123c1f6)
 

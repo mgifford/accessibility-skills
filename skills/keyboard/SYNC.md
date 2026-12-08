@@ -2,10 +2,10 @@
 
 ```yaml
 canonical_source: examples/KEYBOARD_ACCESSIBILITY_BEST_PRACTICES.md
-last_synced_commit: "25a354624bc81bb54d0cf80a88d92de24db6b326"
-last_synced_date: "2026-11-12"
+last_synced_commit: "20135f40782c739be5afe78bba21a14c7eba1daf"
+last_synced_date: "2026-12-08"
 review_decision: updated
-last_reviewed_commit: "25a354624bc81bb54d0cf80a88d92de24db6b326"
+last_reviewed_commit: "20135f40782c739be5afe78bba21a14c7eba1daf"
 skill_maintainer: ""
 notes: >
   Canonical example file exists in mgifford/ACCESSIBILITY.md.
@@ -35,3 +35,4 @@ When the canonical source changes and CI flags drift:
 ## Review history
 
 - 2026-11-12 reviewed 25a354624bc81bb54d0cf80a88d92de24db6b326: updated - Added a concise tabbed-interface note covering activation, focus, print, and linear fallback.
+- 2026-12-08 reviewed 20135f40782c739be5afe78bba21a14c7eba1daf: updated - Adds 2.1.3 and enhanced focus defaults.

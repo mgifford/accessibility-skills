@@ -406,6 +406,30 @@ alone; light and dark modes; forced colors mode.
 
 ---
 
+## Beyond AA (enhanced accessibility)
+
+AA is the baseline. These checks are optional under an AA target but often cheap
+and high value. Record each as tested, not tested, or not applicable.
+
+| Check | What to record | Criterion |
+| --- | --- | --- |
+| Enhanced contrast | Measured normal and large-text ratios per theme. | 1.4.6 |
+| Enhanced targets | Rendered dimensions and hit areas. | 2.5.5 |
+| Fully visible focus | Focused component against sticky and overlay content. | 2.4.12 |
+| Focus appearance | Indicator area and focused/unfocused pixel change. | 2.4.13 |
+| Visual presentation | Line length, 200% resize, spacing and alignment. | 1.4.8 |
+| Reduced motion | Preference emulated and interaction exercised. | 2.3.3 |
+| Location and headings | Breadcrumbs, current state, meaningful headings. | 2.4.8, 2.4.10 |
+| Link purpose | Link list read out of context. | 2.4.9 |
+| Jargon and abbreviations | Definitions and expansions available. | 3.1.3, 3.1.4 |
+| Help and error prevention | Help, review, cancellation, recovery. | 3.3.5, 3.3.6 |
+| Re-authentication | Expiry simulated and work preserved. | 2.2.5, 2.2.6 |
+| Accessible authentication | Password manager and an alternative method. | 3.3.9 |
+
+Each row is a prompt for evaluation, not proof that the criterion is satisfied.
+
+---
+
 ## Definition of Done Checklist
 
 * [ ] Keyboard-only test completed; all interactions reachable and operable

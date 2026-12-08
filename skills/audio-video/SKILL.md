@@ -451,6 +451,21 @@ delivery quality. Manual content and interaction review is required.
 
 ---
 
+## Beyond AA (enhanced accessibility)
+
+The media criteria above are the AA baseline. These Level AAA criteria need
+production resources and specialist review; identify them during planning.
+
+| Criterion | Preferred default | Limit |
+| --- | --- | --- |
+| 1.2.6 Sign Language (Prerecorded) (AAA) | Provide qualified, synchronized sign-language interpretation for applicable prerecorded audio in synchronized media. | No exception; choosing not to produce it is a known gap, not a permitted exception. |
+| 1.2.7 Extended Audio Description (Prerecorded) (AAA) | Pause the video where needed to describe essential visual information. | Applies where ordinary pauses are insufficient. |
+| 1.2.8 Media Alternative (Prerecorded) (AAA) | Provide a complete text alternative with dialogue, speakers, sounds, and significant visuals. | A caption file alone is not a media alternative. |
+| 1.2.9 Audio-only (Live) (AAA) | Provide real-time captions or another equivalent live alternative. | No exception; staffing and rehearsal are planning decisions. |
+| 1.4.7 Low or No Background Audio (AAA) | Remove background sound, allow it to be turned off, or keep it 20 dB below foreground speech. | Applies to prerecorded audio-only foreground speech; audio CAPTCHAs, audio logos, and primarily musical vocalization are excluded. |
+
+---
+
 ## Definition of Done Checklist
 
 * [ ] Media classified as audio-only/video-only/synchronized/live/prerecorded; applicable A/AA alternatives documented

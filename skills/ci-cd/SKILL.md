@@ -523,6 +523,22 @@ deterministic tooling before AI when it can answer the question.
 
 ---
 
+## Beyond AA (enhanced accessibility)
+
+AA is the baseline. Keep required and enhanced results separate.
+
+| Criterion or check | Preferred default | Limit |
+| --- | --- | --- |
+| Baseline tags | Include `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, and `wcag22aa`. | Confirm tag support in the installed axe-core version. |
+| 1.4.6, 2.4.9, 2.2.4, 3.2.5 (AAA) | Run `color-contrast-enhanced`, `identical-links-same-purpose`, and `meta-refresh-no-exceptions` as a separate report. | Enhanced findings are not automatic blockers. |
+| Locally elevated criterion | Apply an explicit gate and record the policy basis. | Do not silently convert every aspirational finding into a gate. |
+| Regressions | Compare against a reviewed enhanced baseline. | AA-passing reductions can still be regressions. |
+
+Preserve `incomplete` results, record tool and rule versions, tested scope,
+theme, and viewport. A clean scan is not AA or AAA conformance.
+
+---
+
 ## Definition of Done Checklist
 
 * [ ] Affected user tasks, pages, components, and states are defined for each check

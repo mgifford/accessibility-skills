@@ -802,6 +802,23 @@ Thank you.
 
 ---
 
+## Reporting enhanced accessibility
+
+AA is the baseline. Report enhanced findings and broader inclusive-design
+opportunities separately from required failures.
+
+- State the criterion and its correct level; a confirmed AAA finding under an
+  AA target is `aspirational`, not `advisory`, unless local policy elevates it.
+- Do not assign Low severity only because the criterion is AAA. Do not upgrade a
+  cluster of minor findings to Critical without assessing the actual task.
+- Include applicability: applicable, not applicable, or not tested.
+- For a regression, record the previously measured behavior and the new
+  behavior, with before-and-after evidence.
+- Keep the finding visible even when it is not a release blocker.
+- Never present a collection of enhanced findings as Level AAA conformance.
+
+---
+
 ## Pre-Filing Quality Checklist
 
 * [ ] Location and state recorded with secrets/tokens/personal data removed from URLs

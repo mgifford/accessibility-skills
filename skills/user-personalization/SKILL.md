@@ -444,6 +444,21 @@ personalization/AT features in usability testing.
 
 ---
 
+## Beyond AA (enhanced accessibility)
+
+AA is the baseline. Prefer these defaults; escalate changes to stored
+preferences, density, or security. Record what you did not test.
+
+| Criterion | Preferred default | Limit |
+| --- | --- | --- |
+| 1.4.8 Visual Presentation (AAA) | Provide or preserve a mechanism for user-selected colours and readable text blocks. | The browser may supply the mechanism; 65 characters is a design preference, not the 80-character normative maximum. |
+| 2.3.3 Animation from Interactions (AAA) | Let users disable non-essential interaction-triggered motion. | Essential motion may remain with an equivalent non-motion presentation. |
+| 2.2.4 Interruptions (AAA) | Let users postpone or suppress non-emergency interruptions. | Emergencies are excepted. |
+| 2.5.6 Concurrent Input Mechanisms (AAA) | Keep keyboard, touch, pointer, and speech available together. | Restriction may be essential, security-related, or required by user settings. |
+| 1.4.6 Contrast (Enhanced) (AAA) | Keep 7:1 normal text and 4.5:1 large text in every preset, including preference-driven ones. | Incidental text and logotypes are excepted. |
+
+---
+
 ## Definition of Done Checklist
 
 * [ ] No third-party accessibility overlay used as a compliance substitute

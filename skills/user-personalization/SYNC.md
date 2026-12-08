@@ -2,8 +2,10 @@
 
 ```yaml
 canonical_source: examples/USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.md
-last_synced_commit: "bb235f3"
-last_synced_date: "2026-07-22"
+last_synced_commit: "20135f40782c739be5afe78bba21a14c7eba1daf"
+last_synced_date: "2026-12-08"
+review_decision: updated
+last_reviewed_commit: "20135f40782c739be5afe78bba21a14c7eba1daf"
 skill_maintainer: ""
 notes: >
   Canonical example file exists in mgifford/ACCESSIBILITY.md.
@@ -35,3 +37,4 @@ When the canonical source changes and CI flags drift:
 ## Review history
 
 - 2026-11-12: added a concise reference to the reviewed `<theme-switcher>` component. The canonical `USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.md` source did not change, so no source revision was advanced; the registry entry records the component metadata.
+- 2026-12-08 reviewed 20135f40782c739be5afe78bba21a14c7eba1daf: updated - Adds AAA personalization defaults and limitations.

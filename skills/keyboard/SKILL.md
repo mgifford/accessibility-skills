@@ -491,6 +491,21 @@ keyboard walkthroughs for every new or changed interaction pattern.
 
 ---
 
+## Beyond AA (enhanced accessibility)
+
+AA is the baseline. Prefer these defaults and record what you did not test.
+
+| Criterion | Preferred default | Limit |
+| --- | --- | --- |
+| 2.1.3 Keyboard (No Exception) (AAA) | Make every function operable by keyboard, including drag, media, and canvas interactions. | There is no content exception; provide an equivalent keyboard path. |
+| 2.4.12 Focus Not Obscured (Enhanced) (AAA) | No part of the focused component may be hidden by author content. | 2.4.11 (AA) only prohibits complete hiding. |
+| 2.4.13 Focus Appearance (AAA) | Measure indicator area and focused-versus-unfocused pixel contrast. | User-agent-controlled indicators are excepted. |
+
+Do not treat a 3 px outline as proof of 2.4.13 for every component. Satisfying
+individual criteria does not establish Level AAA conformance.
+
+---
+
 ## Definition of Done Checklist
 
 * [ ] Tab through entire page: logical order, no unexpected skips
