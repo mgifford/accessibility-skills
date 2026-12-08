@@ -84,7 +84,7 @@ Retirement readiness is evidence, not an announcement:
 
 - Compare against the canonical **default branch**. A canonical checkout
   sitting on an unmerged feature branch is not the canonical state. On
-  2026-12-08, a checkout on `docs/follow-ups` (carrying the unmerged
+  2026-12-08, a checkout on `docs/follow-ups` (carrying the then-unmerged
   BEYOND_AA commit `f669de9`) reported 17 review items; canonical `main`
   (`1d06162`, and `origin/main` at `3b43b25`) reported 29 synced,
   1 not applicable, and 1 external, with 0 review items.
