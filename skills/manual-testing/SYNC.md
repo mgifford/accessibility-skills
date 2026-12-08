@@ -32,6 +32,7 @@ notes: >
 
 - 2026-11-11 review (c8f7f47 -> a5967b3): canonical added the precise SC 1.4.10 exception wording, the 320 CSS-pixel/400%-zoom equivalence, single-column clarification, and the reusable Playwright Reflow module reference. The skill already contained that guidance; no SKILL.md content change was needed. Metadata advanced after review.
 - 2026-12-08 reviewed c73109664569b19ba46a108197bbeecea9a5106f: updated - Added a concise pointer to the canonical Beyond AA guidance; AA requirements are unchanged.
+- 2026-12-08 reviewed c73109664569b19ba46a108197bbeecea9a5106f: updated - Expanded the concise Beyond AA pointer into criteria-specific defaults, decisions and limits; AA requirements unchanged.
 
 ## How to Update This Skill
 

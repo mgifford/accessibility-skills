@@ -64,6 +64,7 @@ in the `mgifford/ACCESSIBILITY.md` `examples/` directory.
 | axe-core scans / automated rule results | `skills/axe-rules/SKILL.md` |
 | Manual / assistive-technology testing | `skills/manual-testing/SKILL.md` |
 | A barrier that may originate in a shared component or dependency | `skills/upstream-first/SKILL.md` *(before implementing a fix — see below)* |
+| Pursuing accessibility beyond the AA baseline | `skills/beyond-aa/SKILL.md` *(optional decision aid; AAA consideration also belongs in the topic skill)* |
 
 If a skill file is not present, fall back to the corresponding file in the
 `mgifford/ACCESSIBILITY.md` `examples/` directory.
@@ -74,9 +75,10 @@ If a skill file is not present, fall back to the corresponding file in the
 
 These apply to every task, regardless of which topic skill you load:
 
-### WCAG 2.2 Level AA
+### WCAG 2.2 Level AA baseline
 
-All code examples, components, and documentation must comply. Key criteria:
+All code examples, components, and documentation must meet the baseline. Key
+criteria:
 
 * 1.4.3 Contrast Minimum (4.5:1 text, 3:1 large text)
 * 1.4.11 Non-text Contrast (3:1 for UI components)
@@ -84,6 +86,27 @@ All code examples, components, and documentation must comply. Key criteria:
 * 2.4.11 Focus Appearance (WCAG 2.2)
 * 1.3.1 Info and Relationships
 * 4.1.2 Name, Role, Value
+
+### AA is the baseline, not the ceiling
+
+Applicable WCAG 2.2 Level AAA criteria are an explicit stretch goal. Prefer the
+most accessible, maintainable implementation that reasonably meets users' needs.
+Do not design to the AA minimum when a low-risk enhancement is available.
+
+For each new or modified feature:
+
+1. Identify the required criteria and the applicable AAA opportunities.
+2. Preserve existing accessibility strengths.
+3. Implement low-risk enhancements within scope.
+4. Escalate significant trade-offs to a human decision-maker.
+5. Report verified improvements, remaining opportunities, and untested criteria.
+
+Never assign low severity to a finding only because its mapping is AAA. Never
+claim Level AAA conformance from satisfying individual criteria.
+
+See `skills/beyond-aa/SKILL.md` for the optional decision aid, and the
+canonical
+[Beyond AA guide](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/BEYOND_AA_BEST_PRACTICES.md).
 
 ### Semantic HTML first
 
@@ -115,6 +138,31 @@ submit anything in an external project without explicit human approval.
 Record any temporary local divergence with an owner and removal condition,
 and do not treat a merged or closed upstream tracker item as resolution
 until the correction is released, adopted, and verified.
+
+---
+
+## Enhanced Accessibility Defaults
+
+Apply these by default where relevant, then test the rendered result.
+
+| Area | Preferred default |
+| --- | --- |
+| Text contrast | 7:1 normal text; 4.5:1 large text, in every theme and state |
+| Pointer targets | At least 44 by 44 CSS pixels, respecting the 2.5.5 exceptions |
+| Keyboard focus | Fully visible, unobscured, strong indicator with sufficient area and contrast change |
+| Text | Real text over images of text |
+| Navigation | Location awareness, meaningful section headings, independently meaningful link text |
+| Language | Mechanisms for jargon, abbreviations, and pronunciation where meaning depends on them |
+| Motion | Non-essential interaction-triggered motion can be disabled |
+| Input | Keyboard, touch, pointer, and speech supported together |
+| Forms | Context-sensitive help, error prevention, safe re-authentication, accessible authentication |
+
+### Decide, do not ask unnecessarily
+
+Choose a practical 44-pixel target, descriptive link text, 7:1 contrast, or a
+targeted reduced-motion rule without asking. Escalate changes to security
+architecture, brand identity, editorial meaning, information density, data
+retention, or application behavior.
 
 ---
 
@@ -168,6 +216,11 @@ should be labelled with one of these four levels.
 **Never propose changes that introduce Critical or Serious issues.**
 Changes introducing Moderate issues require explicit sign-off.
 
+A finding's WCAG level does not determine severity. A AAA finding can have
+significant user impact, and a required AA failure can have limited impact in a
+narrow context. Do not upgrade a cluster of minor findings to Critical merely
+because they occur in one journey; assess their cumulative effect on the task.
+
 Examples by level:
 
 * **Critical**: keyboard focus trap with no escape; form submit with no error identification; video with no captions
@@ -196,8 +249,10 @@ for human readers — link to it, do not reproduce it.
 
 ## Standards Horizon
 
-These skills target **WCAG 2.2 Level AA** — the current legally and contractually
-referenced standard (EN 301 549, ADA, AODA, and equivalent national laws).
+These skills use **WCAG 2.2 Level AA** as the baseline — the current legally and
+contractually referenced standard (EN 301 549, ADA, AODA, and equivalent national
+laws) — and treat applicable Level AAA criteria as an explicit stretch goal.
+AA remains the target unless a project elevates a specific AAA criterion.
 
 **WCAG 3.0** is in active development and is **not yet a W3C Recommendation**.
 Its proposed contrast model, **APCA** (Advanced Perceptual Contrast Algorithm),
@@ -228,7 +283,8 @@ Monitor: <https://www.w3.org/TR/wcag-3.0/>
 3. Optionally add `skills/your-topic/README.md` with install and usage notes
 4. Build the ZIP: `cd skills && zip -r your-topic.skill your-topic/`
 5. Register the skill in the table in `README.md`
-6. Run `./scripts/sync-check.sh --skill your-topic`; the workflow will track later drift
+6. Run `npm run sync:validate` and fix any metadata or mapping errors
+7. Record the initial review with `npm run sync:review -- --skill your-topic --decision update --note "..."`
 
 ### Updating a skill after its example changes
 
@@ -237,15 +293,18 @@ canonical guide changes and the skill has not recorded a review decision.
 
 When you see that issue:
 
-1. Review the canonical diff shown in the issue
-2. Update `skills/your-topic/SKILL.md` only where the requirements or removed patterns changed
-3. Record `last_reviewed_commit`, `review_decision` (`updated`, `no-update-needed`, or `further-review-required`), and `last_synced_commit` in `SYNC.md`
-4. Rebuild the `.skill` ZIP if the skill content changed
+1. Run `npm run sync:status`.
+2. Review the canonical diff with `npm run sync:diff -- --skill your-topic`.
+3. Update `skills/your-topic/SKILL.md` only where the requirements or removed patterns changed.
+4. Record the decision with `npm run sync:review -- --skill your-topic --decision <update|no-update|divergence|defer> --note "..."`. Do not hand-edit `SYNC.md`.
+5. Run `npm run sync:validate`.
+6. Rebuild the `.skill` ZIP if the skill content changed.
 
 ### Disclosing AI usage
 
-Update the **AI Disclosure** section in `README.md` when using AI tools to make
-changes. Record which LLM was used and for what purpose. Only list tools actually used.
+Disclose material AI assistance in the pull request description. Record which
+LLM was used and for what purpose. Only list tools actually used. Do not add an
+AI-disclosure claim to a file that has no maintained disclosure section.
 
 ---
 

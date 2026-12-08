@@ -117,6 +117,7 @@ notes: >
 
 - 2026-11-11 sync (a4ccf27 -> 45d6b46): the canonical guide added a link to the Technical Evidence guide, the evidence-artifact and tool/session node reference rows, and the explicit observed / potential / verified / unsupported-assumption states under "Automation and AI Guardrails". Updated the skill with the session-identifier boundary and the four evidence states. Kept the skill concise; did not copy the canonical section.
 - 2026-12-08 reviewed c73109664569b19ba46a108197bbeecea9a5106f: updated - Added a concise Beyond AA pointer and the enhanced-accessibility regression reporting boundary; AA requirements are unchanged.
+- 2026-12-08 reviewed c73109664569b19ba46a108197bbeecea9a5106f: updated - Expanded the concise Beyond AA pointer into criteria-specific defaults, decisions and limits; AA requirements unchanged.
 
 ## Sync-check methodology
 

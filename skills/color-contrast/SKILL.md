@@ -400,6 +400,25 @@ token tests don't cover.
 
 ---
 
+## Beyond AA (enhanced accessibility)
+
+Canonical reference: [Beyond AA guide](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/BEYOND_AA_BEST_PRACTICES.md).
+
+AA is the baseline. When creating or revising a palette, token set, or
+component, prefer the enhanced ratio rather than landing just above the AA
+minimum.
+
+| Criterion | Preferred default | Limit |
+| --- | --- | --- |
+| 1.4.6 Contrast (Enhanced) (AAA) | 7:1 for normal text; 4.5:1 for large text, in every theme, state, and component. | Incidental text and logotypes are excepted. Do not extend that to ordinary brand content. |
+| 2.4.13 Focus Appearance (AAA) | Measure the indicator area and the focused-versus-unfocused pixel contrast change. | A 3:1 change is the criterion; a 3 px outline is only a default. |
+
+Check secondary text, navigation, links, labels, help text, errors, and hover,
+focus, active, and disabled states. Keep the WCAG 2.x relative-luminance method;
+do not substitute APCA for a WCAG 2.2 decision.
+
+---
+
 ## Definition of Done Checklist
 
 * [ ] All normal text meets 4.5:1 contrast in light and dark modes (or documented exception)
@@ -448,12 +467,3 @@ token tests don't cover.
 > to production conformance work until WCAG 3.0 is a published standard.
 > Monitor: <https://www.w3.org/TR/wcag-3.0/> and <https://git.apcacontrast.com/>
 
----
-
-## Beyond AA
-
-Applicable WCAG 2.2 AAA criteria are a preferred stretch goal, not a
-conformance requirement. Consider the relevant criteria in the canonical
-[Beyond AA guide](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/BEYOND_AA_BEST_PRACTICES.md)
-and the corresponding topic guide. Do not claim AAA conformance from satisfying
-individual criteria.

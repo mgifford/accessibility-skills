@@ -36,7 +36,10 @@ Plain language is the primary accessibility strategy for:
 - Users accessing content via screen reader, where re-reading is slow
 - Users in reader mode or using text-to-speech, where complex syntax breaks down
 
-WCAG 3.1.5 Reading Level (AAA) targets Grade 8 or lower for general audiences.
+WCAG 3.1.5 Reading Level (AAA) requires supplemental content or a simpler
+version when text needs reading ability beyond lower secondary education.
+Grade 8 or lower is a common practical target, not an exact universal
+requirement.
 Plain language is also an Opquast requirement (rules 5, 7) and aligns with the
 [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) —
 concise content reduces data transfer and reading time.
@@ -294,6 +297,24 @@ Run these checks before publishing:
 
 ---
 
+## Beyond AA (enhanced accessibility)
+
+Canonical reference: [Beyond AA guide](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/BEYOND_AA_BEST_PRACTICES.md).
+
+AA is the baseline. Prefer these defaults and record what you did not test.
+
+| Criterion | Preferred default | Limit |
+| --- | --- | --- |
+| 3.1.5 Reading Level (AAA) | Provide supplemental content or a simpler version when text needs reading ability beyond lower secondary education. | Grade 8 is a common practical local target, not an exact universal WCAG requirement. |
+| 3.1.3 Unusual Words (AAA) | Define jargon, idioms, and restricted terms on first use or nearby. | Only unusual or restricted usage needs a definition. |
+| 3.1.4 Abbreviations (AAA) | Expand abbreviations on first use and keep a glossary. | Very widely understood forms may not need expansion. |
+| 3.1.6 Pronunciation (AAA) | Provide a pronunciation guide, phonetic spelling, or audio sample where meaning depends on pronunciation. | Only where meaning is ambiguous without it. |
+
+Readability scores are indicators, not pass/fail tests. Satisfying individual
+criteria does not establish Level AAA conformance.
+
+---
+
 ## Definition of Done Checklist
 
 * [ ] Reading level: Grade 8 or lower (Flesch-Kincaid) for general audiences
@@ -316,7 +337,7 @@ Run these checks before publishing:
 
 * 3.1.1 Language of Page (A) — `lang` attribute on `<html>`
 * 3.1.2 Language of Parts (AA) — `lang` on elements in a different language
-* 3.1.5 Reading Level (AAA) — Grade 8 or lower target for general audiences
+* 3.1.5 Reading Level (AAA) — supplemental content or a simpler version above lower secondary education; Grade 8 is a common local target
 * 1.3.1 Info and Relationships (A) — heading hierarchy, list markup
 * 2.4.2 Page Titled (A) — descriptive page title
 
@@ -339,12 +360,3 @@ Run these checks before publishing:
 > are expected to expand, not contract, particularly around cognitive accessibility.
 > Monitor: <https://www.w3.org/TR/wcag-3.0/>
 
----
-
-## Beyond AA
-
-Applicable WCAG 2.2 AAA criteria are a preferred stretch goal, not a
-conformance requirement. Consider the relevant criteria in the canonical
-[Beyond AA guide](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/BEYOND_AA_BEST_PRACTICES.md)
-and the corresponding topic guide. Do not claim AAA conformance from satisfying
-individual criteria.

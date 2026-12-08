@@ -461,6 +461,22 @@ understandable. Manual testing remains required.
 
 ---
 
+## Beyond AA (enhanced accessibility)
+
+Canonical reference: [Beyond AA guide](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/BEYOND_AA_BEST_PRACTICES.md).
+
+AA is the baseline. Prefer these defaults and record what you did not test.
+
+| Criterion | Preferred default | Limit |
+| --- | --- | --- |
+| 2.5.5 Target Size (Enhanced) (AAA) | Make the interactive area at least 44 by 44 CSS pixels, with padding on the interactive element. | Equivalent, inline, user-agent, and essential exceptions apply. Do not force inline links into 44 px boxes. |
+| 2.5.6 Concurrent Input Mechanisms (AAA) | Keep keyboard, touch, pointer, and speech available together. | Restriction may be essential, required for security, or required by user settings; record why. |
+
+Measure the rendered hit area. Satisfying individual criteria does not establish
+Level AAA conformance.
+
+---
+
 ## Definition of Done Checklist
 
 * [ ] `user-scalable=no` and `maximum-scale` not in viewport meta tag
@@ -515,12 +531,3 @@ understandable. Manual testing remains required.
 > WCAG 3.0 is expected to extend pointer and touch requirements further.
 > Monitor: <https://www.w3.org/TR/wcag-3.0/>
 
----
-
-## Beyond AA
-
-Applicable WCAG 2.2 AAA criteria are a preferred stretch goal, not a
-conformance requirement. Consider the relevant criteria in the canonical
-[Beyond AA guide](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/BEYOND_AA_BEST_PRACTICES.md)
-and the corresponding topic guide. Do not claim AAA conformance from satisfying
-individual criteria.

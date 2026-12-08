@@ -13,6 +13,7 @@ Each skill distills a full example into agent-actionable rules.
 | Skill | Derived from | Install |
 | --- | --- | --- |
 | [ACCESSIBILITY-general](./skills/ACCESSIBILITY-general/SKILL.md) | `AGENTS.md` + project-wide | General project skill |
+| [beyond-aa](./skills/beyond-aa/SKILL.md) | `examples/BEYOND_AA_BEST_PRACTICES.md` | ✅ |
 | [anchor-links](./skills/anchor-links/SKILL.md) | `examples/ANCHOR_LINKS_ACCESSIBILITY_BEST_PRACTICES.md` | ✅ |
 | [axe-rules](./skills/axe-rules/SKILL.md) | `examples/AXE_RULES_REFERENCE.md` | ✅ |
 | [behavioral-a11y](./skills/behavioral-a11y/SKILL.md) | `examples/BEHAVIORAL_ACCESSIBILITY_AUTOMATION.md` | ✅ |

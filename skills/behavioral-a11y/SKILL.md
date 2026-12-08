@@ -276,6 +276,29 @@ different check.
 
 ---
 
+## Beyond AA (enhanced accessibility)
+
+Canonical reference: [Beyond AA guide](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/BEYOND_AA_BEST_PRACTICES.md).
+
+The checks above are required-baseline evidence. The same infrastructure can
+produce evidence for enhanced opportunities; treat it as review material, not a
+pass/fail WCAG result.
+
+| Opportunity | Practical evidence | Limit |
+| --- | --- | --- |
+| 2.5.5 Target Size (Enhanced) (AAA) | Rendered bounding box and hit area. | Inline and equivalent exceptions need review. |
+| 2.4.12 Focus Not Obscured (Enhanced) (AAA) | Focused rect against sticky, fixed, and overlapping rects. | Geometry can change during scroll or animation. |
+| 2.4.13 Focus Appearance (AAA) | Focused/unfocused screenshot pair plus measured area and pixel contrast. | Cannot decide every component; clipping and animation can mislead. |
+| 1.4.8 Visual Presentation (AAA) | Line length, 200% text resize, and text-spacing overrides. | The mechanism may be supplied by the browser. |
+| 2.3.3 Animation from Interactions (AAA) | Reduced-motion emulation plus an exercised interaction. | Whether motion is essential is a human judgment. |
+| 2.5.6 Concurrent Input Mechanisms (AAA) | Same task completed with each supported input. | Some environments cannot be automated faithfully. |
+| 2.2.5, 3.3.6, 3.3.9 (AAA) | Simulate expiry, error recovery, and authentication alternatives. | Privacy and security decisions need human review. |
+
+Report `cantTell` and unresolved questions. Gate only deterministic failures or
+reviewed regressions unless a criterion is locally required.
+
+---
+
 ## Definition of Done Checklist
 
 * [ ] The check states its viewport, timing, and stabilization assumptions
@@ -322,12 +345,3 @@ different check.
 > **Standards horizon:** These rules target WCAG 2.2 AA.
 > Monitor: <https://www.w3.org/TR/wcag-3.0/>
 
----
-
-## Beyond AA
-
-Applicable WCAG 2.2 AAA criteria are a preferred stretch goal, not a
-conformance requirement. Consider the relevant criteria in the canonical
-[Beyond AA guide](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/BEYOND_AA_BEST_PRACTICES.md)
-and the corresponding topic guide. Do not claim AAA conformance from satisfying
-individual criteria.

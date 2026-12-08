@@ -802,6 +802,30 @@ Thank you.
 
 ---
 
+## Reporting enhanced accessibility
+
+Canonical reference: [Beyond AA guide](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/BEYOND_AA_BEST_PRACTICES.md).
+
+AA is the baseline. Report enhanced findings and broader inclusive-design
+opportunities separately from required failures.
+
+- State the criterion and its correct level; a confirmed AAA finding under an
+  AA target is `aspirational`, not `advisory`, unless local policy elevates it.
+- Do not assign Low severity only because the criterion is AAA. Do not upgrade a
+  cluster of minor findings to Critical without assessing the actual task.
+- Include applicability: applicable, not applicable, or not tested.
+- For a regression, record the previously measured behavior and the new
+  behavior, with before-and-after evidence.
+- Keep the finding visible even when it is not a release blocker.
+- Never present a collection of enhanced findings as Level AAA conformance.
+
+---
+
+An AA-passing change can still regress previously achieved enhanced
+accessibility. Record that regression through the existing evidence, severity,
+and lifecycle fields; do not add a new status or infer user impact from the WCAG
+level alone.
+
 ## Pre-Filing Quality Checklist
 
 * [ ] Location and state recorded with secrets/tokens/personal data removed from URLs
@@ -857,17 +881,3 @@ For the complete list, see the [WCAG 2.2 Quick Reference](https://www.w3.org/WAI
 * [ACT Rules Format 1.1](https://www.w3.org/TR/act-rules-format/)
 * [WCAG 2.2 Quick Reference](https://www.w3.org/WAI/WCAG22/quickref/)
 
----
-
-## Beyond AA
-
-Applicable WCAG 2.2 AAA criteria are a preferred stretch goal, not a
-conformance requirement. Consider the relevant criteria in the canonical
-[Beyond AA guide](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/BEYOND_AA_BEST_PRACTICES.md)
-and the corresponding topic guide. Do not claim AAA conformance from satisfying
-individual criteria.
-
-An AA-passing change can still regress previously achieved enhanced
-accessibility. Record that regression through the existing evidence, severity,
-and lifecycle fields; do not add a new status or infer user impact from the WCAG
-level alone.
