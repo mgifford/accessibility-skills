@@ -2,10 +2,10 @@
 
 ```yaml
 canonical_source: examples/BEHAVIORAL_ACCESSIBILITY_AUTOMATION.md
-last_synced_commit: "8ee537d2d537cf9d7075a03ef4f5bd855d4a6751"
-last_synced_date: "2026-11-12"
-review_decision: no-update-needed
-last_reviewed_commit: "8ee537d2d537cf9d7075a03ef4f5bd855d4a6751"
+last_synced_commit: "c73109664569b19ba46a108197bbeecea9a5106f"
+last_synced_date: "2026-12-08"
+review_decision: updated
+last_reviewed_commit: "c73109664569b19ba46a108197bbeecea9a5106f"
 skill_maintainer: ""
 notes: >
   New skill created to close a gap the canonical file itself documents:
@@ -51,3 +51,4 @@ When the canonical source changes and CI flags drift:
 ## Review history
 
 - 2026-11-12 reviewed 8ee537d2d537cf9d7075a03ef4f5bd855d4a6751: no-update-needed - The canonical behavioral guide only changed its Definition of Done link after the documentation move; no skill content change is needed.
+- 2026-12-08 reviewed c73109664569b19ba46a108197bbeecea9a5106f: updated - Added a concise pointer to the canonical Beyond AA guidance; AA requirements are unchanged.

@@ -61,7 +61,7 @@ canonical source.
 # Recorded sync points for shared vocabulary sources.
 # Update after reviewing every listed consumer skill, not just one.
 vocab_sync:
-  examples/ACCESSIBILITY_FINDING_TRACKING.md: "123c1f66d764d6ee4b5b44bb8656abf549727a82"
+  examples/ACCESSIBILITY_FINDING_TRACKING.md: "c73109664569b19ba46a108197bbeecea9a5106f"
   examples/schemas/: "6d9d2967daee194658265bc2f57373fa126ae7f5"
   examples/fingerprints/: "b87a2994aba52de491340490fb969df954180e18"
 ```
@@ -97,6 +97,26 @@ Consumer decisions:
 The only intervening change was a `package-lock.json` dependency bump. No
 schema, example, or README change. No consumer review was required; the
 directory-source check now ignores lockfiles and reports this source synced.
+
+### 2026-12-08: `ACCESSIBILITY_FINDING_TRACKING.md` (123c1f6 -> c731096)
+
+The canonical guide added enhanced-accessibility regression guidance: an
+AA-passing change can still regress previously achieved enhanced accessibility.
+It requires the existing evidence, obligation, severity, and lifecycle fields to
+describe the regression; it does not add a new status, schema field, fingerprint,
+or score.
+
+Consumer decisions:
+
+| Consumer | Decision |
+| --- | --- |
+| `skills/bug-reporting/SKILL.md` | Updated: added the regression-reporting boundary to the new Beyond AA section. |
+| `skills/axe-rules/SKILL.md` | Reviewed; no change needed. It reports automated results and does not own regression policy. |
+| `skills/ci-cd/SKILL.md` | Reviewed; no change needed. Its Beyond AA pointer covers the policy at a high level. |
+| `skills/cli-audit/SKILL.md` | Reviewed; no change needed. It does not define enhanced-accessibility regression policy. |
+| `skills/upstream-first/SKILL.md` | Reviewed; no change needed. It does not own finding classification. |
+| `workflows/decision-states.md` | Reviewed; no change needed. The new guidance uses existing states. |
+| `workflows/end-to-end.md` | Reviewed; no change needed. The new guidance does not alter workflow order or ownership. |
 
 ## How to update
 

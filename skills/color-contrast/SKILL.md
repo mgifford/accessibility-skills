@@ -447,3 +447,13 @@ token tests don't cover.
 > luminance-ratio model with a perceptual contrast model. Do not apply APCA
 > to production conformance work until WCAG 3.0 is a published standard.
 > Monitor: <https://www.w3.org/TR/wcag-3.0/> and <https://git.apcacontrast.com/>
+
+---
+
+## Beyond AA
+
+Applicable WCAG 2.2 AAA criteria are a preferred stretch goal, not a
+conformance requirement. Consider the relevant criteria in the canonical
+[Beyond AA guide](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/BEYOND_AA_BEST_PRACTICES.md)
+and the corresponding topic guide. Do not claim AAA conformance from satisfying
+individual criteria.

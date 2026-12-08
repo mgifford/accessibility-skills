@@ -856,3 +856,18 @@ For the complete list, see the [WCAG 2.2 Quick Reference](https://www.w3.org/WAI
 * [EARL 1.0 Schema](https://www.w3.org/TR/EARL10-Schema/) — non-normative W3C Working Group Note, not required for routine reports
 * [ACT Rules Format 1.1](https://www.w3.org/TR/act-rules-format/)
 * [WCAG 2.2 Quick Reference](https://www.w3.org/WAI/WCAG22/quickref/)
+
+---
+
+## Beyond AA
+
+Applicable WCAG 2.2 AAA criteria are a preferred stretch goal, not a
+conformance requirement. Consider the relevant criteria in the canonical
+[Beyond AA guide](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/BEYOND_AA_BEST_PRACTICES.md)
+and the corresponding topic guide. Do not claim AAA conformance from satisfying
+individual criteria.
+
+An AA-passing change can still regress previously achieved enhanced
+accessibility. Record that regression through the existing evidence, severity,
+and lifecycle fields; do not add a new status or infer user impact from the WCAG
+level alone.

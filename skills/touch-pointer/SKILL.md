@@ -514,3 +514,13 @@ understandable. Manual testing remains required.
 > **Standards horizon:** WCAG 2.5.x criteria are recent additions (2.1 and 2.2).
 > WCAG 3.0 is expected to extend pointer and touch requirements further.
 > Monitor: <https://www.w3.org/TR/wcag-3.0/>
+
+---
+
+## Beyond AA
+
+Applicable WCAG 2.2 AAA criteria are a preferred stretch goal, not a
+conformance requirement. Consider the relevant criteria in the canonical
+[Beyond AA guide](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/BEYOND_AA_BEST_PRACTICES.md)
+and the corresponding topic guide. Do not claim AAA conformance from satisfying
+individual criteria.
