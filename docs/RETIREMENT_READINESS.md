@@ -1,8 +1,8 @@
 # Retirement Readiness Review
 
 - **Date:** 2026-12-08
-- **Status:** **Code and synchronization verified — archive after branch and
-  worktree cleanup**
+- **Status:** **Code, synchronization, and local cleanup verified — archive
+  after this PR merges**
 - **Scope:** `mgifford/accessibility-skills` against the canonical
   `mgifford/ACCESSIBILITY.md` default branch
 
@@ -17,11 +17,11 @@ This is a review record, not an announcement that the repository is retired.
 | Canonical AA/AAA policy commit | `f669de9` — “docs: adopt AA baseline with an explicit AAA stretch goal” |
 | Canonical assessment/reporting commit | `c731096` — “docs: extend assessment, reporting and CI to enhanced accessibility” |
 | Skills default branch | `origin/main` at `db8f95d` — PR #28 |
-| Merged review branches | `docs/then-unmerged` (#26), `docs/retirement-review` (#27), `docs/beyond-aa-sync` (#28) |
-| Skills remote branches | `main` only |
-| Open skills pull requests | None |
+| Merged review branches | Removed after merge: `docs/then-unmerged` (#26), `docs/retirement-review` (#27), `docs/beyond-aa-sync` (#28) |
+| Skills remote branches | `main`, plus this PR's head (delete after merge) |
+| Open skills pull requests | #30 (this PR) |
 | Stale sync report | Issue #29 closed as resolved |
-| Skills working tree | Primary checkout clean; the review worktree is clean on merged `docs/retirement-review` |
+| Skills working tree | `main` clean at `db8f95d`; review worktree removed; only the open PR branch remains |
 
 ## Synchronization result
 
@@ -67,33 +67,25 @@ and the new commit.
 
 None. Every skill now records a current review decision.
 
-## Remaining cleanup before archive
+## Final wrap-up sequence
 
-1. Local `main` is behind `origin/main` by six commits (`ad6a3c6` to
-   `db8f95d`); fast-forward it.
-2. The merged local branches `docs/then-unmerged`, `docs/retirement-review`, and
-   `docs/beyond-aa-sync` remain even though their remote branches are gone.
-   Delete them after confirming no one is using them.
-3. The separate review worktree is clean on merged `docs/retirement-review`;
-   remove it after confirming it is no longer needed.
-4. Issue #29 is closed. No stale sync report should remain open.
-
-## Minimum wrap-up sequence
-
-1. Fast-forward local `main` and remove the merged branches and review
-   worktree.
-2. Re-run `npm run sync:validate`, `npm test`, and `npm run validate:evals`.
+1. Merge this PR (#30) and delete its head branch.
+2. Re-run `npm run sync:validate`, `npm test`, and `npm run validate:evals`
+   on the resulting `main`.
 3. Confirm the tree is clean, only `main` remains, no pull requests are open,
    and every recorded canonical commit is reachable from canonical
    `origin/main`.
-4. Update the final date in this file and in `docs/LEARNINGS.md`.
-5. Archive the repository rather than deleting it. Keep the skills, `SYNC.md`
+4. Archive the repository rather than deleting it. Keep the skills, `SYNC.md`
    records, `VOCABULARY_SYNC.md`, and `docs/` for external install links and
    audit history.
 
+Branch and worktree cleanup is complete: local `main` is at `db8f95d`, the three
+merged local branches were deleted, and the separate review worktree was
+removed.
+
 ## Decision
 
-**Do not archive until branch and worktree cleanup is complete.** No code or
-synchronization blocker remains: the current result is 30 synced, 0 review
-required, 1 not applicable, and 1 external against canonical `0248c31` and
-skills `db8f95d`.
+**Archive after this PR merges.** No code, synchronization, branch, or worktree
+blocker remains: the current result is 30 synced, 0 review required,
+1 not applicable, and 1 external against canonical `0248c31` and skills
+`db8f95d`.

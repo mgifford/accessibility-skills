@@ -98,9 +98,10 @@ Retirement readiness is evidence, not an announcement:
   truthful, not more.
 - The follow-up review updated 16 topic skills, `ACCESSIBILITY-general`, and the
   optional `beyond-aa` skill, and resolved the shared-vocabulary review. Issue
-  #29 was closed when the final sync passed. No skill review remains; only local
-  branch and worktree cleanup remains before archive. “Nearly ready” was not
-  ready, and “ready” still requires a current run rather than a past snapshot.
+  #29 was closed when the final sync passed. No skill review or local
+  branch/worktree cleanup remains; merging the status PR is the last step before
+  archive. “Nearly ready” was not ready, and “ready” still requires a current run
+  rather than a past snapshot.
 - Confirm every recorded `last_synced_commit` exists in canonical history and
   is reachable from the canonical default branch. A short SHA is acceptable
   only when it resolves unambiguously.
