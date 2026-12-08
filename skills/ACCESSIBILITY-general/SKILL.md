@@ -228,6 +228,24 @@ Examples by level:
 * **Moderate**: generic link text ("click here") when context provides some disambiguation; missing `<caption>` on a simple table
 * **Minor**: heading order skips a level in a non-core section; `alt` text accurate but overly verbose
 
+### Mapping to the canonical finding schema
+
+Topic skills use the four labels above. Canonical `ACCESSIBILITY.md` findings
+and `examples/schemas/accessibility-finding-v2.schema.json` use `critical`,
+`high`, `medium`, and `low`. Map them explicitly when producing canonical
+findings or tool output; do not mix vocabularies in one report.
+
+| Topic-skill label | Canonical finding severity |
+| --- | --- |
+| Critical | `critical` |
+| Serious | `high` |
+| Moderate | `medium` |
+| Minor | `low` |
+
+The optional `beyond-aa` skill uses the canonical labels. The mapping is
+deliberate: it keeps the topic skills readable while keeping exported findings
+compatible with the canonical schema.
+
 ---
 
 ## AI Scraping Policy

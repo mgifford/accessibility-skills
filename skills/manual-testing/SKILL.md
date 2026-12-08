@@ -355,7 +355,7 @@ Optionally include a screenshot/recording and the WCAG success criterion violate
 **Component:** [URL or component name]
 **Issue:** [Description of what doesn't work]
 **Expected:** [What should happen]
-**Severity:** [Critical/High/Medium/Low]
+**Severity:** [Critical/Serious/Moderate/Minor]
 
 **Steps to Reproduce:**
 1. [Step 1]
