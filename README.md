@@ -20,6 +20,7 @@ Each skill distills a full example into agent-actionable rules.
 | [aria-live-regions](./skills/aria-live-regions/SKILL.md) | `examples/ARIA_LIVE_REGIONS_BEST_PRACTICES.md` | ✅ |
 | [audio-video](./skills/audio-video/SKILL.md) | `examples/AUDIO_VIDEO_ACCESSIBILITY_BEST_PRACTICES.md` | ✅ |
 | [ci-cd](./skills/ci-cd/SKILL.md) | `examples/CI_CD_ACCESSIBILITY_BEST_PRACTICES.md` | ✅ |
+| [cli-audit](./skills/cli-audit/SKILL.md) | Playwright + axe (operational wrapper) | ✅ |
 | [charts-graphs](./skills/charts-graphs/SKILL.md) | `examples/CHARTS_GRAPHS_ACCESSIBILITY_BEST_PRACTICES.md` | ✅ |
 | [color-contrast](./skills/color-contrast/SKILL.md) | `examples/COLOR_CONTRAST_ACCESSIBILITY_BEST_PRACTICES.md` | ✅ |
 | [content-design](./skills/content-design/SKILL.md) | `examples/CONTENT_DESIGN_ACCESSIBILITY_BEST_PRACTICES.md` | ✅ |
@@ -34,6 +35,7 @@ Each skill distills a full example into agent-actionable rules.
 | [plain-language](./skills/plain-language/SKILL.md) | `examples/PLAIN_LANGUAGE_ACCESSIBILITY_BEST_PRACTICES.md` | ✅ |
 | [print](./skills/print/SKILL.md) | `examples/PRINT_ACCESSIBILITY_BEST_PRACTICES.md` | ✅ |
 | [progressive-enhancement](./skills/progressive-enhancement/SKILL.md) | `examples/PROGRESSIVE_ENHANCEMENT_BEST_PRACTICES.md` | ✅ |
+| [speech-recognition](./skills/speech-recognition/SKILL.md) | `examples/SPEECH_RECOGNITION_ACCESSIBILITY_BEST_PRACTICES.md` | ✅ |
 | [svg](./skills/svg/SKILL.md) | `examples/SVG_ACCESSIBILITY_BEST_PRACTICES.md` | ✅ |
 | [tables](./skills/tables/SKILL.md) | `examples/TABLES_ACCESSIBILITY_BEST_PRACTICES.md` | ✅ |
 | [tooltips](./skills/tooltips/SKILL.md) | `examples/TOOLTIP_ACCESSIBILITY_BEST_PRACTICES.md` | ✅ |
