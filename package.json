@@ -42,7 +42,7 @@
     "test:invariants": "node tests/test-repo-invariants.mjs",
     "test:evals": "node tests/test-eval-assertions.mjs",
     "test:rendered": "node scripts/build-reports.mjs && node tests/test-enhanced-close-button.mjs && node tests/test-rendered-patterns.mjs && node tests/test-page-evals.mjs && node tests/test-review-evidence.mjs && node tests/test-goose-repair.mjs",
-    "test": "npm run test:csv && npm run test:sync && npm run test:sync-cli && npm run test:issues && npm run test:invariants && npm run test:guidance && npm run test:evals && npm run test:review-scorer && npm run test:adjudication && npm run test:compare && npm run test:repair-lookup && npm run test:cloudflare",
+    "test": "npm run test:csv && npm run test:sync && npm run test:sync-cli && npm run test:issues && npm run test:invariants && npm run test:guidance && npm run test:evals && npm run test:review-scorer && npm run test:adjudication && npm run test:planted && npm run test:compare && npm run test:repair-lookup && npm run test:cloudflare",
     "sync:status": "node scripts/sync.mjs status",
     "sync:list": "node scripts/sync.mjs list",
     "sync:diff": "node scripts/sync.mjs diff",
@@ -70,7 +70,10 @@
     "adjudicate:validate": "node scripts/adjudicate-review.mjs --validate",
     "adjudicate:report": "node scripts/adjudicate-review.mjs --report",
     "adjudicate:check": "node scripts/adjudicate-review.mjs --check",
-    "test:adjudication": "node tests/test-review-adjudication.mjs"
+    "test:adjudication": "node tests/test-review-adjudication.mjs",
+    "fingerprint:planted": "node scripts/fingerprint-planted-defects.mjs",
+    "evaluate:planted": "node scripts/evaluate-planted-defects.mjs",
+    "test:planted": "node tests/test-planted-defects.mjs"
   },
   "dependencies": {
     "@axe-core/playwright": "^4.10.2",

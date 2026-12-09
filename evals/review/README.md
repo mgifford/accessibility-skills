@@ -26,6 +26,20 @@ clean fixture are not automatically false positives: each one is matched to a
 verified reference observation, an explicit non-defect, a functional limitation,
 or an item that still needs adjudication.
 
+### Relationship to Record a Goose Sighting
+
+The fixtures are a reduced copy of the
+[Record a Goose Sighting](https://github.com/mgifford/record-a-goose-sighting)
+check-your-answers page. The two planted defect families are the upstream issues
+`check-heading-order` and `check-hidden-change-text`. Their occurrences in
+[`key.json`](./key.json) carry the upstream issue ID and occurrence ID, and the
+canonical `a11y/pattern/v1` and `a11y/occurrence/v1` fingerprints are in
+[`evals/labs/record-a-goose-sighting/`](../labs/record-a-goose-sighting/README.md).
+
+The review fixture is not the full upstream page, and the review findings are
+not engine observations. Use the lab evaluator to assess whether engines caught
+the deliberately planted upstream issues.
+
 ### The heading jump is conditional
 
 The defective fixture has `h1`, then `h3` ("Goose details"), then `h2` ("Now send

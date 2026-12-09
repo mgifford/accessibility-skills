@@ -67,6 +67,9 @@ jobs:
       - name: Test review adjudication
         run: npm run test:adjudication
 
+      - name: Test planted-defect fingerprints
+        run: npm run test:planted
+
       - name: Check review adjudication records
         run: npm run adjudicate:check
 

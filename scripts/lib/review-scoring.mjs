@@ -552,6 +552,7 @@ function buildFindingResult(finding, match, fixture, options) {
     diagnosed: match.diagnosed,
     rootCauseCorrect: match.rootCauseCorrect,
     repaired: match.repaired,
+    plantedDefect: (match.family.occurrences ?? []).find((occurrence) => match.location.covered.includes(occurrence.id))?.plantedDefect ?? null,
     duplicateOf: match.finding.duplicateOf ?? null,
     disposition: match.finding.disposition === 'duplicate'
       ? 'duplicate'
@@ -882,6 +883,10 @@ export function scoreReview(options) {
       occurrences: {
         covered: [...covered],
         total: (entry.family.occurrences ?? []).map((occurrence) => occurrence.id),
+        plantedDefects: (entry.family.occurrences ?? []).map((occurrence) => ({
+          occurrenceId: occurrence.id,
+          plantedDefect: occurrence.plantedDefect ?? null,
+        })),
       },
       findings: entry.matches.map((match) => ({
         index: match.finding.index,

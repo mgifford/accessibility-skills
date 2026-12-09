@@ -1,4 +1,4 @@
-# Handover: review evaluation integrity and human adjudication, 2026-12-09
+# Handover: evaluation integrity, adjudication and planted-defect fingerprints, 2026-12-09
 
 **Repository-state snapshot:** 2026-12-09 (America/Toronto). This is a dated
 record, not a timeless description.
@@ -7,13 +7,14 @@ record, not a timeless description.
 
 | Item | State |
 |---|---|
-| `main` before this phase | `2851b19` — merge commit for PR #58 |
+| `main` before this phase | `eeccd12` — merge commit for PR #60 |
 | PR #55 | **Merged** 2026-12-09T13:29:29Z. The previous handover said it was unmerged; that was outdated. |
 | PR #56 | **Merged** 2026-12-09T14:52:45Z. Corrected scorer, versioned reassessment, dashboard labels. |
 | PR #57 | **Merged** 2026-12-09T15:59:31Z. Human adjudication queue, validator, status and dashboard labels. |
 | PR #58 | **Merged** 2026-12-09T16:38:36Z. `--next` and `--decide` commands. |
-| PR #59 | **Open.** First human decision (`defective-ours-2#3`), state-aware tests, dashboard update. |
-| Current change | Branch `feat/review-evidence-pack`; [PR #60](https://github.com/mgifford/accessibility-skills/pull/60) |
+| PR #59 | **Merged** 2026-12-09T18:09:53Z. First human decision (`defective-ours-2#3`), state-aware tests, dashboard update. |
+| PR #60 | **Merged** 2026-12-09T18:10:10Z. Review evidence packs and author/date defaults. |
+| Current change | Branch `feat/planted-defect-fingerprints`; PR link added when opened |
 | Report site | <https://mgifford.github.io/accessibility-skills/> |
 | Code licence | AGPL-3.0 |
 | Results licence | Intended CC BY-SA 4.0, still pending author agreement; see `reports/NOTICE.md` |
@@ -24,8 +25,10 @@ PR #55 added the review fixtures, the v1 keyword scorer, the 18-call Cloudflare
 pilot, the original per-sample scores, and the original handover. PR #56 corrected
 the scorer and published a versioned reassessment. PR #57 added the human
 adjudication queue, validator and generated status. PR #58 added `--next` and
-`--decide`. PR #59 records the first human decision. This phase adds reviewable
-evidence packs and author/date defaults; it does not record a decision.
+`--decide`. PR #59 recorded the first human decision. PR #60 added review evidence
+packs and author/date defaults. This phase connects the fixtures to the upstream
+Record a Goose Sighting planted-defect manifest and the canonical fingerprint
+profiles.
 
 ## What this phase implemented
 
@@ -124,6 +127,28 @@ Chromium evidence separately.
   computed.** No human decisions were invented.
 - `npm run adjudicate:check` fails if the queue or status is stale or the
   decisions are invalid. CI runs it.
+
+### Planted-defect fingerprints
+
+- `evals/labs/record-a-goose-sighting/` joins the upstream
+  `docs/original-goose-issues.json` (19 issues) with the canonical
+  `a11y/pattern/v1` and `a11y/occurrence/v1` profiles owned by
+  `ACCESSIBILITY.md`.
+- The sidecar has 20 occurrences because `check-hidden-change-text` has two
+  Change links. The other 18 issues have one occurrence each.
+- `scripts/fingerprint-planted-defects.mjs` imports the canonical
+  `examples/fingerprints/fingerprint-core.mjs` from a local checkout. It does
+  not maintain a second implementation and fails clearly if the checkout is
+  missing.
+- `scripts/evaluate-planted-defects.mjs` classifies engine observations as
+  `caught`, `missed`, `not-automatable`, `signal-missing`,
+  `unexpected-detection`, `needs-review`, or `unplanned`.
+- Unplanned findings are highlighted for review, not counted as false
+  positives. Manual-only issues are not misses.
+- The upstream manifest currently marks four issues automatable:
+  `document-title`, `color-contrast`, `heading-order` and `image-alt`.
+- The hidden-text issue is manual-only in the upstream manifest. The review
+  fixture's two hidden-text occurrences map to its two fingerprints.
 
 ## Original versus reassessed pilot results
 
@@ -274,6 +299,7 @@ node tests/test-review-scorer.mjs
 node tests/test-review-evidence.mjs
 node scripts/reassess-review.mjs
 npm run adjudicate:check
+npm run test:planted
 git diff --check
 ```
 
@@ -300,12 +326,21 @@ credentials. See `docs/REAL_MODEL_EXECUTION.md` and
   rationale, date and evidence references; AI labels are rejected.
 - A review queue is not a result. Precision stays `null` until the whole queue
   is resolved.
+- A planted-defect fingerprint identifies the planted occurrence, not an engine
+  finding or a human finding. Engines are evaluated by route + rule signals.
+- A manual-only planted issue is not a miss. An engine finding outside the
+  planted signal set is unplanned, not automatically a false positive.
+- The canonical fingerprint profiles are immutable. Do not hand-type or shorten
+  the authoritative 64-character values in data files.
 
 ## Next owner checklist
 
 1. Review and merge the adjudication-workflow PR after checking the queue,
    validator and generated status.
 2. Complete the 70-item human adjudication queue above.
+3. Regenerate the planted-defect fingerprint sidecar when the upstream
+   `docs/original-goose-issues.json` changes, and add selectors/signals for the
+   manual issues when the richer manifest is available.
 3. Agree the results licence with contributors.
 4. Get zivtech author review on the single-shot framing.
 5. Decide whether Phase 2 starts with the dialog-naming repair family.
