@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessibility Skills Evaluation Reports</title>
+<meta name="description" content="Models tested, runs recorded, what the evidence supports, and what remains unproven.">
+<style>
+  :root {
+    color-scheme: light dark;
+    --page: #ffffff;
+    --text: #1b1f23;
+    --muted: #505a5f;
+    --link: #0b5cad;
+    --visited: #4c2c92;
+    --border: #b1b4b6;
+    --surface: #f3f2f1;
+    --accent: #0b5cad;
+    --accent-text: #ffffff;
+    --focus: #ffdd00;
+    --focus-edge: #0b0c0c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #0b0c0c;
+      --text: #f3f2f1;
+      --muted: #b1b4b6;
+      --link: #8ab4f8;
+      --visited: #d0bfff;
+      --border: #6f777b;
+      --surface: #1f1f1f;
+      --accent: #8ab4f8;
+      --accent-text: #0b0c0c;
+      --focus: #ffdd00;
+      --focus-edge: #ffffff;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.55;
+  }
+  .skip-link {
+    position: absolute;
+    inset-block-start: -100px;
+    inset-inline-start: 0.5rem;
+    z-index: 10;
+    padding: 0.5rem 0.75rem;
+    background: var(--focus);
+    color: #0b0c0c;
+    font-weight: 700;
+  }
+  .skip-link:focus { inset-block-start: 0.5rem; }
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px var(--focus-edge);
+  }
+  .page { inline-size: min(100% - 2rem, 72rem); margin-inline: auto; padding-block: 2rem 4rem; }
+  .site-header { border-block-end: 1px solid var(--border); padding-block-end: 1.5rem; margin-block-end: 2rem; }
+  .kicker { margin: 0; color: var(--muted); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+  h1 { margin-block: 0.5rem; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; }
+  h2 { margin-block: 2.5rem 0.75rem; font-size: 1.5rem; line-height: 1.2; }
+  h3 { margin-block: 0; font-size: 1.1rem; }
+  p { max-inline-size: 72ch; }
+  a { color: var(--link); text-underline-offset: 0.15em; }
+  a:visited { color: var(--visited); }
+  .lede { font-size: 1.15rem; }
+  .updated { color: var(--muted); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; }
+  .report-card {
+    padding: 1rem;
+    border: 2px solid var(--border);
+    background: var(--surface);
+  }
+  .report-card p { margin-block: 0.5rem 0; }
+  .status-label { font-weight: 700; }
+  .table-wrap { max-inline-size: 100%; overflow-x: auto; border: 1px solid var(--border); }
+  table { inline-size: 100%; border-collapse: collapse; min-inline-size: 46rem; }
+  caption { text-align: start; padding: 0.75rem; font-weight: 700; }
+  th, td { padding: 0.6rem 0.75rem; border-block-end: 1px solid var(--border); text-align: start; vertical-align: top; }
+  thead th { background: var(--surface); }
+  tbody tr:last-child th, tbody tr:last-child td { border-block-end: 0; }
+  code { overflow-wrap: anywhere; }
+  .model-name { display: inline-block; margin-block-start: 0.25rem; color: var(--muted); }
+  .badge { display: inline-block; padding: 0.05rem 0.45rem; border: 1px solid currentColor; font-size: 0.85em; font-weight: 700; }
+  .warning { border-inline-start: 0.5rem solid var(--accent); padding: 1rem 1.25rem; background: var(--surface); }
+  .footer { margin-block-start: 3rem; border-block-start: 1px solid var(--border); padding-block-start: 1rem; color: var(--muted); }
+  @media (forced-colors: active) {
+    .report-card, .table-wrap, .warning { border: 2px solid CanvasText; }
+    :focus-visible { outline: 3px solid Highlight; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="page">
+  <header class="site-header">
+    <p class="kicker">accessibility-skills</p>
+    <h1>Accessibility Skills Evaluation Reports</h1>
+    <p class="lede">Models tested, runs recorded, what the evidence supports, and what remains unproven.</p>
+    <p class="updated">Updated <time datetime="2026-12-09">2026-12-09</time>. Maintained with the evaluation corpus in this repository.</p>
+  </header>
+
+  <main id="main">
+    <section aria-labelledby="prove">
+      <h2 id="prove">What the evidence supports</h2>
+      <div class="cards">
+        <article class="report-card">
+          <p class="status-label">Demonstrated: the checks work</p>
+          <h3>Reference fixtures and failure detection</h3>
+          <p>The confirmation-page reference passes 15/15 rendered checks. The goose baseline reproduces both named defects; the surgical patch passes 6/6 and preserves unrelated structure. A missing selector is recorded as a failure, not a crash.</p>
+        </article>
+        <article class="report-card">
+          <p class="status-label">Observed: a repair signal</p>
+          <h3>Two named defects, one sample</h3>
+          <p>With the general skill, the goose repair passed 3/3; without it, 2/3. The control's hidden label was misleading. This is a useful signal, not a measured skill effect.</p>
+        </article>
+        <article class="report-card">
+          <p class="status-label">Not yet working: page generation</p>
+          <h3>Incomplete pages at 8B</h3>
+          <p>The generation run scored 6/15 without a skill and 8/15 with the general skill. Both pages were incomplete and failed dark-mode and forced-colours checks. One sample proves nothing about the model class.</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="models">
+      <h2 id="models">Models tested</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Models tested, with first and last test dates">
+        <table>
+          <caption>Models, harnesses, first and last test dates, and evidence status</caption>
+          <thead>
+            <tr>
+              <th scope="col">Model</th>
+              <th scope="col">Provider</th>
+              <th scope="col">Harness</th>
+              <th scope="col">First tested</th>
+              <th scope="col">Last tested</th>
+              <th scope="col">Status</th>
+              <th scope="col">Note and evidence</th>
+            </tr>
+          </thead>
+          <tbody>
+  <tr>
+    <th scope="row"><code>deepseek-account/deepseek-flash</code><br><span class="model-name">DeepSeek-V4.1-Flash</span></th>
+    <td>DeepSeek</td>
+    <td>DSH 0.2.2-rc.5 subagents</td>
+    <td><time datetime="2026-12-08">2026-12-08</time></td>
+    <td><time datetime="2026-12-09">2026-12-09</time></td>
+    <td><span class="badge">exploratory</span></td>
+    <td>One sample per condition across icon-button, Drupal dialog and React form comparisons. All were ceiling results; no effectiveness claim. <a href="https://github.com/mgifford/accessibility-skills/blob/main/docs/AGENT_EVALUATION_RESULTS.md">Evidence</a> <a href="https://github.com/mgifford/accessibility-skills/blob/main/docs/REPAIR_EVALUATION_RESULTS.md">Evidence</a> <a href="https://github.com/mgifford/accessibility-skills/blob/main/docs/REACT_FORM_EVALUATION_RESULTS.md">Evidence</a></td>
+  </tr>
+  <tr>
+    <th scope="row"><code>deepseek-flash</code><br><span class="model-name">DeepSeek-V4.1-Flash via DSH headless</span></th>
+    <td>DeepSeek</td>
+    <td>DSH 0.2.2-rc.5 headless, read-only</td>
+    <td><time datetime="2026-12-09">2026-12-09</time></td>
+    <td><time datetime="2026-12-09">2026-12-09</time></td>
+    <td><span class="badge">smoke</span></td>
+    <td>One eval, condition A, one sample. Completed in 25.6s with 100% stored-response assertions; not an effectiveness result. <a href="https://github.com/mgifford/accessibility-skills/blob/main/docs/REAL_MODEL_EXECUTION.md">Evidence</a></td>
+  </tr>
+  <tr>
+    <th scope="row"><code>@cf/meta/llama-3.1-8b-instruct-fp8-fast</code><br><span class="model-name">Llama 3.1 8B Instruct FP8 Fast</span></th>
+    <td>Cloudflare Workers AI</td>
+    <td>scripts/cloudflare-agent.mjs, no gateway</td>
+    <td><time datetime="2026-12-09">2026-12-09</time></td>
+    <td><time datetime="2026-12-09">2026-12-09</time></td>
+    <td><span class="badge">smoke</span></td>
+    <td>One sample per condition for page generation and goose repair. Four calls, local caps only; token usage was not captured. <a href="https://github.com/mgifford/accessibility-skills/blob/main/evals/page-level/results/cloudflare-2026-12-09/README.md">Evidence</a></td>
+  </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="runs">
+      <h2 id="runs">Recorded runs</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Recorded evaluation runs">
+        <table>
+          <caption>Runs recorded in this repository; one sample per condition unless stated</caption>
+          <thead>
+            <tr>
+              <th scope="col">Date</th>
+              <th scope="col">Model</th>
+              <th scope="col">Case</th>
+              <th scope="col">Conditions</th>
+              <th scope="col">Samples</th>
+              <th scope="col">Result</th>
+              <th scope="col">Record</th>
+            </tr>
+          </thead>
+          <tbody>
+  <tr>
+    <td><time datetime="2026-12-08">2026-12-08</time></td>
+    <td><code>deepseek-account/deepseek-flash</code></td>
+    <td>Icon button, A–E</td>
+    <td>5</td>
+    <td>1 per condition</td>
+    <td>All conditions correct; ceiling</td>
+    <td><span class="badge">exploratory</span> <a href="https://github.com/mgifford/accessibility-skills/blob/main/docs/AGENT_EVALUATION_RESULTS.md">Record</a></td>
+  </tr>
+  <tr>
+    <td><time datetime="2026-12-08">2026-12-08</time></td>
+    <td><code>deepseek-account/deepseek-flash</code></td>
+    <td>Drupal dialog, A/D and A–E</td>
+    <td>2 + 5</td>
+    <td>1 per condition</td>
+    <td>All chose the existing Drupal dialog API; ceiling</td>
+    <td><span class="badge">exploratory</span> <a href="https://github.com/mgifford/accessibility-skills/blob/main/docs/REPAIR_EVALUATION_RESULTS.md">Record</a></td>
+  </tr>
+  <tr>
+    <td><time datetime="2026-12-08">2026-12-08</time></td>
+    <td><code>deepseek-account/deepseek-flash</code></td>
+    <td>React 18 form, A–E</td>
+    <td>5</td>
+    <td>1 per condition</td>
+    <td>All kept react-hook-form and fixed associations; ceiling</td>
+    <td><span class="badge">exploratory</span> <a href="https://github.com/mgifford/accessibility-skills/blob/main/docs/REACT_FORM_EVALUATION_RESULTS.md">Record</a></td>
+  </tr>
+  <tr>
+    <td><time datetime="2026-12-09">2026-12-09</time></td>
+    <td><code>deepseek-flash</code></td>
+    <td>Headless harness smoke</td>
+    <td>A</td>
+    <td>1</td>
+    <td>Completed; 100% stored-response assertions</td>
+    <td><span class="badge">smoke</span> <a href="https://github.com/mgifford/accessibility-skills/blob/main/docs/REAL_MODEL_EXECUTION.md">Record</a></td>
+  </tr>
+  <tr>
+    <td><time datetime="2026-12-09">2026-12-09</time></td>
+    <td><code>@cf/meta/llama-3.1-8b-instruct-fp8-fast</code></td>
+    <td>Confirmation page generation</td>
+    <td>A, D</td>
+    <td>1 each</td>
+    <td>A 6/15; D 8/15; both pages incomplete</td>
+    <td><span class="badge">smoke</span> <a href="https://github.com/mgifford/accessibility-skills/blob/main/evals/page-level/results/cloudflare-2026-12-09/README.md">Record</a></td>
+  </tr>
+  <tr>
+    <td><time datetime="2026-12-09">2026-12-09</time></td>
+    <td><code>@cf/meta/llama-3.1-8b-instruct-fp8-fast</code></td>
+    <td>Goose check-answers repair</td>
+    <td>A, D</td>
+    <td>1 each</td>
+    <td>A 2/3; D 3/3 on two named defects</td>
+    <td><span class="badge">smoke</span> <a href="https://github.com/mgifford/accessibility-skills/blob/main/evals/page-level/results/cloudflare-2026-12-09/README.md">Record</a></td>
+  </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="not-established">
+      <h2 id="not-established">What is not established</h2>
+      <div class="warning">
+        <ul>
+          <li>No statistically meaningful skill effect: one sample per condition.</li>
+          <li>No model ranking: different tasks, harnesses, models and dates.</li>
+          <li>No WCAG conformance: Chromium, Playwright and axe cover a subset.</li>
+          <li>No assistive-technology evidence: screen-reader, speech and switch testing remain outstanding.</li>
+          <li>No full cost accounting: token and API usage were not captured in the page-level smoke.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section aria-labelledby="method">
+      <h2 id="method">Method and limits</h2>
+      <p>Start with <a href="https://github.com/mgifford/accessibility-skills/blob/main/docs/EVALUATING_AGENT_ACCESSIBILITY.md">the evaluation guide</a> and <a href="https://github.com/mgifford/accessibility-skills/blob/main/docs/PAGE_EVALS.md">the page-level workflow</a>. The eval prompts and reference fixtures live in <a href="https://github.com/mgifford/accessibility-skills/blob/main/evals/README.md">evals/</a>; the raw Cloudflare outputs are in <a href="https://github.com/mgifford/accessibility-skills/blob/main/evals/page-level/results/cloudflare-2026-12-09/README.md">the smoke record</a>.</p>
+      <p>External benchmark, not run here:</p>
+      <ul>
+  <li><a href="https://microsoft.github.io/a11y-llm-eval-report/">Microsoft A11y LLM Eval</a> — External benchmark; 8 models, 32 page cases, 5 samples. Not run by this repository and not directly comparable.</li></ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Maintained in <a href="https://github.com/mgifford/accessibility-skills">mgifford/accessibility-skills</a>. This page is static HTML with no JavaScript, tracking, or remote assets.</p>
+  </footer>
+</div>
+</body>
+</html>

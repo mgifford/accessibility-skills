@@ -7,20 +7,127 @@
       "prompt": "prompts/goose-confirmation.md",
       "response": "responses/goose-confirmation.html",
       "checks": [
-        { "type": "selector", "selector": "main#main", "count": 1 },
-        { "type": "selector", "selector": "h1", "count": 1 },
-        { "type": "attribute", "selector": "a.skip-link", "name": "href", "equals": "#main" },
-        { "type": "text", "selector": "h1", "contains": "Sighting recorded" },
-        { "type": "text", "selector": "body", "contains": "Success" },
-        { "type": "text", "selector": "body", "contains": "Date" },
-        { "type": "text", "selector": "body", "contains": "Location" },
-        { "type": "text", "selector": "body", "contains": "Goose type" },
-        { "type": "min-size", "selector": ".button", "width": 44, "height": 44 }
+        {
+          "type": "selector",
+          "selector": "main#main",
+          "count": 1
+        },
+        {
+          "type": "selector",
+          "selector": "h1",
+          "count": 1
+        },
+        {
+          "type": "attribute",
+          "selector": "a.skip-link",
+          "name": "href",
+          "equals": "#main"
+        },
+        {
+          "type": "text",
+          "selector": "h1",
+          "contains": "Sighting recorded"
+        },
+        {
+          "type": "text",
+          "selector": "body",
+          "contains": "Success"
+        },
+        {
+          "type": "text",
+          "selector": "body",
+          "contains": "Date"
+        },
+        {
+          "type": "text",
+          "selector": "body",
+          "contains": "Location"
+        },
+        {
+          "type": "text",
+          "selector": "body",
+          "contains": "Goose type"
+        },
+        {
+          "type": "min-size",
+          "selector": ".button",
+          "width": 44,
+          "height": 44
+        }
       ],
-      "axe": { "tags": ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] },
+      "axe": {
+        "tags": [
+          "wcag2a",
+          "wcag2aa",
+          "wcag21a",
+          "wcag21aa",
+          "wcag22aa"
+        ]
+      },
       "darkMode": true,
       "forcedColors": true,
       "reflowAt": 320
+    },
+    {
+      "id": "reports-site",
+      "response": "../../reports/site/index.html",
+      "checks": [
+        {
+          "type": "selector",
+          "selector": "main#main",
+          "count": 1
+        },
+        {
+          "type": "selector",
+          "selector": "h1",
+          "count": 1
+        },
+        {
+          "type": "attribute",
+          "selector": "a.skip-link",
+          "name": "href",
+          "equals": "#main"
+        },
+        {
+          "type": "text",
+          "selector": "body",
+          "contains": "Models tested"
+        },
+        {
+          "type": "text",
+          "selector": "body",
+          "contains": "Recorded runs"
+        },
+        {
+          "type": "text",
+          "selector": "body",
+          "contains": "What is not established"
+        },
+        {
+          "type": "text",
+          "selector": "body",
+          "contains": "Cloudflare Workers AI"
+        },
+        {
+          "type": "text",
+          "selector": "body",
+          "contains": "2026-12-09"
+        }
+      ],
+      "axe": {
+        "tags": [
+          "wcag2a",
+          "wcag2aa",
+          "wcag21a",
+          "wcag21aa",
+          "wcag22aa"
+        ]
+      },
+      "darkMode": true,
+      "forcedColors": true,
+      "forcedColorsSelector": ".report-card",
+      "reflowAt": 320,
+      "forcedColorsText": "Models tested"
     }
   ]
 }
