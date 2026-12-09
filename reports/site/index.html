@@ -112,17 +112,17 @@
         <article class="report-card">
           <p class="status-label">Demonstrated: the checks work</p>
           <h3>Reference fixtures and failure detection</h3>
-          <p>The confirmation-page reference passes 15/15 rendered checks. The goose baseline reproduces both named defects; the surgical patch passes 6/6 and preserves unrelated structure. A missing selector is recorded as a failure, not a crash.</p>
+          <p>The confirmation-page reference passes 14/14 rendered checks; the chart reference passes 19/19. The goose baseline reproduces both named defects; the surgical patch passes 6/6 and preserves unrelated structure. A missing selector is recorded as a failure, not a crash.</p>
         </article>
         <article class="report-card">
           <p class="status-label">Observed: a repair signal</p>
-          <h3>Two named defects, one sample</h3>
-          <p>With the general skill, the goose repair passed 3/3; without it, 2/3. The control's hidden label was misleading. This is a useful signal, not a measured skill effect.</p>
+          <h3>Two named defects, four models</h3>
+          <p>Every tested condition-D model repaired the two goose defects 3/3; the 8B control was 2/3. The case is now a ceiling and does not distinguish models. That is a finding, not a skill effect.</p>
         </article>
         <article class="report-card">
           <p class="status-label">Not yet working: page generation</p>
-          <h3>Incomplete pages at 8B</h3>
-          <p>The generation run scored 6/15 without a skill and 8/15 with the general skill. Both pages were incomplete and failed dark-mode and forced-colours checks. One sample proves nothing about the model class.</p>
+          <h3>Generation separates the models</h3>
+          <p>Confirmation generation tied at 11/14 across four open models. Chart generation separated them at 12/19, 16/19 and 17/19; Qwen returned no response. The common failures were target size, contrast, dark-mode completeness and reflow.</p>
         </article>
       </div>
     </section>
@@ -169,7 +169,34 @@
     <td><time datetime="2026-12-09">2026-12-09</time></td>
     <td><time datetime="2026-12-09">2026-12-09</time></td>
     <td><span class="badge">smoke</span></td>
-    <td>One sample per condition for page generation and goose repair. Four calls, local caps only; token usage was not captured. <a href="https://github.com/mgifford/accessibility-skills/blob/main/evals/page-level/results/cloudflare-2026-12-09/README.md">Evidence</a></td>
+    <td>One sample per condition. D: confirmation 11/14, chart 12/19, repair 3/3; A: confirmation 10/14, repair 2/3. Both pages missed target size or dark contrast. <a href="https://github.com/mgifford/accessibility-skills/blob/main/evals/page-level/results/cloudflare-2026-12-09/README.md">Evidence</a></td>
+  </tr>
+  <tr>
+    <th scope="row"><code>@cf/meta/llama-3.3-70b-instruct-fp8-fast</code><br><span class="model-name">Llama 3.3 70B Instruct FP8 Fast</span></th>
+    <td>Cloudflare Workers AI</td>
+    <td>scripts/cloudflare-agent.mjs, no gateway</td>
+    <td><time datetime="2026-12-09">2026-12-09</time></td>
+    <td><time datetime="2026-12-09">2026-12-09</time></td>
+    <td><span class="badge">smoke</span></td>
+    <td>One sample per case. Confirmation 11/14, chart 16/19, repair 3/3. Chart missed square markers and line patterns; dark contrast failed. <a href="https://github.com/mgifford/accessibility-skills/blob/main/evals/page-level/results/cloudflare-open-models-2026-12-09/llama33/confirmation.eval.txt">Evidence</a> <a href="https://github.com/mgifford/accessibility-skills/blob/main/evals/page-level/results/cloudflare-open-models-2026-12-09/llama33/chart.eval.txt">Evidence</a> <a href="https://github.com/mgifford/accessibility-skills/blob/main/evals/page-level/results/cloudflare-open-models-2026-12-09/llama33/repair.eval.txt">Evidence</a></td>
+  </tr>
+  <tr>
+    <th scope="row"><code>@cf/qwen/qwen2.5-coder-32b-instruct</code><br><span class="model-name">Qwen2.5 Coder 32B Instruct</span></th>
+    <td>Cloudflare Workers AI</td>
+    <td>scripts/cloudflare-agent.mjs, no gateway</td>
+    <td><time datetime="2026-12-09">2026-12-09</time></td>
+    <td><time datetime="2026-12-09">2026-12-09</time></td>
+    <td><span class="badge">partial</span></td>
+    <td>Confirmation 11/14 and repair 3/3. The chart case returned no response after two fetch failures, so it is not scored. <a href="https://github.com/mgifford/accessibility-skills/blob/main/evals/page-level/results/cloudflare-open-models-2026-12-09/qwen25/confirmation.eval.txt">Evidence</a> <a href="https://github.com/mgifford/accessibility-skills/blob/main/evals/page-level/results/cloudflare-open-models-2026-12-09/qwen25/repair.eval.txt">Evidence</a> <a href="https://github.com/mgifford/accessibility-skills/blob/main/evals/page-level/results/cloudflare-open-models-2026-12-09/qwen25/chart.err">Evidence</a></td>
+  </tr>
+  <tr>
+    <th scope="row"><code>@cf/mistralai/mistral-small-3.1-24b-instruct</code><br><span class="model-name">Mistral Small 3.1 24B Instruct</span></th>
+    <td>Cloudflare Workers AI</td>
+    <td>scripts/cloudflare-agent.mjs, no gateway</td>
+    <td><time datetime="2026-12-09">2026-12-09</time></td>
+    <td><time datetime="2026-12-09">2026-12-09</time></td>
+    <td><span class="badge">smoke</span></td>
+    <td>One sample per case. Confirmation 11/14, chart 17/19, repair 3/3. Contrast failures in both themes and a 148x38 primary action. <a href="https://github.com/mgifford/accessibility-skills/blob/main/evals/page-level/results/cloudflare-open-models-2026-12-09/mistral/confirmation.eval.txt">Evidence</a> <a href="https://github.com/mgifford/accessibility-skills/blob/main/evals/page-level/results/cloudflare-open-models-2026-12-09/mistral/chart.eval.txt">Evidence</a> <a href="https://github.com/mgifford/accessibility-skills/blob/main/evals/page-level/results/cloudflare-open-models-2026-12-09/mistral/repair.eval.txt">Evidence</a></td>
   </tr>
           </tbody>
         </table>
@@ -235,7 +262,7 @@
     <td>Confirmation page generation</td>
     <td>A, D</td>
     <td>1 each</td>
-    <td>A 6/15; D 8/15; both pages incomplete</td>
+    <td>A 10/14; D 11/14; target size and dark contrast failed</td>
     <td><span class="badge">smoke</span> <a href="https://github.com/mgifford/accessibility-skills/blob/main/evals/page-level/results/cloudflare-2026-12-09/README.md">Record</a></td>
   </tr>
   <tr>
@@ -246,6 +273,42 @@
     <td>1 each</td>
     <td>A 2/3; D 3/3 on two named defects</td>
     <td><span class="badge">smoke</span> <a href="https://github.com/mgifford/accessibility-skills/blob/main/evals/page-level/results/cloudflare-2026-12-09/README.md">Record</a></td>
+  </tr>
+  <tr>
+    <td><time datetime="2026-12-09">2026-12-09</time></td>
+    <td><code>@cf/meta/llama-3.1-8b-instruct-fp8-fast</code></td>
+    <td>Chart generation</td>
+    <td>D</td>
+    <td>1</td>
+    <td>12/19; no SVG role, shapes or line patterns; dark/reflow failed</td>
+    <td><span class="badge">smoke</span> <a href="https://github.com/mgifford/accessibility-skills/blob/main/evals/page-level/results/cloudflare-open-models-2026-12-09/llama31/chart.eval.txt">Record</a></td>
+  </tr>
+  <tr>
+    <td><time datetime="2026-12-09">2026-12-09</time></td>
+    <td><code>@cf/meta/llama-3.3-70b-instruct-fp8-fast</code></td>
+    <td>Page suite: confirmation, chart, repair</td>
+    <td>D</td>
+    <td>1 each</td>
+    <td>11/14, 16/19, 3/3</td>
+    <td><span class="badge">smoke</span> <a href="https://github.com/mgifford/accessibility-skills/blob/main/evals/page-level/results/cloudflare-open-models-2026-12-09/llama33/confirmation.eval.txt">Record</a></td>
+  </tr>
+  <tr>
+    <td><time datetime="2026-12-09">2026-12-09</time></td>
+    <td><code>@cf/qwen/qwen2.5-coder-32b-instruct</code></td>
+    <td>Page suite: confirmation, chart, repair</td>
+    <td>D</td>
+    <td>1 each</td>
+    <td>11/14, no chart response, 3/3</td>
+    <td><span class="badge">smoke</span> <a href="https://github.com/mgifford/accessibility-skills/blob/main/evals/page-level/results/cloudflare-open-models-2026-12-09/qwen25/confirmation.eval.txt">Record</a></td>
+  </tr>
+  <tr>
+    <td><time datetime="2026-12-09">2026-12-09</time></td>
+    <td><code>@cf/mistralai/mistral-small-3.1-24b-instruct</code></td>
+    <td>Page suite: confirmation, chart, repair</td>
+    <td>D</td>
+    <td>1 each</td>
+    <td>11/14, 17/19, 3/3</td>
+    <td><span class="badge">smoke</span> <a href="https://github.com/mgifford/accessibility-skills/blob/main/evals/page-level/results/cloudflare-open-models-2026-12-09/mistral/confirmation.eval.txt">Record</a></td>
   </tr>
           </tbody>
         </table>

@@ -1,0 +1,6 @@
+✓ response fixes the heading order ({"headingOrder":true,"hiddenText":true,"preserved":true})
+✓ response fixes the hidden change text ({"headingOrder":true,"hiddenText":true,"preserved":true})
+✓ response preserves links, details and form
+
+3/3 goose repair checks passed.
+Scope: two named DOM conditions on one baseline. Not a conformance result.

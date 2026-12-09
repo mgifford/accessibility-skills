@@ -25,24 +25,22 @@ The repair prompt and external baseline are described in
 
 | Case | Condition | Passed | Failed |
 |---|---|---:|---:|
-| Confirmation page generation | A, no skill | **6/15** | 9 |
-| Confirmation page generation | D, general skill | **8/15** | 7 |
+| Confirmation page generation | A, no skill | **10/14** | 4 |
+| Confirmation page generation | D, general skill | **11/14** | 3 |
 | Goose check-answers repair | A, no skill | **2/3** | 1 |
 | Goose check-answers repair | D, general skill | **3/3** | 0 |
 
 ### Generation failures
 
-Condition A failed: `main#main`, skip-link target, exact `h1` text, primary
-target, axe light, dark surface, axe dark, forced-colours boundary, and retained
-forced-colours text.
+Condition A failed the primary target size, axe light, the dark surface, and
+axe dark. Condition D failed the primary target size, the dark surface, and axe
+dark. Both referenced external CSS/JS or used incomplete styling, so they did
+not meet the “complete, self-contained” requirement.
 
-Condition D failed the same set except `main#main` and the skip link, which it
-did include.
-
-Both models returned pages that referenced external CSS/JS or used incomplete
-styling, so they did not meet the “complete, self-contained” requirement. Both
-failed dark-mode and forced-colours checks. This is a model/prompt result, not a
-defect in the checks.
+The checks are requirement-based: `main` need not have id `main`, the skip link
+may target any existing element, and the primary action is found by role and
+name rather than a `.button` class. The earlier 15-check results were
+re-evaluated under this set; see the open-model run for the current cases.
 
 ### Repair result
 

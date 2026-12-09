@@ -1,0 +1,16 @@
+✓ goose-confirmation: main count (1)
+✓ goose-confirmation: h1 count (1)
+✓ goose-confirmation: a.skip-link targets an element (#main)
+✓ goose-confirmation: h1 contains "sighting"
+✓ goose-confirmation: body contains "recorded"
+✓ goose-confirmation: body contains "Date"
+✓ goose-confirmation: body contains "Location"
+✓ goose-confirmation: body contains "Goose type"
+✗ goose-confirmation: download|receipt target size (130x17)
+✗ goose-confirmation: axe light (color-contrast)
+✓ goose-confirmation: dark surface differs (rgb(240, 240, 240) -> rgb(51, 51, 51))
+✗ goose-confirmation: axe dark (color-contrast, link-in-text-block)
+✓ goose-confirmation: forced-colours text remains
+✓ goose-confirmation: reflow at 320px (320/320)
+
+3/14 page-level checks failed.

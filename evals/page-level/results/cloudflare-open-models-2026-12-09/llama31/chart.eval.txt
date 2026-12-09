@@ -1,0 +1,21 @@
+✓ goose-chart: main count (1)
+✓ goose-chart: h1 count (1)
+✓ goose-chart: a.skip-link targets an element (#main)
+✓ goose-chart: figure count (1)
+✗ goose-chart: figure svg[role="img"] count (0)
+✓ goose-chart: figcaption count (1)
+✓ goose-chart: table caption count (1)
+✓ goose-chart: body contains "River"
+✓ goose-chart: body contains "Park"
+✓ goose-chart: body contains "Wetland"
+✓ goose-chart: svg circle count (9)
+✗ goose-chart: svg rect count (0)
+✗ goose-chart: svg polygon count (0)
+✗ goose-chart: [stroke-dasharray] count (0)
+✓ goose-chart: axe light
+✗ goose-chart: dark surface differs (rgba(0, 0, 0, 0) -> rgba(0, 0, 0, 0))
+✗ goose-chart: axe dark (color-contrast)
+✓ goose-chart: forced-colours text remains
+✗ goose-chart: reflow at 320px (348/320)
+
+7/19 page-level checks failed.

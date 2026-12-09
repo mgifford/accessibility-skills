@@ -33,18 +33,24 @@ dark mode, forced colours, 320px reflow, and axe in light/dark.
 | Report | What it is | Result |
 |---|---|---|
 | [`eval-report.md`](./eval-report.md) | Deterministic stored-response assertions; no model | 31 manifests, **604/604** checks |
-| [`evals/page-level/results/cloudflare-2026-12-09/`](../evals/page-level/results/cloudflare-2026-12-09/README.md) | One Cloudflare 8B model, one sample per condition | Generation A 6/15, D 8/15; repair A 2/3, D 3/3 |
+| [`evals/page-level/results/cloudflare-2026-12-09/`](../evals/page-level/results/cloudflare-2026-12-09/README.md) | Cloudflare 8B, A/D, one sample | Generation A 10/14, D 11/14; repair A 2/3, D 3/3 |
+| [`evals/page-level/results/cloudflare-open-models-2026-12-09/`](../evals/page-level/results/cloudflare-open-models-2026-12-09/README.md) | Four open models, one sample per case | Repair all 3/3; chart 12/19, 16/19, 17/19; Qwen no response |
 | [`docs/AGENT_EVALUATION_RESULTS.md`](../docs/AGENT_EVALUATION_RESULTS.md) | Icon-button A–E, one sample | Ceiling; all conditions correct |
 | [`docs/REPAIR_EVALUATION_RESULTS.md`](../docs/REPAIR_EVALUATION_RESULTS.md) | Drupal dialog A/D and A–E | Ceiling; all chose the existing API |
 | [`docs/REACT_FORM_EVALUATION_RESULTS.md`](../docs/REACT_FORM_EVALUATION_RESULTS.md) | React 18 form A–E | Ceiling; all kept react-hook-form |
 
 ## Models tested
 
+See [`analysis-microsoft.md`](./analysis-microsoft.md) for what the external Microsoft report can and cannot support.
+
 | Model | Provider | Harness | First / last tested | Status |
 |---|---|---|---|---|
 | `deepseek-account/deepseek-flash` (DeepSeek-V4.1-Flash) | DeepSeek | DSH 0.2.2-rc.5 subagents | 2026-12-08 / 2026-12-09 | Exploratory |
 | `deepseek-flash` | DeepSeek | DSH headless, read-only | 2026-12-09 / 2026-12-09 | Smoke |
 | `@cf/meta/llama-3.1-8b-instruct-fp8-fast` | Cloudflare Workers AI | `cloudflare-agent.mjs`, no gateway | 2026-12-09 / 2026-12-09 | Smoke |
+| `@cf/meta/llama-3.3-70b-instruct-fp8-fast` | Cloudflare Workers AI | `cloudflare-agent.mjs`, no gateway | 2026-12-09 / 2026-12-09 | Smoke |
+| `@cf/qwen/qwen2.5-coder-32b-instruct` | Cloudflare Workers AI | `cloudflare-agent.mjs`, no gateway | 2026-12-09 / 2026-12-09 | Partial; chart no response |
+| `@cf/mistralai/mistral-small-3.1-24b-instruct` | Cloudflare Workers AI | `cloudflare-agent.mjs`, no gateway | 2026-12-09 / 2026-12-09 | Smoke |
 
 The machine-readable registry is [`models.json`](./models.json). Update it when a
 model is tested or a run is recorded. Do not add a model without a date, harness,
@@ -63,9 +69,12 @@ sample count, and evidence link.
 
 **Observed but not established:**
 
-- In one Cloudflare sample, the general skill repaired 3/3 vs 2/3 without it.
-- In one Cloudflare sample, generation was incomplete in both conditions, with
-  D slightly ahead of A.
+- Repairing two explicit defects is a ceiling for every tested condition-D
+  model. The 8B control was 2/3; all others were 3/3.
+- Generation is harder: confirmation tied at 11/14 across four models, while
+  chart scores were 12/19, 16/19, and 17/19. Qwen returned no chart response.
+- The common failures are target size, contrast, dark-mode completeness, and
+  reflow — not missing landmarks or names.
 
 **Not established:**
 

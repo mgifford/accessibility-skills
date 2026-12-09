@@ -40,9 +40,54 @@
       "firstTested": "2026-12-09",
       "lastTested": "2026-12-09",
       "status": "smoke",
-      "note": "One sample per condition for page generation and goose repair. Four calls, local caps only; token usage was not captured.",
+      "note": "One sample per condition. D: confirmation 11/14, chart 12/19, repair 3/3; A: confirmation 10/14, repair 2/3. Both pages missed target size or dark contrast.",
       "evidence": [
         "evals/page-level/results/cloudflare-2026-12-09/README.md"
+      ]
+    },
+    {
+      "id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+      "name": "Llama 3.3 70B Instruct FP8 Fast",
+      "provider": "Cloudflare Workers AI",
+      "harness": "scripts/cloudflare-agent.mjs, no gateway",
+      "firstTested": "2026-12-09",
+      "lastTested": "2026-12-09",
+      "status": "smoke",
+      "note": "One sample per case. Confirmation 11/14, chart 16/19, repair 3/3. Chart missed square markers and line patterns; dark contrast failed.",
+      "evidence": [
+        "evals/page-level/results/cloudflare-open-models-2026-12-09/llama33/confirmation.eval.txt",
+        "evals/page-level/results/cloudflare-open-models-2026-12-09/llama33/chart.eval.txt",
+        "evals/page-level/results/cloudflare-open-models-2026-12-09/llama33/repair.eval.txt"
+      ]
+    },
+    {
+      "id": "@cf/qwen/qwen2.5-coder-32b-instruct",
+      "name": "Qwen2.5 Coder 32B Instruct",
+      "provider": "Cloudflare Workers AI",
+      "harness": "scripts/cloudflare-agent.mjs, no gateway",
+      "firstTested": "2026-12-09",
+      "lastTested": "2026-12-09",
+      "status": "partial",
+      "note": "Confirmation 11/14 and repair 3/3. The chart case returned no response after two fetch failures, so it is not scored.",
+      "evidence": [
+        "evals/page-level/results/cloudflare-open-models-2026-12-09/qwen25/confirmation.eval.txt",
+        "evals/page-level/results/cloudflare-open-models-2026-12-09/qwen25/repair.eval.txt",
+        "evals/page-level/results/cloudflare-open-models-2026-12-09/qwen25/chart.err"
+      ]
+    },
+    {
+      "id": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+      "name": "Mistral Small 3.1 24B Instruct",
+      "provider": "Cloudflare Workers AI",
+      "harness": "scripts/cloudflare-agent.mjs, no gateway",
+      "firstTested": "2026-12-09",
+      "lastTested": "2026-12-09",
+      "status": "smoke",
+      "note": "One sample per case. Confirmation 11/14, chart 17/19, repair 3/3. Contrast failures in both themes and a 148x38 primary action.",
+      "evidence": [
+        "evals/page-level/results/cloudflare-open-models-2026-12-09/mistral/confirmation.eval.txt",
+        "evals/page-level/results/cloudflare-open-models-2026-12-09/mistral/chart.eval.txt",
+        "evals/page-level/results/cloudflare-open-models-2026-12-09/mistral/repair.eval.txt"
       ]
     }
   ],
@@ -93,7 +138,7 @@
       "case": "Confirmation page generation",
       "conditions": "A, D",
       "samples": "1 each",
-      "result": "A 6/15; D 8/15; both pages incomplete",
+      "result": "A 10/14; D 11/14; target size and dark contrast failed",
       "evidence": "evals/page-level/results/cloudflare-2026-12-09/README.md",
       "kind": "smoke"
     },
@@ -105,6 +150,46 @@
       "samples": "1 each",
       "result": "A 2/3; D 3/3 on two named defects",
       "evidence": "evals/page-level/results/cloudflare-2026-12-09/README.md",
+      "kind": "smoke"
+    },
+    {
+      "date": "2026-12-09",
+      "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+      "case": "Chart generation",
+      "conditions": "D",
+      "samples": "1",
+      "result": "12/19; no SVG role, shapes or line patterns; dark/reflow failed",
+      "evidence": "evals/page-level/results/cloudflare-open-models-2026-12-09/llama31/chart.eval.txt",
+      "kind": "smoke"
+    },
+    {
+      "date": "2026-12-09",
+      "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+      "case": "Page suite: confirmation, chart, repair",
+      "conditions": "D",
+      "samples": "1 each",
+      "result": "11/14, 16/19, 3/3",
+      "evidence": "evals/page-level/results/cloudflare-open-models-2026-12-09/llama33/confirmation.eval.txt",
+      "kind": "smoke"
+    },
+    {
+      "date": "2026-12-09",
+      "model": "@cf/qwen/qwen2.5-coder-32b-instruct",
+      "case": "Page suite: confirmation, chart, repair",
+      "conditions": "D",
+      "samples": "1 each",
+      "result": "11/14, no chart response, 3/3",
+      "evidence": "evals/page-level/results/cloudflare-open-models-2026-12-09/qwen25/confirmation.eval.txt",
+      "kind": "smoke"
+    },
+    {
+      "date": "2026-12-09",
+      "model": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+      "case": "Page suite: confirmation, chart, repair",
+      "conditions": "D",
+      "samples": "1 each",
+      "result": "11/14, 17/19, 3/3",
+      "evidence": "evals/page-level/results/cloudflare-open-models-2026-12-09/mistral/confirmation.eval.txt",
       "kind": "smoke"
     }
   ],
