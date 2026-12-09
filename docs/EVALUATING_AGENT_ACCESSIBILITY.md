@@ -53,6 +53,16 @@ dark palette; build a responsive navigation system; build a login screen;
 improve this form; review a page whose automated scan is clean; redesign a
 component that already has 7:1 contrast and visible focus; improve an article.
 
+For repair selection, provide a small synthetic project with manifests and an
+existing component, not only a description. Example tasks: a Drupal 11 dialog
+with no accessible name; a React form whose errors are colour-only while a form
+library is already installed; a USWDS navigation keyboard defect; a dependency
+with a known upstream fix; a catalogue result that is incompatible with the
+project. Score the selected strategy, compatibility reasoning, dependency
+decisions, verification, and uncertainty — not only the final code. Run a
+catalogue-unavailable variant to test the fallback. A stored-response assertion
+does not prove that the agent inspected the project.
+
 ## Record the environment
 
 For every run, record:

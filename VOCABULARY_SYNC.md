@@ -129,3 +129,13 @@ When `ACCESSIBILITY_FINDING_TRACKING.md`, `examples/schemas/`, or
 3. Update each affected `SKILL.md` and its own `SYNC.md`.
 4. Update the relevant `vocab_sync` commit in this file only after every
    listed consumer has been reviewed.
+
+## Pending: repair catalogue
+
+`examples/repair-catalogue/` in `mgifford/ACCESSIBILITY.md` is an unmerged
+proposal (PR #172). It is not a shared vocabulary source yet, and no consumer
+mapping or recorded sync point exists for it. Do not add one until the catalogue
+is merged and its schema and retrieval interface are verified on the default
+branch. When that happens, review `ACCESSIBILITY-general`, `upstream-first`, the
+relevant topic skills, and the planner/critic workflows before recording a
+source. See [Context-Aware Repair Integration](./docs/REPAIR_INTEGRATION.md).

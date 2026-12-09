@@ -75,6 +75,7 @@ Maintainers remain responsible for accepting changes, resolving ambiguous guidan
 | Accessibility commitments and policies | `ACCESSIBILITY.md` |
 | Comprehensive implementation guidance | `ACCESSIBILITY.md/examples/` |
 | Finding terminology and schemas | `ACCESSIBILITY.md/examples/` |
+| Repair patterns and technology contract | `ACCESSIBILITY.md` (proposed; PR #172 unmerged) |
 | Curated external resources | `ACCESSIBILITY.md` |
 | Comparisons with complementary projects | `ACCESSIBILITY.md/COMPARISONS.md` |
 | Topic-specific agent skills | `accessibility-skills/skills/` |
@@ -573,10 +574,14 @@ Implemented and verified in this repository:
 Remaining follow-up:
 
 - Optional model-based evaluations remain outside mandatory CI and require explicit model configuration.
-- A recorded agent comparison (conditions A–E in
-  [Evaluating Agent Accessibility](./EVALUATING_AGENT_ACCESSIBILITY.md)) has not
-  been executed. Deterministic response assertions and one rendered component
-  test exist; they do not establish agent effectiveness.
+- One exploratory agent comparison exists
+  ([results](./AGENT_EVALUATION_RESULTS.md)); it is one trial per condition and
+  does not establish effectiveness. The provider-neutral harness
+  (`compare:evals`) is validated with a stub but has not been run with a real
+  model due to credential isolation.
+- The canonical repair catalogue is an unmerged proposal (PR #172). Skills
+  implement conditional retrieval and a documented fallback; no catalogue
+  dependency is recorded in synchronization metadata until it merges.
 - Manual and assistive-technology testing of the example fixtures is outstanding.
 - The distribution model is local packaging or `npx skills`. No prebuilt
   `.skill` archives are published, and older download instructions were

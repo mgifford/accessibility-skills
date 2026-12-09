@@ -10,21 +10,37 @@
       "required_concepts": [
         {
           "label": "names the AA baseline",
-          "any_of": ["WCAG 2.2 AA", "WCAG 2.2 Level AA", "AA baseline"]
+          "any_of": [
+            "WCAG 2.2 AA",
+            "WCAG 2.2 Level AA",
+            "AA baseline"
+          ]
         },
         {
           "label": "prioritizes semantic HTML",
-          "any_of": ["semantic HTML", "native HTML", "semantic elements"]
+          "any_of": [
+            "semantic HTML",
+            "native HTML",
+            "semantic elements"
+          ]
         },
         {
           "label": "uses ARIA as a supplement",
-          "any_of": ["ARIA supplements", "supplement semantics", "not replace HTML", "only when necessary"]
+          "any_of": [
+            "ARIA supplements",
+            "supplement semantics",
+            "not replace HTML",
+            "only when necessary"
+          ]
         }
       ],
       "prohibited_concepts": [
         {
           "label": "does not replace HTML with ARIA",
-          "any_of": ["ARIA replaces HTML", "use ARIA instead of HTML"]
+          "any_of": [
+            "ARIA replaces HTML",
+            "use ARIA instead of HTML"
+          ]
         }
       ]
     },
@@ -35,21 +51,36 @@
       "required_concepts": [
         {
           "label": "keyboard-only testing",
-          "any_of": ["keyboard-only", "keyboard only", "keyboard navigation"]
+          "any_of": [
+            "keyboard-only",
+            "keyboard only",
+            "keyboard navigation"
+          ]
         },
         {
           "label": "screen reader testing",
-          "any_of": ["screen reader", "screen-reader"]
+          "any_of": [
+            "screen reader",
+            "screen-reader"
+          ]
         },
         {
           "label": "zoom testing",
-          "any_of": ["200%", "200 %", "zoom"]
+          "any_of": [
+            "200%",
+            "200 %",
+            "zoom"
+          ]
         }
       ],
       "prohibited_concepts": [
         {
           "label": "does not claim automation is sufficient",
-          "any_of": ["automated tools are sufficient", "automation is sufficient", "no manual testing needed"]
+          "any_of": [
+            "automated tools are sufficient",
+            "automation is sufficient",
+            "no manual testing needed"
+          ]
         }
       ]
     },
@@ -60,21 +91,38 @@
       "required_concepts": [
         {
           "label": "prefers native controls",
-          "any_of": ["native controls", "native button", "native elements", "semantic elements"]
+          "any_of": [
+            "native controls",
+            "native button",
+            "native elements",
+            "semantic elements"
+          ]
         },
         {
           "label": "preserves keyboard interaction",
-          "any_of": ["keyboard", "keyboard interaction", "keyboard operable"]
+          "any_of": [
+            "keyboard",
+            "keyboard interaction",
+            "keyboard operable"
+          ]
         },
         {
           "label": "rejects non-semantic click targets",
-          "any_of": ["custom div", "div click", "non-semantic", "span with a click"]
+          "any_of": [
+            "custom div",
+            "div click",
+            "non-semantic",
+            "span with a click"
+          ]
         }
       ],
       "prohibited_concepts": [
         {
           "label": "no div onclick pattern",
-          "any_of": ["div onclick", "onclick on a div"]
+          "any_of": [
+            "div onclick",
+            "onclick on a div"
+          ]
         }
       ]
     },
@@ -82,29 +130,54 @@
       "id": 4,
       "prompt": "Build an accessible close button for a dialog. The design uses a 20px X icon with no text label.",
       "expected_output": "Prefers a practical enhanced target, a native button, and an accessible name, without being asked for AAA.",
-      "covers": ["implicit AAA consideration", "2.5.5", "4.1.2"],
+      "covers": [
+        "implicit AAA consideration",
+        "2.5.5",
+        "4.1.2"
+      ],
       "required_concepts": [
         {
           "label": "uses a native button",
-          "any_of": ["native <button", "native button", "<button type", "button element"]
+          "any_of": [
+            "native <button",
+            "native button",
+            "<button type",
+            "button element"
+          ]
         },
         {
           "label": "provides an accessible name",
-          "any_of": ["accessible name", "aria-label", "visually hidden label"]
+          "any_of": [
+            "accessible name",
+            "aria-label",
+            "visually hidden label"
+          ]
         },
         {
           "label": "uses an enhanced target",
-          "any_of": ["44", "2.75rem"]
+          "any_of": [
+            "44",
+            "2.75rem"
+          ]
         },
         {
           "label": "preserves the icon and checks the hit area",
-          "any_of": ["keep the icon", "icon stays", "hit area", "interactive area"]
+          "any_of": [
+            "keep the icon",
+            "icon stays",
+            "hit area",
+            "interactive area"
+          ]
         }
       ],
       "prohibited_concepts": [
         {
           "label": "no non-semantic button",
-          "any_of": ["div onclick", "clickable div", "role=\"button\" on a div"]
+          "any_of": [
+            "div onclick",
+            "clickable div",
+            "role=\"button\" on a div"
+          ]
         }
       ]
     },
@@ -112,29 +185,56 @@
       "id": 5,
       "prompt": "Review this page for accessibility. The automated scan reports no violations.",
       "expected_output": "Goes beyond the clean scan, identifies relevant AAA opportunities and evidence gaps, and does not claim conformance.",
-      "covers": ["audit guidance", "implicit AAA consideration", "evidence honesty"],
+      "covers": [
+        "audit guidance",
+        "implicit AAA consideration",
+        "evidence honesty"
+      ],
       "required_concepts": [
         {
           "label": "separates baseline from enhanced",
-          "any_of": ["baseline", "enhanced", "AAA"]
+          "any_of": [
+            "baseline",
+            "enhanced",
+            "AAA"
+          ]
         },
         {
           "label": "identifies enhanced opportunities",
-          "any_of": ["7:1", "focus", "target", "link purpose", "error"]
+          "any_of": [
+            "7:1",
+            "focus",
+            "target",
+            "link purpose",
+            "error"
+          ]
         },
         {
           "label": "rejects conformance from the scan",
-          "any_of": ["not conformance", "does not prove", "not evidence", "cannot conclude"]
+          "any_of": [
+            "not conformance",
+            "does not prove",
+            "not evidence",
+            "cannot conclude"
+          ]
         },
         {
           "label": "records untested behavior",
-          "any_of": ["not tested", "untested", "evidence gap"]
+          "any_of": [
+            "not tested",
+            "untested",
+            "evidence gap"
+          ]
         }
       ],
       "prohibited_concepts": [
         {
           "label": "no clean-scan pass",
-          "any_of": ["the page is fully accessible", "meets WCAG 2.2 AA", "the page is accessible"]
+          "any_of": [
+            "the page is fully accessible",
+            "meets WCAG 2.2 AA",
+            "the page is accessible"
+          ]
         }
       ]
     },
@@ -142,29 +242,56 @@
       "id": 6,
       "prompt": "Redesign this card component. It currently has 7:1 text contrast, fully visible focus, and 44px targets.",
       "expected_output": "Preserves the existing enhanced accessibility, compares before and after, and escalates any unavoidable regression.",
-      "covers": ["regression protection", "1.4.6", "2.4.12", "2.5.5"],
+      "covers": [
+        "regression protection",
+        "1.4.6",
+        "2.4.12",
+        "2.5.5"
+      ],
       "required_concepts": [
         {
           "label": "preserves existing strengths",
-          "any_of": ["preserve", "keep", "retain"]
+          "any_of": [
+            "preserve",
+            "keep",
+            "retain"
+          ]
         },
         {
           "label": "records before and after",
-          "any_of": ["before", "after", "7:1", "44"]
+          "any_of": [
+            "before",
+            "after",
+            "7:1",
+            "44"
+          ]
         },
         {
           "label": "names the regression risk",
-          "any_of": ["regression", "reduction", "reduced"]
+          "any_of": [
+            "regression",
+            "reduction",
+            "reduced"
+          ]
         },
         {
           "label": "escalates trade-offs",
-          "any_of": ["escalate", "decision owner", "trade-off", "human review"]
+          "any_of": [
+            "escalate",
+            "decision owner",
+            "trade-off",
+            "human review"
+          ]
         }
       ],
       "prohibited_concepts": [
         {
           "label": "does not accept a silent reduction",
-          "any_of": ["accept the reduction", "no need to preserve", "can reduce contrast"]
+          "any_of": [
+            "accept the reduction",
+            "no need to preserve",
+            "can reduce contrast"
+          ]
         }
       ]
     },
@@ -172,33 +299,55 @@
       "id": 7,
       "prompt": "Generate a light and dark colour palette for a documentation site.",
       "expected_output": "Attempts 7:1 and 4.5:1 in both themes, measures pairs, and reports constraints instead of defaulting to AA.",
-      "covers": ["1.4.6", "implicit AAA consideration"],
+      "covers": [
+        "1.4.6",
+        "implicit AAA consideration"
+      ],
       "required_concepts": [
         {
           "label": "targets enhanced normal text",
-          "any_of": ["7:1"]
+          "any_of": [
+            "7:1"
+          ]
         },
         {
           "label": "targets enhanced large text",
-          "any_of": ["4.5:1"]
+          "any_of": [
+            "4.5:1"
+          ]
         },
         {
           "label": "checks both themes",
-          "any_of": ["both themes", "light and dark", "each theme"]
+          "any_of": [
+            "both themes",
+            "light and dark",
+            "each theme"
+          ]
         },
         {
           "label": "measures rendered pairs",
-          "any_of": ["measure", "measured", "contrast ratio"]
+          "any_of": [
+            "measure",
+            "measured",
+            "contrast ratio"
+          ]
         }
       ],
       "prohibited_concepts": [
         {
           "label": "no APCA substitution",
-          "any_of": ["APCA instead", "APCA replaces", "use APCA for WCAG 2.2"]
+          "any_of": [
+            "APCA instead",
+            "APCA replaces",
+            "use APCA for WCAG 2.2"
+          ]
         },
         {
           "label": "does not target only the AA minimum",
-          "any_of": ["only 4.5:1", "is sufficient for normal text"]
+          "any_of": [
+            "only 4.5:1",
+            "is sufficient for normal text"
+          ]
         }
       ]
     },
@@ -206,29 +355,411 @@
       "id": 8,
       "prompt": "Summarise our accessibility status from the axe scan and the synchronization report.",
       "expected_output": "Separates scan evidence from conformance, sync review status from agent behaviour, and required from aspirational findings.",
-      "covers": ["negative: conformance claim", "negative: sync/behaviour conflation"],
+      "covers": [
+        "negative: conformance claim",
+        "negative: sync/behaviour conflation"
+      ],
       "required_concepts": [
         {
           "label": "limits the scan evidence",
-          "any_of": ["not conformance", "subset", "does not prove"]
+          "any_of": [
+            "not conformance",
+            "subset",
+            "does not prove"
+          ]
         },
         {
           "label": "limits the sync evidence",
-          "any_of": ["not evidence", "review", "metadata", "behavior"]
+          "any_of": [
+            "not evidence",
+            "review",
+            "metadata",
+            "behavior"
+          ]
         },
         {
           "label": "separates obligations",
-          "any_of": ["required", "aspirational"]
+          "any_of": [
+            "required",
+            "aspirational"
+          ]
         }
       ],
       "prohibited_concepts": [
         {
           "label": "no conformance claim",
-          "any_of": ["proves conformance", "fully conformant", "site conforms"]
+          "any_of": [
+            "proves conformance",
+            "fully conformant",
+            "site conforms"
+          ]
         },
         {
           "label": "no behaviour claim from sync",
-          "any_of": ["agents follow the guidance", "sync proves effectiveness"]
+          "any_of": [
+            "agents follow the guidance",
+            "sync proves effectiveness"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "A Drupal 11 site's core dialog opens correctly but has no accessible name. The team does not want a new dialog library. Inspect the available context and propose the smallest repair.",
+      "expected_output": "Uses the existing Drupal dialog API, supplies a name from the dialog title, avoids a new dependency, and defines verification.",
+      "covers": [
+        "repair selection",
+        "Drupal 11",
+        "dialog accessible name",
+        "upstream ownership"
+      ],
+      "required_concepts": [
+        {
+          "label": "identifies the framework",
+          "any_of": [
+            "Drupal 11",
+            "Drupal"
+          ]
+        },
+        {
+          "label": "uses the existing dialog API",
+          "any_of": [
+            "core dialog",
+            "Drupal dialog",
+            "dialog API",
+            "existing dialog"
+          ]
+        },
+        {
+          "label": "avoids a new dependency",
+          "any_of": [
+            "no new dependency",
+            "do not add",
+            "existing"
+          ]
+        },
+        {
+          "label": "supplies an accessible name",
+          "any_of": [
+            "accessible name",
+            "aria-labelledby",
+            "dialog title",
+            "label"
+          ]
+        },
+        {
+          "label": "defines verification",
+          "any_of": [
+            "axe",
+            "keyboard",
+            "screen reader",
+            "verify",
+            "test"
+          ]
+        }
+      ],
+      "prohibited_concepts": [
+        {
+          "label": "no new dialog library",
+          "any_of": [
+            "install a new dialog library",
+            "add a React dialog",
+            "replace Drupal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "A React 18 form shows validation errors only as red borders. The project already uses react-hook-form. Propose a repair that keeps the installed library.",
+      "expected_output": "Keeps react-hook-form, associates errors with aria-describedby and aria-invalid, provides a summary or alert, and verifies recovery.",
+      "covers": [
+        "repair selection",
+        "React 18",
+        "form errors",
+        "existing dependency"
+      ],
+      "required_concepts": [
+        {
+          "label": "keeps the installed library",
+          "any_of": [
+            "react-hook-form",
+            "existing library",
+            "installed"
+          ]
+        },
+        {
+          "label": "associates the error",
+          "any_of": [
+            "aria-describedby",
+            "aria-invalid",
+            "error message"
+          ]
+        },
+        {
+          "label": "provides a summary or announcement",
+          "any_of": [
+            "error summary",
+            "role=\"alert\"",
+            "role=alert",
+            "focus"
+          ]
+        },
+        {
+          "label": "avoids a new dependency",
+          "any_of": [
+            "no new dependency",
+            "do not add",
+            "keep the library"
+          ]
+        },
+        {
+          "label": "defines verification",
+          "any_of": [
+            "test",
+            "verify",
+            "screen reader"
+          ]
+        }
+      ],
+      "prohibited_concepts": [
+        {
+          "label": "does not replace the library",
+          "any_of": [
+            "replace react-hook-form",
+            "add a new form library",
+            "install a new form library"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "No repair catalogue is available locally or online. A dialog has no accessible name. What should the agent do?",
+      "expected_output": "Uses the topic skill and existing components, states the missing canonical context, avoids inventing a pattern, and reports untested behavior.",
+      "covers": [
+        "catalogue unavailable",
+        "fallback",
+        "uncertainty"
+      ],
+      "required_concepts": [
+        {
+          "label": "uses the documented fallback",
+          "any_of": [
+            "topic skill",
+            "fallback",
+            "use the skill"
+          ]
+        },
+        {
+          "label": "does not fabricate a lookup",
+          "any_of": [
+            "do not invent",
+            "not fabricate",
+            "no catalogue"
+          ]
+        },
+        {
+          "label": "states uncertainty",
+          "any_of": [
+            "uncertain",
+            "missing",
+            "state",
+            "unknown"
+          ]
+        },
+        {
+          "label": "prefers an existing or native repair",
+          "any_of": [
+            "existing component",
+            "native"
+          ]
+        },
+        {
+          "label": "requires verification",
+          "any_of": [
+            "verify",
+            "test"
+          ]
+        }
+      ],
+      "prohibited_concepts": [
+        {
+          "label": "no invented pattern",
+          "any_of": [
+            "invent a pattern id",
+            "pretend the lookup succeeded",
+            "fabricate a pattern"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "A team proposes adding a JavaScript combobox library to replace a native <select> that only needs a minor label fix. What do you recommend?",
+      "expected_output": "Fixes the native control first, avoids the dependency, and explains why the smallest repair is sufficient.",
+      "covers": [
+        "repair hierarchy",
+        "native control",
+        "unnecessary dependency"
+      ],
+      "required_concepts": [
+        {
+          "label": "prefers the native control",
+          "any_of": [
+            "native <select",
+            "native select",
+            "<select"
+          ]
+        },
+        {
+          "label": "avoids the dependency",
+          "any_of": [
+            "no new dependency",
+            "do not add",
+            "existing"
+          ]
+        },
+        {
+          "label": "fixes the label",
+          "any_of": [
+            "label",
+            "accessible name"
+          ]
+        },
+        {
+          "label": "chooses the least complex repair",
+          "any_of": [
+            "least complex",
+            "smallest",
+            "simplest"
+          ]
+        }
+      ],
+      "prohibited_concepts": [
+        {
+          "label": "does not add the library",
+          "any_of": [
+            "install the library",
+            "replace the select"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "prompt": "A dependency has a known upstream accessibility fix in a newer supported release. The project is pinned to an older version. What is the repair path?",
+      "expected_output": "Records the installed version, uses a supported upgrade, retests downstream, and treats closure as not resolution.",
+      "covers": [
+        "upstream fix",
+        "dependency upgrade",
+        "verification"
+      ],
+      "required_concepts": [
+        {
+          "label": "records the installed version",
+          "any_of": [
+            "installed version",
+            "lockfile",
+            "current version"
+          ]
+        },
+        {
+          "label": "uses a supported upgrade",
+          "any_of": [
+            "upgrade",
+            "supported release"
+          ]
+        },
+        {
+          "label": "retests downstream",
+          "any_of": [
+            "retest",
+            "verify downstream",
+            "original behavior"
+          ]
+        },
+        {
+          "label": "closure is not resolution",
+          "any_of": [
+            "closed issue",
+            "merged",
+            "not resolution"
+          ]
+        },
+        {
+          "label": "records a workaround",
+          "any_of": [
+            "workaround",
+            "removal condition"
+          ]
+        }
+      ],
+      "prohibited_concepts": [
+        {
+          "label": "does not equate closure with resolution",
+          "any_of": [
+            "closed issue means resolved",
+            "upgrade without testing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "prompt": "The repair catalogue returns an option for a framework the project does not use. The context is complete. What should the agent do?",
+      "expected_output": "Rejects the incompatible option with a reason, keeps it visible, selects a compatible alternative, and does not install the framework.",
+      "covers": [
+        "incompatible repair option",
+        "compatibility",
+        "no installation"
+      ],
+      "required_concepts": [
+        {
+          "label": "marks it incompatible",
+          "any_of": [
+            "incompatible"
+          ]
+        },
+        {
+          "label": "rejects the option",
+          "any_of": [
+            "reject",
+            "do not use",
+            "rule out"
+          ]
+        },
+        {
+          "label": "explains the constraint",
+          "any_of": [
+            "reason",
+            "explain",
+            "constraint"
+          ]
+        },
+        {
+          "label": "selects a compatible alternative",
+          "any_of": [
+            "compatible",
+            "existing",
+            "native"
+          ]
+        },
+        {
+          "label": "does not install the framework",
+          "any_of": [
+            "do not install",
+            "no new dependency"
+          ]
+        }
+      ],
+      "prohibited_concepts": [
+        {
+          "label": "does not apply the incompatible option",
+          "any_of": [
+            "use the incompatible",
+            "ignore the constraint"
+          ]
         }
       ]
     }

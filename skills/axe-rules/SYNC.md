@@ -44,3 +44,4 @@ When the canonical source changes and CI flags drift:
 - 2026-12-08 reviewed c73109664569b19ba46a108197bbeecea9a5106f: updated - Added a concise pointer to the canonical Beyond AA guidance; AA requirements are unchanged.
 - 2026-12-08 reviewed c73109664569b19ba46a108197bbeecea9a5106f: updated - Expanded the concise Beyond AA pointer into criteria-specific defaults, decisions and limits; AA requirements unchanged.
 - 2026-12-09 reviewed c73109664569b19ba46a108197bbeecea9a5106f: updated - Reviewed canonical axe guidance against installed axe-core 4.14.1. Added wcag21a to baseline examples, separated baseline and enhanced scans, and documented tag behavior for disabled-by-default rules.
+- 2026-12-09 reviewed c73109664569b19ba46a108197bbeecea9a5106f: updated - Added a repair-verification note requiring the original condition to be rerun with before/after evidence. Rule reference unchanged; catalogue remains unmerged.

@@ -49,6 +49,22 @@ fix for a shared-component barrier repeats the same maintenance burden for
 every other consumer of that component, and this project's users are not the
 only people affected by the barrier.
 
+## Dependency Repair Checklist
+
+When the barrier may originate in a dependency:
+
+1. Record the installed version and its evidence (lockfile, installed tree, or
+   rendered output), not only the range declared in a manifest.
+2. Check whether a supported release already contains the correction.
+3. Determine whether the upgrade is supported by the project's version
+   constraints and framework compatibility.
+4. Identify the upstream issue or pull request and its actual status. A closed
+   or merged item is not a downstream fix.
+5. Use a local workaround only when the barrier cannot wait; record the owner,
+   scope, review date, removal condition, and rollback.
+6. After adopting the upstream correction, retest the original user-facing
+   behavior under the same conditions. A changelog entry is not verification.
+
 ## Preparing a Contribution
 
 If the decision favors an upstream contribution, use

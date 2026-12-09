@@ -9,6 +9,10 @@ description: >
 
 # Axe-Core Rules Reference Skill
 
+> **Repair verification:** Re-run the original failing condition after the
+> repair, preserve before/after evidence, and report untested capabilities. A
+> passing rule or check is not a repaired user experience.
+
 > **Canonical source**: `examples/AXE_RULES_REFERENCE.md` and `examples/AXE_RULES_COVERAGE.md` in `mgifford/ACCESSIBILITY.md`
 > This skill is derived from those files. When in doubt, the example is authoritative.
 > **Note:** the canonical files are organized around a specific test-fixture scanner

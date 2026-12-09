@@ -116,10 +116,27 @@ concentrated in one optional skill:
 | Planner | Identifies applicable AAA opportunities, obligation, risk, testability, and decision owners before implementation. |
 | Critic | Checks required findings, enhanced improvements, preservation of strengths, evidence, escalation, and conformance claims. |
 | `bug-reporting` + finding schema | Keeps obligation, evidence status, severity, lifecycle, and decision state independent. |
+| `ACCESSIBILITY.md` repair catalogue | Canonical repair records; external and not bundled here. |
+| `ACCESSIBILITY-general` repair workflow | Technology context, conditional retrieval, repair hierarchy, verification. |
+| `skills/upstream-first` | Decides whether the responsible fix is local, an installed capability, or upstream. |
 
 A project does not have to claim or achieve full Level AAA conformance. A
 criterion can be elevated to a local requirement; record the policy basis when it
 is. Satisfying individual criteria never establishes Level AAA conformance.
+
+## Repair Selection
+
+Repair selection is distributed rather than owned by one skill. The general
+skill discovers technology context, retrieves canonical patterns only when a
+published catalogue is available, and applies the hierarchy; topic skills carry
+the implementation; `upstream-first` decides ownership; the planner and critic
+review compatibility, evidence, and escalation.
+
+No repair catalogue, WCAG mapping database, findings schema, or scanning engine
+is duplicated here. A dedicated `repair-selection` skill was considered and
+rejected for this phase because the workflow is cross-cutting and its only
+canonical source is unmerged. See
+[Context-Aware Repair Integration](./REPAIR_INTEGRATION.md).
 
 ## Perspectives
 

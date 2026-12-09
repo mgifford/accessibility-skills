@@ -28,6 +28,8 @@ notes: >
 - 2026-11-12 reviewed e861c8223658dfaf8203b55b593b279025d717f6: no-update-needed - Canonical AGENTS.md advanced during the merged component-reference work; the general routing skill does not need component-specific instructions.
 - 2026-12-08 reviewed f669de99655001b986aa0e7cbc6bb5f63772ea1c: updated - Adds AA baseline and AAA stretch policy, enhanced defaults, severity clarification, and the current sync workflow.
 - 2026-12-09 reviewed f669de99655001b986aa0e7cbc6bb5f63772ea1c: updated - Reviewed canonical AGENTS.md and Beyond AA guidance. Corrected 2.4.11 to Focus Not Obscured (Minimum, AA); added the 2.4.7/2.4.11/2.4.12/2.4.13 mapping, the four-way decision model, proportional before/during/after behavior, and enhanced-regression scope.
+- 2026-12-09 reviewed f669de99655001b986aa0e7cbc6bb5f63772ea1c: updated - Reviewed canonical AGENTS.md at origin/main 0248c31. Added the conditional repair workflow, technology-context discovery, retrieval fallback and repair hierarchy; consolidated maintainer-only content out of the skill. The repair catalogue is an unmerged proposal and is not treated as published.
+- 2026-12-09 reviewed f669de99655001b986aa0e7cbc6bb5f63772ea1c: updated - Second review after adding tool-availability reporting to the verification step and completing consolidation. Conditional repair workflow retained; catalogue remains unmerged.
 
 ## How to Update This Skill
 

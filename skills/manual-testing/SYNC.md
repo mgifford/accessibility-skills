@@ -34,6 +34,8 @@ notes: >
 - 2026-12-08 reviewed c73109664569b19ba46a108197bbeecea9a5106f: updated - Added a concise pointer to the canonical Beyond AA guidance; AA requirements are unchanged.
 - 2026-12-08 reviewed c73109664569b19ba46a108197bbeecea9a5106f: updated - Expanded the concise Beyond AA pointer into criteria-specific defaults, decisions and limits; AA requirements unchanged.
 - 2026-12-09 reviewed c73109664569b19ba46a108197bbeecea9a5106f: updated - Reviewed canonical testing guide. Corrected the focus criterion list: 2.4.11 is Focus Not Obscured (Minimum, AA); 2.4.12 and 2.4.13 are AAA. No requirement level was changed.
+- 2026-12-09 reviewed c73109664569b19ba46a108197bbeecea9a5106f: updated - Added a repair-verification note requiring the original condition to be rerun with before/after evidence. Manual procedures unchanged; catalogue remains unmerged.
+- 2026-12-09 reviewed c73109664569b19ba46a108197bbeecea9a5106f: updated - Second review after adding the tool-availability reporting subsection. Manual procedures unchanged; catalogue remains unmerged.
 
 ## How to Update This Skill
 

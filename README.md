@@ -67,6 +67,27 @@ npx skills add mikemai2awesome/agent-skills --skill frontend-a11y
 
 The two skill sets are complementary: `mikemai2awesome/agent-skills` covers the "how to write accessible HTML/CSS/JS" layer; this repo (`mgifford/accessibility-skills`) covers the WCAG conformance, testing, topic-specific patterns (forms, SVG, charts, maps, etc.), and project-level documentation layer.
 
+## Context-Aware Accessibility Repair
+
+The skills teach a repair workflow, not a repair catalogue:
+
+1. discover the project's actual technology context from manifests, lockfiles,
+   imports, existing components, tests, and `ACCESSIBILITY.md`;
+2. prefer native capabilities, existing components, installed framework
+   components, and supported upstream fixes before adding anything;
+3. retrieve a canonical repair pattern only when a published
+   `ACCESSIBILITY.md` catalogue or verified local checkout is available;
+4. verify the repaired behavior, preserve existing enhancements, and report what
+   remains untested.
+
+The canonical repair catalogue is owned by `ACCESSIBILITY.md`. It is currently
+an unmerged proposal (PR #172), so the skills use a documented fallback rather
+than assuming it exists. See
+[Context-Aware Repair Integration](./docs/REPAIR_INTEGRATION.md) for status,
+retrieval, offline behavior, and the decision not to add a separate
+`repair-selection` skill. Context cost is measured with
+`npm run measure:skills`; see [Skill Context Budget](./reports/skill-budget.md).
+
 ## How to Install Skills
 
 ### Option 0: npx / `skills` CLI — Quickest Installation

@@ -37,3 +37,4 @@ When the canonical source changes and CI flags drift:
 - 2026-12-08 reviewed 20135f40782c739be5afe78bba21a14c7eba1daf: updated - Added a concise pointer to the canonical Beyond AA guidance; AA requirements are unchanged.
 - 2026-12-08 reviewed 20135f40782c739be5afe78bba21a14c7eba1daf: updated - Expanded the concise Beyond AA pointer into criteria-specific defaults, decisions and limits; AA requirements unchanged.
 - 2026-12-09 reviewed 20135f40782c739be5afe78bba21a14c7eba1daf: updated - Reviewed canonical contrast guidance. Added the token-generation sequence, rendered-pair measurement, constraint reporting, and added wcag21a to the axe baseline example.
+- 2026-12-09 reviewed 20135f40782c739be5afe78bba21a14c7eba1daf: updated - Added a conditional canonical-repair retrieval note. Contrast implementation and verification guidance unchanged; no catalogue dependency recorded because the catalogue is unmerged.

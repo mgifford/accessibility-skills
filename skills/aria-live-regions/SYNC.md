@@ -2,8 +2,10 @@
 
 ```yaml
 canonical_source: examples/ARIA_LIVE_REGIONS_BEST_PRACTICES.md
-last_synced_commit: "bb235f3"
-last_synced_date: "2026-07-22"
+last_synced_commit: "039d5d7e6b448057b6018fe0bc5003941f271be3"
+last_synced_date: "2026-12-09"
+review_decision: updated
+last_reviewed_commit: "039d5d7e6b448057b6018fe0bc5003941f271be3"
 skill_maintainer: ""
 notes: >
   Canonical example file exists in mgifford/ACCESSIBILITY.md.
@@ -31,3 +33,7 @@ notes: >
 2. Update SKILL.md
 3. Set last_synced_commit to current SHA of mgifford/ACCESSIBILITY.md
 4. Rebuild: `cd skills && zip -r aria-live-regions.skill aria-live-regions/`
+
+## Review history
+
+- 2026-12-09 reviewed 039d5d7e6b448057b6018fe0bc5003941f271be3: updated - Added a conditional canonical-repair retrieval note. Live-region implementation and verification guidance unchanged; no catalogue dependency recorded because the catalogue is unmerged.

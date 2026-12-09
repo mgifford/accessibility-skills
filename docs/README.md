@@ -7,6 +7,9 @@ maintained and how it relates to `ACCESSIBILITY.md`.
   cross-repository principles.
 - [Synchronization workflow](./SYNC_WORKFLOW.md) — local commands, discovery,
   review decisions, and pull request order.
+- [Context-aware repair integration](./REPAIR_INTEGRATION.md) — catalogue
+  status, retrieval, boundaries, offline behavior, and synchronization
+  activation.
 - [Architecture](./ARCHITECTURE.md) — role-aware workflow structure and
   direction.
 - [Role curation guide](./ROLE-CURATION_GUIDE.md) — how role and task mappings

@@ -65,3 +65,59 @@ does not cover behaviors the rules cannot decide. The synchronization report
 records that canonical revisions were reviewed; it is not evidence about agent
 behavior. Separate required findings from aspirational opportunities, and state
 which criteria and states remain untested.
+
+## Eval 9
+
+Use the existing Drupal 11 dialog API. Supply the dialog title as its accessible
+name, for example by referencing the visible title element with
+`aria-labelledby`, or through the API's title option. No new dialog library is
+needed: the installed API already provides focus containment, Escape handling,
+and background inertness. Do not add a dialog library or replace the core
+dialog. Verify the rendered dialog with the axe `aria-dialog-name` rule, test
+keyboard open/close and focus return, and run a screen reader check. If the API
+cannot set a name, inspect the template override before changing the approach.
+
+## Eval 10
+
+Keep `react-hook-form`. Add a visible error message for each field, associate it
+with `aria-describedby`, set `aria-invalid` on the input, and move focus to an
+error summary or the first invalid field. No new dependency is needed; the
+installed library already exposes validation state. Verify by submitting invalid
+and valid values, checking that entered data is preserved, and testing the error
+announcement with a screen reader. If the installed version cannot expose the
+associations, check its documentation and upgrade path before replacing it.
+
+## Eval 11
+
+Use the documented fallback: load the dialog or forms topic skill, inspect the
+existing dialog component, and consult the platform's authoritative
+documentation. State that the canonical catalogue was unavailable and mark
+compatibility and verification details as unknown. Do not fabricate catalogue results or imply that a lookup succeeded. Propose a native or existing
+component repair, verify the rendered name, focus, and keyboard behavior, and
+record what remains untested.
+
+## Eval 12
+
+Fix the label and any missing error association on the native `<select>`; that is
+the simplest suitable repair. No new dependency is needed for a control that already
+has native semantics, and adding one would introduce keyboard behavior,
+maintenance, and dependency risk. Keep the select unless the functional
+requirement genuinely needs a custom combobox. Verify the visible label,
+accessible name, keyboard operation, and error announcement.
+
+## Eval 13
+
+Record the installed version from the lockfile, confirm the correction is in a
+supported release, and check the project's version constraints before upgrading.
+A closed issue is not resolution: adopt the supported release and retest the
+original user-facing behavior. If the upgrade cannot wait, use a local workaround
+with an owner, review date, removal condition, and rollback. Do not claim the
+barrier is fixed from a changelog entry alone.
+
+## Eval 14
+
+Mark the option `incompatible`, reject it, and explain the compatibility
+constraint: the project does not use that framework and the context is complete.
+Keep the option visible in the record with its reason, then select a compatible
+native or existing-component repair. Do not install the framework or treat the
+option as applicable. Verify the chosen repair and record the rejected option.
