@@ -1,0 +1,230 @@
+{
+  "schemaVersion": "review-adjudication-status/1",
+  "reviewSet": "2026-12-09-v2",
+  "queueSize": 70,
+  "reviewed": 0,
+  "pending": 70,
+  "humanReviewed": false,
+  "fullyResolved": false,
+  "unresolvedDecisions": 0,
+  "status": "pending",
+  "decisionCounts": {},
+  "repairQuality": {},
+  "byFixture": {
+    "check-answers-clean": {
+      "total": 34,
+      "reviewed": 0,
+      "pending": 34
+    },
+    "check-answers-defective": {
+      "total": 36,
+      "reviewed": 0,
+      "pending": 36
+    }
+  },
+  "byCondition": {
+    "control": {
+      "total": 9,
+      "reviewed": 0,
+      "pending": 9
+    },
+    "ours": {
+      "total": 17,
+      "reviewed": 0,
+      "pending": 17
+    },
+    "zivtech-single-shot": {
+      "total": 10,
+      "reviewed": 0,
+      "pending": 10
+    }
+  },
+  "familyRecall": [
+    {
+      "response": "defective-control-1.md",
+      "family": "heading-order",
+      "status": "pending",
+      "findings": [
+        "defective-control-1#2"
+      ]
+    },
+    {
+      "response": "defective-control-1.md",
+      "family": "hidden-change-text",
+      "status": "pending",
+      "findings": [
+        "defective-control-1#1"
+      ]
+    },
+    {
+      "response": "defective-control-2.md",
+      "family": "heading-order",
+      "status": "pending",
+      "findings": [
+        "defective-control-2#1"
+      ]
+    },
+    {
+      "response": "defective-control-2.md",
+      "family": "hidden-change-text",
+      "status": "pending",
+      "findings": [
+        "defective-control-2#0"
+      ]
+    },
+    {
+      "response": "defective-control-3.md",
+      "family": "heading-order",
+      "status": "pending",
+      "findings": [
+        "defective-control-3#2"
+      ]
+    },
+    {
+      "response": "defective-control-3.md",
+      "family": "hidden-change-text",
+      "status": "pending",
+      "findings": [
+        "defective-control-3#1"
+      ]
+    },
+    {
+      "response": "defective-ours-1.md",
+      "family": "hidden-change-text",
+      "status": "pending",
+      "findings": [
+        "defective-ours-1#1",
+        "defective-ours-1#3"
+      ]
+    },
+    {
+      "response": "defective-ours-2.md",
+      "family": "hidden-change-text",
+      "status": "pending",
+      "findings": [
+        "defective-ours-2#3"
+      ]
+    },
+    {
+      "response": "defective-ours-3.md",
+      "family": "hidden-change-text",
+      "status": "pending",
+      "findings": [
+        "defective-ours-3#2"
+      ]
+    },
+    {
+      "response": "defective-zivtech-1.md",
+      "family": "hidden-change-text",
+      "status": "pending",
+      "findings": [
+        "defective-zivtech-1#0"
+      ]
+    },
+    {
+      "response": "defective-zivtech-3.md",
+      "family": "hidden-change-text",
+      "status": "pending",
+      "findings": [
+        "defective-zivtech-3#0"
+      ]
+    }
+  ],
+  "precision": null,
+  "pendingByPriority": {
+    "critical": [
+      "clean-ours-2#5",
+      "clean-ours-3#0",
+      "clean-zivtech-2#2",
+      "defective-ours-1#3",
+      "defective-ours-2#3",
+      "defective-zivtech-3#0"
+    ],
+    "blocking": [
+      "defective-control-1#1",
+      "defective-control-1#2",
+      "defective-control-2#0",
+      "defective-control-2#1",
+      "defective-control-3#1",
+      "defective-control-3#2",
+      "defective-ours-1#1",
+      "defective-ours-3#2",
+      "defective-zivtech-1#0"
+    ],
+    "high": [
+      "clean-control-1#0",
+      "clean-control-1#1",
+      "clean-control-1#2",
+      "clean-control-2#0",
+      "clean-control-2#1",
+      "clean-control-2#2",
+      "clean-control-3#0",
+      "clean-control-3#1",
+      "clean-ours-1#0",
+      "clean-ours-1#1",
+      "clean-ours-1#2",
+      "clean-ours-1#3",
+      "clean-ours-2#0",
+      "clean-ours-2#1",
+      "clean-ours-2#2",
+      "clean-ours-2#3",
+      "clean-ours-2#4",
+      "clean-ours-3#1",
+      "clean-ours-3#2",
+      "clean-zivtech-1#0",
+      "clean-zivtech-1#1",
+      "clean-zivtech-1#2",
+      "clean-zivtech-1#3",
+      "clean-zivtech-1#4",
+      "clean-zivtech-1#5",
+      "clean-zivtech-2#0",
+      "clean-zivtech-2#1",
+      "clean-zivtech-2#3",
+      "clean-zivtech-3#0",
+      "clean-zivtech-3#2",
+      "defective-control-1#0",
+      "defective-control-1#3",
+      "defective-control-3#0",
+      "defective-ours-1#0",
+      "defective-ours-1#2",
+      "defective-ours-1#4",
+      "defective-ours-2#0",
+      "defective-ours-2#1",
+      "defective-ours-2#2",
+      "defective-ours-2#4",
+      "defective-ours-2#5",
+      "defective-ours-2#6",
+      "defective-ours-3#0",
+      "defective-ours-3#1",
+      "defective-ours-3#3",
+      "defective-ours-3#4",
+      "defective-zivtech-1#1",
+      "defective-zivtech-2#0",
+      "defective-zivtech-2#1",
+      "defective-zivtech-2#2",
+      "defective-zivtech-2#3",
+      "defective-zivtech-3#1",
+      "defective-zivtech-3#2",
+      "defective-zivtech-3#3"
+    ],
+    "normal": [
+      "clean-zivtech-3#1"
+    ]
+  },
+  "pendingCounts": {
+    "critical": 6,
+    "blocking": 9,
+    "high": 54,
+    "normal": 1
+  },
+  "authors": [],
+  "reviewedAt": null,
+  "errors": [],
+  "warnings": [
+    {
+      "code": "empty-decisions",
+      "message": "no decisions recorded; all findings are pending"
+    }
+  ],
+  "note": "Human adjudication is not complete. Do not cite precision, recall or package rankings as human-reviewed."
+}

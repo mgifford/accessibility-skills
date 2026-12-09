@@ -220,6 +220,14 @@ reassessment is versioned separately under
 `evals/review/results/cloudflare-2026-12-09/reassessments/`. It is AI-assisted
 preliminary adjudication, not completed independent human review.
 
+Human adjudication is a separate, versioned step. `evals/review/ADJUDICATION.md`
+defines the decision vocabulary, the record format and the priority tiers.
+`scripts/adjudicate-review.mjs` generates a 70-item queue, validates a decisions
+file and computes `humanReviewed`; AI labels are rejected as authors. The
+current status is 0 of 70 reviewed, so precision is not computed. A queue is not
+a result, and a generated status must never be described as completed human
+review until every finding has a human decision.
+
 ## Page-level evaluation
 
 Stored-response manifests cannot check generated HTML in a browser. The

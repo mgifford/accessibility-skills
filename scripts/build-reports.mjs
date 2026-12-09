@@ -55,6 +55,37 @@ try {
   reviewSummary = null;
 }
 
+const adjudicationStatusPath = path.join(
+  repoRoot,
+  'evals/review/adjudications/2026-12-09-v2/status.json',
+);
+let adjudicationStatus = null;
+try {
+  adjudicationStatus = JSON.parse(readFileSync(adjudicationStatusPath, 'utf8'));
+} catch {
+  adjudicationStatus = null;
+}
+
+const adjudicationNote = adjudicationStatus
+  ? (adjudicationStatus.fullyResolved
+    ? '<li>Human adjudication is complete for the review queue; the decisions remain subject to review.</li>'
+    : (adjudicationStatus.humanReviewed
+      ? `<li>Human decisions are recorded for all ${adjudicationStatus.queueSize} findings, but ${adjudicationStatus.unresolvedDecisions} still require rendered verification or professional judgment.</li>`
+      : `<li>Human adjudication is incomplete: ${adjudicationStatus.reviewed} of ${adjudicationStatus.queueSize} findings reviewed; ${adjudicationStatus.pendingCounts?.critical ?? 0} critical and ${adjudicationStatus.pendingCounts?.blocking ?? 0} blocking findings are still pending.</li>`))
+  : '<li>No human adjudication record is available in this build.</li>';
+
+const adjudicationBlock = adjudicationStatus
+  ? `<div class="warning">
+        <p><strong>Human adjudication: ${adjudicationStatus.reviewed} of ${adjudicationStatus.queueSize} findings reviewed.</strong> ${adjudicationStatus.fullyResolved
+    ? 'The queue is human-reviewed and no open questions remain. The decisions remain subject to review.'
+    : (adjudicationStatus.humanReviewed
+      ? 'Human decisions are recorded, but some findings still require evidence or judgment. Precision is not computed.'
+      : 'This is not a human-reviewed result. Precision is not computed.')}</p>
+        <p>Pending by priority: ${adjudicationStatus.pendingCounts?.critical ?? 0} critical, ${adjudicationStatus.pendingCounts?.blocking ?? 0} blocking, ${adjudicationStatus.pendingCounts?.high ?? 0} high, ${adjudicationStatus.pendingCounts?.normal ?? 0} normal.</p>
+        <p><a href="${repoBase}evals/review/adjudications/2026-12-09-v2/queue.md">Review queue</a> · <a href="${repoBase}evals/review/adjudications/2026-12-09-v2/status.md">Current status</a> · <a href="${repoBase}evals/review/ADJUDICATION.md">Adjudication method</a></p>
+      </div>`
+  : '';
+
 const conditionLabels = {
   control: 'Control',
   ours: 'This repository',
@@ -80,6 +111,7 @@ const reviewSection = `
       <div class="warning">
         <p><strong>AI-assisted preliminary reassessment.</strong> The original 18 raw responses and automatic scores are preserved. The revised classification has not completed independent human adjudication. This is not a package ranking.</p>
       </div>
+      ${adjudicationBlock}
       <p>The original automatic scores searched every field of every finding for keywords. They missed correct diagnoses that used different wording and credited a response whose repair kept the <code>biscuit</code> error. The corrected scorer assesses location, diagnosis, root cause, applicability, standards mapping, evidence, user impact, repair and regression risk separately.</p>
       ${reviewSummary ? `<div class="table-wrap" tabindex="0" role="region" aria-label="Review reassessment by condition">
         <table>
@@ -289,7 +321,7 @@ ${reviewSection}
           <li>No WCAG conformance: Chromium, Playwright and axe cover a subset.</li>
           <li>No assistive-technology evidence: screen-reader, speech and switch testing remain outstanding.</li>
           <li>No full cost accounting: token and API usage were not captured in the page-level smoke.</li>
-          <li>No independent human adjudication of the review pilot's contradicted, misleading, not-applicable, or conditional classifications.</li>
+          ${adjudicationNote}
           <li>No native zivtech workflow run: its review result is the single-shot critic lane.</li>
         </ul>
       </div>

@@ -201,7 +201,7 @@
       "result": "v1 automatic: no condition found both; clean-page findings in every condition",
       "evidence": "evals/review/results/cloudflare-2026-12-09/README.md",
       "kind": "pilot",
-      "reassessed": "v2 preliminary: control identified both families 3/3 (1 fully diagnosed); this repository identified the hidden family 3/3 and fully diagnosed it 0/3; zivtech single-shot identified and fully diagnosed it 2/3. Human review pending.",
+      "reassessed": "v2 preliminary: control identified both families 3/3 (1 fully diagnosed); this repository identified the hidden family 3/3 and fully diagnosed it 0/3; zivtech single-shot identified and fully diagnosed it 2/3. Human adjudication queue: 0/70 reviewed; precision not computed.",
       "evidenceStatus": "original-automatic-scores-superseded"
     }
   ],

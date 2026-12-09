@@ -64,6 +64,12 @@ jobs:
       - name: Test the review scorer
         run: npm run test:review-scorer
 
+      - name: Test review adjudication
+        run: npm run test:adjudication
+
+      - name: Check review adjudication records
+        run: npm run adjudicate:check
+
       - name: Test the comparison harness
         run: npm run test:compare
 
@@ -77,3 +83,8 @@ jobs:
         run: |
           npm run generate:arrm-roles
           git diff --exit-code roles/*/generated/ || (echo "Generated output is stale. Run 'npm run generate:arrm-roles' and commit the changes." && exit 1)
+
+      - name: Verify the generated dashboard is up to date
+        run: |
+          npm run build:reports
+          git diff --exit-code reports/site/index.html || (echo "Dashboard is stale. Run 'npm run build:reports' and commit the changes." && exit 1)

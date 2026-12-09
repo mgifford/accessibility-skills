@@ -16,6 +16,7 @@ timeless plan. Re-verify revisions before relying on them.
 | Review scoring | Finding-level dimensions, response validation, claim evidence | `scripts/score-review.mjs`, `scripts/lib/` |
 | Pilot corpus | 18 raw responses and original v1 scores, preserved | `evals/review/results/cloudflare-2026-12-09/` |
 | Versioned reassessment | 18 per-response records and summary, original scores untouched | `.../reassessments/2026-12-09-v2/` |
+| Human adjudication workflow | 70-item queue, decision validator, generated status, priority tiers, AI-author rejection | `evals/review/ADJUDICATION.md`, `scripts/adjudicate-review.mjs` |
 | Deterministic claim evidence | Chromium accessibility tree, selector resolution, heading order, target size, focus style, skip-link activation, axe contrast | `scripts/lib/review-evidence.mjs` |
 | Static dashboard | Generated from structured report data, no client JavaScript | `scripts/build-reports.mjs`, `reports/site/` |
 | CI | Deterministic checks and rendered checks | `.github/workflows/ci.yml` |
@@ -82,8 +83,9 @@ replaced by a pinned `wcag-spine` lookup when an offline interface is available.
 10. Assistive-technology evaluation and research with disabled people.
 11. An OLN export/reference interface. No second ingestion pipeline should be
     built.
-12. Independent human adjudication of the 18 pilot responses and a native
-    zivtech workflow run.
+12. Independent human decisions. The 70-item queue and validator exist, but
+    0/70 findings are reviewed; precision remains `null`. A native zivtech
+    workflow run is also still missing.
 13. The proposed Mistral Small experiment comparing control, skills,
     deterministic evidence, and the combination.
 
