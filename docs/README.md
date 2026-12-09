@@ -31,6 +31,8 @@ maintained and how it relates to `ACCESSIBILITY.md`.
   dashboard, and the evidence boundary.
 - [Page-level evaluation](./PAGE_EVALS.md) — rendered generation and
   repair-precision cases, model-response workflow, and upstream handoff.
+- [Handover](./HANDOVER.md) — current state, open PR, reproduction, decisions
+  and next-owner checklist.
 - [Lessons learned](./LESSONS_LEARNED.md) — dated records of corrections,
   sync pitfalls, and unverified claims.
 - [Repair-selection evaluation](./REPAIR_EVALUATION_RESULTS.md) — a Drupal 11

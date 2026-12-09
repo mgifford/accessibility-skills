@@ -1,0 +1,11 @@
+{
+  "fixture": "check-answers-clean",
+  "jsonValid": true,
+  "findings": 4,
+  "plantedDefects": 0,
+  "detected": 0,
+  "recall": null,
+  "unmatchedFindings": 4,
+  "detectedDefects": [],
+  "parseError": null
+}

@@ -139,6 +139,15 @@ run is recorded yet: the Cloudflare OAuth token expired and could not refresh
 non-interactively. The next step is three samples per condition on Mistral Small
 24B, then a co-review with the package author.
 
+## Review pilot (2026-12-09)
+
+The valid 18-call pilot is in
+[`evals/review/results/cloudflare-2026-12-09/`](../evals/review/results/cloudflare-2026-12-09/README.md).
+No condition found both planted defects; every condition also reported findings
+on the clean page. Zivtech was run as its single-shot critic lane, not the full
+Claude Code workflow, so this is not a package ranking. The next step is human
+precision adjudication and a native zivtech run.
+
 ## Invalid review pilot (2026-12-09)
 
 A one-sample review pilot used Mistral Small 24B with three conditions: control,

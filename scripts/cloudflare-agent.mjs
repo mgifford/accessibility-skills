@@ -47,6 +47,7 @@ function parseArgs(argv) {
     model: process.env.CLOUDFLARE_AI_MODEL,
     gateway: process.env.CLOUDFLARE_AI_GATEWAY_ID,
     maxOutputTokens: 800,
+    temperature: 0,
     maxRequestsPerDay: 40,
     minIntervalMs: 5000,
     statePath: process.env.CLOUDFLARE_AI_STATE
@@ -62,6 +63,7 @@ function parseArgs(argv) {
       case '--model': options.model = next(); index += 1; break;
       case '--gateway': options.gateway = next(); index += 1; break;
       case '--max-output-tokens': options.maxOutputTokens = Number(next()); index += 1; break;
+      case '--temperature': options.temperature = Number(next()); index += 1; break;
       case '--max-requests-per-day': options.maxRequestsPerDay = Number(next()); index += 1; break;
       case '--min-interval-ms': options.minIntervalMs = Number(next()); index += 1; break;
       case '--state': options.statePath = next(); index += 1; break;
@@ -149,6 +151,10 @@ async function main() {
     console.error('CLOUDFLARE_AI_MODEL or --model is required.');
     process.exit(2);
   }
+  if (!Number.isFinite(options.temperature) || options.temperature < 0 || options.temperature > 2) {
+    console.error('--temperature must be between 0 and 2.');
+    process.exit(2);
+  }
   if (!Number.isFinite(options.maxOutputTokens) || options.maxOutputTokens < 1) {
     console.error('--max-output-tokens must be a positive number.');
     process.exit(2);
@@ -197,7 +203,7 @@ async function main() {
       model: options.model,
       messages: [{ role: 'user', content: prompt }],
       max_tokens: options.maxOutputTokens,
-      temperature: 0,
+      temperature: options.temperature,
       stream: false,
       options: { rejectIfBusy: true },
     }),
