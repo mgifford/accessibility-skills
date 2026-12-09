@@ -27,9 +27,10 @@ Keep these separate. A pass at one level does not imply a pass at another.
 | 5. Manual and assistive-technology evaluation | A person completed tasks with a browser, keyboard, and screen reader. | Research evidence about disabled users' experience. |
 | 6. Research with disabled people | Real users' experience and needs in context. | A standards conformance claim. |
 
-The repository currently implements levels 1, 2, and four narrow fixtures at
-level 4. Levels 3, 5, and 6 remain outstanding. Do not report the green
-deterministic suite as a successful model evaluation.
+The repository implements levels 1 and 2, four narrow fixtures at level 4, and a
+level 3 comparison harness (validated with a stub agent, not yet run with a real
+model). Levels 5 and 6 remain outstanding. Do not report the green deterministic
+suite as a successful model evaluation.
 
 ## Prepare a task
 
@@ -86,6 +87,66 @@ criteria. Note every difference you cannot control.
 
 Repeat a small number of scenarios to expose nondeterminism. Do not claim
 statistical significance from a handful of runs.
+
+## Running the comparison harness
+
+`scripts/compare-evals.mjs` runs the same task under conditions A–E and reuses
+`scripts/run-evals.mjs` to score the responses against the existing manifest
+assertions. It does not call a model itself. The agent command is any shell
+command that reads the prompt on stdin and writes its response to stdout.
+
+```bash
+# Show the planned matrix without running anything
+node scripts/compare-evals.mjs \
+  --manifest evals/ACCESSIBILITY-general/evals.json \
+  --eval-id 4 --dry-run
+
+# Run one implicit scenario across all five conditions
+node scripts/compare-evals.mjs \
+  --manifest evals/ACCESSIBILITY-general/evals.json \
+  --eval-id 4 \
+  --skill touch-pointer --skill keyboard \
+  --agent-cmd "<your agent command>" \
+  --model "record-the-model-version" \
+  --harness "record-the-agent-and-version" \
+  --out-dir reports/agent-runs/icon-button-1
+```
+
+The harness:
+
+1. Builds the condition guidance (A: none; B: AA; C: AA plus AAA stretch; D:
+   `ACCESSIBILITY-general` plus the requested topic skills; E: D plus the
+   planner and critic).
+2. Sends the guidance and task prompt to the agent command.
+3. Writes every response to the output directory with a SHA-256 digest.
+4. Scores completed responses through the existing deterministic runner.
+5. Writes `report.json` and `report.md` with model, harness, environment,
+   skills, prompt hashes, durations, assertion scores, and limitations.
+
+Exit status is `0` when every requested run executed, even if assertions failed;
+assertion failures are research data, not a harness failure. A timeout or a
+command that cannot execute exits `1`. Raw outputs are written to
+`reports/agent-runs/`, which is gitignored by default; publish an agreed subset
+deliberately.
+
+The harness is itself tested with a deterministic stub agent
+(`npm run test:compare`), so the orchestration and scoring can be validated
+without a model, network, or API key.
+
+Harness limitations:
+
+- Condition A can still expose skill descriptions through the agent’s own
+  system prompt. The harness cannot remove them; record this in the comparison.
+- The model and harness values are self-reported; the harness does not verify
+  them.
+- The agent command may be nondeterministic. Repeat runs before drawing
+  conclusions.
+- Assertion scores check saved wording, not rendered behaviour or conformance.
+- The harness does not perform screen-reader, assistive-technology, or
+  disabled-user research.
+
+At the time of writing, no real model run has been recorded in this repository.
+The harness and procedure exist; execution remains outstanding.
 
 ## Run and compare
 
