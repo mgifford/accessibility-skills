@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0",
+  "updated": "2026-12-09",
+  "packages": [
+    {
+      "id": "mgifford/accessibility-skills",
+      "url": "https://github.com/mgifford/accessibility-skills",
+      "revision": "3c11ae0",
+      "license": "AGPL-3.0",
+      "format": "Static Markdown skills, planner/critic workflows, eval manifests and model adapters",
+      "skillCount": 32,
+      "tracks": ["build", "review", "retrofit", "evaluation"],
+      "status": "tested here",
+      "notes": "Page-level reference cases, rendered checks, repair-precision case, and model runs in this repository."
+    },
+    {
+      "id": "zivtech/accessibility-skills",
+      "url": "https://github.com/zivtech/accessibility-skills",
+      "revision": "f3493f7",
+      "license": "GPL-3.0",
+      "format": "Claude Code skills and agents, references, Playwright/axe/virtual-screen-reader toolchain",
+      "skillCount": 12,
+      "tracks": ["plan", "review", "test", "report"],
+      "status": "surveyed; not run",
+      "notes": "62 KB critic and 87 KB planner prompts; designed for Claude Code and tool orchestration, not a single static generation prompt. Native-track comparison required."
+    }
+  ],
+  "externalBenchmarks": [
+    {
+      "id": "microsoft/a11y-llm-eval",
+      "url": "https://microsoft.github.io/a11y-llm-eval-report/",
+      "license": "see repository",
+      "status": "external; not run here",
+      "notes": "8 models, 32 page cases, 5 samples; control/instruction/skill conditions."
+    }
+  ]
+}
