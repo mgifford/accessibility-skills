@@ -19,6 +19,8 @@ maintained and how it relates to `ACCESSIBILITY.md`.
 - [Evaluating agent accessibility](./EVALUATING_AGENT_ACCESSIBILITY.md) —
   evaluation levels, comparative conditions, rendered checks, and reporting
   limits.
+- [React form repair evaluation](./REACT_FORM_EVALUATION_RESULTS.md) — a
+  ceiling-result A–E run with react-hook-form and catalogue traceability.
 - [Repair-selection evaluation](./REPAIR_EVALUATION_RESULTS.md) — a Drupal 11
   dialog pilot with A/D conditions, discarded runs, and limitations.
 - [Agent evaluation results](./AGENT_EVALUATION_RESULTS.md) — one exploratory

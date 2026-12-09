@@ -1,0 +1,17 @@
+.input {
+  display: block;
+  min-block-size: 44px;
+  inline-size: 100%;
+  padding: 0.5rem;
+  border: 1px solid #767676;
+}
+
+/* The only error indication in the fixture. */
+.input--error {
+  border-color: #b3261e;
+}
+
+button {
+  min-block-size: 44px;
+  padding: 0.5rem 1rem;
+}

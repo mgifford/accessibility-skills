@@ -1,0 +1,15 @@
+{
+  "name": "example-react-form",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-hook-form": "7.54.2"
+  },
+  "devDependencies": {
+    "@testing-library/react": "16.1.0",
+    "vitest": "2.1.8"
+  }
+}

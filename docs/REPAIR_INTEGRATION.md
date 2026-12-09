@@ -238,9 +238,12 @@ Stored-response scenarios cover:
 - rejection of an incompatible catalogue option.
 
 These are fixture assertions, not evidence that a model applies the workflow.
-A small A/D pilot is recorded in
-[`docs/REPAIR_EVALUATION_RESULTS.md`](./REPAIR_EVALUATION_RESULTS.md); it found no
-skill effect on the core repair decision and documents two discarded runs. See
+A small A/D pilot and an A–E catalogue run are recorded in
+[`docs/REPAIR_EVALUATION_RESULTS.md`](./REPAIR_EVALUATION_RESULTS.md); they found
+no skill effect on the core repair decision and document two discarded runs. A
+React form A–E run is recorded in
+[`docs/REACT_FORM_EVALUATION_RESULTS.md`](./REACT_FORM_EVALUATION_RESULTS.md);
+it also found a ceiling result. See
 [`docs/EVALUATING_AGENT_ACCESSIBILITY.md`](./EVALUATING_AGENT_ACCESSIBILITY.md).
 
 ## Token budget
