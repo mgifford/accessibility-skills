@@ -12,6 +12,12 @@ description: >
 
 # Touch and Pointer Accessibility Skill
 
+> **Repair retrieval:** When a published ACCESSIBILITY.md repair catalogue or
+> a local canonical checkout is available, retrieve the matching pattern before
+> inventing a fix. If it is unavailable, use this skill, existing components,
+> and authoritative upstream documentation; state the missing context and what
+> remains untested.
+
 > **Canonical source**: `examples/TOUCH_POINTER_ACCESSIBILITY_BEST_PRACTICES.md` in `mgifford/ACCESSIBILITY.md`
 > This skill is derived from that file. When in doubt, the example is authoritative.
 

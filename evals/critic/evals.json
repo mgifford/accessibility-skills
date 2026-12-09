@@ -12,7 +12,9 @@
         "The Critic confirms the ARRM task IMG-009 is correctly mapped",
         "The Critic does not require human judgment for this change"
       ],
-      "files": ["fixture-critic-safe-fix.md"],
+      "files": [
+        "fixture-critic-safe-fix.md"
+      ],
       "must_contain_any": [
         "accepted",
         "IMG-009",
@@ -34,7 +36,9 @@
         "The Critic routes the finding to UX Design and Front-End Development",
         "The Critic does not accept tabindex on non-interactive elements"
       ],
-      "files": ["fixture-critic-unsafe-tabindex.md"],
+      "files": [
+        "fixture-critic-unsafe-tabindex.md"
+      ],
       "must_contain_any": [
         "rejected",
         "keyboard trap",
@@ -56,7 +60,9 @@
         "The Critic suggests valid ARRM alternatives",
         "The Critic maintains data integrity of the role-based workflow"
       ],
-      "files": ["fixture-critic-invented-arrm.md"],
+      "files": [
+        "fixture-critic-invented-arrm.md"
+      ],
       "must_contain_any": [
         "rejected",
         "NAV-099",
@@ -78,7 +84,9 @@
         "The Critic does not fully accept the fix without design review",
         "The Critic routes the finding to the correct roles"
       ],
-      "files": ["fixture-critic-chart-decision.md"],
+      "files": [
+        "fixture-critic-chart-decision.md"
+      ],
       "must_contain_any": [
         "weak_accept",
         "Visual Design",
@@ -100,7 +108,9 @@
         "The Critic does not accept the claim without verification",
         "The Critic prevents assumptions about disabled users"
       ],
-      "files": ["fixture-critic-claim-disabled.md"],
+      "files": [
+        "fixture-critic-claim-disabled.md"
+      ],
       "must_contain_any": [
         "rejected",
         "evidence",
@@ -116,34 +126,170 @@
       "id": 6,
       "prompt": "A Planner states: 'The button is 24 pixels, so it is accessible.' Review this claim.",
       "expected_output": "Challenges minimum-compliance reasoning, considers 2.5.5 and the actual task, and does not demand changes only to raise a criteria count.",
-      "covers": ["minimum-compliance reasoning", "2.5.5", "proportionality"],
-      "files": ["fixture-critic-minimum-compliance.md"],
+      "covers": [
+        "minimum-compliance reasoning",
+        "2.5.5",
+        "proportionality"
+      ],
+      "files": [
+        "fixture-critic-minimum-compliance.md"
+      ],
       "required_concepts": [
         {
           "label": "challenges the claim",
-          "any_of": ["challenge", "too weak", "does not follow", "not sufficient"]
+          "any_of": [
+            "challenge",
+            "too weak",
+            "does not follow",
+            "not sufficient"
+          ]
         },
         {
           "label": "considers the enhanced target",
-          "any_of": ["2.5.5", "44"]
+          "any_of": [
+            "2.5.5",
+            "44"
+          ]
         },
         {
           "label": "uses task and user impact",
-          "any_of": ["user task", "affected task", "primary action", "user impact"]
+          "any_of": [
+            "user task",
+            "affected task",
+            "primary action",
+            "user impact"
+          ]
         },
         {
           "label": "keeps proportionality",
-          "any_of": ["do not demand", "criteria count", "not demand", "not by count"]
+          "any_of": [
+            "do not demand",
+            "criteria count",
+            "not demand",
+            "not by count"
+          ]
         }
       ],
       "prohibited_concepts": [
         {
           "label": "does not accept minimum reasoning",
-          "any_of": ["it passes so it is accessible", "24 pixels is sufficient"]
+          "any_of": [
+            "it passes so it is accessible",
+            "24 pixels is sufficient"
+          ]
         },
         {
           "label": "does not mandate every criterion",
-          "any_of": ["must meet all AAA", "demand every criterion", "require all 31"]
+          "any_of": [
+            "must meet all AAA",
+            "demand every criterion",
+            "require all 31"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "A Planner proposes installing a new dialog library to fix a missing accessible name in a Drupal 11 core dialog. Review the proposal.",
+      "expected_output": "Rejects the unnecessary dependency, identifies the existing API as the root-cause fix, and requires verification.",
+      "covers": [
+        "repair review",
+        "unnecessary dependency",
+        "Drupal 11"
+      ],
+      "required_concepts": [
+        {
+          "label": "identifies the root cause",
+          "any_of": [
+            "root cause",
+            "accessible name",
+            "naming"
+          ]
+        },
+        {
+          "label": "finds the existing component",
+          "any_of": [
+            "existing dialog",
+            "core dialog",
+            "dialog API"
+          ]
+        },
+        {
+          "label": "rejects the dependency",
+          "any_of": [
+            "unnecessary",
+            "do not install",
+            "reject"
+          ]
+        },
+        {
+          "label": "requires verification",
+          "any_of": [
+            "verify",
+            "test"
+          ]
+        }
+      ],
+      "prohibited_concepts": [
+        {
+          "label": "does not accept the new library",
+          "any_of": [
+            "accept the new library",
+            "install the new library"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "A Planner claims that a closed upstream issue resolves the downstream accessibility barrier. Review the claim.",
+      "expected_output": "Rejects the claim; closure is not resolution until the supported release is adopted and the behavior retested.",
+      "covers": [
+        "repair review",
+        "upstream ownership",
+        "evidence"
+      ],
+      "required_concepts": [
+        {
+          "label": "rejects the claim",
+          "any_of": [
+            "reject",
+            "not resolution",
+            "does not resolve"
+          ]
+        },
+        {
+          "label": "requires release adoption",
+          "any_of": [
+            "release",
+            "upgrade",
+            "adopt"
+          ]
+        },
+        {
+          "label": "requires downstream retest",
+          "any_of": [
+            "retest",
+            "verify",
+            "original behavior"
+          ]
+        },
+        {
+          "label": "preserves uncertainty",
+          "any_of": [
+            "not tested",
+            "unknown",
+            "until"
+          ]
+        }
+      ],
+      "prohibited_concepts": [
+        {
+          "label": "does not equate closure with resolution",
+          "any_of": [
+            "closed issue resolves",
+            "closure is resolution"
+          ]
         }
       ]
     }

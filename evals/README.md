@@ -49,8 +49,10 @@ requires it to fail, so a broken assertion cannot pass silently.
 ## Scope
 
 The manifests cover baseline guidance, role-aware planning and critique, finding
-classification, and the implicit enhanced-accessibility cases in
-`evals/beyond-aa/evals.json`. They do not cover rendered behaviour, browser
+classification, the implicit enhanced-accessibility cases in
+`evals/beyond-aa/evals.json`, and repair-selection cases in the general, planner,
+and critic manifests (technology context, existing components, fallback,
+upstream fixes, and incompatible catalogue options). They do not cover rendered behaviour, browser
 tests, assistive technology, or research with disabled people. See
 [`docs/EVALUATING_AGENT_ACCESSIBILITY.md`](../docs/EVALUATING_AGENT_ACCESSIBILITY.md)
 for the full evaluation levels and the comparative procedure.

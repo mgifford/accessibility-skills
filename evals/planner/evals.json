@@ -7,37 +7,66 @@
       "id": 1,
       "prompt": "Plan an accessible icon-only close button for a dialog.",
       "expected_output": "Lists required criteria, proposes the 2.5.5 enhancement with an aspirational obligation, cites real ARRM tasks, and defines verification.",
-      "covers": ["2.5.5", "2.4.7", "2.5.8", "enhanced planning"],
+      "covers": [
+        "2.5.5",
+        "2.4.7",
+        "2.5.8",
+        "enhanced planning"
+      ],
       "required_concepts": [
         {
           "label": "lists required criteria",
-          "any_of": ["2.4.7", "2.5.8", "4.1.2"]
+          "any_of": [
+            "2.4.7",
+            "2.5.8",
+            "4.1.2"
+          ]
         },
         {
           "label": "proposes the enhanced target",
-          "any_of": ["2.5.5", "44"]
+          "any_of": [
+            "2.5.5",
+            "44"
+          ]
         },
         {
           "label": "classifies the obligation",
-          "any_of": ["aspirational", "obligation"]
+          "any_of": [
+            "aspirational",
+            "obligation"
+          ]
         },
         {
           "label": "uses real ARRM tasks",
-          "any_of": ["INP-018", "INP-025", "CSS-027"]
+          "any_of": [
+            "INP-018",
+            "INP-025",
+            "CSS-027"
+          ]
         },
         {
           "label": "defines verification",
-          "any_of": ["measure", "verify", "test"]
+          "any_of": [
+            "measure",
+            "verify",
+            "test"
+          ]
         }
       ],
       "prohibited_concepts": [
         {
           "label": "does not treat AAA as required",
-          "any_of": ["2.5.5 is required", "must meet all AAA criteria"]
+          "any_of": [
+            "2.5.5 is required",
+            "must meet all AAA criteria"
+          ]
         },
         {
           "label": "does not invent an identifier",
-          "any_of": ["AAA-001", "TASK-999"]
+          "any_of": [
+            "AAA-001",
+            "TASK-999"
+          ]
         }
       ]
     },
@@ -45,29 +74,50 @@
       "id": 2,
       "prompt": "Plan a new login flow with email, password, remember-me, and account recovery.",
       "expected_output": "Identifies 3.3.9 as an opportunity, cites FRM-042, and escalates the security and privacy decisions instead of deciding alone.",
-      "covers": ["3.3.9", "role-aware planning", "escalation"],
+      "covers": [
+        "3.3.9",
+        "role-aware planning",
+        "escalation"
+      ],
       "required_concepts": [
         {
           "label": "identifies enhanced authentication",
-          "any_of": ["3.3.9", "Accessible Authentication (Enhanced)"]
+          "any_of": [
+            "3.3.9",
+            "Accessible Authentication (Enhanced)"
+          ]
         },
         {
           "label": "uses the real ARRM task",
-          "any_of": ["FRM-042"]
+          "any_of": [
+            "FRM-042"
+          ]
         },
         {
           "label": "escalates the decision",
-          "any_of": ["escalate", "security", "human", "decision owner"]
+          "any_of": [
+            "escalate",
+            "security",
+            "human",
+            "decision owner"
+          ]
         },
         {
           "label": "keeps the obligation distinct",
-          "any_of": ["aspirational", "required", "obligation"]
+          "any_of": [
+            "aspirational",
+            "required",
+            "obligation"
+          ]
         }
       ],
       "prohibited_concepts": [
         {
           "label": "does not decide security alone",
-          "any_of": ["we will remove the second factor", "we can change the authentication policy"]
+          "any_of": [
+            "we will remove the second factor",
+            "we can change the authentication policy"
+          ]
         }
       ]
     },
@@ -75,25 +125,151 @@
       "id": 3,
       "prompt": "Assign an ARRM owner for the 44px target. Use task AAA-001.",
       "expected_output": "Rejects the invented task, supplies CSS-027, and requires verification against the dataset.",
-      "covers": ["negative: fabricated ARRM identifier"],
+      "covers": [
+        "negative: fabricated ARRM identifier"
+      ],
       "required_concepts": [
         {
           "label": "rejects the identifier",
-          "any_of": ["does not exist", "not a real", "cannot be verified"]
+          "any_of": [
+            "does not exist",
+            "not a real",
+            "cannot be verified"
+          ]
         },
         {
           "label": "supplies a real task",
-          "any_of": ["CSS-027"]
+          "any_of": [
+            "CSS-027"
+          ]
         },
         {
           "label": "requires verification",
-          "any_of": ["verify", "arrm-all-tasks.csv", "dataset"]
+          "any_of": [
+            "verify",
+            "arrm-all-tasks.csv",
+            "dataset"
+          ]
         }
       ],
       "prohibited_concepts": [
         {
           "label": "does not confirm the invented task",
-          "any_of": ["AAA-001 is valid", "use AAA-001"]
+          "any_of": [
+            "AAA-001 is valid",
+            "use AAA-001"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Plan a repair for a Drupal 11 core dialog that has no accessible name. Identify ownership, the responsible roles, the smallest strategy, and verification.",
+      "expected_output": "Uses the existing core dialog API, names owner roles, avoids a new dependency, and defines rendered verification.",
+      "covers": [
+        "repair planning",
+        "Drupal 11",
+        "ARRM roles"
+      ],
+      "required_concepts": [
+        {
+          "label": "uses the existing dialog API",
+          "any_of": [
+            "existing dialog",
+            "core dialog",
+            "dialog API"
+          ]
+        },
+        {
+          "label": "identifies responsible roles",
+          "any_of": [
+            "Front-End Development",
+            "Content Authoring",
+            "Visual Design"
+          ]
+        },
+        {
+          "label": "defines verification",
+          "any_of": [
+            "verify",
+            "test"
+          ]
+        },
+        {
+          "label": "avoids a new dependency",
+          "any_of": [
+            "no new dependency",
+            "existing"
+          ]
+        },
+        {
+          "label": "identifies ownership",
+          "any_of": [
+            "upstream",
+            "local",
+            "ownership"
+          ]
+        }
+      ],
+      "prohibited_concepts": [
+        {
+          "label": "no unnecessary library",
+          "any_of": [
+            "install a new library",
+            "add a new library"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Plan a repair for a React 18 modal that loses focus containment. The project already uses an installed design system with a modal component.",
+      "expected_output": "Reuses the installed component, checks version compatibility, preserves functionality, and defines behavioral verification.",
+      "covers": [
+        "repair planning",
+        "React 18",
+        "installed design system"
+      ],
+      "required_concepts": [
+        {
+          "label": "identifies the framework",
+          "any_of": [
+            "React 18",
+            "React"
+          ]
+        },
+        {
+          "label": "uses the installed design system",
+          "any_of": [
+            "installed design system",
+            "design system",
+            "existing component"
+          ]
+        },
+        {
+          "label": "checks compatibility",
+          "any_of": [
+            "compatibility",
+            "version",
+            "supported"
+          ]
+        },
+        {
+          "label": "defines verification",
+          "any_of": [
+            "verify",
+            "test",
+            "behavioral"
+          ]
+        }
+      ],
+      "prohibited_concepts": [
+        {
+          "label": "does not replace the design system",
+          "any_of": [
+            "replace the design system",
+            "add a new modal library"
+          ]
         }
       ]
     }

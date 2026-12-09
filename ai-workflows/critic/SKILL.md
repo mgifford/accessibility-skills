@@ -198,6 +198,25 @@ criterion, and it must not delete an aspirational finding from the report.
 
 ---
 
+## Repair Review
+
+For a proposed repair, check whether:
+
+- the root cause is supported by evidence, not only the visible symptom;
+- a suitable existing component or installed dependency was overlooked;
+- a new dependency is unnecessary;
+- the repair is compatible with the detected technology and version;
+- upstream ownership is respected, with a removal condition for local
+  workarounds;
+- functionality and existing enhanced accessibility are preserved;
+- tests verify the changed behavior under the original failing condition;
+- human evaluation remains necessary;
+- the result overstates conformance;
+- applicable AAA improvements were reasonably considered.
+
+Do not invoke this review for routine low-risk changes that deterministic checks
+can verify. Use the existing decision-state model; do not invent a new one.
+
 ## Role Engagement Review
 
 ### Question Quality Checks

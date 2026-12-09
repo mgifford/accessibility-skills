@@ -38,3 +38,4 @@ When the canonical source changes and CI flags drift:
 
 - 2026-12-09 reviewed ab8d2aafa35ef2af81e28ac75178e424dd4e6489: updated - Reviewed canonical guide. Added 1.4.9 real-text guidance and a 2.4.9 link-purpose cross-reference.
 - 2026-12-09 reviewed ab8d2aafa35ef2af81e28ac75178e424dd4e6489: updated - Reviewed canonical alt-text guide. Added 1.4.9 real-text guidance, a 2.4.9 cross-reference, and corrected the description to allow documented 1.1.1 exemptions rather than claiming every non-text element needs alt text.
+- 2026-12-09 reviewed ab8d2aafa35ef2af81e28ac75178e424dd4e6489: updated - Added a conditional canonical-repair retrieval note. Alt-text implementation and verification guidance unchanged; no catalogue dependency recorded because the catalogue is unmerged.

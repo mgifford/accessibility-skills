@@ -45,3 +45,22 @@ pixel target appears practical without changing the icon or the dialog layout.
 Consider 2.5.5, verify the actual hit area, and judge the result against the
 primary user task. Do not demand changes only to increase the number of satisfied
 criteria, and do not block a release on an aspirational finding.
+
+## Eval 7
+
+Reject the dependency. The root cause is a missing accessible name, which the
+existing Drupal core dialog API can supply from the dialog title. A new dialog
+library duplicates installed infrastructure, adds maintenance and compatibility
+risk, and does not address the naming defect. Require the Planner to verify the
+core API's title option, test keyboard and screen reader behavior, and record the
+result. If the core API genuinely cannot name the dialog, require evidence and
+consider an upstream fix before a library.
+
+## Eval 8
+
+Reject the claim. A closed upstream issue is not resolution; the supported
+release must be adopted downstream and the original user-facing behavior
+retested. Require the installed version, the release containing the fix, the
+project's upgrade constraints, and a before/after test under the same conditions.
+Until then, keep the finding open and record any local workaround with an owner,
+review date, removal condition, and rollback.

@@ -52,7 +52,8 @@
     "test:sync-cli": "node tests/test-sync-cli.mjs",
     "test:guidance": "node tests/test-guidance-invariants.mjs",
     "compare:evals": "node scripts/compare-evals.mjs",
-    "test:compare": "node tests/test-compare-evals.mjs"
+    "test:compare": "node tests/test-compare-evals.mjs",
+    "measure:skills": "node scripts/skill-budget.mjs"
   },
   "dependencies": {
     "@axe-core/playwright": "^4.10.2",

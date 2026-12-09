@@ -11,6 +11,10 @@ description: >
 
 # Manual Accessibility Testing Skill
 
+> **Repair verification:** Re-run the original failing condition after the
+> repair, preserve before/after evidence, and report untested capabilities. A
+> passing rule or check is not a repaired user experience.
+
 > **Canonical source**: `examples/MANUAL_ACCESSIBILITY_TESTING_GUIDE.md` in `mgifford/ACCESSIBILITY.md`
 > This skill is derived from that file. When in doubt, the example is authoritative.
 
@@ -39,6 +43,14 @@ Apply these rules when planning or reviewing manual accessibility testing.
 * Context and orientation for assistive technology users
 * Forced colors mode (Windows High Contrast) — automated tools cannot simulate OS-level color overrides
 * Real-world usability barriers
+
+### Tool availability
+
+Before claiming a test, record whether each capability is installed locally,
+available through an approved MCP server, available only in CI, not available, or
+available but incompatible with the current environment. A CI run is not
+evidence for a local change unless it covers that change. When a capability is
+unavailable, report the requirement as untested rather than inferring a pass.
 
 ---
 

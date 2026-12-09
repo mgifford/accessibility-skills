@@ -5,6 +5,10 @@ description: Audit live URLs using Playwright and Axe combined with WCAG skills
 
 # CLI Audit Skill
 
+> **Repair verification:** Re-run the original failing condition after the
+> repair, preserve before/after evidence, and report untested capabilities. A
+> passing rule or check is not a repaired user experience.
+
 Use this skill when asked to audit a live URL from Claude CLI.
 
 Respect robots directives and site terms of service for every live-site audit request.

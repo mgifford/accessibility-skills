@@ -14,6 +14,10 @@ description: >
 
 # Behavioral Accessibility Automation Skill
 
+> **Repair verification:** Re-run the original failing condition after the
+> repair, preserve before/after evidence, and report untested capabilities. A
+> passing rule or check is not a repaired user experience.
+
 > **Canonical source**: `examples/BEHAVIORAL_ACCESSIBILITY_AUTOMATION.md` in `mgifford/ACCESSIBILITY.md`
 > This skill is derived from that file. When in doubt, the example is authoritative.
 

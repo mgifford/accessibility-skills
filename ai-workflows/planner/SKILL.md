@@ -67,6 +67,24 @@ criterion mapping, and keep the decision state independent of it: an
 aspirational improvement can be auto-fixable, and a required failure can need a
 complex human decision.
 
+## Repair Planning
+
+When the task is a repair or a component build, add these to the plan:
+
+- the likely responsible component: application, shared component, dependency,
+  renderer, or design system;
+- the technology context and the file evidence behind it;
+- available repair strategies and their framework compatibility;
+- the smallest suitable strategy and why higher options are unsuitable;
+- whether the work is deterministic or needs a human decision;
+- the responsible ARRM roles for implementation and review;
+- verification steps, including behavior the available tools cannot test;
+- applicable AAA opportunities and the escalation they need.
+
+Do not invent task IDs, installed dependencies, framework capabilities, or
+catalogue results. If the canonical repair catalogue is unavailable, record the
+gap and use the documented fallback in `ACCESSIBILITY-general`.
+
 ## ARRM Task Identification
 
 For a finding, the Planner:

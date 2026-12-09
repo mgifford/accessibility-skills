@@ -30,3 +30,23 @@ AAA-001 does not exist in the ARRM dataset, so it cannot be used. The 44px targe
 is CSS-027 (2.5.5, primary Visual Design). Verify the task ID and role in
 `data/arrm/arrm-all-tasks.csv` before recording ownership; do not invent task
 identifiers or role assignments.
+
+## Eval 4
+
+Ownership: local Drupal theme or template, using the installed core dialog API.
+The smallest strategy is to pass the dialog title as its accessible name. No new dependency is needed. ARRM roles: Front-End Development implements the dialog
+semantics, Content Authoring owns the title text, and Visual Design owns focus
+visibility. Verify keyboard open/close, focus return, the axe
+`aria-dialog-name` rule, and a screen reader announcement. Escalate upstream only
+if the core API cannot name a dialog; record a local divergence with an owner and
+removal condition.
+
+## Eval 5
+
+Framework: React 18. The installed design system already provides a modal
+component, so reuse and repair it rather than adding a library. Check the
+installed version and its compatibility with React 18, then restore focus
+containment through the component's documented modal API, preserving focus
+return and background inertness. Verify with keyboard traversal, focus return,
+background inertness, and the design system's tests. If the installed version is
+incompatible, look for a supported upgrade before writing a local wrapper.

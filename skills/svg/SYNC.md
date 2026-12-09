@@ -30,6 +30,7 @@ notes: >
 
 - 2026-11-11 review (bb235f3 -> c4ecd75): the only canonical change was an updated SVGO documentation URL. The skill does not restate that reference. No SKILL.md content change was needed. Metadata advanced after review.
 - 2026-12-09 reviewed c4ecd7549aedb3fe7897a859f3390ad1ae008419: updated - Reviewed canonical guide. Added 2.4.12, 2.4.13, and 2.5.5 guidance for interactive SVG.
+- 2026-12-09 reviewed c4ecd7549aedb3fe7897a859f3390ad1ae008419: updated - Added a conditional canonical-repair retrieval note. SVG implementation and verification guidance unchanged; no catalogue dependency recorded because the catalogue is unmerged.
 
 ## How to Update This Skill
 
