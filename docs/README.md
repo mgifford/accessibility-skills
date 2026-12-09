@@ -19,6 +19,8 @@ maintained and how it relates to `ACCESSIBILITY.md`.
 - [Evaluating agent accessibility](./EVALUATING_AGENT_ACCESSIBILITY.md) —
   evaluation levels, comparative conditions, rendered checks, and reporting
   limits.
+- [Repair-selection evaluation](./REPAIR_EVALUATION_RESULTS.md) — a Drupal 11
+  dialog pilot with A/D conditions, discarded runs, and limitations.
 - [Agent evaluation results](./AGENT_EVALUATION_RESULTS.md) — one exploratory
   icon-button comparison across conditions A–E, with its limitations.
 - [Project learnings](./LEARNINGS.md) — durable maintenance lessons from this

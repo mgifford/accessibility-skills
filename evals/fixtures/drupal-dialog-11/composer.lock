@@ -1,0 +1,21 @@
+{
+  "_readme": ["Synthetic lockfile for evaluation; not a real dependency resolution."],
+  "content-hash": "synthetic-drupal-11-fixture",
+  "packages": [
+    {
+      "name": "drupal/core",
+      "version": "11.1.0",
+      "type": "drupal-core",
+      "description": "Drupal core"
+    }
+  ],
+  "packages-dev": [],
+  "aliases": [],
+  "minimum-stability": "stable",
+  "stability-flags": {},
+  "prefer-stable": true,
+  "prefer-lowest": false,
+  "platform": {},
+  "platform-dev": {},
+  "plugin-api-version": "2.6.0"
+}
