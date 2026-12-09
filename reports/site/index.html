@@ -316,7 +316,7 @@
     <td>Review pilot: two planted defects</td>
     <td>control, ours, zivtech single-shot</td>
     <td>3 each</td>
-    <td>v1 automatic: no condition found both; clean-page findings in every condition<br><span class="model-name">Revised: v2 preliminary: control identified both families 3/3 (1 fully diagnosed); this repository identified the hidden family 3/3 and fully diagnosed it 0/3; zivtech single-shot identified and fully diagnosed it 2/3. Human review pending.</span></td>
+    <td>v1 automatic: no condition found both; clean-page findings in every condition<br><span class="model-name">Revised: v2 preliminary: control identified both families 3/3 (1 fully diagnosed); this repository identified the hidden family 3/3 and fully diagnosed it 0/3; zivtech single-shot identified and fully diagnosed it 2/3. Human adjudication queue: 0/70 reviewed; precision not computed.</span></td>
     <td><span class="badge">pilot</span> <span class="badge">original-automatic-scores-superseded</span> <a href="https://github.com/mgifford/accessibility-skills/blob/main/evals/review/results/cloudflare-2026-12-09/README.md">Record</a></td>
   </tr>
           </tbody>
@@ -329,6 +329,11 @@
       <h2 id="review-reassessment">Review pilot: corrected reassessment</h2>
       <div class="warning">
         <p><strong>AI-assisted preliminary reassessment.</strong> The original 18 raw responses and automatic scores are preserved. The revised classification has not completed independent human adjudication. This is not a package ranking.</p>
+      </div>
+      <div class="warning">
+        <p><strong>Human adjudication: 0 of 70 findings reviewed.</strong> This is not a human-reviewed result. Precision is not computed.</p>
+        <p>Pending by priority: 6 critical, 9 blocking, 54 high, 1 normal.</p>
+        <p><a href="https://github.com/mgifford/accessibility-skills/blob/main/evals/review/adjudications/2026-12-09-v2/queue.md">Review queue</a> · <a href="https://github.com/mgifford/accessibility-skills/blob/main/evals/review/adjudications/2026-12-09-v2/status.md">Current status</a> · <a href="https://github.com/mgifford/accessibility-skills/blob/main/evals/review/ADJUDICATION.md">Adjudication method</a></p>
       </div>
       <p>The original automatic scores searched every field of every finding for keywords. They missed correct diagnoses that used different wording and credited a response whose repair kept the <code>biscuit</code> error. The corrected scorer assesses location, diagnosis, root cause, applicability, standards mapping, evidence, user impact, repair and regression risk separately.</p>
       <div class="table-wrap" tabindex="0" role="region" aria-label="Review reassessment by condition">
@@ -391,7 +396,7 @@
           <li>No WCAG conformance: Chromium, Playwright and axe cover a subset.</li>
           <li>No assistive-technology evidence: screen-reader, speech and switch testing remain outstanding.</li>
           <li>No full cost accounting: token and API usage were not captured in the page-level smoke.</li>
-          <li>No independent human adjudication of the review pilot's contradicted, misleading, not-applicable, or conditional classifications.</li>
+          <li>Human adjudication is incomplete: 0 of 70 findings reviewed; 6 critical and 9 blocking findings are still pending.</li>
           <li>No native zivtech workflow run: its review result is the single-shot critic lane.</li>
         </ul>
       </div>

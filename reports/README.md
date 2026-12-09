@@ -14,6 +14,7 @@ The static, no-JavaScript dashboard is
 - recorded runs with conditions, samples, results, and links;
 - the review pilot's original automatic scores and the corrected reassessment,
   labelled separately;
+- the human adjudication queue and its current reviewed/pending status;
 - the external Microsoft A11y LLM Eval as a benchmark not run here.
 
 GitHub Pages deploys it through
@@ -57,7 +58,7 @@ their own licences. See [`NOTICE.md`](./NOTICE.md) for scope and attribution.
 | [`docs/AGENT_EVALUATION_RESULTS.md`](../docs/AGENT_EVALUATION_RESULTS.md) | Icon-button A–E, one sample | Ceiling; all conditions correct |
 | [`docs/REPAIR_EVALUATION_RESULTS.md`](../docs/REPAIR_EVALUATION_RESULTS.md) | Drupal dialog A/D and A–E | Ceiling; all chose the existing API |
 | [`docs/REACT_FORM_EVALUATION_RESULTS.md`](../docs/REACT_FORM_EVALUATION_RESULTS.md) | React 18 form A–E | Ceiling; all kept react-hook-form |
-| [`evals/review/results/cloudflare-2026-12-09/`](../evals/review/results/cloudflare-2026-12-09/README.md) | Review pilot, Mistral Small 24B, 18 calls | Original v1 scores preserved; v2 reassessment: control identified both families 3/3, only 1/3 fully diagnosed both. AI-assisted, human review pending |
+| [`evals/review/results/cloudflare-2026-12-09/`](../evals/review/results/cloudflare-2026-12-09/README.md) | Review pilot, Mistral Small 24B, 18 calls | Original v1 scores preserved; v2 reassessment: control identified both families 3/3, only 1/3 fully diagnosed both. Human adjudication queue: 0/70 reviewed; precision not computed |
 
 ## Models tested
 

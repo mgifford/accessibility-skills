@@ -28,6 +28,8 @@ maintained and how it relates to `ACCESSIBILITY.md`.
 - [Evaluation gap analysis](./EVALUATION_GAP_ANALYSIS.md) — what exists, what
   needs correction, what is reusable, what is missing, and what should stay
   outside this repository (dated 2026-12-09).
+- [Review adjudication](../evals/review/ADJUDICATION.md) — the human decision
+  queue, vocabulary, validation rules and status for the review track.
 - [React form repair evaluation](./REACT_FORM_EVALUATION_RESULTS.md) — a
   ceiling-result A–E run with react-hook-form and catalogue traceability.
 - [Evaluation reports](../reports/README.md) — model/run registry,

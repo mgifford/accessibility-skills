@@ -42,7 +42,7 @@
     "test:invariants": "node tests/test-repo-invariants.mjs",
     "test:evals": "node tests/test-eval-assertions.mjs",
     "test:rendered": "node scripts/build-reports.mjs && node tests/test-enhanced-close-button.mjs && node tests/test-rendered-patterns.mjs && node tests/test-page-evals.mjs && node tests/test-review-evidence.mjs && node tests/test-goose-repair.mjs",
-    "test": "npm run test:csv && npm run test:sync && npm run test:sync-cli && npm run test:issues && npm run test:invariants && npm run test:guidance && npm run test:evals && npm run test:review-scorer && npm run test:compare && npm run test:repair-lookup && npm run test:cloudflare",
+    "test": "npm run test:csv && npm run test:sync && npm run test:sync-cli && npm run test:issues && npm run test:invariants && npm run test:guidance && npm run test:evals && npm run test:review-scorer && npm run test:adjudication && npm run test:compare && npm run test:repair-lookup && npm run test:cloudflare",
     "sync:status": "node scripts/sync.mjs status",
     "sync:list": "node scripts/sync.mjs list",
     "sync:diff": "node scripts/sync.mjs diff",
@@ -64,7 +64,13 @@
     "test:reports": "node tests/test-page-evals.mjs --case reports-site",
     "test:review-scorer": "node tests/test-review-scorer.mjs",
     "test:review-evidence": "node tests/test-review-evidence.mjs",
-    "reassess:review": "node scripts/reassess-review.mjs"
+    "reassess:review": "node scripts/reassess-review.mjs",
+    "adjudicate:init": "node scripts/adjudicate-review.mjs --init",
+    "adjudicate:queue": "node scripts/adjudicate-review.mjs --queue",
+    "adjudicate:validate": "node scripts/adjudicate-review.mjs --validate",
+    "adjudicate:report": "node scripts/adjudicate-review.mjs --report",
+    "adjudicate:check": "node scripts/adjudicate-review.mjs --check",
+    "test:adjudication": "node tests/test-review-adjudication.mjs"
   },
   "dependencies": {
     "@axe-core/playwright": "^4.10.2",

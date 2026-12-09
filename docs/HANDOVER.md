@@ -1,4 +1,4 @@
-# Handover: review evaluation integrity, 2026-12-09
+# Handover: review evaluation integrity and human adjudication, 2026-12-09
 
 **Repository-state snapshot:** 2026-12-09 (America/Toronto). This is a dated
 record, not a timeless description.
@@ -7,9 +7,10 @@ record, not a timeless description.
 
 | Item | State |
 |---|---|
-| `main` at the start of this work | `e778589` — merge commit for PR #55 |
+| `main` before the adjudication phase | `6a8cc80` — merge commit for PR #56 |
 | PR #55 | **Merged** 2026-12-09T13:29:29Z. The previous handover said it was unmerged; that was outdated. |
-| Current change | Branch `feat/review-eval-integrity`; [PR #56](https://github.com/mgifford/accessibility-skills/pull/56) |
+| PR #56 | **Merged** 2026-12-09T14:52:45Z. Corrected scorer, versioned reassessment, dashboard labels. |
+| Current change | Branch `feat/review-adjudication-workflow`; PR link added when opened |
 | Report site | <https://mgifford.github.io/accessibility-skills/> |
 | Code licence | AGPL-3.0 |
 | Results licence | Intended CC BY-SA 4.0, still pending author agreement; see `reports/NOTICE.md` |
@@ -18,8 +19,9 @@ record, not a timeless description.
 
 PR #55 added the review fixtures, the v1 keyword scorer, the 18-call Cloudflare
 pilot, the original per-sample scores, and the original handover. All of those
-transcripts and scores remain in place. This phase corrects the scorer and
-publishes a versioned reassessment alongside them.
+transcripts and scores remain in place. PR #56 corrected the scorer and published
+a versioned reassessment alongside them. This phase adds the human adjudication
+queue, validator and generated status; it does not invent human decisions.
 
 ## What this phase implemented
 
@@ -100,6 +102,19 @@ Chromium evidence separately.
   assessment and labels the reassessment as AI-assisted and pending human
   review.
 
+### Human adjudication workflow
+
+- `scripts/adjudicate-review.mjs` generates a 70-item queue from the
+  reassessment and validates a human decisions file.
+- `evals/review/ADJUDICATION.md` defines the decision vocabulary, record
+  format, priority tiers, and the rule that AI labels cannot be authors.
+- `evals/review/adjudications/2026-12-09-v2/` contains the queue, empty
+  decisions file, and generated status.
+- Current status: **0 of 70 reviewed; `humanReviewed: false`; precision not
+  computed.** No human decisions were invented.
+- `npm run adjudicate:check` fails if the queue or status is stale or the
+  decisions are invalid. CI runs it.
+
 ## Original versus reassessed pilot results
 
 These are counts, not a composite score. The reassessment is AI-assisted
@@ -143,9 +158,10 @@ What this still does **not** establish:
 
 ## Remaining human adjudication
 
-1. Review every `contradicted`, `misleading`, `not-applicable`,
-   `enhancement-misclassified`, and `requires-rendered-verification`
-   classification in the v2 reassessment.
+1. Record human decisions for the 70-item queue in
+   [`evals/review/adjudications/2026-12-09-v2/decisions.json`](../evals/review/adjudications/2026-12-09-v2/decisions.json).
+   Start with the six `critical` and nine `blocking` findings; the 54 `high`
+   clean-fixture claims must be resolved before precision is published.
 2. Decide the conditional heading requirement: the structure is verified, but
    whether it is a WCAG 1.3.1 failure needs professional judgment.
 3. Confirm that the clean fixture's functional limitations are not counted as
@@ -223,7 +239,7 @@ catalogue copy.
 
 | Deferred | Reason |
 |---|---|
-| Ambiguous fixture category | Phase 1 focused on scorer integrity and the existing two fixtures; a new fixture needs its own key and human review. |
+| Independent human decisions | The queue and validator exist, but the 70 decisions require a person. No AI-authored decision may satisfy this. |
 | Held-out and repository-aware evaluation | Needs workspace isolation and contamination controls. |
 | Native zivtech workflow | Requires Claude Code and its toolchain, not a concatenated prompt. |
 | Mistral Small four-condition experiment | Needs credentials/budget and a reproducible corrected scorer; not run here. |
@@ -247,6 +263,7 @@ npm run test:reports
 node tests/test-review-scorer.mjs
 node tests/test-review-evidence.mjs
 node scripts/reassess-review.mjs
+npm run adjudicate:check
 git diff --check
 ```
 
@@ -269,13 +286,16 @@ credentials. See `docs/REAL_MODEL_EXECUTION.md` and
   engine, colour-vision simulator, preference observatory, or model harness.
 - Canonical knowledge stays upstream; this repository references it.
 - AI-assisted preliminary adjudication must never be labelled completed human
-  review.
+  review. `humanReviewed` is computed from decisions with a human author,
+  rationale, date and evidence references; AI labels are rejected.
+- A review queue is not a result. Precision stays `null` until the whole queue
+  is resolved.
 
 ## Next owner checklist
 
-1. Review and merge the Phase 1 PR after checking the scorer tests and the
-   generated dashboard.
-2. Complete the human adjudication list above.
+1. Review and merge the adjudication-workflow PR after checking the queue,
+   validator and generated status.
+2. Complete the 70-item human adjudication queue above.
 3. Agree the results licence with contributors.
 4. Get zivtech author review on the single-shot framing.
 5. Decide whether Phase 2 starts with the dialog-naming repair family.

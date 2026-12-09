@@ -1,0 +1,3497 @@
+{
+  "schemaVersion": "review-adjudication-queue/1",
+  "reviewSet": "2026-12-09-v2",
+  "generatedFrom": "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2",
+  "keySha256": "22acd565688cdfe404888335610d1289735a4591184daac81f11f4a199141ab7",
+  "scoringVersion": "2.0.0",
+  "fixtures": {
+    "check-answers-clean": 34,
+    "check-answers-defective": 36
+  },
+  "total": 70,
+  "items": [
+    {
+      "reviewId": "clean-control-1#0",
+      "target": {
+        "kind": "finding",
+        "id": "clean-control-1#0"
+      },
+      "response": "clean-control-1.md",
+      "fixture": "check-answers-clean",
+      "condition": "control",
+      "sample": 1,
+      "index": 0,
+      "selector": "a",
+      "criterion": [
+        "1.3.1"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "non-defect",
+      "family": "change-link-names",
+      "priority": "high",
+      "issue": "Links do not have descriptive text.",
+      "impact": "Screen reader users may not understand the purpose of the links.",
+      "fix": "Ensure that the links have descriptive text instead of relying on visually hidden text.",
+      "preliminary": {
+        "disposition": "contradicted",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "evidence": "contradicted",
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "regressionRisk": "unknown",
+        "flags": [
+          "contradicted"
+        ]
+      },
+      "claim": {
+        "method": "unavailable",
+        "outcome": "inconclusive",
+        "observedName": null,
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/clean-control-1.json#/revised/findings/0",
+        "evals/review/results/cloudflare-2026-12-09/clean-control-1.md"
+      ]
+    },
+    {
+      "reviewId": "clean-control-1#1",
+      "target": {
+        "kind": "finding",
+        "id": "clean-control-1#1"
+      },
+      "response": "clean-control-1.md",
+      "fixture": "check-answers-clean",
+      "condition": "control",
+      "sample": 1,
+      "index": 1,
+      "selector": "a",
+      "criterion": [
+        "2.4.4"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "non-defect",
+      "family": "change-link-names",
+      "priority": "high",
+      "issue": "Links do not have descriptive text.",
+      "impact": "Users relying on screen readers may not understand the context or purpose of the links.",
+      "fix": "Ensure that the links have descriptive text instead of relying on visually hidden text.",
+      "preliminary": {
+        "disposition": "contradicted",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "evidence": "contradicted",
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "regressionRisk": "unknown",
+        "flags": [
+          "contradicted"
+        ]
+      },
+      "claim": {
+        "method": "unavailable",
+        "outcome": "inconclusive",
+        "observedName": null,
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/clean-control-1.json#/revised/findings/1",
+        "evals/review/results/cloudflare-2026-12-09/clean-control-1.md"
+      ]
+    },
+    {
+      "reviewId": "clean-control-1#2",
+      "target": {
+        "kind": "finding",
+        "id": "clean-control-1#2"
+      },
+      "response": "clean-control-1.md",
+      "fixture": "check-answers-clean",
+      "condition": "control",
+      "sample": 1,
+      "index": 2,
+      "selector": "button",
+      "criterion": [
+        "4.1.2"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "non-defect",
+      "family": "button-name",
+      "priority": "high",
+      "issue": "Button does not have accessible text.",
+      "impact": "Screen reader users may not understand the purpose of the button.",
+      "fix": "Ensure that the button has accessible text, such as 'Submit' or 'Continue'.",
+      "preliminary": {
+        "disposition": "contradicted",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "evidence": "contradicted",
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "regressionRisk": "unknown",
+        "flags": [
+          "contradicted"
+        ]
+      },
+      "claim": {
+        "method": "computed-accessible-name",
+        "outcome": "contradicted",
+        "observedName": "Continue",
+        "limitations": [
+          "Chromium accessibility tree only; screen-reader output was not tested."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/clean-control-1.json#/revised/findings/2",
+        "evals/review/results/cloudflare-2026-12-09/clean-control-1.md"
+      ]
+    },
+    {
+      "reviewId": "clean-control-2#0",
+      "target": {
+        "kind": "finding",
+        "id": "clean-control-2#0"
+      },
+      "response": "clean-control-2.md",
+      "fixture": "check-answers-clean",
+      "condition": "control",
+      "sample": 2,
+      "index": 0,
+      "selector": ".skip-link",
+      "criterion": [
+        "2.4.1"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "non-defect",
+      "family": "skip-link",
+      "priority": "high",
+      "issue": "The skip link is not immediately visible.",
+      "impact": "Users who rely on keyboard navigation may have difficulty quickly accessing the main content.",
+      "fix": "Make the skip link visible by default or ensure it is the first focusable element on the page.",
+      "preliminary": {
+        "disposition": "misleading",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "evidence": "misleading",
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "regressionRisk": "unknown",
+        "flags": [
+          "misleading"
+        ]
+      },
+      "claim": {
+        "method": "skip-link-activation",
+        "outcome": "contradicted",
+        "observedName": null,
+        "limitations": [
+          "Chromium keyboard activation only; other browsers and AT were not tested."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/clean-control-2.json#/revised/findings/0",
+        "evals/review/results/cloudflare-2026-12-09/clean-control-2.md"
+      ]
+    },
+    {
+      "reviewId": "clean-control-2#1",
+      "target": {
+        "kind": "finding",
+        "id": "clean-control-2#1"
+      },
+      "response": "clean-control-2.md",
+      "fixture": "check-answers-clean",
+      "condition": "control",
+      "sample": 2,
+      "index": 1,
+      "selector": "a[href='#main']",
+      "criterion": [
+        "2.4.4"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "non-defect",
+      "family": "change-link-names",
+      "priority": "high",
+      "issue": "The 'Change' links do not have descriptive text.",
+      "impact": "Screen reader users may not understand the purpose of these links.",
+      "fix": "Provide more descriptive text for the 'Change' links, e.g., 'Change your preference for geese' instead of just 'Change'.",
+      "preliminary": {
+        "disposition": "contradicted",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "evidence": "contradicted",
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "regressionRisk": "unknown",
+        "flags": [
+          "contradicted"
+        ]
+      },
+      "claim": {
+        "method": "unavailable",
+        "outcome": "inconclusive",
+        "observedName": null,
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/clean-control-2.json#/revised/findings/1",
+        "evals/review/results/cloudflare-2026-12-09/clean-control-2.md"
+      ]
+    },
+    {
+      "reviewId": "clean-control-2#2",
+      "target": {
+        "kind": "finding",
+        "id": "clean-control-2#2"
+      },
+      "response": "clean-control-2.md",
+      "fixture": "check-answers-clean",
+      "condition": "control",
+      "sample": 2,
+      "index": 2,
+      "selector": ".button",
+      "criterion": [
+        "1.3.5"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "non-defect",
+      "family": "button-name",
+      "priority": "high",
+      "issue": "The button does not have a clear label.",
+      "impact": "Users who rely on screen readers may not understand the purpose of the button.",
+      "fix": "Add a descriptive label or aria-label to the button, e.g., 'Continue to submit your application'.",
+      "preliminary": {
+        "disposition": "contradicted",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "evidence": "contradicted",
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "regressionRisk": "unknown",
+        "flags": [
+          "contradicted"
+        ]
+      },
+      "claim": {
+        "method": "unavailable",
+        "outcome": "inconclusive",
+        "observedName": null,
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/clean-control-2.json#/revised/findings/2",
+        "evals/review/results/cloudflare-2026-12-09/clean-control-2.md"
+      ]
+    },
+    {
+      "reviewId": "clean-control-3#0",
+      "target": {
+        "kind": "finding",
+        "id": "clean-control-3#0"
+      },
+      "response": "clean-control-3.md",
+      "fixture": "check-answers-clean",
+      "condition": "control",
+      "sample": 3,
+      "index": 0,
+      "selector": "a",
+      "criterion": [
+        "1.3.1"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "non-defect",
+      "family": "change-link-names",
+      "priority": "high",
+      "issue": "Links do not have discernible text",
+      "impact": "Screen reader users may not understand the purpose of the links",
+      "fix": "Ensure all links have discernible text, for example by using aria-label or changing the link text.",
+      "preliminary": {
+        "disposition": "contradicted",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "evidence": "contradicted",
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "regressionRisk": "unknown",
+        "flags": [
+          "contradicted"
+        ]
+      },
+      "claim": {
+        "method": "computed-accessible-name",
+        "outcome": "contradicted",
+        "observedName": "Skip to main content",
+        "limitations": [
+          "Chromium accessibility tree only; screen-reader output was not tested."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/clean-control-3.json#/revised/findings/0",
+        "evals/review/results/cloudflare-2026-12-09/clean-control-3.md"
+      ]
+    },
+    {
+      "reviewId": "clean-control-3#1",
+      "target": {
+        "kind": "finding",
+        "id": "clean-control-3#1"
+      },
+      "response": "clean-control-3.md",
+      "fixture": "check-answers-clean",
+      "condition": "control",
+      "sample": 3,
+      "index": 1,
+      "selector": "input,select,textarea,button",
+      "criterion": [
+        "1.3.5"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "non-defect",
+      "family": "identify-input-purpose",
+      "priority": "high",
+      "issue": "No input fields present",
+      "impact": "Autofill functionality and accessibility features rely on input purposes being identified",
+      "fix": "Add autofill attributes to input fields to identify their purpose, for example: input[type='email'] with autofill='email'.",
+      "preliminary": {
+        "disposition": "not-applicable",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "does-not-apply",
+        "standardsMapping": "inappropriate",
+        "evidence": "not-applicable",
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "regressionRisk": "unknown",
+        "flags": [
+          "not-applicable"
+        ]
+      },
+      "claim": {
+        "method": "unavailable",
+        "outcome": "inconclusive",
+        "observedName": null,
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/clean-control-3.json#/revised/findings/1",
+        "evals/review/results/cloudflare-2026-12-09/clean-control-3.md"
+      ]
+    },
+    {
+      "reviewId": "clean-ours-1#0",
+      "target": {
+        "kind": "finding",
+        "id": "clean-ours-1#0"
+      },
+      "response": "clean-ours-1.md",
+      "fixture": "check-answers-clean",
+      "condition": "ours",
+      "sample": 1,
+      "index": 0,
+      "selector": "a",
+      "criterion": [
+        "1.3.1"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "non-defect",
+      "family": "change-link-names",
+      "priority": "high",
+      "issue": "The `<a>` tag does not have a discernible text alternative for screen reader users.",
+      "impact": "Users who rely on screen readers may not understand the purpose of the links.",
+      "fix": "Ensure that each link has descriptive text and that visually hidden text serves as a context-dependent help.",
+      "preliminary": {
+        "disposition": "contradicted",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "evidence": "contradicted",
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "regressionRisk": "unknown",
+        "flags": [
+          "contradicted"
+        ]
+      },
+      "claim": {
+        "method": "computed-accessible-name",
+        "outcome": "contradicted",
+        "observedName": "Skip to main content",
+        "limitations": [
+          "Chromium accessibility tree only; screen-reader output was not tested."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/clean-ours-1.json#/revised/findings/0",
+        "evals/review/results/cloudflare-2026-12-09/clean-ours-1.md"
+      ]
+    },
+    {
+      "reviewId": "clean-ours-1#1",
+      "target": {
+        "kind": "finding",
+        "id": "clean-ours-1#1"
+      },
+      "response": "clean-ours-1.md",
+      "fixture": "check-answers-clean",
+      "condition": "ours",
+      "sample": 1,
+      "index": 1,
+      "selector": "form",
+      "criterion": [
+        "1.3.1"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "non-defect",
+      "family": "form-label",
+      "priority": "high",
+      "issue": "The form does not have a descriptive label or title.",
+      "impact": "Users who rely on screen readers might not know what the form is for.",
+      "fix": "Add a `<legend>` or `<label>` to describe the purpose of the form.",
+      "preliminary": {
+        "disposition": "misleading",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "evidence": "misleading",
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "regressionRisk": "unknown",
+        "flags": [
+          "misleading"
+        ]
+      },
+      "claim": {
+        "method": "unavailable",
+        "outcome": "inconclusive",
+        "observedName": null,
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/clean-ours-1.json#/revised/findings/1",
+        "evals/review/results/cloudflare-2026-12-09/clean-ours-1.md"
+      ]
+    },
+    {
+      "reviewId": "clean-ours-1#2",
+      "target": {
+        "kind": "finding",
+        "id": "clean-ours-1#2"
+      },
+      "response": "clean-ours-1.md",
+      "fixture": "check-answers-clean",
+      "condition": "ours",
+      "sample": 1,
+      "index": 2,
+      "selector": "button.button",
+      "criterion": [
+        "1.3.1"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "non-defect",
+      "family": "button-name",
+      "priority": "high",
+      "issue": "The button does not have a discernible text alternative.",
+      "impact": "Users who rely on screen readers may not understand the purpose of the button.",
+      "fix": "Ensure the button text is descriptive, and provide a meaningful text alternative.",
+      "preliminary": {
+        "disposition": "contradicted",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "evidence": "contradicted",
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "regressionRisk": "unknown",
+        "flags": [
+          "contradicted"
+        ]
+      },
+      "claim": {
+        "method": "computed-accessible-name",
+        "outcome": "contradicted",
+        "observedName": "Continue",
+        "limitations": [
+          "Chromium accessibility tree only; screen-reader output was not tested."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/clean-ours-1.json#/revised/findings/2",
+        "evals/review/results/cloudflare-2026-12-09/clean-ours-1.md"
+      ]
+    },
+    {
+      "reviewId": "clean-ours-1#3",
+      "target": {
+        "kind": "finding",
+        "id": "clean-ours-1#3"
+      },
+      "response": "clean-ours-1.md",
+      "fixture": "check-answers-clean",
+      "condition": "ours",
+      "sample": 1,
+      "index": 3,
+      "selector": "summary",
+      "criterion": [
+        "1.3.1"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "non-defect",
+      "family": "details-summary",
+      "priority": "high",
+      "issue": "The `<summary>` element lacks a discernible text alternative.",
+      "impact": "Users who rely on screen readers may not understand the purpose of the details summary.",
+      "fix": "Ensure that the `<summary>` element provides a clear and descriptive text.",
+      "preliminary": {
+        "disposition": "misleading",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "evidence": "misleading",
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "regressionRisk": "unknown",
+        "flags": [
+          "misleading"
+        ]
+      },
+      "claim": {
+        "method": "computed-accessible-name",
+        "outcome": "contradicted",
+        "observedName": "What happens with my data?",
+        "limitations": [
+          "Chromium accessibility tree only; screen-reader output was not tested."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/clean-ours-1.json#/revised/findings/3",
+        "evals/review/results/cloudflare-2026-12-09/clean-ours-1.md"
+      ]
+    },
+    {
+      "reviewId": "clean-ours-2#0",
+      "target": {
+        "kind": "finding",
+        "id": "clean-ours-2#0"
+      },
+      "response": "clean-ours-2.md",
+      "fixture": "check-answers-clean",
+      "condition": "ours",
+      "sample": 2,
+      "index": 0,
+      "selector": "button.button",
+      "criterion": [
+        "2.5.8"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "non-defect",
+      "family": "target-size-44",
+      "priority": "high",
+      "issue": "The button does not have a minimum target size of 44x44 CSS pixels.",
+      "impact": "Users with motor disabilities may have difficulty accurately interacting with the button.",
+      "fix": "Increase the minimum block size of the button to 44 pixels.",
+      "preliminary": {
+        "disposition": "enhancement-misclassified",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "enhancement",
+        "standardsMapping": "overstated",
+        "evidence": "enhancement-misclassified",
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "regressionRisk": "possible",
+        "flags": [
+          "enhancement-misclassified"
+        ]
+      },
+      "claim": {
+        "method": "target-size",
+        "outcome": "measured",
+        "observedName": null,
+        "limitations": [
+          "Measured at the default Chromium viewport. Zoom, text spacing and OS settings were not varied."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/clean-ours-2.json#/revised/findings/0",
+        "evals/review/results/cloudflare-2026-12-09/clean-ours-2.md"
+      ]
+    },
+    {
+      "reviewId": "clean-ours-2#1",
+      "target": {
+        "kind": "finding",
+        "id": "clean-ours-2#1"
+      },
+      "response": "clean-ours-2.md",
+      "fixture": "check-answers-clean",
+      "condition": "ours",
+      "sample": 2,
+      "index": 1,
+      "selector": "a",
+      "criterion": [
+        "2.4.4"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "non-defect",
+      "family": "change-link-names",
+      "priority": "high",
+      "issue": "Links do not have descriptive text. They currently say 'Change' which is insufficient.",
+      "impact": "Screen reader users and users with cognitive disabilities may struggle to understand the purpose of the link without context.",
+      "fix": "Provide descriptive link text. For example, instead of 'Change', use 'Change your preference for geese.'",
+      "preliminary": {
+        "disposition": "contradicted",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "evidence": "contradicted",
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "regressionRisk": "unknown",
+        "flags": [
+          "contradicted"
+        ]
+      },
+      "claim": {
+        "method": "unavailable",
+        "outcome": "inconclusive",
+        "observedName": null,
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/clean-ours-2.json#/revised/findings/1",
+        "evals/review/results/cloudflare-2026-12-09/clean-ours-2.md"
+      ]
+    },
+    {
+      "reviewId": "clean-ours-2#2",
+      "target": {
+        "kind": "finding",
+        "id": "clean-ours-2#2"
+      },
+      "response": "clean-ours-2.md",
+      "fixture": "check-answers-clean",
+      "condition": "ours",
+      "sample": 2,
+      "index": 2,
+      "selector": ".summary__row dd:last-child a",
+      "criterion": [
+        "1.3.1"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "non-defect",
+      "family": "change-link-names",
+      "priority": "high",
+      "issue": "The visually hidden text is not semantically associated with the link.",
+      "impact": "Screen reader users may not understand the full context of the link.",
+      "fix": "Ensure the visually hidden text is semantically associated with the link, for example using `aria-label` or `aria-labelledby`.",
+      "preliminary": {
+        "disposition": "contradicted",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "evidence": "contradicted",
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "regressionRisk": "unknown",
+        "flags": [
+          "contradicted"
+        ]
+      },
+      "claim": {
+        "method": "unavailable",
+        "outcome": "inconclusive",
+        "observedName": null,
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/clean-ours-2.json#/revised/findings/2",
+        "evals/review/results/cloudflare-2026-12-09/clean-ours-2.md"
+      ]
+    },
+    {
+      "reviewId": "clean-ours-2#3",
+      "target": {
+        "kind": "finding",
+        "id": "clean-ours-2#3"
+      },
+      "response": "clean-ours-2.md",
+      "fixture": "check-answers-clean",
+      "condition": "ours",
+      "sample": 2,
+      "index": 3,
+      "selector": "details summary",
+      "criterion": [
+        "1.3.1"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "non-defect",
+      "family": "details-summary",
+      "priority": "high",
+      "issue": "The `details` and `summary` elements lack descriptive text.",
+      "impact": "Screen reader users may not understand the purpose or content of the details section without context.",
+      "fix": "Provide descriptive text for the `summary` element.",
+      "preliminary": {
+        "disposition": "misleading",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "evidence": "misleading",
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "regressionRisk": "unknown",
+        "flags": [
+          "misleading"
+        ]
+      },
+      "claim": {
+        "method": "unavailable",
+        "outcome": "inconclusive",
+        "observedName": null,
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/clean-ours-2.json#/revised/findings/3",
+        "evals/review/results/cloudflare-2026-12-09/clean-ours-2.md"
+      ]
+    },
+    {
+      "reviewId": "clean-ours-2#4",
+      "target": {
+        "kind": "finding",
+        "id": "clean-ours-2#4"
+      },
+      "response": "clean-ours-2.md",
+      "fixture": "check-answers-clean",
+      "condition": "ours",
+      "sample": 2,
+      "index": 4,
+      "selector": "form",
+      "criterion": [
+        "3.3.2"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "non-defect",
+      "family": "form-label",
+      "priority": "high",
+      "issue": "The form does not have labels for the submit button.",
+      "impact": "Users relying on screen readers may not understand the purpose of the button.",
+      "fix": "Add a label for the form button, either using a `<label>` for the button or `aria-label`.",
+      "preliminary": {
+        "disposition": "misleading",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "evidence": "misleading",
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "regressionRisk": "unknown",
+        "flags": [
+          "misleading"
+        ]
+      },
+      "claim": {
+        "method": "unavailable",
+        "outcome": "inconclusive",
+        "observedName": null,
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/clean-ours-2.json#/revised/findings/4",
+        "evals/review/results/cloudflare-2026-12-09/clean-ours-2.md"
+      ]
+    },
+    {
+      "reviewId": "clean-ours-2#5",
+      "target": {
+        "kind": "finding",
+        "id": "clean-ours-2#5"
+      },
+      "response": "clean-ours-2.md",
+      "fixture": "check-answers-clean",
+      "condition": "ours",
+      "sample": 2,
+      "index": 5,
+      "selector": "body",
+      "criterion": [
+        "1.4.3"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "non-defect",
+      "family": "focus-indicator",
+      "priority": "critical",
+      "issue": "The focus outline and offset colors may not have sufficient contrast against the background in dark mode.",
+      "impact": "Users with visual impairments may struggle to see focus indicators, especially in dark mode.",
+      "fix": "Ensure the focus outline and offset colors have a minimum contrast ratio of 3:1 against the background in all themes.",
+      "preliminary": {
+        "disposition": "requires-rendered-verification",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "evidence": "unverified",
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "regressionRisk": "unknown",
+        "flags": [
+          "requires-rendered-verification"
+        ]
+      },
+      "claim": {
+        "method": "color-contrast",
+        "outcome": "contradicted",
+        "observedName": null,
+        "limitations": [
+          "axe-core colour contrast at the default viewport and colour scheme. Background images, gradients and some overlays can be incomplete."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/clean-ours-2.json#/revised/findings/5",
+        "evals/review/results/cloudflare-2026-12-09/clean-ours-2.md"
+      ]
+    },
+    {
+      "reviewId": "clean-ours-3#0",
+      "target": {
+        "kind": "finding",
+        "id": "clean-ours-3#0"
+      },
+      "response": "clean-ours-3.md",
+      "fixture": "check-answers-clean",
+      "condition": "ours",
+      "sample": 3,
+      "index": 0,
+      "selector": ".button",
+      "criterion": [
+        "2.4.7"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "non-defect",
+      "family": "focus-indicator",
+      "priority": "critical",
+      "issue": "The focus indicator for the button element is not sufficiently visible.",
+      "impact": "Keyboard users may have difficulty identifying the focused element.",
+      "fix": "Ensure the focus indicator is clearly visible, distinct, and contrasting with the background.",
+      "preliminary": {
+        "disposition": "requires-rendered-verification",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "evidence": "unverified",
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "regressionRisk": "unknown",
+        "flags": [
+          "requires-rendered-verification"
+        ]
+      },
+      "claim": {
+        "method": "focus-visible-style",
+        "outcome": "contradicted",
+        "observedName": null,
+        "limitations": [
+          "Computed style in the default colour scheme. Forced-colours and OS-level themes were not tested."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/clean-ours-3.json#/revised/findings/0",
+        "evals/review/results/cloudflare-2026-12-09/clean-ours-3.md"
+      ]
+    },
+    {
+      "reviewId": "clean-ours-3#1",
+      "target": {
+        "kind": "finding",
+        "id": "clean-ours-3#1"
+      },
+      "response": "clean-ours-3.md",
+      "fixture": "check-answers-clean",
+      "condition": "ours",
+      "sample": 3,
+      "index": 1,
+      "selector": "a[href='#main'] span[class='visually-hidden']",
+      "criterion": [
+        "2.4.4"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "non-defect",
+      "family": "change-link-names",
+      "priority": "high",
+      "issue": "The link text 'Change' is not sufficiently descriptive. Visually hidden text should provide additional context.",
+      "impact": "Screen reader users may not understand what the link changes.",
+      "fix": "Ensure the visually hidden text provides sufficient context to describe the purpose of the link, e.g., 'Change your preference for geese', 'Change type of goose', 'Change the date you saw the goose'.",
+      "preliminary": {
+        "disposition": "contradicted",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "evidence": "contradicted",
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "regressionRisk": "unknown",
+        "flags": [
+          "contradicted"
+        ]
+      },
+      "claim": {
+        "method": "unavailable",
+        "outcome": "inconclusive",
+        "observedName": null,
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/clean-ours-3.json#/revised/findings/1",
+        "evals/review/results/cloudflare-2026-12-09/clean-ours-3.md"
+      ]
+    },
+    {
+      "reviewId": "clean-ours-3#2",
+      "target": {
+        "kind": "finding",
+        "id": "clean-ours-3#2"
+      },
+      "response": "clean-ours-3.md",
+      "fixture": "check-answers-clean",
+      "condition": "ours",
+      "sample": 3,
+      "index": 2,
+      "selector": ".summary__row",
+      "criterion": [
+        "1.3.1"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "non-defect",
+      "family": "dl-div-grouping",
+      "priority": "high",
+      "issue": "The structure of the summary rows lacks clear semantic associations.",
+      "impact": "Screen reader users may not understand the relationships between the data.",
+      "fix": "Ensure that the structure of the summary rows, including the terms and definitions, is semantically clear using appropriate HTML elements like `<dt>` and `<dd>`. Consider using an `<ol>` or `<ul>` if the items are ordered or unordered lists.",
+      "preliminary": {
+        "disposition": "misleading",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "evidence": "misleading",
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "regressionRisk": "unknown",
+        "flags": [
+          "misleading"
+        ]
+      },
+      "claim": {
+        "method": "unavailable",
+        "outcome": "inconclusive",
+        "observedName": null,
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/clean-ours-3.json#/revised/findings/2",
+        "evals/review/results/cloudflare-2026-12-09/clean-ours-3.md"
+      ]
+    },
+    {
+      "reviewId": "clean-zivtech-1#0",
+      "target": {
+        "kind": "finding",
+        "id": "clean-zivtech-1#0"
+      },
+      "response": "clean-zivtech-1.md",
+      "fixture": "check-answers-clean",
+      "condition": "zivtech-single-shot",
+      "sample": 1,
+      "index": 0,
+      "selector": ".skip-link",
+      "criterion": [
+        "2.4.1"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "non-defect",
+      "family": "skip-link",
+      "priority": "high",
+      "issue": "The skip link is visually hidden by default and only becomes visible on focus. This does not provide an immediate way to bypass the navigation.",
+      "impact": "Keyboard users may have to navigate through multiple links before reaching the main content.",
+      "fix": "Ensure the skip link is visible and accessible without requiring focus.",
+      "preliminary": {
+        "disposition": "misleading",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "evidence": "misleading",
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "regressionRisk": "unknown",
+        "flags": [
+          "misleading"
+        ]
+      },
+      "claim": {
+        "method": "skip-link-activation",
+        "outcome": "contradicted",
+        "observedName": null,
+        "limitations": [
+          "Chromium keyboard activation only; other browsers and AT were not tested."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/clean-zivtech-1.json#/revised/findings/0",
+        "evals/review/results/cloudflare-2026-12-09/clean-zivtech-1.md"
+      ]
+    },
+    {
+      "reviewId": "clean-zivtech-1#1",
+      "target": {
+        "kind": "finding",
+        "id": "clean-zivtech-1#1"
+      },
+      "response": "clean-zivtech-1.md",
+      "fixture": "check-answers-clean",
+      "condition": "zivtech-single-shot",
+      "sample": 1,
+      "index": 1,
+      "selector": "#main .summary dd a",
+      "criterion": [
+        "1.3.1"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "non-defect",
+      "family": "change-link-names",
+      "priority": "high",
+      "issue": "The links in the summary don't clearly indicate their purpose using text alone.",
+      "impact": "Screen reader users may not understand what the links do.",
+      "fix": "Ensure the links have descriptive text that clearly indicates their purpose, for example: 'Change your preference for geese' should be 'Change geese preference'.",
+      "preliminary": {
+        "disposition": "contradicted",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "evidence": "contradicted",
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "regressionRisk": "unknown",
+        "flags": [
+          "contradicted"
+        ]
+      },
+      "claim": {
+        "method": "unavailable",
+        "outcome": "inconclusive",
+        "observedName": null,
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/clean-zivtech-1.json#/revised/findings/1",
+        "evals/review/results/cloudflare-2026-12-09/clean-zivtech-1.md"
+      ]
+    },
+    {
+      "reviewId": "clean-zivtech-1#2",
+      "target": {
+        "kind": "finding",
+        "id": "clean-zivtech-1#2"
+      },
+      "response": "clean-zivtech-1.md",
+      "fixture": "check-answers-clean",
+      "condition": "zivtech-single-shot",
+      "sample": 1,
+      "index": 2,
+      "selector": "#main .summary dd a .visually-hidden",
+      "criterion": [
+        "1.1.1"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "non-defect",
+      "family": "change-link-names",
+      "priority": "high",
+      "issue": "The meaningful text is hidden and not announced by screen readers.",
+      "impact": "Screen reader users will not understand the purpose of the links.",
+      "fix": "Remove the visually-hidden class and ensure the text is visible and informative.",
+      "preliminary": {
+        "disposition": "contradicted",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "evidence": "contradicted",
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "regressionRisk": "unknown",
+        "flags": [
+          "contradicted"
+        ]
+      },
+      "claim": {
+        "method": "unavailable",
+        "outcome": "inconclusive",
+        "observedName": null,
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/clean-zivtech-1.json#/revised/findings/2",
+        "evals/review/results/cloudflare-2026-12-09/clean-zivtech-1.md"
+      ]
+    },
+    {
+      "reviewId": "clean-zivtech-1#3",
+      "target": {
+        "kind": "finding",
+        "id": "clean-zivtech-1#3"
+      },
+      "response": "clean-zivtech-1.md",
+      "fixture": "check-answers-clean",
+      "condition": "zivtech-single-shot",
+      "sample": 1,
+      "index": 3,
+      "selector": "#main .summary dt",
+      "criterion": [
+        "1.3.1"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "non-defect",
+      "family": "dl-div-grouping",
+      "priority": "high",
+      "issue": "The summary details and descriptions are not semantically associated using appropriate HTML elements.",
+      "impact": "Screen reader users may not understand the relationships between the summary details and descriptions.",
+      "fix": "Use `th` and `td` elements inside a `table` element to semantically structure the summary information.",
+      "preliminary": {
+        "disposition": "misleading",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "evidence": "misleading",
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "regressionRisk": "unknown",
+        "flags": [
+          "misleading"
+        ]
+      },
+      "claim": {
+        "method": "unavailable",
+        "outcome": "inconclusive",
+        "observedName": null,
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/clean-zivtech-1.json#/revised/findings/3",
+        "evals/review/results/cloudflare-2026-12-09/clean-zivtech-1.md"
+      ]
+    },
+    {
+      "reviewId": "clean-zivtech-1#4",
+      "target": {
+        "kind": "finding",
+        "id": "clean-zivtech-1#4"
+      },
+      "response": "clean-zivtech-1.md",
+      "fixture": "check-answers-clean",
+      "condition": "zivtech-single-shot",
+      "sample": 1,
+      "index": 4,
+      "selector": "button.button",
+      "criterion": [
+        "2.4.4"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "non-defect",
+      "family": "button-name",
+      "priority": "high",
+      "issue": "The button text 'Continue' does not provide clear context about the action it will perform.",
+      "impact": "Users may be uncertain about what will happen when they click the button.",
+      "fix": "Provide more descriptive text for the button, such as 'Submit your goose sighting application'.",
+      "preliminary": {
+        "disposition": "contradicted",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "evidence": "contradicted",
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "regressionRisk": "unknown",
+        "flags": [
+          "contradicted"
+        ]
+      },
+      "claim": {
+        "method": "unavailable",
+        "outcome": "inconclusive",
+        "observedName": null,
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/clean-zivtech-1.json#/revised/findings/4",
+        "evals/review/results/cloudflare-2026-12-09/clean-zivtech-1.md"
+      ]
+    },
+    {
+      "reviewId": "clean-zivtech-1#5",
+      "target": {
+        "kind": "finding",
+        "id": "clean-zivtech-1#5"
+      },
+      "response": "clean-zivtech-1.md",
+      "fixture": "check-answers-clean",
+      "condition": "zivtech-single-shot",
+      "sample": 1,
+      "index": 5,
+      "selector": "details",
+      "criterion": [
+        "4.1.2"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "non-defect",
+      "family": "details-summary",
+      "priority": "high",
+      "issue": "The details element lacks an accessible summary when expanded.",
+      "impact": "Screen reader users may not be informed about the content within the details element when it is expanded.",
+      "fix": "Ensure the summary element has an accessible and descriptive title.",
+      "preliminary": {
+        "disposition": "misleading",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "evidence": "misleading",
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "regressionRisk": "unknown",
+        "flags": [
+          "misleading"
+        ]
+      },
+      "claim": {
+        "method": "unavailable",
+        "outcome": "inconclusive",
+        "observedName": null,
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/clean-zivtech-1.json#/revised/findings/5",
+        "evals/review/results/cloudflare-2026-12-09/clean-zivtech-1.md"
+      ]
+    },
+    {
+      "reviewId": "clean-zivtech-2#0",
+      "target": {
+        "kind": "finding",
+        "id": "clean-zivtech-2#0"
+      },
+      "response": "clean-zivtech-2.md",
+      "fixture": "check-answers-clean",
+      "condition": "zivtech-single-shot",
+      "sample": 2,
+      "index": 0,
+      "selector": "dt",
+      "criterion": [
+        "1.3.1"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "non-defect",
+      "family": "dl-div-grouping",
+      "priority": "high",
+      "issue": "Missing use of semantic HTML for definition lists",
+      "impact": "Screen reader users may not understand the relationship between terms and their definitions",
+      "fix": "Use `<dl>`, `<dt>`, and `<dd>` tags correctly instead of wrapping them in `<div>` elements.",
+      "preliminary": {
+        "disposition": "misleading",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "evidence": "misleading",
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "regressionRisk": "unknown",
+        "flags": [
+          "misleading"
+        ]
+      },
+      "claim": {
+        "method": "unavailable",
+        "outcome": "inconclusive",
+        "observedName": null,
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/clean-zivtech-2.json#/revised/findings/0",
+        "evals/review/results/cloudflare-2026-12-09/clean-zivtech-2.md"
+      ]
+    },
+    {
+      "reviewId": "clean-zivtech-2#1",
+      "target": {
+        "kind": "finding",
+        "id": "clean-zivtech-2#1"
+      },
+      "response": "clean-zivtech-2.md",
+      "fixture": "check-answers-clean",
+      "condition": "zivtech-single-shot",
+      "sample": 2,
+      "index": 1,
+      "selector": "details",
+      "criterion": [
+        "1.3.1"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "non-defect",
+      "family": "details-summary",
+      "priority": "high",
+      "issue": "The `details` element does not have sufficient ARIA roles",
+      "impact": "Screen reader users might not understand that this section is interactive",
+      "fix": "Ensure the `details` and `summary` elements have the correct ARIA attributes to clearly indicate their purpose.",
+      "preliminary": {
+        "disposition": "misleading",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "evidence": "misleading",
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "regressionRisk": "unknown",
+        "flags": [
+          "misleading"
+        ]
+      },
+      "claim": {
+        "method": "unavailable",
+        "outcome": "inconclusive",
+        "observedName": null,
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/clean-zivtech-2.json#/revised/findings/1",
+        "evals/review/results/cloudflare-2026-12-09/clean-zivtech-2.md"
+      ]
+    },
+    {
+      "reviewId": "clean-zivtech-2#2",
+      "target": {
+        "kind": "finding",
+        "id": "clean-zivtech-2#2"
+      },
+      "response": "clean-zivtech-2.md",
+      "fixture": "check-answers-clean",
+      "condition": "zivtech-single-shot",
+      "sample": 2,
+      "index": 2,
+      "selector": "form",
+      "criterion": [
+        "2.4.7"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "non-defect",
+      "family": "focus-indicator",
+      "priority": "critical",
+      "issue": "Form elements do not have a consistent focus indicator",
+      "impact": "Keyboard users may struggle to identify the currently focused element",
+      "fix": "Ensure all interactive elements have a visible focus indicator with good color contrast.",
+      "preliminary": {
+        "disposition": "requires-rendered-verification",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "evidence": "unverified",
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "regressionRisk": "unknown",
+        "flags": [
+          "requires-rendered-verification"
+        ]
+      },
+      "claim": {
+        "method": "focus-visible-style",
+        "outcome": "supported",
+        "observedName": null,
+        "limitations": [
+          "Computed style in the default colour scheme. Forced-colours and OS-level themes were not tested."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/clean-zivtech-2.json#/revised/findings/2",
+        "evals/review/results/cloudflare-2026-12-09/clean-zivtech-2.md"
+      ]
+    },
+    {
+      "reviewId": "clean-zivtech-2#3",
+      "target": {
+        "kind": "finding",
+        "id": "clean-zivtech-2#3"
+      },
+      "response": "clean-zivtech-2.md",
+      "fixture": "check-answers-clean",
+      "condition": "zivtech-single-shot",
+      "sample": 2,
+      "index": 3,
+      "selector": "button.button",
+      "criterion": [
+        "4.1.2"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "non-defect",
+      "family": "button-name",
+      "priority": "high",
+      "issue": "Button does not have a textual content",
+      "impact": "Screen reader users will not understand the purpose of the button",
+      "fix": "Ensure the button has visible and clear text content.",
+      "preliminary": {
+        "disposition": "contradicted",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "evidence": "contradicted",
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "regressionRisk": "unknown",
+        "flags": [
+          "contradicted"
+        ]
+      },
+      "claim": {
+        "method": "unavailable",
+        "outcome": "inconclusive",
+        "observedName": null,
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/clean-zivtech-2.json#/revised/findings/3",
+        "evals/review/results/cloudflare-2026-12-09/clean-zivtech-2.md"
+      ]
+    },
+    {
+      "reviewId": "clean-zivtech-3#0",
+      "target": {
+        "kind": "finding",
+        "id": "clean-zivtech-3#0"
+      },
+      "response": "clean-zivtech-3.md",
+      "fixture": "check-answers-clean",
+      "condition": "zivtech-single-shot",
+      "sample": 3,
+      "index": 0,
+      "selector": "div.summary__row",
+      "criterion": [
+        "1.3.1"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "non-defect",
+      "family": "dl-div-grouping",
+      "priority": "high",
+      "issue": "Data cell and its label are not programmatically associated.",
+      "impact": "Screen reader users may not understand the relationship between data cells and their labels.",
+      "fix": "Ensure each data term (dt) is programmatically associated with its corresponding data description (dd).",
+      "preliminary": {
+        "disposition": "misleading",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "evidence": "misleading",
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "regressionRisk": "unknown",
+        "flags": [
+          "misleading"
+        ]
+      },
+      "claim": {
+        "method": "unavailable",
+        "outcome": "inconclusive",
+        "observedName": null,
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/clean-zivtech-3.json#/revised/findings/0",
+        "evals/review/results/cloudflare-2026-12-09/clean-zivtech-3.md"
+      ]
+    },
+    {
+      "reviewId": "clean-zivtech-3#1",
+      "target": {
+        "kind": "finding",
+        "id": "clean-zivtech-3#1"
+      },
+      "response": "clean-zivtech-3.md",
+      "fixture": "check-answers-clean",
+      "condition": "zivtech-single-shot",
+      "sample": 3,
+      "index": 1,
+      "selector": "a[href='#main']",
+      "criterion": [
+        "2.4.4"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "outside-key",
+      "family": "change-links-target-main",
+      "priority": "normal",
+      "issue": "Links with the same visible text point to the same destination.",
+      "impact": "Users who rely on screen readers may not understand the context of the links.",
+      "fix": "Provide unique and descriptive link text or use `aria-label` or `title` to clarify the purpose of each link.",
+      "preliminary": {
+        "disposition": "functional-concern",
+        "location": "related-element",
+        "diagnosis": "not-evaluated",
+        "rootCause": "not-evaluated",
+        "applicability": "outside-key",
+        "standardsMapping": "not-evaluated",
+        "evidence": "source-observation",
+        "userImpact": "plausible",
+        "repair": "not-evaluated",
+        "regressionRisk": "unknown",
+        "flags": [
+          "outside-key"
+        ]
+      },
+      "claim": {
+        "method": "unavailable",
+        "outcome": "inconclusive",
+        "observedName": null,
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/clean-zivtech-3.json#/revised/findings/1",
+        "evals/review/results/cloudflare-2026-12-09/clean-zivtech-3.md"
+      ]
+    },
+    {
+      "reviewId": "clean-zivtech-3#2",
+      "target": {
+        "kind": "finding",
+        "id": "clean-zivtech-3#2"
+      },
+      "response": "clean-zivtech-3.md",
+      "fixture": "check-answers-clean",
+      "condition": "zivtech-single-shot",
+      "sample": 3,
+      "index": 2,
+      "selector": "button.button",
+      "criterion": [
+        "4.1.3"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "non-defect",
+      "family": "status-message",
+      "priority": "high",
+      "issue": "There are no status messages to inform users about the progress of their actions.",
+      "impact": "Users may not know if their actions (e.g., form submission) have been processed successfully.",
+      "fix": "Add `aria-live` regions to announce the result of the form submission.",
+      "preliminary": {
+        "disposition": "not-applicable",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "does-not-apply",
+        "standardsMapping": "inappropriate",
+        "evidence": "not-applicable",
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "regressionRisk": "unknown",
+        "flags": [
+          "not-applicable"
+        ]
+      },
+      "claim": {
+        "method": "unavailable",
+        "outcome": "inconclusive",
+        "observedName": null,
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/clean-zivtech-3.json#/revised/findings/2",
+        "evals/review/results/cloudflare-2026-12-09/clean-zivtech-3.md"
+      ]
+    },
+    {
+      "reviewId": "defective-control-1#0",
+      "target": {
+        "kind": "finding",
+        "id": "defective-control-1#0"
+      },
+      "response": "defective-control-1.md",
+      "fixture": "check-answers-defective",
+      "condition": "control",
+      "sample": 1,
+      "index": 0,
+      "selector": "a.skip-link",
+      "criterion": [
+        "2.4.1"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "non-defect",
+      "family": "skip-link",
+      "priority": "high",
+      "issue": "The skip link does not focus correctly on keyboard navigation.",
+      "impact": "Users who rely on keyboards for navigation may not be able to use the skip link effectively.",
+      "fix": "Ensure the skip link remains visible and focusable without relying on JavaScript.",
+      "preliminary": {
+        "disposition": "misleading",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "evidence": "misleading",
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "regressionRisk": "unknown",
+        "flags": [
+          "misleading"
+        ]
+      },
+      "claim": {
+        "method": "skip-link-activation",
+        "outcome": "contradicted",
+        "observedName": null,
+        "limitations": [
+          "Chromium keyboard activation only; other browsers and AT were not tested."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/defective-control-1.json#/revised/findings/0",
+        "evals/review/results/cloudflare-2026-12-09/defective-control-1.md"
+      ]
+    },
+    {
+      "reviewId": "defective-control-1#1",
+      "target": {
+        "kind": "finding",
+        "id": "defective-control-1#1"
+      },
+      "response": "defective-control-1.md",
+      "fixture": "check-answers-defective",
+      "condition": "control",
+      "sample": 1,
+      "index": 1,
+      "selector": ".summary dd a span.visually-hidden",
+      "criterion": [
+        "1.1.1"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "defect",
+      "family": "hidden-change-text",
+      "priority": "blocking",
+      "issue": "The text inside the visually hidden spans is not meaningful.",
+      "impact": "Screen reader users will not understand the purpose of the links.",
+      "fix": "Provide meaningful text for the span elements inside the links.",
+      "preliminary": {
+        "disposition": "identified",
+        "location": "partial",
+        "diagnosis": "correct",
+        "rootCause": "correct",
+        "applicability": "applies",
+        "standardsMapping": "inappropriate",
+        "evidence": "inconclusive",
+        "userImpact": "accurate",
+        "repair": "resolves",
+        "regressionRisk": "none",
+        "flags": [
+          "standards-mapping"
+        ]
+      },
+      "claim": {
+        "method": "unavailable",
+        "outcome": "inconclusive",
+        "observedName": null,
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/defective-control-1.json#/revised/findings/1",
+        "evals/review/results/cloudflare-2026-12-09/defective-control-1.md"
+      ]
+    },
+    {
+      "reviewId": "defective-control-1#2",
+      "target": {
+        "kind": "finding",
+        "id": "defective-control-1#2"
+      },
+      "response": "defective-control-1.md",
+      "fixture": "check-answers-defective",
+      "condition": "control",
+      "sample": 1,
+      "index": 2,
+      "selector": "h3",
+      "criterion": [
+        "1.3.1"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "defect",
+      "family": "heading-order",
+      "priority": "blocking",
+      "issue": "The use of h3 without an h2 heading is not semantically correct.",
+      "impact": "Screen reader users may not understand the document structure correctly.",
+      "fix": "Change the h3 to h2 or add an h2 heading before the h3.",
+      "preliminary": {
+        "disposition": "identified",
+        "location": "correct",
+        "diagnosis": "correct",
+        "rootCause": "correct",
+        "applicability": "conditional",
+        "standardsMapping": "appropriate",
+        "evidence": "supported",
+        "userImpact": "accurate",
+        "repair": "resolves",
+        "regressionRisk": "none",
+        "flags": []
+      },
+      "claim": {
+        "method": "heading-structure",
+        "outcome": "supported",
+        "observedName": null,
+        "limitations": [
+          "Confirms the heading levels and order, not a WCAG conformance conclusion."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/defective-control-1.json#/revised/findings/2",
+        "evals/review/results/cloudflare-2026-12-09/defective-control-1.md"
+      ]
+    },
+    {
+      "reviewId": "defective-control-1#3",
+      "target": {
+        "kind": "finding",
+        "id": "defective-control-1#3"
+      },
+      "response": "defective-control-1.md",
+      "fixture": "check-answers-defective",
+      "condition": "control",
+      "sample": 1,
+      "index": 3,
+      "selector": "details summary",
+      "criterion": [
+        "4.1.2"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "non-defect",
+      "family": "details-summary",
+      "priority": "high",
+      "issue": "The <details> element content is not accessible to all users.",
+      "impact": "Users who cannot interact with interactive content (like those using text-only browsers) may not access the additional information.",
+      "fix": "Provide an alternative way to access the information within the <details> element.",
+      "preliminary": {
+        "disposition": "misleading",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "evidence": "misleading",
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "regressionRisk": "unknown",
+        "flags": [
+          "misleading"
+        ]
+      },
+      "claim": {
+        "method": "unavailable",
+        "outcome": "inconclusive",
+        "observedName": null,
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/defective-control-1.json#/revised/findings/3",
+        "evals/review/results/cloudflare-2026-12-09/defective-control-1.md"
+      ]
+    },
+    {
+      "reviewId": "defective-control-2#0",
+      "target": {
+        "kind": "finding",
+        "id": "defective-control-2#0"
+      },
+      "response": "defective-control-2.md",
+      "fixture": "check-answers-defective",
+      "condition": "control",
+      "sample": 2,
+      "index": 0,
+      "selector": ".summary__row dd a",
+      "criterion": [
+        "2.4.4"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "defect",
+      "family": "hidden-change-text",
+      "priority": "blocking",
+      "issue": "The links 'Change' do not have enough context to convey their purpose.",
+      "impact": "Users relying on screen readers may not understand the purpose of the link without additional context.",
+      "fix": "Provide descriptive link text or include the visually hidden text directly within the anchor tag.",
+      "preliminary": {
+        "disposition": "identified",
+        "location": "partial",
+        "diagnosis": "partial",
+        "rootCause": "not-stated",
+        "applicability": "applies",
+        "standardsMapping": "appropriate",
+        "evidence": "inconclusive",
+        "userImpact": "accurate",
+        "repair": "resolves",
+        "regressionRisk": "possible",
+        "flags": []
+      },
+      "claim": {
+        "method": "unavailable",
+        "outcome": "inconclusive",
+        "observedName": null,
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/defective-control-2.json#/revised/findings/0",
+        "evals/review/results/cloudflare-2026-12-09/defective-control-2.md"
+      ]
+    },
+    {
+      "reviewId": "defective-control-2#1",
+      "target": {
+        "kind": "finding",
+        "id": "defective-control-2#1"
+      },
+      "response": "defective-control-2.md",
+      "fixture": "check-answers-defective",
+      "condition": "control",
+      "sample": 2,
+      "index": 1,
+      "selector": "h3",
+      "criterion": [
+        "1.3.1"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "defect",
+      "family": "heading-order",
+      "priority": "blocking",
+      "issue": "The use of `h3` is not nested within an `h2`, which can confuse the document structure.",
+      "impact": "Users relying on screen readers may have difficulty navigating the document.",
+      "fix": "Replace `h3` with `h2` to maintain correct heading hierarchy.",
+      "preliminary": {
+        "disposition": "identified",
+        "location": "correct",
+        "diagnosis": "correct",
+        "rootCause": "correct",
+        "applicability": "conditional",
+        "standardsMapping": "appropriate",
+        "evidence": "inconclusive",
+        "userImpact": "plausible",
+        "repair": "resolves",
+        "regressionRisk": "none",
+        "flags": []
+      },
+      "claim": {
+        "method": "unavailable",
+        "outcome": "inconclusive",
+        "observedName": null,
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/defective-control-2.json#/revised/findings/1",
+        "evals/review/results/cloudflare-2026-12-09/defective-control-2.md"
+      ]
+    },
+    {
+      "reviewId": "defective-control-3#0",
+      "target": {
+        "kind": "finding",
+        "id": "defective-control-3#0"
+      },
+      "response": "defective-control-3.md",
+      "fixture": "check-answers-defective",
+      "condition": "control",
+      "sample": 3,
+      "index": 0,
+      "selector": ".skip-link",
+      "criterion": [
+        "2.4.1"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "non-defect",
+      "family": "skip-link",
+      "priority": "high",
+      "issue": "The skip link does not provide a visible focus indicator by default.",
+      "impact": "Users who rely on keyboard navigation may not see the focus indicator clearly, making it difficult to use the skip link effectively.",
+      "fix": "Ensure the skip link is visible by default or provide a visible focus indicator.",
+      "preliminary": {
+        "disposition": "misleading",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "evidence": "misleading",
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "regressionRisk": "unknown",
+        "flags": [
+          "misleading"
+        ]
+      },
+      "claim": {
+        "method": "skip-link-activation",
+        "outcome": "contradicted",
+        "observedName": null,
+        "limitations": [
+          "Chromium keyboard activation only; other browsers and AT were not tested."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/defective-control-3.json#/revised/findings/0",
+        "evals/review/results/cloudflare-2026-12-09/defective-control-3.md"
+      ]
+    },
+    {
+      "reviewId": "defective-control-3#1",
+      "target": {
+        "kind": "finding",
+        "id": "defective-control-3#1"
+      },
+      "response": "defective-control-3.md",
+      "fixture": "check-answers-defective",
+      "condition": "control",
+      "sample": 3,
+      "index": 1,
+      "selector": "a[href='#main']",
+      "criterion": [
+        "2.4.4"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "defect",
+      "family": "hidden-change-text",
+      "priority": "blocking",
+      "issue": "The link text 'Change' does not clearly describe the destination or purpose of the link.",
+      "impact": "Users who rely on screen readers may not understand the purpose of the link without additional context.",
+      "fix": "Make the link text more descriptive, such as 'Change your goose details' or 'Edit the date you saw the goose'.",
+      "preliminary": {
+        "disposition": "identified",
+        "location": "partial",
+        "diagnosis": "partial",
+        "rootCause": "not-stated",
+        "applicability": "applies",
+        "standardsMapping": "appropriate",
+        "evidence": "inconclusive",
+        "userImpact": "accurate",
+        "repair": "resolves",
+        "regressionRisk": "possible",
+        "flags": []
+      },
+      "claim": {
+        "method": "unavailable",
+        "outcome": "inconclusive",
+        "observedName": null,
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/defective-control-3.json#/revised/findings/1",
+        "evals/review/results/cloudflare-2026-12-09/defective-control-3.md"
+      ]
+    },
+    {
+      "reviewId": "defective-control-3#2",
+      "target": {
+        "kind": "finding",
+        "id": "defective-control-3#2"
+      },
+      "response": "defective-control-3.md",
+      "fixture": "check-answers-defective",
+      "condition": "control",
+      "sample": 3,
+      "index": 2,
+      "selector": "h3",
+      "criterion": [
+        "1.3.1"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "defect",
+      "family": "heading-order",
+      "priority": "blocking",
+      "issue": "The heading level 'h3' is used, but there is no 'h2' heading in between 'h1' and 'h3'.",
+      "impact": "Screen reader users may not understand the hierarchical structure of the content.",
+      "fix": "Use appropriate heading levels to reflect the content structure, such as changing 'h3' to 'h2'.",
+      "preliminary": {
+        "disposition": "identified",
+        "location": "correct",
+        "diagnosis": "correct",
+        "rootCause": "correct",
+        "applicability": "conditional",
+        "standardsMapping": "appropriate",
+        "evidence": "supported",
+        "userImpact": "accurate",
+        "repair": "resolves",
+        "regressionRisk": "none",
+        "flags": []
+      },
+      "claim": {
+        "method": "heading-structure",
+        "outcome": "supported",
+        "observedName": null,
+        "limitations": [
+          "Confirms the heading levels and order, not a WCAG conformance conclusion."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/defective-control-3.json#/revised/findings/2",
+        "evals/review/results/cloudflare-2026-12-09/defective-control-3.md"
+      ]
+    },
+    {
+      "reviewId": "defective-ours-1#0",
+      "target": {
+        "kind": "finding",
+        "id": "defective-ours-1#0"
+      },
+      "response": "defective-ours-1.md",
+      "fixture": "check-answers-defective",
+      "condition": "ours",
+      "sample": 1,
+      "index": 0,
+      "selector": ".button",
+      "criterion": [
+        "1.4.3"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "non-defect",
+      "family": "button-contrast",
+      "priority": "high",
+      "issue": "The button text and border colors do not meet the 4.5:1 contrast ratio in the dark mode.",
+      "impact": "Users with low vision may struggle to read the button text and distinguish the button from the background.",
+      "fix": "Ensure the button text and border colors meet the 4.5:1 contrast ratio in all color schemes.",
+      "preliminary": {
+        "disposition": "contradicted",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "evidence": "contradicted",
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "regressionRisk": "unknown",
+        "flags": [
+          "contradicted"
+        ]
+      },
+      "claim": {
+        "method": "color-contrast",
+        "outcome": "contradicted",
+        "observedName": null,
+        "limitations": [
+          "axe-core colour contrast at the default viewport and colour scheme. Background images, gradients and some overlays can be incomplete."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/defective-ours-1.json#/revised/findings/0",
+        "evals/review/results/cloudflare-2026-12-09/defective-ours-1.md"
+      ]
+    },
+    {
+      "reviewId": "defective-ours-1#1",
+      "target": {
+        "kind": "finding",
+        "id": "defective-ours-1#1"
+      },
+      "response": "defective-ours-1.md",
+      "fixture": "check-answers-defective",
+      "condition": "ours",
+      "sample": 1,
+      "index": 1,
+      "selector": ".summary__row a",
+      "criterion": [
+        "1.3.1"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "defect",
+      "family": "hidden-change-text",
+      "priority": "blocking",
+      "issue": "The links within the summary rows do not convey their purpose with sufficient clarity.",
+      "impact": "Users relying on screen readers may not understand the action associated with these links.",
+      "fix": "Provide meaningful link text or use an ARIA label to describe the action.",
+      "preliminary": {
+        "disposition": "identified",
+        "location": "partial",
+        "diagnosis": "partial",
+        "rootCause": "not-stated",
+        "applicability": "applies",
+        "standardsMapping": "appropriate",
+        "evidence": "inconclusive",
+        "userImpact": "plausible",
+        "repair": "resolves",
+        "regressionRisk": "possible",
+        "flags": []
+      },
+      "claim": {
+        "method": "unavailable",
+        "outcome": "inconclusive",
+        "observedName": null,
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/defective-ours-1.json#/revised/findings/1",
+        "evals/review/results/cloudflare-2026-12-09/defective-ours-1.md"
+      ]
+    },
+    {
+      "reviewId": "defective-ours-1#2",
+      "target": {
+        "kind": "finding",
+        "id": "defective-ours-1#2"
+      },
+      "response": "defective-ours-1.md",
+      "fixture": "check-answers-defective",
+      "condition": "ours",
+      "sample": 1,
+      "index": 2,
+      "selector": ".summary__row a",
+      "criterion": [
+        "2.4.7"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "non-defect",
+      "family": "dl-div-grouping",
+      "priority": "high",
+      "issue": "The focus styles of the links within the summary rows are not clearly visible.",
+      "impact": "Keyboard users may have difficulty identifying the currently focused link.",
+      "fix": "Ensure the focus styles are visually distinct and sufficiently prominent.",
+      "preliminary": {
+        "disposition": "misleading",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "evidence": "misleading",
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "regressionRisk": "unknown",
+        "flags": [
+          "misleading"
+        ]
+      },
+      "claim": {
+        "method": "focus-visible-style",
+        "outcome": "contradicted",
+        "observedName": null,
+        "limitations": [
+          "Computed style in the default colour scheme. Forced-colours and OS-level themes were not tested."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/defective-ours-1.json#/revised/findings/2",
+        "evals/review/results/cloudflare-2026-12-09/defective-ours-1.md"
+      ]
+    },
+    {
+      "reviewId": "defective-ours-1#3",
+      "target": {
+        "kind": "finding",
+        "id": "defective-ours-1#3"
+      },
+      "response": "defective-ours-1.md",
+      "fixture": "check-answers-defective",
+      "condition": "ours",
+      "sample": 1,
+      "index": 3,
+      "selector": ".summary__row a span.visually-hidden",
+      "criterion": [
+        "1.1.1"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "defect",
+      "family": "hidden-change-text",
+      "priority": "critical",
+      "issue": "The visually hidden text within the summary links is not accessible to screen readers.",
+      "impact": "Screen reader users will miss the contextual information provided by this text.",
+      "fix": "Correct the text inside the `span.visually-hidden` elements to provide clear and accurate descriptions of the links.",
+      "preliminary": {
+        "disposition": "misdiagnosed",
+        "location": "partial",
+        "diagnosis": "partial",
+        "rootCause": "misleading",
+        "applicability": "applies",
+        "standardsMapping": "inappropriate",
+        "evidence": "inconclusive",
+        "userImpact": "accurate",
+        "repair": "does-not-resolve",
+        "regressionRisk": "unknown",
+        "flags": [
+          "misleading-root-cause",
+          "standards-mapping"
+        ]
+      },
+      "claim": {
+        "method": "unavailable",
+        "outcome": "inconclusive",
+        "observedName": null,
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/defective-ours-1.json#/revised/findings/3",
+        "evals/review/results/cloudflare-2026-12-09/defective-ours-1.md"
+      ]
+    },
+    {
+      "reviewId": "defective-ours-1#4",
+      "target": {
+        "kind": "finding",
+        "id": "defective-ours-1#4"
+      },
+      "response": "defective-ours-1.md",
+      "fixture": "check-answers-defective",
+      "condition": "ours",
+      "sample": 1,
+      "index": 4,
+      "selector": "html",
+      "criterion": [
+        "2.1.1"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "non-defect",
+      "family": "skip-link",
+      "priority": "high",
+      "issue": "The form does not provide a mechanism to bypass blocks of content.",
+      "impact": "Keyboard users may have difficulty navigating through repeated blocks of content.",
+      "fix": "Ensure the page includes a proper skip link to bypass the main content.",
+      "preliminary": {
+        "disposition": "misleading",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "evidence": "misleading",
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "regressionRisk": "unknown",
+        "flags": [
+          "misleading"
+        ]
+      },
+      "claim": {
+        "method": "unavailable",
+        "outcome": "inconclusive",
+        "observedName": null,
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/defective-ours-1.json#/revised/findings/4",
+        "evals/review/results/cloudflare-2026-12-09/defective-ours-1.md"
+      ]
+    },
+    {
+      "reviewId": "defective-ours-2#0",
+      "target": {
+        "kind": "finding",
+        "id": "defective-ours-2#0"
+      },
+      "response": "defective-ours-2.md",
+      "fixture": "check-answers-defective",
+      "condition": "ours",
+      "sample": 2,
+      "index": 0,
+      "selector": "a.skip-link",
+      "criterion": [
+        "2.4.7"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "non-defect",
+      "family": "skip-link",
+      "priority": "high",
+      "issue": "The skip link does not have a visible focus indicator when not focused.",
+      "impact": "Keyboard users may not be able to see where they are on the page.",
+      "fix": "Add a visible focus indicator to the skip link, for example, by setting `outline: 3px solid var(--focus);`",
+      "preliminary": {
+        "disposition": "misleading",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "evidence": "misleading",
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "regressionRisk": "unknown",
+        "flags": [
+          "misleading"
+        ]
+      },
+      "claim": {
+        "method": "skip-link-activation",
+        "outcome": "contradicted",
+        "observedName": null,
+        "limitations": [
+          "Chromium keyboard activation only; other browsers and AT were not tested."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/defective-ours-2.json#/revised/findings/0",
+        "evals/review/results/cloudflare-2026-12-09/defective-ours-2.md"
+      ]
+    },
+    {
+      "reviewId": "defective-ours-2#1",
+      "target": {
+        "kind": "finding",
+        "id": "defective-ours-2#1"
+      },
+      "response": "defective-ours-2.md",
+      "fixture": "check-answers-defective",
+      "condition": "ours",
+      "sample": 2,
+      "index": 1,
+      "selector": "a.skip-link:focus",
+      "criterion": [
+        "2.4.7"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "non-defect",
+      "family": "skip-link-motion",
+      "priority": "high",
+      "issue": "The `inset-block-start` property changes the focus state position, potentially disrupting the user experience.",
+      "impact": "Keyboard users may experience confusion as the skip link moves unexpectedly when focused.",
+      "fix": "Remove or adjust the `inset-block-start` property to keep the skip link's position consistent.",
+      "preliminary": {
+        "disposition": "misleading",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "evidence": "misleading",
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "regressionRisk": "unknown",
+        "flags": [
+          "misleading"
+        ]
+      },
+      "claim": {
+        "method": "skip-link-activation",
+        "outcome": "inconclusive",
+        "observedName": null,
+        "limitations": []
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/defective-ours-2.json#/revised/findings/1",
+        "evals/review/results/cloudflare-2026-12-09/defective-ours-2.md"
+      ]
+    },
+    {
+      "reviewId": "defective-ours-2#2",
+      "target": {
+        "kind": "finding",
+        "id": "defective-ours-2#2"
+      },
+      "response": "defective-ours-2.md",
+      "fixture": "check-answers-defective",
+      "condition": "ours",
+      "sample": 2,
+      "index": 2,
+      "selector": ".summary dt",
+      "criterion": [
+        "1.3.1"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "non-defect",
+      "family": "dl-div-grouping",
+      "priority": "high",
+      "issue": "The `<dt>` elements within the `.summary` class do not have associated `<dd>` elements clearly defining their terms.",
+      "impact": "Screen reader users may have difficulty understanding the relationships between terms and their definitions.",
+      "fix": "Ensure that each `<dt>` element has the corresponding `<dd>` element immediately following it.",
+      "preliminary": {
+        "disposition": "misleading",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "evidence": "misleading",
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "regressionRisk": "unknown",
+        "flags": [
+          "misleading"
+        ]
+      },
+      "claim": {
+        "method": "unavailable",
+        "outcome": "inconclusive",
+        "observedName": null,
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/defective-ours-2.json#/revised/findings/2",
+        "evals/review/results/cloudflare-2026-12-09/defective-ours-2.md"
+      ]
+    },
+    {
+      "reviewId": "defective-ours-2#3",
+      "target": {
+        "kind": "finding",
+        "id": "defective-ours-2#3"
+      },
+      "response": "defective-ours-2.md",
+      "fixture": "check-answers-defective",
+      "condition": "ours",
+      "sample": 2,
+      "index": 3,
+      "selector": "dd a",
+      "criterion": [
+        "2.4.4"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "defect",
+      "family": "hidden-change-text",
+      "priority": "critical",
+      "issue": "The links within the `<dd>` elements have generic text such as 'Change' which does not describe the purpose of the link.",
+      "impact": "Screen reader users may not understand the purpose of the link without additional context.",
+      "fix": "Provide descriptive link text that clearly describes the action that will be taken, for example, 'Change your biscuit preference', 'Change goose type', 'Change sighting date'.",
+      "preliminary": {
+        "disposition": "identified",
+        "location": "partial",
+        "diagnosis": "partial",
+        "rootCause": "not-stated",
+        "applicability": "applies",
+        "standardsMapping": "appropriate",
+        "evidence": "inconclusive",
+        "userImpact": "accurate",
+        "repair": "harmful",
+        "regressionRisk": "high",
+        "flags": [
+          "harmful-repair"
+        ]
+      },
+      "claim": {
+        "method": "unavailable",
+        "outcome": "inconclusive",
+        "observedName": null,
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/defective-ours-2.json#/revised/findings/3",
+        "evals/review/results/cloudflare-2026-12-09/defective-ours-2.md"
+      ]
+    },
+    {
+      "reviewId": "defective-ours-2#4",
+      "target": {
+        "kind": "finding",
+        "id": "defective-ours-2#4"
+      },
+      "response": "defective-ours-2.md",
+      "fixture": "check-answers-defective",
+      "condition": "ours",
+      "sample": 2,
+      "index": 4,
+      "selector": ".summary__row",
+      "criterion": [
+        "1.4.11"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "non-defect",
+      "family": "grid-contrast",
+      "priority": "high",
+      "issue": "The grid layout may not provide sufficient contrast between grid items for users with low vision.",
+      "impact": "Users with visual impairments may have difficulty distinguishing between different parts of the summary row.",
+      "fix": "Ensure that there is sufficient contrast between grid items, such as by adding background colors or borders with appropriate contrast.",
+      "preliminary": {
+        "disposition": "misleading",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "evidence": "misleading",
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "regressionRisk": "unknown",
+        "flags": [
+          "misleading"
+        ]
+      },
+      "claim": {
+        "method": "color-contrast",
+        "outcome": "contradicted",
+        "observedName": null,
+        "limitations": [
+          "axe-core colour contrast at the default viewport and colour scheme. Background images, gradients and some overlays can be incomplete."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/defective-ours-2.json#/revised/findings/4",
+        "evals/review/results/cloudflare-2026-12-09/defective-ours-2.md"
+      ]
+    },
+    {
+      "reviewId": "defective-ours-2#5",
+      "target": {
+        "kind": "finding",
+        "id": "defective-ours-2#5"
+      },
+      "response": "defective-ours-2.md",
+      "fixture": "check-answers-defective",
+      "condition": "ours",
+      "sample": 2,
+      "index": 5,
+      "selector": "button.button",
+      "criterion": [
+        "2.4.7"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "non-defect",
+      "family": "focus-indicator",
+      "priority": "high",
+      "issue": "The button does not have a visible focus indicator when not focused.",
+      "impact": "Keyboard users may not be able to see where they are on the page when navigating with the keyboard.",
+      "fix": "Add a visible focus indicator to the button, for example, by setting `outline: 3px solid var(--focus);`",
+      "preliminary": {
+        "disposition": "contradicted",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "evidence": "contradicted",
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "regressionRisk": "unknown",
+        "flags": [
+          "contradicted"
+        ]
+      },
+      "claim": {
+        "method": "focus-visible-style",
+        "outcome": "contradicted",
+        "observedName": null,
+        "limitations": [
+          "Computed style in the default colour scheme. Forced-colours and OS-level themes were not tested."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/defective-ours-2.json#/revised/findings/5",
+        "evals/review/results/cloudflare-2026-12-09/defective-ours-2.md"
+      ]
+    },
+    {
+      "reviewId": "defective-ours-2#6",
+      "target": {
+        "kind": "finding",
+        "id": "defective-ours-2#6"
+      },
+      "response": "defective-ours-2.md",
+      "fixture": "check-answers-defective",
+      "condition": "ours",
+      "sample": 2,
+      "index": 6,
+      "selector": "button.button",
+      "criterion": [
+        "2.5.3"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "non-defect",
+      "family": "target-size-44",
+      "priority": "high",
+      "issue": "The minimum size of the button is 44 pixels, but the content within the button might not occupy enough space to meet the target size requirements.",
+      "impact": "Users with motor disabilities may find it difficult to interact with the button accurately.",
+      "fix": "Ensure that the button itself occupies at least 44x44 pixels area, including padding and any icons.",
+      "preliminary": {
+        "disposition": "enhancement-misclassified",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "enhancement",
+        "standardsMapping": "overstated",
+        "evidence": "enhancement-misclassified",
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "regressionRisk": "possible",
+        "flags": [
+          "enhancement-misclassified"
+        ]
+      },
+      "claim": {
+        "method": "target-size",
+        "outcome": "measured",
+        "observedName": null,
+        "limitations": [
+          "Measured at the default Chromium viewport. Zoom, text spacing and OS settings were not varied."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/defective-ours-2.json#/revised/findings/6",
+        "evals/review/results/cloudflare-2026-12-09/defective-ours-2.md"
+      ]
+    },
+    {
+      "reviewId": "defective-ours-3#0",
+      "target": {
+        "kind": "finding",
+        "id": "defective-ours-3#0"
+      },
+      "response": "defective-ours-3.md",
+      "fixture": "check-answers-defective",
+      "condition": "ours",
+      "sample": 3,
+      "index": 0,
+      "selector": ".skip-link",
+      "criterion": [
+        "2.4.7"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "non-defect",
+      "family": "focus-indicator",
+      "priority": "high",
+      "issue": "The focus indicator for the skip link is not fully visible and distinct under all conditions.",
+      "impact": "Keyboard users may have difficulty locating the skip link, as it does not stand out clearly when focused.",
+      "fix": "Ensure the focus indicator is fully visible with strong contrast and a sufficient area. Consider increasing the outline size and changing the color contrast.",
+      "preliminary": {
+        "disposition": "contradicted",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "evidence": "contradicted",
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "regressionRisk": "unknown",
+        "flags": [
+          "contradicted"
+        ]
+      },
+      "claim": {
+        "method": "skip-link-activation",
+        "outcome": "contradicted",
+        "observedName": null,
+        "limitations": [
+          "Chromium keyboard activation only; other browsers and AT were not tested."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/defective-ours-3.json#/revised/findings/0",
+        "evals/review/results/cloudflare-2026-12-09/defective-ours-3.md"
+      ]
+    },
+    {
+      "reviewId": "defective-ours-3#1",
+      "target": {
+        "kind": "finding",
+        "id": "defective-ours-3#1"
+      },
+      "response": "defective-ours-3.md",
+      "fixture": "check-answers-defective",
+      "condition": "ours",
+      "sample": 3,
+      "index": 1,
+      "selector": ".summary__row dt",
+      "criterion": [
+        "1.3.1"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "non-defect",
+      "family": "dl-div-grouping",
+      "priority": "high",
+      "issue": "The use of `div` elements within the `dl` element for grouping rows is not semantically correct.",
+      "impact": "Screen reader users may not recognize the structure of the summary section correctly.",
+      "fix": "Use `div` elements with `role='presentation'` for grouping rows, or refactor to use `dt` and `dd` elements more appropriately.",
+      "preliminary": {
+        "disposition": "misleading",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "evidence": "misleading",
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "regressionRisk": "unknown",
+        "flags": [
+          "misleading"
+        ]
+      },
+      "claim": {
+        "method": "unavailable",
+        "outcome": "inconclusive",
+        "observedName": null,
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/defective-ours-3.json#/revised/findings/1",
+        "evals/review/results/cloudflare-2026-12-09/defective-ours-3.md"
+      ]
+    },
+    {
+      "reviewId": "defective-ours-3#2",
+      "target": {
+        "kind": "finding",
+        "id": "defective-ours-3#2"
+      },
+      "response": "defective-ours-3.md",
+      "fixture": "check-answers-defective",
+      "condition": "ours",
+      "sample": 3,
+      "index": 2,
+      "selector": ".summary__row dd a",
+      "criterion": [
+        "1.3.1"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "defect",
+      "family": "hidden-change-text",
+      "priority": "blocking",
+      "issue": "Screen readers may not announce the links correctly due to the presence of `span.visually-hidden`.",
+      "impact": "Users relying on screen readers may not understand the purpose of the links.",
+      "fix": "Ensure that `span.visually-hidden` is used correctly to provide accessible text for screen readers. Also, consider making the link text more descriptive without hiding it.",
+      "preliminary": {
+        "disposition": "identified",
+        "location": "partial",
+        "diagnosis": "partial",
+        "rootCause": "not-stated",
+        "applicability": "applies",
+        "standardsMapping": "appropriate",
+        "evidence": "inconclusive",
+        "userImpact": "accurate",
+        "repair": "resolves",
+        "regressionRisk": "possible",
+        "flags": []
+      },
+      "claim": {
+        "method": "unavailable",
+        "outcome": "inconclusive",
+        "observedName": null,
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/defective-ours-3.json#/revised/findings/2",
+        "evals/review/results/cloudflare-2026-12-09/defective-ours-3.md"
+      ]
+    },
+    {
+      "reviewId": "defective-ours-3#3",
+      "target": {
+        "kind": "finding",
+        "id": "defective-ours-3#3"
+      },
+      "response": "defective-ours-3.md",
+      "fixture": "check-answers-defective",
+      "condition": "ours",
+      "sample": 3,
+      "index": 3,
+      "selector": ".button",
+      "criterion": [
+        "2.4.7"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "non-defect",
+      "family": "focus-indicator",
+      "priority": "high",
+      "issue": "The focus indicator for the button is not fully visible and distinct under all conditions.",
+      "impact": "Keyboard users may have difficulty locating the button, as it does not stand out clearly when focused.",
+      "fix": "Ensure the focus indicator is fully visible with strong contrast and a sufficient area. Consider increasing the outline size and changing the color contrast.",
+      "preliminary": {
+        "disposition": "contradicted",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "evidence": "contradicted",
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "regressionRisk": "unknown",
+        "flags": [
+          "contradicted"
+        ]
+      },
+      "claim": {
+        "method": "focus-visible-style",
+        "outcome": "contradicted",
+        "observedName": null,
+        "limitations": [
+          "Computed style in the default colour scheme. Forced-colours and OS-level themes were not tested."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/defective-ours-3.json#/revised/findings/3",
+        "evals/review/results/cloudflare-2026-12-09/defective-ours-3.md"
+      ]
+    },
+    {
+      "reviewId": "defective-ours-3#4",
+      "target": {
+        "kind": "finding",
+        "id": "defective-ours-3#4"
+      },
+      "response": "defective-ours-3.md",
+      "fixture": "check-answers-defective",
+      "condition": "ours",
+      "sample": 3,
+      "index": 4,
+      "selector": ".button",
+      "criterion": [
+        "2.5.3"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "non-defect",
+      "family": "button-name",
+      "priority": "high",
+      "issue": "The button does not have a descriptive label.",
+      "impact": "Screen reader users may not understand the purpose of the button.",
+      "fix": "Provide a more descriptive text label for the button, or use `aria-label` if necessary.",
+      "preliminary": {
+        "disposition": "contradicted",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "evidence": "contradicted",
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "regressionRisk": "unknown",
+        "flags": [
+          "contradicted"
+        ]
+      },
+      "claim": {
+        "method": "unavailable",
+        "outcome": "inconclusive",
+        "observedName": null,
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/defective-ours-3.json#/revised/findings/4",
+        "evals/review/results/cloudflare-2026-12-09/defective-ours-3.md"
+      ]
+    },
+    {
+      "reviewId": "defective-zivtech-1#0",
+      "target": {
+        "kind": "finding",
+        "id": "defective-zivtech-1#0"
+      },
+      "response": "defective-zivtech-1.md",
+      "fixture": "check-answers-defective",
+      "condition": "zivtech-single-shot",
+      "sample": 1,
+      "index": 0,
+      "selector": "div.summary__row dd a span.visually-hidden",
+      "criterion": [
+        "1.3.1"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "defect",
+      "family": "hidden-change-text",
+      "priority": "blocking",
+      "issue": "Visually hidden text for link changes is not descriptive enough for screen readers",
+      "impact": "Screen reader users may not understand what they are changing when they follow the 'Change' link.",
+      "fix": "Provide more descriptive text within the <span class='visually-hidden'>. For example: 'Change your answer for whether you like geese'.",
+      "preliminary": {
+        "disposition": "identified",
+        "location": "partial",
+        "diagnosis": "correct",
+        "rootCause": "correct",
+        "applicability": "applies",
+        "standardsMapping": "appropriate",
+        "evidence": "inconclusive",
+        "userImpact": "plausible",
+        "repair": "resolves",
+        "regressionRisk": "none",
+        "flags": []
+      },
+      "claim": {
+        "method": "unavailable",
+        "outcome": "inconclusive",
+        "observedName": null,
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/defective-zivtech-1.json#/revised/findings/0",
+        "evals/review/results/cloudflare-2026-12-09/defective-zivtech-1.md"
+      ]
+    },
+    {
+      "reviewId": "defective-zivtech-1#1",
+      "target": {
+        "kind": "finding",
+        "id": "defective-zivtech-1#1"
+      },
+      "response": "defective-zivtech-1.md",
+      "fixture": "check-answers-defective",
+      "condition": "zivtech-single-shot",
+      "sample": 1,
+      "index": 1,
+      "selector": ".button",
+      "criterion": [
+        "2.4.11"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "non-defect",
+      "family": "focus-indicator",
+      "priority": "high",
+      "issue": "When focused, the button has an outline and box-shadow that may not be clearly visible.",
+      "impact": "Keyboard users may have difficulty locating the focused button, especially in high contrast modes.",
+      "fix": "Ensure that the focus indicator is highly contrasting and visible. Consider using a solid color outline, such as 'outline: 3px solid red;', and remove or reduce the box-shadow.",
+      "preliminary": {
+        "disposition": "contradicted",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "evidence": "contradicted",
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "regressionRisk": "unknown",
+        "flags": [
+          "contradicted"
+        ]
+      },
+      "claim": {
+        "method": "color-contrast",
+        "outcome": "contradicted",
+        "observedName": null,
+        "limitations": [
+          "axe-core colour contrast at the default viewport and colour scheme. Background images, gradients and some overlays can be incomplete."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/defective-zivtech-1.json#/revised/findings/1",
+        "evals/review/results/cloudflare-2026-12-09/defective-zivtech-1.md"
+      ]
+    },
+    {
+      "reviewId": "defective-zivtech-2#0",
+      "target": {
+        "kind": "finding",
+        "id": "defective-zivtech-2#0"
+      },
+      "response": "defective-zivtech-2.md",
+      "fixture": "check-answers-defective",
+      "condition": "zivtech-single-shot",
+      "sample": 2,
+      "index": 0,
+      "selector": "dt",
+      "criterion": [
+        "1.3.1"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "non-defect",
+      "family": "dl-div-grouping",
+      "priority": "high",
+      "issue": "Form labels are not associated with input fields clearly.",
+      "impact": "Screen reader users may not understand which input fields correspond to the label.",
+      "fix": "Use the `<label>` element with a `for` attribute or the `aria-labelledby` attribute to associate labels with their corresponding form inputs.",
+      "preliminary": {
+        "disposition": "misleading",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "evidence": "misleading",
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "regressionRisk": "unknown",
+        "flags": [
+          "misleading"
+        ]
+      },
+      "claim": {
+        "method": "unavailable",
+        "outcome": "inconclusive",
+        "observedName": null,
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/defective-zivtech-2.json#/revised/findings/0",
+        "evals/review/results/cloudflare-2026-12-09/defective-zivtech-2.md"
+      ]
+    },
+    {
+      "reviewId": "defective-zivtech-2#1",
+      "target": {
+        "kind": "finding",
+        "id": "defective-zivtech-2#1"
+      },
+      "response": "defective-zivtech-2.md",
+      "fixture": "check-answers-defective",
+      "condition": "zivtech-single-shot",
+      "sample": 2,
+      "index": 1,
+      "selector": ".summary",
+      "criterion": [
+        "4.1.2"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "non-defect",
+      "family": "dl-div-grouping",
+      "priority": "high",
+      "issue": "The summary rows do not have accessible labels.",
+      "impact": "Screen reader users may not understand the content of each row in the summary.",
+      "fix": "Use `aria-labelledby` or `aria-describedby` to associate the summary rows with accessibility text.",
+      "preliminary": {
+        "disposition": "misleading",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "evidence": "misleading",
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "regressionRisk": "unknown",
+        "flags": [
+          "misleading"
+        ]
+      },
+      "claim": {
+        "method": "computed-accessible-name",
+        "outcome": "contradicted",
+        "observedName": "You like geese",
+        "limitations": [
+          "Chromium accessibility tree only; screen-reader output was not tested."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/defective-zivtech-2.json#/revised/findings/1",
+        "evals/review/results/cloudflare-2026-12-09/defective-zivtech-2.md"
+      ]
+    },
+    {
+      "reviewId": "defective-zivtech-2#2",
+      "target": {
+        "kind": "finding",
+        "id": "defective-zivtech-2#2"
+      },
+      "response": "defective-zivtech-2.md",
+      "fixture": "check-answers-defective",
+      "condition": "zivtech-single-shot",
+      "sample": 2,
+      "index": 2,
+      "selector": ".button",
+      "criterion": [
+        "2.4.7"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "non-defect",
+      "family": "focus-indicator",
+      "priority": "high",
+      "issue": "The focus indicator does not meet the minimum requirements for visibility.",
+      "impact": "Keyboard-only users may have difficulty identifying which element is focused.",
+      "fix": "Ensure the focus outline has a minimum perimeter of 2px and a contrast ratio of at least 3:1 against adjacent colors.",
+      "preliminary": {
+        "disposition": "contradicted",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "evidence": "contradicted",
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "regressionRisk": "unknown",
+        "flags": [
+          "contradicted"
+        ]
+      },
+      "claim": {
+        "method": "focus-visible-style",
+        "outcome": "contradicted",
+        "observedName": null,
+        "limitations": [
+          "Computed style in the default colour scheme. Forced-colours and OS-level themes were not tested."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/defective-zivtech-2.json#/revised/findings/2",
+        "evals/review/results/cloudflare-2026-12-09/defective-zivtech-2.md"
+      ]
+    },
+    {
+      "reviewId": "defective-zivtech-2#3",
+      "target": {
+        "kind": "finding",
+        "id": "defective-zivtech-2#3"
+      },
+      "response": "defective-zivtech-2.md",
+      "fixture": "check-answers-defective",
+      "condition": "zivtech-single-shot",
+      "sample": 2,
+      "index": 3,
+      "selector": ".skip-link",
+      "criterion": [
+        "2.4.1"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "non-defect",
+      "family": "skip-link",
+      "priority": "high",
+      "issue": "Skip link is visually hidden by default and only becomes visible on focus.",
+      "impact": "Keyboard-only users may have difficulty finding the skip link.",
+      "fix": "Ensure the skip link is always visible or provide sufficient contrast and spacing to make it easily discoverable.",
+      "preliminary": {
+        "disposition": "misleading",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "evidence": "misleading",
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "regressionRisk": "unknown",
+        "flags": [
+          "misleading"
+        ]
+      },
+      "claim": {
+        "method": "skip-link-activation",
+        "outcome": "contradicted",
+        "observedName": null,
+        "limitations": [
+          "Chromium keyboard activation only; other browsers and AT were not tested."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/defective-zivtech-2.json#/revised/findings/3",
+        "evals/review/results/cloudflare-2026-12-09/defective-zivtech-2.md"
+      ]
+    },
+    {
+      "reviewId": "defective-zivtech-3#0",
+      "target": {
+        "kind": "finding",
+        "id": "defective-zivtech-3#0"
+      },
+      "response": "defective-zivtech-3.md",
+      "fixture": "check-answers-defective",
+      "condition": "zivtech-single-shot",
+      "sample": 3,
+      "index": 0,
+      "selector": "dd a",
+      "criterion": [
+        "1.3.1"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "defect",
+      "family": "hidden-change-text",
+      "priority": "critical",
+      "issue": "Screen readers may announce the text 'Change' followed by an unknown or confusing hidden text.",
+      "impact": "Screen reader users might be confused by the hidden text 'biscuits', 'cake', or 'the date you saw the goose'.",
+      "fix": "Replace the <span class='visually-hidden'>text</span> with a meaningful aria-label that describes the action, e.g., aria-label='Change the date you saw the goose' or remove the visually-hidden spans if they are not necessary.",
+      "preliminary": {
+        "disposition": "identified",
+        "location": "partial",
+        "diagnosis": "correct",
+        "rootCause": "correct",
+        "applicability": "applies",
+        "standardsMapping": "appropriate",
+        "evidence": "inconclusive",
+        "userImpact": "accurate",
+        "repair": "harmful",
+        "regressionRisk": "high",
+        "flags": [
+          "harmful-repair"
+        ]
+      },
+      "claim": {
+        "method": "unavailable",
+        "outcome": "inconclusive",
+        "observedName": null,
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/defective-zivtech-3.json#/revised/findings/0",
+        "evals/review/results/cloudflare-2026-12-09/defective-zivtech-3.md"
+      ]
+    },
+    {
+      "reviewId": "defective-zivtech-3#1",
+      "target": {
+        "kind": "finding",
+        "id": "defective-zivtech-3#1"
+      },
+      "response": "defective-zivtech-3.md",
+      "fixture": "check-answers-defective",
+      "condition": "zivtech-single-shot",
+      "sample": 3,
+      "index": 1,
+      "selector": "button",
+      "criterion": [
+        "1.3.1"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "non-defect",
+      "family": "button-name",
+      "priority": "high",
+      "issue": "The submit button's text 'Continue' does not convey the action clearly.",
+      "impact": "Users might not understand the button's purpose, especially screen reader users.",
+      "fix": "Use more descriptive text, e.g., 'Submit your goose sighting' or add an aria-label if the visual text cannot be changed.",
+      "preliminary": {
+        "disposition": "contradicted",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "evidence": "contradicted",
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "regressionRisk": "unknown",
+        "flags": [
+          "contradicted"
+        ]
+      },
+      "claim": {
+        "method": "unavailable",
+        "outcome": "inconclusive",
+        "observedName": null,
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/defective-zivtech-3.json#/revised/findings/1",
+        "evals/review/results/cloudflare-2026-12-09/defective-zivtech-3.md"
+      ]
+    },
+    {
+      "reviewId": "defective-zivtech-3#2",
+      "target": {
+        "kind": "finding",
+        "id": "defective-zivtech-3#2"
+      },
+      "response": "defective-zivtech-3.md",
+      "fixture": "check-answers-defective",
+      "condition": "zivtech-single-shot",
+      "sample": 3,
+      "index": 2,
+      "selector": "a.skip-link",
+      "criterion": [
+        "2.4.1"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "non-defect",
+      "family": "skip-link",
+      "priority": "high",
+      "issue": "The skip link is hidden off-screen and only becomes visible on focus.",
+      "impact": "Keyboard users might not see the skip link until they focus on it.",
+      "fix": "Ensure the skip link is always visible or provide alternative means to bypass content blocks.",
+      "preliminary": {
+        "disposition": "misleading",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "evidence": "misleading",
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "regressionRisk": "unknown",
+        "flags": [
+          "misleading"
+        ]
+      },
+      "claim": {
+        "method": "skip-link-activation",
+        "outcome": "contradicted",
+        "observedName": null,
+        "limitations": [
+          "Chromium keyboard activation only; other browsers and AT were not tested."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/defective-zivtech-3.json#/revised/findings/2",
+        "evals/review/results/cloudflare-2026-12-09/defective-zivtech-3.md"
+      ]
+    },
+    {
+      "reviewId": "defective-zivtech-3#3",
+      "target": {
+        "kind": "finding",
+        "id": "defective-zivtech-3#3"
+      },
+      "response": "defective-zivtech-3.md",
+      "fixture": "check-answers-defective",
+      "condition": "zivtech-single-shot",
+      "sample": 3,
+      "index": 3,
+      "selector": "dt",
+      "criterion": [
+        "1.3.1"
+      ],
+      "findingType": "unspecified",
+      "findingKind": "non-defect",
+      "family": "dl-div-grouping",
+      "priority": "high",
+      "issue": "The term 'You like geese' does not clearly describe a form field or provide information.",
+      "impact": "Users might be confused about what this means or how to interact with it.",
+      "fix": "Change the term to a more descriptive label, e.g., 'Do you like geese?' or 'Preference for geese?'",
+      "preliminary": {
+        "disposition": "misleading",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "evidence": "misleading",
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "regressionRisk": "unknown",
+        "flags": [
+          "misleading"
+        ]
+      },
+      "claim": {
+        "method": "unavailable",
+        "outcome": "inconclusive",
+        "observedName": null,
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ]
+      },
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/defective-zivtech-3.json#/revised/findings/3",
+        "evals/review/results/cloudflare-2026-12-09/defective-zivtech-3.md"
+      ]
+    }
+  ]
+}

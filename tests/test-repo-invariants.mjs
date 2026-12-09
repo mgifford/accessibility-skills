@@ -130,7 +130,7 @@ test('representative skills have meaningful eval guardrails', () => {
 
 test('CI runs the new deterministic checks', () => {
   const ci = read('.github/workflows/ci.yml');
-  for (const script of ['test:sync', 'test:sync-cli', 'test:issues', 'test:invariants', 'test:review-scorer']) {
+  for (const script of ['test:sync', 'test:sync-cli', 'test:issues', 'test:invariants', 'test:review-scorer', 'test:adjudication']) {
     assert.match(ci, new RegExp(script.replace(':', '\\:')), `CI does not run ${script}`);
   }
 });

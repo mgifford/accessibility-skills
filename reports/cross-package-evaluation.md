@@ -198,6 +198,13 @@ What does **not** change:
 - The clean fixture's axe result is not a conformance claim.
 - Every classification still needs independent human adjudication.
 
+A 70-item human adjudication queue is committed at
+[`evals/review/adjudications/2026-12-09-v2/`](../evals/review/adjudications/2026-12-09-v2/README.md).
+It records zero decisions so far; `humanReviewed` is `false`, precision is not
+computed, and the queue is not a result. The queue has six critical, nine
+blocking, 54 high and one normal finding. The decision format and workflow are
+in [`evals/review/ADJUDICATION.md`](../evals/review/ADJUDICATION.md).
+
 The next controlled experiment should compare a control prompt, relevant skills,
 deterministic evidence, and the combination on the same fixtures. Repair-catalogue
 access and interactive browser verification belong in a later experiment.

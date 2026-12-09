@@ -195,5 +195,16 @@ although only one fully diagnosed both. It does support these narrower claims:
   with functional limitations and one enhancement kept separate;
 - the pilot still cannot rank packages or models.
 
+## Human adjudication
+
+The corrected reassessment is preliminary. The separate human review workflow is
+in [`ADJUDICATION.md`](./ADJUDICATION.md), with a generated 70-item queue at
+[`adjudications/2026-12-09-v2/`](./adjudications/2026-12-09-v2/README.md).
+
+Current status: **0 of 70 findings reviewed; `humanReviewed: false`; precision
+not computed.** No AI-authored decision may count as human review. Review the
+six critical and nine blocking findings first; the 54 high clean-fixture claims
+must be resolved before any precision figure is published.
+
 This remains AI-assisted preliminary adjudication. Independent human review of
 the contradicted, misleading and conditional classifications is outstanding.

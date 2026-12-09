@@ -12,3 +12,7 @@ package-lock.json
 
 # Agent comparison output (publish deliberately, do not commit by default)
 reports/agent-runs/
+
+# Adjudication templates and local working copies
+evals/review/adjudications/*/decisions.template.json
+evals/review/adjudications/*/decisions.local.json
