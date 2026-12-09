@@ -84,6 +84,8 @@ The canonical repair catalogue is owned by `ACCESSIBILITY.md` and is published
 from its default branch (PR #172, revision `f2371e5`). The skills retrieve it
 when a verified local checkout or published JSON is available and use a
 documented fallback otherwise. See
+If you have a local canonical checkout, `npm run repair:lookup -- --canonical ../ACCESSIBILITY.md --component dialog --rule aria-dialog-name` performs an offline deterministic lookup.
+
 [Context-Aware Repair Integration](./docs/REPAIR_INTEGRATION.md) for status,
 retrieval, offline behavior, and the decision not to add a separate
 `repair-selection` skill. Context cost is measured with

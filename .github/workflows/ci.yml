@@ -64,6 +64,9 @@ jobs:
       - name: Test the comparison harness
         run: npm run test:compare
 
+      - name: Test the repair lookup CLI
+        run: npm run test:repair-lookup
+
       - name: Verify generated output is up to date
         run: |
           npm run generate:arrm-roles
