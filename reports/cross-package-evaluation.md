@@ -117,6 +117,13 @@ run all tracks at once; the failure modes are different.
 - That automated checks establish WCAG conformance or assistive-technology
   outcomes.
 
+## Native execution and publication
+
+See [Native Workflow Evaluation](../docs/NATIVE_WORKFLOW_EVALUATION.md) for the
+GitHub Pages / GitHub Actions / Cloudflare split, licensing, sandboxing and the
+collaboration sequence. Results are intended for CC BY-SA 4.0; code remains
+AGPL-3.0 and external packages remain under their own licences.
+
 ## Next decision
 
 Pick the first track and budget. A one-model, three-sample review pilot is the

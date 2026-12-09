@@ -232,7 +232,7 @@ const html = `<!doctype html>
 
     <section aria-labelledby="cross-package">
       <h2 id="cross-package">Cross-package comparison</h2>
-      <p>The build, review and retrofit tracks are defined. One review pilot was invalid because it concatenated a 62 KB native workflow into a single prompt and used a fixture without its CSS; it is not scored. A fair comparison needs native invocation and separate scores; see ${evidenceLink('reports/cross-package-evaluation.md', 'the cross-package design')} and ${evidenceLink('reports/packages.json', 'the package inventory')}.</p>
+      <p>The build, review and retrofit tracks are defined. One review pilot was invalid because it concatenated a 62 KB native workflow into a single prompt and used a fixture without its CSS; it is not scored. A fair comparison needs native invocation and separate scores; see ${evidenceLink('reports/cross-package-evaluation.md', 'the cross-package design')}, ${evidenceLink('reports/packages.json', 'the package inventory')} and ${evidenceLink('docs/NATIVE_WORKFLOW_EVALUATION.md', 'the native execution design')}.</p>
     </section>
 
     <section aria-labelledby="method">

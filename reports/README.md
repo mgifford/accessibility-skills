@@ -37,6 +37,12 @@ scorecard design are in [`packages.json`](./packages.json) and
 [`cross-package-evaluation.md`](./cross-package-evaluation.md). No external
 package has been run yet.
 
+## Results licence
+
+The report text and evaluation results are intended for **CC BY-SA 4.0**, once
+the collaborating authors agree. Code remains AGPL-3.0; external packages keep
+their own licences. See [`NOTICE.md`](./NOTICE.md) for scope and attribution.
+
 ## Current evidence at a glance
 
 | Report | What it is | Result |
