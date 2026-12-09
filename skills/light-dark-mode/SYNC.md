@@ -2,9 +2,9 @@
 
 ```yaml
 canonical_source: examples/LIGHT_DARK_MODE_ACCESSIBILITY_BEST_PRACTICES.md
-last_synced_commit: "20135f40782c739be5afe78bba21a14c7eba1daf"
+last_synced_commit: "438f8744a34a7634f2b7c946aeda9c22af69c281"
 last_synced_date: "2026-12-09"
-last_reviewed_commit: "20135f40782c739be5afe78bba21a14c7eba1daf"
+last_reviewed_commit: "438f8744a34a7634f2b7c946aeda9c22af69c281"
 review_decision: updated
 skill_maintainer: ""
 notes: >
@@ -30,6 +30,7 @@ notes: >
 - 2026-12-08 reviewed 20135f40782c739be5afe78bba21a14c7eba1daf: updated - Expanded the concise Beyond AA pointer into criteria-specific defaults, decisions and limits; AA requirements unchanged.
 - 2026-12-09 reviewed 20135f40782c739be5afe78bba21a14c7eba1daf: updated - Reviewed canonical theme guide. Corrected 2.4.11 from Focus Appearance to Focus Not Obscured (Minimum, AA), added 2.4.13 as AAA, and fixed the Understanding links.
 - 2026-12-09 reviewed 20135f40782c739be5afe78bba21a14c7eba1daf: updated - Added a conditional canonical-repair retrieval note. Theme implementation and verification guidance unchanged; no catalogue dependency recorded because the catalogue is unmerged.
+- 2026-12-09 reviewed 438f8744a34a7634f2b7c946aeda9c22af69c281: updated - Updated: custom contrast, system colours as a design option, forced-colour corrections, enhanced distinctions, System override; removed forced-color-adjust:none and the light-dark()-primary claim.
 
 ## How to Update This Skill
 

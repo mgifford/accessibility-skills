@@ -1,11 +1,10 @@
 ---
 name: light-dark-mode
 description: >
-  Load this skill whenever the project supports light/dark mode, colour theme
-  switching, high-contrast mode, or responds to prefers-color-scheme. Under no
-  circumstances hard-code colours that break in alternative themes. Absolutely
-  always test colour contrast in both light and dark themes, and respect user
-  OS-level colour preferences via CSS media queries.
+  Load this skill when the project supports light/dark themes, a theme selector,
+  or system colour-scheme preferences. Do not load it for a project with one
+  fixed theme and no theme-switching work. Test both themes, forced colours and
+  contrast preferences; respect OS preferences with CSS media queries.
 ---
 
 # Light/Dark Mode Accessibility Skill
@@ -387,40 +386,114 @@ reason and the resulting colours are tested.
 
   .theme-mode-btn[aria-pressed="true"] {
     border-color: Highlight;
-    forced-color-adjust: none;
-    background: Highlight;
-    color: HighlightText;
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
   }
 }
 ```
 
+Keep `forced-color-adjust: auto`. Do not set `none` on a selected state merely to
+preserve author colours; use system-colour borders and outlines instead. Test a
+light and a dark forced palette where available. Forced colours may represent
+increased, reduced, or custom contrast — do not call every forced palette "high
+contrast", and do not emulate it with a global CSS filter.
+
 ---
 
-## Required: Increased and Reduced Contrast Preferences
+## Required: System Colours and Native Behaviour
+
+System colours are a first-class design option, not only a forced-colours
+workaround. Use complementary pairs such as `Canvas`/`CanvasText`,
+`Field`/`FieldText`, `ButtonFace`/`ButtonText`/`ButtonBorder`,
+`Highlight`/`HighlightText`, `Mark`/`MarkText`,
+`SelectedItem`/`SelectedItemText`, and `AccentColor`/`AccentColorText`.
+
+- Prefer native elements and `currentColor` for suitable SVG.
+- Do not hard-code observed system-colour values; they vary by engine, OS,
+  colour scheme, and user palette.
+- Do not assume a system colour guarantees AA or AAA contrast. The canonical
+  System Colour Observatory has measured pairs below AA when used directly.
+- Do not use `GrayText` as a generic secondary text token; it describes a
+  disabled item, and the disabled exception is not a design target.
+- Read values on demand; do not poll or transmit environment details.
+- When browser-specific system-colour behaviour matters, consult the canonical
+  System Colour Observatory. If it is unavailable, state the verification gap
+  and inspect the rendered browser result instead of inventing a value.
+
+---
+
+## Required: Increased, Reduced, and Custom Contrast Preferences
 
 `prefers-contrast` is separate from `prefers-color-scheme`. A user may request
-more or less contrast while using either a light or dark theme. Do NOT switch
-between light and dark mode just because a contrast preference is present.
+more, less, or custom colours while using either a light or dark theme. Apply
+this precedence: browser-enforced colours and user styles, then an explicit
+site choice for this dimension, then the browser/OS preference, then the
+default. Do NOT switch between light and dark mode just because a contrast
+preference is present.
 
-Support `prefers-contrast: more` with stronger text, border, and focus tokens.
-Do NOT reduce required text, component, or focus contrast in response to
-`prefers-contrast: less`; preserve the WCAG minimum. Gate progressive
-enhancements such as `contrast-color()` behind `@supports` with an explicit
-fallback, and keep testing actual colour pairs.
+- `more`: target SC 1.4.6 text contrast (7:1 normal, 4.5:1 large) and strengthen
+  boundaries, focus, and underlines. This is a target, not a claim of AAA
+  conformance.
+- `less`: reduce decorative intensity, shadows, and saturated surfaces while
+  retaining AA. Do not lower text, remove focus indicators, or switch to dark
+  mode.
+- `custom`: the browser is using user-chosen colours the author cannot read.
+  Fall back to system colours and keep meaning in text, borders, patterns and
+  labels. Record that the palette itself was not detected.
+- An explicit site control outranks the OS preference for its own dimension,
+  but never defeats forced colours. A "System" choice must remove the override
+  rather than storing the resolved theme.
 
 ```css
 @media (prefers-contrast: more) {
-  :root {
+  :root:not([data-contrast]) {
     --color-text: #000000;
     --color-background: #ffffff;
     --color-border: #000000;
     --color-focus: #000000;
+    --control-border-width: 2px;
+    --focus-width: 4px;
+  }
+}
+@media (prefers-contrast: less) {
+  :root:not([data-contrast]) {
+    --surface-page: #f6f3ec;
+    --decorative-opacity: 0.55;
+    --shadow: none;
+  }
+}
+@media (prefers-contrast: custom) {
+  :root:not([data-contrast]) {
+    --page-background: Canvas;
+    --text-color: CanvasText;
+    --link-color: LinkText;
+    --field-border: ButtonBorder;
   }
 }
 ```
 
-Do not treat forced-colours, high-contrast, `prefers-contrast`, and light/dark
-mode as interchangeable concepts.
+SC 1.4.6 applies to text and images of text. SC 1.4.11 remains 3:1 for
+applicable non-text information; there is no normative AAA non-text ratio.
+Do not treat forced colours, high contrast, `prefers-contrast`, and light/dark
+mode as interchangeable.
+
+## Optional: Enhanced Visual Distinctions
+
+An optional author preference can strengthen non-colour cues without changing
+the palette: control boundaries, focus width, underline thickness,
+selected-state weight, status symbols, chart patterns, and explicit labels.
+Keep it independent of theme, contrast, and motion. It is not a diagnosis, must
+not be required to fix an inaccessible default, and its values are illustrative
+rather than thresholds.
+
+```css
+:root[data-visual-cues="enhanced"] {
+  --control-border-width: 2px;
+  --focus-width: 4px;
+  --underline-width: 0.14em;
+  --selected-weight: 700;
+}
+```
 
 ---
 
@@ -491,9 +564,10 @@ relevant state. Test at least:
 
 * System resolving to light
 * System resolving to dark
-* Explicit Light
-* Explicit Dark
-* Forced colours
+* System resolving to more and less contrast
+* System resolving to custom colours
+* Explicit Light and Dark, each with more and less contrast
+* Forced colours, light and dark palettes where available
 * Keyboard focus
 * Selected option
 * Hover
@@ -841,8 +915,11 @@ Satisfying individual criteria does not establish Level AAA conformance.
 * [ ] All text/UI elements meet WCAG 2.2 AA contrast in **light** mode
 * [ ] All text/UI elements meet WCAG 2.2 AA contrast in **dark** mode
 * [ ] `color-scheme: light dark;` declared on `:root`
-* [ ] Theme tokens use `light-dark()` with `prefers-color-scheme` only as fallback
+* [ ] Tokens resolve per scheme and contrast state; `light-dark()` is optional, not the only matrix
 * [ ] Forced-colours mode: content comprehensible; no meaning conveyed by shadow, gradient, or background alone
+* [ ] System colours are not treated as fixed values or guaranteed AAA contrast
+* [ ] `custom` and `less` contrast states retain meaning and AA; no automatic theme switch
+* [ ] Preference dimensions remain independent; no disability is inferred
 * [ ] Focus rings use `outline`, not `box-shadow` alone
 * [ ] Information not conveyed by colour alone — icon + text + colour
 * [ ] Focus indicators visible and meeting 3:1 in all modes
@@ -857,7 +934,7 @@ Satisfying individual criteria does not establish Level AAA conformance.
 * [ ] `prefers-reduced-motion` respected for theme transitions
 * [ ] SVGs use `currentColor`
 * [ ] `color-mix()` and `contrast-color()` gated behind `@supports` with explicit fallback values
-* [ ] Browser support, forced-colours, high contrast, light mode, dark mode, and manual WCAG contrast are verified
+* [ ] Browser support, forced colours, light/dark, contrast preferences, and manual WCAG contrast are verified, or gaps are recorded
 * [ ] Keyboard user can tab across all options without changing page colours
 
 ---

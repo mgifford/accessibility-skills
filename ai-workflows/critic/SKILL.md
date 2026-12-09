@@ -198,6 +198,37 @@ criterion, and it must not delete an aspirational finding from the report.
 
 ---
 
+## Preference Review
+
+When a change affects colour, themes, contrast, motion, transparency, or a
+settings panel, check:
+
+- Are the relevant preference dimensions identified and kept independent
+  (scheme, contrast, forced colours, motion, transparency, inverted colours,
+  optional enhanced visual distinctions)?
+- Is the default accessible before any preference is applied? Is every
+  author-defined theme or preset independently AA?
+- Did the change prefer native controls, CSS media queries and existing
+  components over JavaScript, polling or a new dependency?
+- Does an explicit site choice affect only its dimension, keep System/Default
+  reachable, and never defeat forced colours?
+- Is `custom` treated as an unreadable user palette with a system-colour
+  fallback, rather than as detected values?
+- Are `less` and forced colours described without claiming that either means
+  lower or higher contrast automatically?
+- Is `more` tied to SC 1.4.6 text targets without claiming AAA conformance, and
+  is there no invented AAA non-text ratio?
+- Are unsupported, emulated, native, and untested states reported separately?
+- Is there any inference of disability, unnecessary preference collection, or
+  a claim that a palette/metric guarantees accessibility?
+
+Challenge: "system colours guarantee contrast", "forced colours means high
+contrast", "`less` permits lower text contrast", and "7:1 text proves AAA".
+The canonical policy, palettes, laboratory, observatory and simulation data
+remain upstream; do not ask this repository to duplicate them.
+
+---
+
 ## Repair Review
 
 For a proposed repair, check whether:

@@ -2,9 +2,9 @@
 
 ```yaml
 canonical_source: examples/BEYOND_AA_BEST_PRACTICES.md
-last_synced_commit: "ca678911f625c7e783866a1e90d70ba802875f95"
+last_synced_commit: "438f8744a34a7634f2b7c946aeda9c22af69c281"
 last_synced_date: "2026-12-09"
-last_reviewed_commit: "ca678911f625c7e783866a1e90d70ba802875f95"
+last_reviewed_commit: "438f8744a34a7634f2b7c946aeda9c22af69c281"
 review_decision: updated
 skill_maintainer: ""
 notes: >
@@ -22,6 +22,7 @@ notes: >
   `update`; the formatting divergence is intentional.
 - 2026-12-09 reviewed ca678911f625c7e783866a1e90d70ba802875f95: updated - Reviewed the canonical guide against WCAG 2.2. Corrected abbreviated requirements for 2.2.3, 2.4.9, 2.4.13, 2.5.6, 3.2.5 and 3.3.9; added specialist-media applicability and explicit non-conformance limits.
 - 2026-12-09 reviewed ca678911f625c7e783866a1e90d70ba802875f95: updated - Reviewed canonical guide sections on criteria, limits, and accessibility beyond WCAG. Added the advisory beyond-WCAG list and kept it distinct from normative AAA requirements.
+- 2026-12-09 reviewed 438f8744a34a7634f2b7c946aeda9c22af69c281: updated - Updated: prefers-contrast: more as the enhanced trigger; no normative AAA non-text ratio; forced-colours and system-colour caveats.
 
 ## How to Update This Skill
 

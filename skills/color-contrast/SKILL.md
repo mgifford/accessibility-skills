@@ -1,12 +1,11 @@
 ---
 name: color-contrast
 description: >
-  Load this skill whenever the project contains text, UI components, icons, form
-  controls, data visualisations, or focus indicators — in short, almost every
-  project. Under no circumstances hard-code colour values without verifying
-  contrast ratios. Absolutely always ensure text meets 4.5:1, large text meets
-  3:1, and non-text UI elements meet 3:1 against adjacent colours. Test in light
-  mode, dark mode, and forced-colors (high contrast) mode.
+  Load this skill when implementing or reviewing colour tokens, text or non-text
+  contrast, focus-indicator contrast, charts, or preference-driven colour states.
+  Do not load it for a task with no colour decision. Verify measured ratios:
+  text 4.5:1, large text 3:1, and required non-text information 3:1. Test the
+  supported light, dark, contrast and forced-colours states.
 ---
 
 # Color Contrast Accessibility Skill
@@ -334,19 +333,68 @@ understand than an unexplained unavailable button).
 
 ---
 
-## Moderate: User Contrast Preferences
+## Moderate: Preference States, Custom Colours, and Precedence
 
-`prefers-contrast` and `forced-colors` address different situations — neither
-is a light/dark theme selector. Use `prefers-contrast: more` as an
-enhancement; the default presentation must already meet the conformance target:
+`prefers-contrast`, `forced-colors`, and a user-selected palette are different
+situations. Keep each independent of light/dark mode. Apply this precedence,
+highest first:
+
+1. Browser-enforced user colours and applicable user styles.
+2. An explicit site choice for this dimension.
+3. The browser or operating-system preference.
+4. The accessible project default.
+
+| State | Required behaviour |
+|---|---|
+| `no-preference` | Accessible default meeting AA. |
+| `more` | Target SC 1.4.6 text contrast (7:1 normal, 4.5:1 large) and strengthen boundaries, focus, and underlines. |
+| `less` | Reduce decoration and surface intensity; retain AA. Do not switch themes or lower text below AA. |
+| `custom` | Preserve user-selected colours; do not impose the author palette. Browsers do not expose the values, so record the fallback as unresolved. |
+| `forced-colors: active` | Let the browser enforce its palette; preserve meaning, boundaries, and operability. |
 
 ```css
 @media (prefers-contrast: more) {
-  :root { --text-muted: var(--text); --control-border: currentColor; }
-  a { text-decoration-thickness: 0.15em; }
-  :focus-visible { outline-width: 4px; }
+  :root:not([data-contrast]) {
+    --text-secondary: var(--text);
+    --control-border-width: 2px;
+    --focus-width: 4px;
+    --underline-width: 0.12em;
+  }
+}
+@media (prefers-contrast: less) {
+  :root:not([data-contrast]) {
+    --surface-page: #f6f3ec;
+    --decorative-opacity: 0.55;
+    --shadow: none;
+  }
+}
+@media (prefers-contrast: custom) {
+  :root:not([data-contrast]) {
+    --surface-page: Canvas;
+    --text: CanvasText;
+    --link: LinkText;
+    --field-border: ButtonBorder;
+  }
 }
 ```
+
+- The 7:1 and 4.5:1 values apply to text. SC 1.4.11 remains 3:1 for non-text
+  information; there is no normative AAA non-text ratio. Do not describe a
+  4.5:1 non-text target as AAA.
+- `forced-colors` is not synonymous with high contrast. Test a light and a dark
+  forced palette where available, keep `forced-color-adjust: auto`, and do not
+  emulate it with a global filter.
+- WCAG's Understanding of SC 1.4.3 and G174 permit a user-selected
+  low-contrast pair only when a mechanism returns to a conforming presentation.
+  That is informative, not a blanket exemption. Do not reduce contrast
+  automatically whenever `less` matches.
+- A system colour is not a fixed value and does not guarantee AAA contrast.
+  Use complementary pairs and native controls; do not use `GrayText` as a muted
+  text token.
+
+Measure the same foreground/background pairs in every supported state: light,
+dark, more, less, custom fallback, and forced colours. Emulation is not native
+operating-system testing; record which was used.
 
 ---
 

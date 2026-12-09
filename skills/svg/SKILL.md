@@ -280,8 +280,13 @@ decorative details don't need 3:1 merely for appearing in a meaningful graphic.
 ```
 
 Do not set both `fill` and `stroke` on every path indiscriminately — it can
-turn line artwork into solid shapes. Avoid `forced-color-adjust: none` unless
-essential and tested against multiple system palettes.
+turn line artwork into solid shapes. Keep `forced-color-adjust: auto`; avoid
+`none` unless essential and tested against multiple system palettes. A system
+colour is not a fixed value and does not guarantee AAA contrast; use
+complementary pairs, do not use `GrayText` as a muted colour, and do not
+hard-code observed values. When browser-specific system-colour behaviour
+matters, use the canonical System Colour Observatory or record the verification
+gap and inspect the rendered result.
 
 ---
 

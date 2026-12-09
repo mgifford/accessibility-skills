@@ -241,6 +241,12 @@ modules. Do not claim automated coverage for them without saying so:
   word spacing 0.16em) and reusing overflow/clipping detection.
 - **Content on hover or focus** (SC 1.4.13) — verifying dismissible,
   hoverable, and persistent behavior of hover/focus-triggered content.
+- **Preference-state matrix** — running the same checks in light, dark,
+  increased and reduced contrast, and forced colours where the engine supports
+  them. Record unsupported contexts instead of treating them as passing.
+  Playwright's `prefers-contrast: less`/`custom` and native forced-colours
+  behaviour are not reliably emulated; label emulation and native testing
+  separately.
 
 ---
 

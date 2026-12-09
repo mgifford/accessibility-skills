@@ -48,7 +48,7 @@ contrast for many reasons.
 | **Critical** | Overlay used as compliance substitute; interferes with user's AT |
 | **Serious** | OS-level preferences (reduced-motion, colour scheme) not respected |
 | **Moderate** | Personalization widget not keyboard accessible; state not announced |
-| **Minor** | Preferences not persisted; `prefers-reduced-data` not considered |
+| **Minor** | Preferences not persisted; preference state not restored |
 
 ---
 
@@ -89,6 +89,13 @@ generally require a site to reproduce browser settings in a custom panel.
 
 Do not claim that adding a preference panel makes inaccessible content conformant.
 
+A site control is an override for this site, not a correction of the user's
+browser preference. The browser preference is the default; the site control lets
+the user try a different presentation here. Always include System or Default so
+the browser preference remains reachable, and do not hide the control because
+the browser preference already matches. An explicit choice affects only its own
+dimension.
+
 ---
 
 ## Serious: Respect User Preference Media Features (Progressive Enhancement)
@@ -98,27 +105,11 @@ accessible without them.
 
 ### Color scheme
 
-```css
-:root {
-  color-scheme: light dark;
-  --page-background: #ffffff;
-  --text-color: #1f2937;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    --page-background: #111827;
-    --text-color: #f3f4f6;
-  }
-}
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --page-background: #111827;
-  --text-color: #f3f4f6;
-}
-```
-
-Absence of `data-theme` means "System"; an explicit selection sets the
-attribute. See `skills/light-dark-mode/SKILL.md` for the complete theme-selector pattern.
+Set `color-scheme: light dark` and resolve semantic tokens per scheme. Absence
+of an explicit site attribute means "System"; an explicit choice sets only that
+dimension. Keep a complete custom-property fallback. The selector, state matrix,
+and system/native colour handling belong to `skills/light-dark-mode/SKILL.md`;
+do not duplicate a second theme implementation here.
 
 ### Reduced motion
 
@@ -143,23 +134,61 @@ change — don't remove the information.
 ### Contrast preferences
 
 `prefers-contrast` can express `more`, `less`, or **`custom`** — do not treat
-every match as a request for high contrast:
+every match as a request for high contrast. Apply this precedence: browser-
+enforced colours and user styles, then an explicit site choice for this
+dimension, then the browser/OS preference, then the accessible default. Keep
+contrast independent of colour scheme and motion.
 
 ```css
 @media (prefers-contrast: more) {
-  :root { --border-width: 0.1875rem; --muted-text-color: currentColor; }
+  :root:not([data-contrast]) {
+    --border-width: 0.1875rem;
+    --muted-text-color: currentColor;
+    --focus-width: 4px;
+  }
 }
 @media (prefers-contrast: less) {
-  .decorative-texture { background-image: none; }
+  :root:not([data-contrast]) {
+    --decorative-texture: none;
+    --shadow: none;
+    --surface-page: #f6f3ec;
+  }
 }
-@media (prefers-contrast) {
-  .decorative-gradient, .decorative-shadow { background-image: none; box-shadow: none; }
+@media (prefers-contrast: custom) {
+  :root:not([data-contrast]) {
+    --page-background: Canvas;
+    --text-color: CanvasText;
+    --link-color: LinkText;
+  }
 }
 ```
 
-An unqualified `prefers-contrast` query is appropriate for reducing visual
-complexity generally — it is not appropriate for imposing a specific
-high-contrast palette, since the user may have requested *less* contrast or a custom palette.
+- `more` targets SC 1.4.6 text contrast (7:1 normal, 4.5:1 large) and stronger
+  boundaries, focus, and underlines. It does not establish AAA conformance.
+- `less` reduces decoration and surface intensity; it must not lower text below
+  AA, remove focus indicators, or switch to dark mode.
+- `custom` means user-chosen colours the author cannot read. Fall back to system
+  colours and keep meaning in text, borders, patterns, and labels; do not claim
+  to have detected the user's palette.
+- Do not infer a disability from a preference, and do not make a preference
+  panel the only route to an accessible presentation.
+
+### Enhanced visual distinctions
+
+An optional author preference can strengthen non-colour cues: control
+boundaries, focus width, underlines, selected-state weight, status symbols,
+chart patterns, and explicit labels. Keep it independent of theme, contrast,
+and motion; it is not a diagnosis and must not be needed to fix an inaccessible
+default. Treat the values as illustrative, not thresholds.
+
+```css
+:root[data-visual-cues="enhanced"] {
+  --control-border-width: 2px;
+  --focus-width: 4px;
+  --underline-width: 0.14em;
+  --selected-weight: 700;
+}
+```
 
 ### Reduced transparency and forced colors
 
@@ -179,9 +208,20 @@ high-contrast palette, since the user may have requested *less* contrast or a cu
 
 Keep the default `forced-color-adjust: auto`; use `forced-color-adjust: none`
 only for a narrowly scoped element with its own tested response — it is not
-a general focus-indicator fix. Media Queries Level 5 remains a W3C Working
-Draft — treat newer features as evolving, not a replacement for a tested
-default.
+a general focus-indicator fix. Forced colours may represent increased, reduced,
+or custom contrast; do not label every forced palette "high contrast". Test a
+light and a dark forced palette where available. Media Queries Level 5 remains
+a W3C Working Draft — treat newer features as evolving, not a replacement for a
+tested default.
+
+### Inverted colours
+
+`inverted-colors` is a progressive enhancement. Respect the user's inversion;
+do not globally counter-invert the page or images with `filter: invert(1)`.
+Investigate targeted adjustments for images, video, shadows, logos, and
+graphics only where testing shows a problem. This is a manual-only check in most
+environments: record the browser and operating system rather than claiming
+automated coverage.
 
 ---
 
@@ -383,20 +423,14 @@ if storage fails; keep reset/recovery available after a partial failure.
 
 ---
 
-## Minor: `prefers-reduced-data`
+## Deferred: `prefers-reduced-data`
 
-An emerging media query for serving lighter content on metered connections.
-Support is currently limited — gate behind `@supports` or feature detection
-and treat as forward-looking, not a current requirement.
-
-```css
-@media (prefers-reduced-data: reduce) {
-  .decorative-hero-image { display: none; }
-  video[autoplay] { display: none; }
-}
-```
-
----
+Do not add a dependency on `prefers-reduced-data` or treat it as a current
+requirement. Browser support is limited and the preference is not a reliable
+signal. Keep resource-efficient defaults for everyone: static HTML, shared CSS,
+native controls, no unnecessary fonts or scripts, and responsive images. If a
+project chooses to test the query later, treat it as a progressive enhancement
+with a complete fallback.
 
 ## Testing
 
@@ -477,7 +511,11 @@ preferences, density, or security. Record what you did not test.
       blanket `0.01ms`), `prefers-color-scheme`, `prefers-contrast`
       (more/less/custom), `forced-colors`
 * [ ] Any widget labelled "preferences"/"display settings", not "accessibility"
-* [ ] Explicit site choices override only the corresponding setting; System/Default follows the OS
+* [ ] Explicit site choices override only the corresponding setting; System/Default follows the OS and removes the override
+* [ ] Preference dimensions stay independent: contrast does not select a theme, motion does not change colour
+* [ ] System colours are not treated as fixed values or guaranteed AAA contrast; `GrayText` is not a muted-text token
+* [ ] Optional enhanced visual distinctions are independent of theme, contrast and motion, and are not required to fix the default
+* [ ] `prefers-reduced-data` is not a dependency; resource-efficient defaults apply to everyone
 * [ ] `localStorage` access wrapped in `try/catch`; stored values validated against an allowlist
 * [ ] Preferences restored safely on load; storage key versioned
 * [ ] Reset clears site overrides and updates controls

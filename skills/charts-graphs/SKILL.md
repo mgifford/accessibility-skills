@@ -246,20 +246,22 @@ point shapes, fill patterns, symbols, boundaries, or explained position.
 <rect fill="url(#pattern-dots)" x="50" y="50" width="60" height="100"/>
 ```
 
-**Colorblind-safe palettes:**
-
-* **[Okabe-Ito](https://jfly.uni-koeln.de/color/)** — recommended default for
-  quantitative data: `#E69F00`, `#56B4E9`, `#009E73`, `#F0E442`, `#0072B2`, `#D55E00`, `#CC79A7`, `#000000`
-* **[ColorBrewer](https://colorbrewer2.org/)** — sequential (ordered data),
-  diverging (data with a meaningful centre), or qualitative (categorical)
-  palettes with a colorblind-safe filter
+**Palette starting points, not proof:** [Okabe-Ito](https://jfly.uni-koeln.de/color/)
+and [ColorBrewer](https://colorbrewer2.org/) can reduce risk, but no palette is
+universally "colour-blind safe". Do not invent a universal accessible palette,
+and do not treat a palette name as evidence. Consider protanopia,
+deuteranopia, tritanopia, and achromatopsia-related design concerns through
+non-colour cues; greyscale is not a complete simulation of achromatopsia.
 
 Do not rely on a palette merely being *described* as "colour-blind safe" —
 test the complete chart including line weight, point size, overlapping marks,
 selected states, and every supported theme. Simulation is a review aid, not a
-substitute for standards testing. Avoid: red/green as sole differentiators
-(the most common CVD combination); saturated rainbow/jet palettes (poor
-perceptual ordering, uniform to many CVD users).
+substitute for standards testing. Use the canonical simulation implementation
+and reference data when available; do not reproduce the algorithm or invent a
+measured result. If it is unavailable, strengthen text labels, shapes, line
+styles, patterns, and a data table, and state the simulation gap. Avoid:
+red/green as sole differentiators (the most common CVD combination); saturated
+rainbow/jet palettes (poor perceptual ordering, uniform to many CVD users).
 
 **Contrast:** text labels ≥4.5:1 (or 3:1 for large text); required non-text
 graphical information ≥3:1 against adjacent colour. Decorative grid lines

@@ -205,10 +205,17 @@ without them.
 
 ## Moderate: CSS User Preferences Must Be Respected
 
-`prefers-reduced-motion`, `prefers-color-scheme`, `prefers-contrast`, and
-`forced-colors` are Layer 2 responsibilities. Ignoring them is **Moderate** at
-minimum; ignoring `prefers-reduced-motion` for fast or flashing animations can
-reach **Serious**.
+`prefers-reduced-motion`, `prefers-color-scheme`, `prefers-contrast`,
+`forced-colors`, `inverted-colors`, and `prefers-reduced-transparency` are
+Layer 2 responsibilities. Ignoring them is **Moderate** at minimum; ignoring
+`prefers-reduced-motion` for fast or flashing animations can reach **Serious**.
+
+Prefer CSS media queries and native controls over JavaScript polling. Keep each
+preference dimension independent, and make the default complete when a feature
+is unsupported. Do not add a dependency on `prefers-reduced-data`; use
+resource-efficient defaults for everyone. System colours are a design option,
+not fixed values or guaranteed contrast. Record which browser or emulated state
+was actually exercised.
 
 ---
 

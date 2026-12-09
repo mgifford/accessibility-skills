@@ -27,6 +27,8 @@ maintained and how it relates to `ACCESSIBILITY.md`.
   limits.
 - [React form repair evaluation](./REACT_FORM_EVALUATION_RESULTS.md) — a
   ceiling-result A–E run with react-hook-form and catalogue traceability.
+- [Lessons learned](./LESSONS_LEARNED.md) — dated records of corrections,
+  sync pitfalls, and unverified claims.
 - [Repair-selection evaluation](./REPAIR_EVALUATION_RESULTS.md) — a Drupal 11
   dialog pilot with A/D conditions, discarded runs, and limitations.
 - [Agent evaluation results](./AGENT_EVALUATION_RESULTS.md) — one exploratory
