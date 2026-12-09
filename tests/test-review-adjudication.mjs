@@ -407,11 +407,13 @@ const queue = makeQueue([cleanItem, defectItem]);
     JSON.stringify(realPriorityCounts),
   );
   check('real decisions are valid', validation.valid);
-  check('real decisions are empty', realDecisions.decisions.length === 0);
-  check('real status is not human-reviewed', realStatus.humanReviewed === false);
-  check('real status precision is null', realStatus.precision === null);
+  check('real decisions document is an array', Array.isArray(realDecisions.decisions));
+  check('real decisions have unique review ids', new Set(realDecisions.decisions.map((decision) => decision.reviewId)).size === realDecisions.decisions.length);
+  check('real status reviewed count matches validation', realStatus.reviewed === validation.reviewed);
+  check('real status humanReviewed matches computed', realStatus.humanReviewed === computedStatus.humanReviewed);
+  check('real status precision matches computed', JSON.stringify(realStatus.precision) === JSON.stringify(computedStatus.precision));
   check('real status matches generated', JSON.stringify(realStatus) === JSON.stringify(computedStatus));
-  check('real status Markdown is committed', readFileSync(path.join(adjudicationDir, 'status.md'), 'utf8').includes('PENDING'));
+  check('real status Markdown matches generated', readFileSync(path.join(adjudicationDir, 'status.md'), 'utf8') === statusMarkdown(computedStatus));
   check('real queue evidence paths exist', realQueue.items.every((item) => item.evidenceRefs.every((ref) => existsSync(path.join(repoRoot, ref.split('#')[0])))));
   check('adjudication README exists', existsSync(path.join(adjudicationDir, 'README.md')));
   check('adjudication method exists', existsSync(path.join(repoRoot, 'evals/review/ADJUDICATION.md')));
