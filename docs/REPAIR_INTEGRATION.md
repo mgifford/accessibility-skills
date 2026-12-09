@@ -8,30 +8,29 @@ accessibility repair without duplicating the canonical repair catalogue.
 | Field | Value |
 |---|---|
 | Canonical repository | `mgifford/ACCESSIBILITY.md` |
-| Default branch revision reviewed | `0248c31` |
-| Repair catalogue on default branch | **Not present** |
-| Catalogue branch | `feat/accessibility-repair-catalogue` at `2dd8e18` |
-| Pull request | [#172](https://github.com/mgifford/ACCESSIBILITY.md/pull/172), open |
+| Default branch revision reviewed | `f2371e5` |
+| Repair catalogue on default branch | **Present** |
+| Pull request | [#172](https://github.com/mgifford/ACCESSIBILITY.md/pull/172), merged |
 | Catalogue version | `1.0` |
 | Record schema version | `1.0` (`schemas/repair-pattern.schema.json`) |
 | Technology-context schema | `1.0` (`schemas/technology-context.schema.json`) |
-| Proposed data | `examples/repair-catalogue/generated/repair-patterns/catalogue.json` (10 patterns) |
+| Published data | `examples/repair-catalogue/generated/repair-patterns/catalogue.json` (10 patterns) |
 | Retrieval reference | `examples/repair-catalogue/lib/retrieve.mjs` |
 | Agent brief | `examples/repair-catalogue/AGENT_BRIEF.md` |
 
-The catalogue is an **unmerged proposal**. It is not authoritative, is not
-published from the default branch, and must not be assumed available in a
-project or in this repository. When it is merged, re-verify the revision,
-schema version, paths, and retrieval interface before recording a
-synchronization decision.
+The catalogue is **published** from the canonical default branch at
+`f2371e5`. It remains owned by `ACCESSIBILITY.md`; this repository does not copy
+it. The schema version, record shape, and retrieval interface were verified
+before the synchronization mapping was recorded.
 
 ## What this repository implements
 
 - A compact repair workflow in [`ACCESSIBILITY-general`](../skills/ACCESSIBILITY-general/SKILL.md):
   technology-context discovery, conditional retrieval, repair hierarchy,
   ownership, verification, and reporting.
-- A retrieval reminder in the affected topic skills. The reminder activates only
-  when a published catalogue or local canonical checkout exists.
+- A retrieval reminder in the affected topic skills. The catalogue is now
+  published, so the reminder points to the canonical interface and still
+  degrades safely when no local copy is present.
 - A dependency repair checklist in [`upstream-first`](../skills/upstream-first/SKILL.md).
 - Repair-planning questions in the [planner](../ai-workflows/planner/SKILL.md)
   and repair-review checks in the [critic](../ai-workflows/critic/SKILL.md).
@@ -56,7 +55,7 @@ The skills repository retrieves and applies; it does not own the catalogue.
 ## Retrieval contract
 
 When a published catalogue is available, use its documented deterministic
-interface. The proposed query accepts optional AND conditions such as:
+interface. The published query accepts optional AND conditions such as:
 
 - `component`, `wcag`, `barrierId`
 - `engine`, `ruleId`
@@ -68,6 +67,27 @@ interface. The proposed query accepts optional AND conditions such as:
 Use the smallest profile that answers the task. Do not silently fall back to a
 larger profile when an unknown profile is requested.
 
+Example using the canonical checkout:
+
+```js
+import fs from 'node:fs';
+import { findRepairPatterns } from '<ACCESSIBILITY.md>/examples/repair-catalogue/lib/retrieve.mjs';
+
+const catalogue = JSON.parse(fs.readFileSync(
+  '<ACCESSIBILITY.md>/examples/repair-catalogue/generated/repair-patterns/catalogue.json',
+  'utf8',
+));
+
+const [pattern] = findRepairPatterns(catalogue, {
+  component: 'dialog',
+  ruleId: 'aria-dialog-name',
+  profile: 'repair',
+  context,
+});
+```
+
+Do not reimplement this ranking or copy the catalogue into this repository.
+
 Applicability states are `confirmed`, `potential`, `unknown`, and
 `incompatible`. Incompatible options are returned with reasons; they are not
 silently removed. A consumer must not install a dependency or change an external
@@ -75,7 +95,7 @@ project because a repair option suggests it.
 
 ## Technology context
 
-The canonical schema is proposed in `examples/repair-catalogue/schemas/technology-context.schema.json`.
+The canonical schema is published at `examples/repair-catalogue/schemas/technology-context.schema.json`.
 The skills use a compact, illustrative record:
 
 ```yaml
@@ -98,8 +118,8 @@ unknowns:
   - Whether the project overrides the core dialog template.
 ```
 
-This is not a competing schema. When the canonical schema is published, it
-takes precedence. Record facts as `declared`, `installed`, `detected`, or
+This is not a competing schema. The canonical schema is published and takes
+precedence. Record facts as `declared`, `installed`, `detected`, or
 `unknown`; do not infer installation from documentation or examples.
 
 ## Repair decision record
@@ -136,12 +156,12 @@ A separate skill was evaluated and rejected for this phase:
 - the workflow is cross-cutting and belongs in the general skill;
 - ownership already belongs in `upstream-first`;
 - decision state and role mapping already belong in the planner and critic;
-- the only canonical source for a dedicated skill is an unmerged proposal;
+- no evaluation has shown that a dedicated skill improves outcomes;
 - an extra always-loadable skill would add context without a demonstrated gain.
 
-Reconsider a dedicated skill only if the catalogue is merged, the workflow
-grows beyond the general skill's budget, and an evaluation shows that loading
-the dedicated skill improves outcomes.
+Reconsider a dedicated skill only if the workflow grows beyond the general
+skill's budget and an evaluation shows that loading the dedicated skill improves
+outcomes.
 
 ## Offline and online use
 
@@ -175,18 +195,19 @@ external service without authorization.
 
 ## Synchronization activation
 
-No repair-catalogue dependency is recorded in `SYNC.md` or
-`VOCABULARY_SYNC.md` while the catalogue is unmerged. Adding a mapping to an
-unmerged branch would make synchronization metadata untruthful.
+The published catalogue is recorded as a shared vocabulary source in
+`VOCABULARY_SYNC.md` at canonical revision `f2371e5`, with the affected skills
+listed as consumers. `ACCESSIBILITY-general` was reviewed against the new
+canonical `AGENTS.md` prevention-and-repair section and its sync decision was
+recorded.
 
-When the catalogue merges:
+Maintain the mapping as follows:
 
-1. Record the merged revision and schema version.
-2. Add the catalogue to `VOCABULARY_SYNC.md` if multiple skills depend on it.
-3. Map affected skills to the catalogue sections they use.
-4. Review each affected skill for material behavior changes.
-5. Record decisions; do not advance metadata merely to silence warnings.
-6. Extend the sync engine only if a real dependency shape is not already
+1. Re-verify the merged revision, schema version, and retrieval interface after
+   any catalogue change.
+2. Review every listed consumer, not only the first one.
+3. Record decisions; do not advance metadata merely to silence warnings.
+4. Extend the sync engine only if a real dependency shape is not already
    supported.
 
 ## Evaluation coverage
@@ -215,9 +236,8 @@ Baseline and after-change figures are recorded in
 
 ## Open decisions
 
-- Merge and publish the canonical catalogue, or keep the integration
-  conditional.
-- Confirm the retrieval interface and response profiles.
 - Decide whether a dedicated `repair-selection` skill is justified after a
   measured evaluation.
 - Decide whether a local cache is needed for offline projects.
+- Re-run the repair-selection pilot with A–E and repeated trials now that the
+  catalogue is published.

@@ -75,7 +75,7 @@ Maintainers remain responsible for accepting changes, resolving ambiguous guidan
 | Accessibility commitments and policies | `ACCESSIBILITY.md` |
 | Comprehensive implementation guidance | `ACCESSIBILITY.md/examples/` |
 | Finding terminology and schemas | `ACCESSIBILITY.md/examples/` |
-| Repair patterns and technology contract | `ACCESSIBILITY.md` (proposed; PR #172 unmerged) |
+| Repair patterns and technology contract | `ACCESSIBILITY.md` (published at `f2371e5`) |
 | Curated external resources | `ACCESSIBILITY.md` |
 | Comparisons with complementary projects | `ACCESSIBILITY.md/COMPARISONS.md` |
 | Topic-specific agent skills | `accessibility-skills/skills/` |
@@ -579,9 +579,10 @@ Remaining follow-up:
   does not establish effectiveness. The provider-neutral harness
   (`compare:evals`) is validated with a stub but has not been run with a real
   model due to credential isolation.
-- The canonical repair catalogue is an unmerged proposal (PR #172). Skills
-  implement conditional retrieval and a documented fallback; no catalogue
-  dependency is recorded in synchronization metadata until it merges.
+- The canonical repair catalogue is published (PR #172, `f2371e5`). It is
+  recorded as a shared vocabulary source with the affected skills as consumers;
+  `ACCESSIBILITY-general` was reviewed against the new canonical repair section.
+  A repair-selection pilot found no skill effect and is recorded separately.
 - Manual and assistive-technology testing of the example fixtures is outstanding.
 - The distribution model is local packaging or `npx skills`. No prebuilt
   `.skill` archives are published, and older download instructions were

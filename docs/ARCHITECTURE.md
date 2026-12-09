@@ -134,8 +134,8 @@ review compatibility, evidence, and escalation.
 
 No repair catalogue, WCAG mapping database, findings schema, or scanning engine
 is duplicated here. A dedicated `repair-selection` skill was considered and
-rejected for this phase because the workflow is cross-cutting and its only
-canonical source is unmerged. See
+rejected for this phase because the workflow is cross-cutting and no evaluation
+has shown that an extra skill improves outcomes. See
 [Context-Aware Repair Integration](./REPAIR_INTEGRATION.md).
 
 ## Perspectives
