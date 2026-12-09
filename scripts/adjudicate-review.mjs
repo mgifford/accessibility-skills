@@ -286,10 +286,13 @@ try {
       console.log(`Proposed fix: ${item.fix}`);
       console.log(`Evidence: ${item.evidenceRefs.join('; ')}`);
       console.log('');
+      console.log('Generate the evidence pack with:');
+      console.log(`  node scripts/adjudicate-review.mjs --evidence ${item.reviewId}`);
+      console.log('');
       console.log('Record a decision with:');
       console.log(`  node scripts/adjudicate-review.mjs --decide ${item.reviewId} \\`);
-      console.log('    --decision <decision> --rationale "<what you checked>" \\');
-      console.log('    --author <your-handle> --date YYYY-MM-DD');
+      console.log('    --decision <decision> --rationale "<what you checked>"');
+      console.log('--author and --date default to the gh login and today.');
       console.log('Decision values: see evals/review/ADJUDICATION.md');
     }
     process.exit(0);
