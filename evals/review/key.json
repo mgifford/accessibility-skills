@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0",
+  "description": "Hidden answer key for the review pilot. Do not include in the model prompt.",
+  "fixtures": {
+    "check-answers-defective": {
+      "defects": [
+        {
+          "id": "heading-order",
+          "criterion": "1.3.1",
+          "label": "Heading level jumps from h1 to h3",
+          "match": ["h1", "h3"],
+          "alsoAccept": ["heading level", "heading hierarchy", "heading order", "skipped heading"]
+        },
+        {
+          "id": "hidden-change-text",
+          "criterion": "2.4.4",
+          "label": "Change links use biscuits/cake instead of naming the field",
+          "match": ["biscuits", "cake"],
+          "alsoAccept": ["hidden text", "visually hidden", "change link"]
+        }
+      ]
+    },
+    "check-answers-clean": {
+      "defects": []
+    }
+  }
+}

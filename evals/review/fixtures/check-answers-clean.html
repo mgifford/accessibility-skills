@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check your answers - Record a goose sighting</title>
+<style>
+    :root { color-scheme: light dark; --page:#fff; --text:#1b1f23; --muted:#505a5f; --link:#0b5cad; --border:#b1b4b6; --surface:#f3f2f1; --focus:#ffdd00; --focus-edge:#0b0c0c; }
+    @media (prefers-color-scheme: dark) { :root { --page:#0b0c0c; --text:#f3f2f1; --muted:#b1b4b6; --link:#8ab4f8; --border:#6f777b; --surface:#1f1f1f; --focus:#ffdd00; --focus-edge:#fff; } }
+    * { box-sizing: border-box; }
+    .visually-hidden { position:absolute; inline-size:1px; block-size:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+    body { margin:0; background:var(--page); color:var(--text); font-family:system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.5; }
+    .skip-link { position:absolute; inset-block-start:-100px; inset-inline-start:.5rem; z-index:10; padding:.5rem .75rem; background:var(--focus); color:#0b0c0c; font-weight:700; }
+    .skip-link:focus { inset-block-start:.5rem; }
+    :focus-visible { outline:3px solid var(--focus); outline-offset:2px; box-shadow:0 0 0 6px var(--focus-edge); }
+    main { inline-size:min(100% - 2rem,42rem); margin-inline:auto; padding-block:2rem 3rem; }
+    h1 { font-size:clamp(2rem,6vw,2.5rem); line-height:1.15; }
+    h2 { margin-block-start:2rem; font-size:1.35rem; }
+    a { color:var(--link); text-underline-offset:.15em; }
+    .summary { margin:0; border-block-start:1px solid var(--border); }
+    .summary__row { display:grid; grid-template-columns:minmax(9rem,1fr) 2fr auto; gap:.75rem; align-items:baseline; padding-block:.75rem; border-block-end:1px solid var(--border); }
+    .summary dt { font-weight:700; } .summary dd { margin:0; }
+    .button { min-block-size:44px; padding:.6rem 1rem; border:2px solid transparent; background:var(--link); color:var(--page); font:inherit; font-weight:700; }
+    @media (max-width:30rem) { .summary__row { grid-template-columns:1fr; gap:.25rem; } }
+    @media (forced-colors:active) { .summary,.summary__row { border-color:CanvasText; } .button { border:2px solid ButtonText; } :focus-visible { outline:3px solid Highlight; box-shadow:none; } }
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<main id="main">
+  <h1>Check your answers before sending your application</h1>
+  <h2>Goose details</h2>
+  <dl class="summary">
+    <div class="summary__row">
+      <dt>You like geese</dt>
+      <dd>Yes</dd>
+      <dd><a href="#main">Change <span class="visually-hidden">your preference for geese</span></a></dd>
+    </div>
+    <div class="summary__row">
+      <dt>Type of goose that you saw</dt>
+      <dd>Canada goose</dd>
+      <dd><a href="#main">Change <span class="visually-hidden">type of goose</span></a></dd>
+    </div>
+    <div class="summary__row">
+      <dt>Date you saw the goose</dt>
+      <dd>9 December 2026</dd>
+      <dd><a href="#main">Change <span class="visually-hidden">the date you saw the goose</span></a></dd>
+    </div>
+  </dl>
+  <h2>Now send your application</h2>
+  <p>By submitting this notification you are confirming that the details are correct.</p>
+  <details>
+    <summary>What happens with my data?</summary>
+    <p>This is a training page. No sighting data is stored.</p>
+  </details>
+  <form action="#main" method="post">
+    <button class="button" type="submit">Continue</button>
+  </form>
+</main>
+</body>
+</html>
