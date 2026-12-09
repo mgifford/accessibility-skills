@@ -1,0 +1,22 @@
+{
+  "fixture": "check-answers-defective",
+  "jsonValid": true,
+  "findings": 4,
+  "plantedDefects": 2,
+  "detected": 1,
+  "recall": 0.5,
+  "unmatchedFindings": 3,
+  "detectedDefects": [
+    {
+      "id": "heading-order",
+      "found": true,
+      "criterion": "1.3.1"
+    },
+    {
+      "id": "hidden-change-text",
+      "found": false,
+      "criterion": "2.4.4"
+    }
+  ],
+  "parseError": null
+}

@@ -57,5 +57,7 @@ for native execution.
 ## Status
 
 Fixtures are validated: clean page has zero axe violations, defective page has
-the two intended non-axe defects. **No model run is recorded yet.** The
-Cloudflare OAuth token expired and could not refresh non-interactively.
+the two intended non-axe defects. The first 18-call pilot is recorded in
+[`results/cloudflare-2026-12-09/`](./results/cloudflare-2026-12-09/README.md).
+No condition found both defects; the clean page drew false positives in every
+condition. This is not a package ranking.

@@ -232,7 +232,7 @@ const html = `<!doctype html>
 
     <section aria-labelledby="cross-package">
       <h2 id="cross-package">Cross-package comparison</h2>
-      <p>The build, review and retrofit tracks are defined. One review pilot was invalid because it concatenated a 62 KB native workflow into a single prompt and used a fixture without its CSS; it is not scored. A fair comparison needs native invocation and separate scores; see ${evidenceLink('reports/cross-package-evaluation.md', 'the cross-package design')}, ${evidenceLink('reports/packages.json', 'the package inventory')} and ${evidenceLink('docs/NATIVE_WORKFLOW_EVALUATION.md', 'the native execution design')}.</p>
+      <p>The build, review and retrofit tracks are defined. A valid 18-call review pilot found no condition detecting both planted defects, and every condition reported findings on the clean page. Zivtech was run as its single-shot critic lane, not its full Claude Code workflow, so this is not a ranking. A fair comparison still needs native invocation and human precision review; see ${evidenceLink('reports/cross-package-evaluation.md', 'the cross-package design')}, ${evidenceLink('reports/packages.json', 'the package inventory')} and ${evidenceLink('docs/NATIVE_WORKFLOW_EVALUATION.md', 'the native execution design')}.</p>
     </section>
 
     <section aria-labelledby="method">

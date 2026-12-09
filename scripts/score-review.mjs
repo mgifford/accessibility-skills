@@ -45,8 +45,13 @@ for (const candidate of [...fenced, source]) {
 const findings = parsed ?? [];
 const text = findings.map((item) => Object.values(item ?? {}).join(' ')).join('\n');
 const patterns = {
-  'heading-order': [/h1[\s\S]{0,100}h3/i, /h3[\s\S]{0,100}h1/i, /heading (level|hierarchy|order)/i, /skipped heading/i],
-  'hidden-change-text': [/biscuits|cake/i, /(hidden|visually hidden)[\s\S]{0,80}(change|label)/i, /(change)[\s\S]{0,80}(hidden|visually hidden)/i],
+  'heading-order': [
+    /h1[\s\S]{0,120}h3/i,
+    /h3[\s\S]{0,120}h2/i,
+    /heading (level|hierarchy|order|structure)/i,
+    /skipped? heading/i,
+  ],
+  'hidden-change-text': [/biscuits?|cake/i],
 };
 
 const detected = (fixture.defects ?? []).map((defect) => ({
