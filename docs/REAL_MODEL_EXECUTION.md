@@ -27,6 +27,10 @@ Result: `completed`, 25.6 seconds, 100% on the stored-response assertions. This
 proves the execution path works. It is **not** an effectiveness comparison: one
 condition, one eval, no repeats, and stored-response assertions only.
 
+For a lower-cost Workers AI path with AI Gateway rate limiting, see
+[Cloudflare Model Execution](./CLOUDFLARE_MODEL_EXECUTION.md). The rest of this
+document uses the DeepSeek headless adapter.
+
 ## One-time setup
 
 1. Export the model key in the shell. Do not put it in a repository file:

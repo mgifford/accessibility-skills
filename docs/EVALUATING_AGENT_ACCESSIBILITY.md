@@ -142,7 +142,9 @@ deliberately.
 The harness is itself tested with a deterministic stub agent
 (`npm run test:compare`), so the orchestration and scoring can be validated
 without a model, network, or API key. A real headless DSH path is documented in
-[Real Model Execution](./REAL_MODEL_EXECUTION.md).
+[Real Model Execution](./REAL_MODEL_EXECUTION.md); a lower-cost Workers AI path
+is documented in [Cloudflare Model Execution](./CLOUDFLARE_MODEL_EXECUTION.md).
+Model provenance and verification labels are in [AI Usage](./AI_USAGE.md).
 
 Harness limitations:
 
