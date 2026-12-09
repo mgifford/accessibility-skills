@@ -16,6 +16,8 @@ maintained and how it relates to `ACCESSIBILITY.md`.
   are curated.
 - [AI-assisted accessibility audits guide](./AI_AUDIT_GUIDE.md) — when to use
   skills versus scanners during an audit.
+- [Real model execution](./REAL_MODEL_EXECUTION.md) — headless DSH setup,
+  launcher, security, and troubleshooting for `compare:evals`.
 - [Evaluating agent accessibility](./EVALUATING_AGENT_ACCESSIBILITY.md) —
   evaluation levels, comparative conditions, rendered checks, and reporting
   limits.

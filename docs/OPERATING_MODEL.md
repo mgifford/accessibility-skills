@@ -577,8 +577,9 @@ Remaining follow-up:
 - One exploratory agent comparison exists
   ([results](./AGENT_EVALUATION_RESULTS.md)); it is one trial per condition and
   does not establish effectiveness. The provider-neutral harness
-  (`compare:evals`) is validated with a stub but has not been run with a real
-  model due to credential isolation.
+  (`compare:evals`) is validated with a stub and with a real headless DSH smoke
+  run (one condition, one eval). Full A–E runs with repeats are outstanding; see
+  [Real Model Execution](./REAL_MODEL_EXECUTION.md).
 - The canonical repair catalogue is published (PR #172, `f2371e5`). It is
   recorded as a shared vocabulary source with the affected skills as consumers;
   `ACCESSIBILITY-general` was reviewed against the new canonical repair section.

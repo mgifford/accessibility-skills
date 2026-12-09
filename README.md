@@ -218,7 +218,9 @@ guidance. `npm run test:evals` proves the assertions can fail, and
 axe baseline tags. `npm run compare:evals` feeds the same tasks to an external
 agent command under controlled conditions A–E and reuses these assertions;
 `npm run test:compare` validates that harness with a stub agent, so no model or
-API key is required for routine checks.
+API key is required for routine checks. For a real headless run, see
+[Real Model Execution](./docs/REAL_MODEL_EXECUTION.md) and
+`scripts/dsh-agent.sh`.
 
 Representative skills include negative guardrails against unsupported
 conformance claims, disability inference, fabricated assistive-technology

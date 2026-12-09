@@ -40,6 +40,9 @@ credential store. The same prompts were therefore run through DSH subagents and
 scored with the existing `scripts/run-evals.mjs` assertions. This is a
 methodological limitation, not an endorsement of a different evaluation system.
 
+A real headless path is now available for future runs; see
+[Real Model Execution](./REAL_MODEL_EXECUTION.md).
+
 ## Results
 
 | Check | A | B | C | D | E |
