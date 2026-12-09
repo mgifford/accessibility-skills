@@ -230,6 +230,11 @@ const html = `<!doctype html>
       </div>
     </section>
 
+    <section aria-labelledby="cross-package">
+      <h2 id="cross-package">Cross-package comparison</h2>
+      <p>The build, review and retrofit tracks are defined. One review pilot was invalid because it concatenated a 62 KB native workflow into a single prompt and used a fixture without its CSS; it is not scored. A fair comparison needs native invocation and separate scores; see ${evidenceLink('reports/cross-package-evaluation.md', 'the cross-package design')}, ${evidenceLink('reports/packages.json', 'the package inventory')} and ${evidenceLink('docs/NATIVE_WORKFLOW_EVALUATION.md', 'the native execution design')}.</p>
+    </section>
+
     <section aria-labelledby="method">
       <h2 id="method">Method and limits</h2>
       <p>Start with ${evidenceLink('docs/EVALUATING_AGENT_ACCESSIBILITY.md', 'the evaluation guide')} and ${evidenceLink('docs/PAGE_EVALS.md', 'the page-level workflow')}. The eval prompts and reference fixtures live in ${evidenceLink('evals/README.md', 'evals/')}; the raw Cloudflare outputs are in ${evidenceLink('evals/page-level/results/cloudflare-2026-12-09/README.md', 'the smoke record')}.</p>

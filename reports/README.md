@@ -28,6 +28,21 @@ node tests/test-page-evals.mjs --case reports-site
 The dashboard is itself evaluated for landmarks, heading structure, skip link,
 dark mode, forced colours, 320px reflow, and axe in light/dark.
 
+## Cross-package evaluation
+
+A comparison with [`zivtech/accessibility-skills`](https://github.com/zivtech/accessibility-skills)
+and the canonical [Related Projects](https://github.com/mgifford/ACCESSIBILITY.md#related-projects)
+needs separate build, review and retrofit tracks. The package inventory and
+scorecard design are in [`packages.json`](./packages.json) and
+[`cross-package-evaluation.md`](./cross-package-evaluation.md). No external
+package has been run yet.
+
+## Results licence
+
+The report text and evaluation results are intended for **CC BY-SA 4.0**, once
+the collaborating authors agree. Code remains AGPL-3.0; external packages keep
+their own licences. See [`NOTICE.md`](./NOTICE.md) for scope and attribution.
+
 ## Current evidence at a glance
 
 | Report | What it is | Result |
