@@ -85,6 +85,10 @@ This is a fixture-design lesson: a synthetic project must not state the fix, and
 it must represent one runtime model. Preserve discarded outputs locally if
 needed, but do not report them as results.
 
+The canonical catalogue has since merged at `f2371e5`. Condition D in this
+pilot ran without a catalogue, so a future run should test actual retrieval
+rather than the fallback.
+
 ## Limitations
 
 - One run per condition; A and D only. No B, C, or E in the clean pilot.

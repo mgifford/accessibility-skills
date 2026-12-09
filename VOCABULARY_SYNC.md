@@ -20,6 +20,7 @@ that mapping; `scripts/sync-check.sh --vocab` checks it.
 | `examples/ACCESSIBILITY_FINDING_TRACKING.md` (`mgifford/ACCESSIBILITY.md`) | Finding/occurrence/pattern terminology, lifecycle states, actionability stages, **Policy Classification** (`obligation`, `handling`, `evidence_status`, suppression requirements), and (since 2026-07-31) **Local and upstream trackers** — `tracking.tracker_ids` as an array supporting independent local/upstream relationships, and the rule that a closed or merged upstream tracker is not evidence of resolution | `skills/bug-reporting/SKILL.md`, `skills/axe-rules/SKILL.md`, `skills/ci-cd/SKILL.md`, `skills/cli-audit/SKILL.md`, `skills/upstream-first/SKILL.md`, `workflows/decision-states.md`, `workflows/end-to-end.md` |
 | `examples/schemas/` (`accessibility-finding-v2.schema.json`, `README.md`, and the `accessibility-finding-v2*.json` examples) | The versioned `schema_version` record shape, including the `2.1` `policy` object | `skills/bug-reporting/SKILL.md` (machine-readable finding example), `skills/axe-rules/SKILL.md`, `skills/ci-cd/SKILL.md`, `skills/cli-audit/SKILL.md` |
 | `examples/fingerprints/` (`README.md`, `a11y-pattern-v1.json`, `a11y-occurrence-v1.json`) | Fingerprint profile identity and computation | `skills/bug-reporting/SKILL.md` (deduplication section) |
+| `examples/repair-catalogue/` (`mgifford/ACCESSIBILITY.md`) | Repair pattern record shape (`schema_version` 1.0), technology context, deterministic retrieval profiles, applicability/ranking, verification and evidence contract | `skills/ACCESSIBILITY-general/SKILL.md`, `skills/upstream-first/SKILL.md`, `skills/forms/SKILL.md`, `skills/keyboard/SKILL.md`, `skills/navigation/SKILL.md`, `skills/aria-live-regions/SKILL.md`, `skills/color-contrast/SKILL.md`, `skills/light-dark-mode/SKILL.md`, `skills/touch-pointer/SKILL.md`, `skills/image-alt-text/SKILL.md`, `skills/svg/SKILL.md`, `skills/behavioral-a11y/SKILL.md`, `skills/axe-rules/SKILL.md`, `skills/manual-testing/SKILL.md`, `ai-workflows/planner/SKILL.md`, `ai-workflows/critic/SKILL.md`, `docs/REPAIR_INTEGRATION.md`, `docs/REPAIR_EVALUATION_RESULTS.md` |
 
 `skills/axe-rules/SKILL.md`, `skills/ci-cd/SKILL.md`, and
 `skills/cli-audit/SKILL.md` do not have `ACCESSIBILITY_FINDING_TRACKING.md`
@@ -64,6 +65,7 @@ vocab_sync:
   examples/ACCESSIBILITY_FINDING_TRACKING.md: "c73109664569b19ba46a108197bbeecea9a5106f"
   examples/schemas/: "6d9d2967daee194658265bc2f57373fa126ae7f5"
   examples/fingerprints/: "b87a2994aba52de491340490fb969df954180e18"
+  examples/repair-catalogue/: "f2371e5d2d2084dc9c737a59938aa65dd039debb"
 ```
 
 Directory sources ignore dependency lockfiles (`package-lock.json`,
@@ -130,12 +132,22 @@ When `ACCESSIBILITY_FINDING_TRACKING.md`, `examples/schemas/`, or
 4. Update the relevant `vocab_sync` commit in this file only after every
    listed consumer has been reviewed.
 
-## Pending: repair catalogue
+## 2026-12-08: repair catalogue published
 
-`examples/repair-catalogue/` in `mgifford/ACCESSIBILITY.md` is an unmerged
-proposal (PR #172). It is not a shared vocabulary source yet, and no consumer
-mapping or recorded sync point exists for it. Do not add one until the catalogue
-is merged and its schema and retrieval interface are verified on the default
-branch. When that happens, review `ACCESSIBILITY-general`, `upstream-first`, the
-relevant topic skills, and the planner/critic workflows before recording a
-source. See [Context-Aware Repair Integration](./docs/REPAIR_INTEGRATION.md).
+`examples/repair-catalogue/` merged in PR #172 at canonical revision
+`f2371e5`. It defines repair pattern `schema_version` 1.0 and catalogue version
+1.0 (10 patterns), plus the technology-context schema, deterministic retrieval
+profiles, applicability/ranking semantics, and the verification contract.
+
+Reviewed before recording the source:
+
+- `README.md`, `AGENT_BRIEF.md`, `retrieval.md`, `technology-context.md`,
+  `verification.md`, and the two schemas;
+- the generated `catalogue.json` metadata (`schema_version` 1.0, count 10);
+- the affected skills and workflows listed in the table above.
+
+The catalogue is not copied into this repository. Skills retrieve it through a
+verified local canonical checkout or published JSON and keep the documented
+fallback when it is unavailable. A repair-selection pilot is recorded in
+`docs/REPAIR_EVALUATION_RESULTS.md`; it found no skill effect and is not evidence
+of effectiveness.

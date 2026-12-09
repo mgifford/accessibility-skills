@@ -80,9 +80,10 @@ The skills teach a repair workflow, not a repair catalogue:
 4. verify the repaired behavior, preserve existing enhancements, and report what
    remains untested.
 
-The canonical repair catalogue is owned by `ACCESSIBILITY.md`. It is currently
-an unmerged proposal (PR #172), so the skills use a documented fallback rather
-than assuming it exists. See
+The canonical repair catalogue is owned by `ACCESSIBILITY.md` and is published
+from its default branch (PR #172, revision `f2371e5`). The skills retrieve it
+when a verified local checkout or published JSON is available and use a
+documented fallback otherwise. See
 [Context-Aware Repair Integration](./docs/REPAIR_INTEGRATION.md) for status,
 retrieval, offline behavior, and the decision not to add a separate
 `repair-selection` skill. Context cost is measured with

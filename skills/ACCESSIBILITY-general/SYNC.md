@@ -2,9 +2,9 @@
 
 ```yaml
 canonical_source: AGENTS.md
-last_synced_commit: "f669de99655001b986aa0e7cbc6bb5f63772ea1c"
+last_synced_commit: "5d8af9f8799df028d421f1c6f848c22494a7390a"
 last_synced_date: "2026-12-09"
-last_reviewed_commit: "f669de99655001b986aa0e7cbc6bb5f63772ea1c"
+last_reviewed_commit: "5d8af9f8799df028d421f1c6f848c22494a7390a"
 review_decision: updated
 skill_maintainer: ""
 notes: >
@@ -30,6 +30,9 @@ notes: >
 - 2026-12-09 reviewed f669de99655001b986aa0e7cbc6bb5f63772ea1c: updated - Reviewed canonical AGENTS.md and Beyond AA guidance. Corrected 2.4.11 to Focus Not Obscured (Minimum, AA); added the 2.4.7/2.4.11/2.4.12/2.4.13 mapping, the four-way decision model, proportional before/during/after behavior, and enhanced-regression scope.
 - 2026-12-09 reviewed f669de99655001b986aa0e7cbc6bb5f63772ea1c: updated - Reviewed canonical AGENTS.md at origin/main 0248c31. Added the conditional repair workflow, technology-context discovery, retrieval fallback and repair hierarchy; consolidated maintainer-only content out of the skill. The repair catalogue is an unmerged proposal and is not treated as published.
 - 2026-12-09 reviewed f669de99655001b986aa0e7cbc6bb5f63772ea1c: updated - Second review after adding tool-availability reporting to the verification step and completing consolidation. Conditional repair workflow retained; catalogue remains unmerged.
+- 2026-12-09 reviewed 5d8af9f8799df028d421f1c6f848c22494a7390a: updated - Reviewed the merged repair-catalogue AGENTS.md section at 5d8af9f. Added retrieval/evidence distinctions (unknown vs incompatible, ranking is advice, records are not authoritative, incomplete is not a pass) and pointed the repair workflow at the published catalogue. Catalogue recorded as a shared vocabulary source.
+- 2026-12-09 reviewed 5d8af9f8799df028d421f1c6f848c22494a7390a: updated - Final review after pointing retrieval at the published catalogue and adding the canonical retrieve.mjs example. Catalogue recorded as shared vocabulary at f2371e5.
+- 2026-12-09 reviewed 5d8af9f8799df028d421f1c6f848c22494a7390a: updated - Final review after trimming the maintainer-only section and aligning retrieval wording with the published catalogue. Catalogue recorded as shared vocabulary at f2371e5.
 
 ## How to Update This Skill
 

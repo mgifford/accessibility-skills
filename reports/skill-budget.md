@@ -9,22 +9,22 @@ exact model token counts. Model token usage during evaluations was not captured.
 
 | Metric | Before | After | Change |
 | --- | ---: | ---: | ---: |
-| `ACCESSIBILITY-general` | 4,957 | 4,767 | **−190** |
-| Total, all 32 skills | 163,560 | 164,647 | +1,087 |
+| `ACCESSIBILITY-general` | 4,957 | 4,931 | **−26** |
+| Total, all 32 skills | 163,560 | 164,811 | +1,251 |
 | Median skill | 5,226 | 5,226 | 0 |
-| `general+keyboard+forms` | 17,606 | 17,584 | −22 |
-| `general+touch-pointer+color-contrast` | 15,954 | 15,932 | −22 |
-| `general+behavioral-a11y+axe-rules` | 13,227 | 13,144 | −83 |
-| `general+manual-testing` | 10,384 | 10,350 | −34 |
-| `general+upstream-first` | 6,682 | 6,697 | +15 |
-| `general+forms+navigation+aria-live` | 21,936 | 21,998 | +62 |
+| `general+keyboard+forms` | 17,606 | 17,748 | +142 |
+| `general+touch-pointer+color-contrast` | 15,954 | 16,096 | +142 |
+| `general+behavioral-a11y+axe-rules` | 13,227 | 13,308 | +81 |
+| `general+manual-testing` | 10,384 | 10,514 | +130 |
+| `general+upstream-first` | 6,682 | 6,861 | +179 |
+| `general+forms+navigation+aria-live` | 21,936 | 22,162 | +226 |
 
-The general skill became smaller after moving maintainer-only and promotional
-content to existing repository documentation and compressing the security and
-standards-horizon sections. The new repair workflow and tool-availability
-guidance therefore did not increase the most frequently loaded skill. Most
-common bundles are flat or smaller; the two largest illustrative bundles grow
-modestly because the topic notes accumulate.
+The general skill is slightly smaller than baseline after moving maintainer-only
+and promotional content to existing repository documentation and compressing the
+security and standards-horizon sections. The repair workflow and canonical
+retrieval distinctions fit within that saving. Bundles grow modestly (roughly
+0.7–2.4%) because 13 topic skills gained a short note; the notes load only with
+their topic.
 
 Total repository context grew slightly (+924 estimated tokens) because 13 topic
 skills gained a short retrieval or verification note. That is intentional:
@@ -36,7 +36,7 @@ general skill.
 
 | Skill | Before | After | Change |
 | --- | ---: | ---: | ---: |
-| `ACCESSIBILITY-general` | 4,957 | 4,767 | −190 |
+| `ACCESSIBILITY-general` | 4,957 | 4,931 | −26 |
 | `upstream-first` | 1,725 | 1,930 | +205 |
 | `forms`, `keyboard`, `navigation`, `aria-live-regions`, `color-contrast`, `light-dark-mode`, `touch-pointer`, `image-alt-text`, `svg` | — | — | +84 each |
 | `behavioral-a11y`, `axe-rules`, `cli-audit` | — | — | +53 to +54 each |

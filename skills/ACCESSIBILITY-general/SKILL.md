@@ -238,9 +238,9 @@ change does not need; combine the rest.
 
 ### Canonical repair retrieval
 
-The repair catalogue is owned by `mgifford/ACCESSIBILITY.md`. This repository
-does not keep a copy, and a catalogue that exists only on an unmerged branch is
-not authoritative.
+The repair catalogue is owned by `mgifford/ACCESSIBILITY.md` and published from
+its default branch. This repository does not keep a copy. A catalogue that
+exists only on an unmerged branch is not authoritative.
 
 When a published catalogue, a local canonical checkout, or an approved MCP tool
 is available, use its documented deterministic query interface and request the
@@ -259,6 +259,24 @@ A failed, missing, or partial lookup is not a successful lookup. Prefer a
 verified local copy for offline work; retrieve narrowly when only remote access
 is available. Do not send source code, credentials, or personal data to an
 external service without authorization.
+
+Keep these distinctions visible:
+
+- `unknown` compatibility means the context is insufficient; request more
+  context rather than discarding the option.
+- `incompatible` describes the supplied context, not the option's accessibility.
+- Ranking is advice, not authority to adopt a framework or dependency. A human
+  decides.
+- A catalogue record or AI-generated repair is not authoritative without its
+  recorded review and evidence.
+
+Verify the states users encounter: empty, loading, success, validation, error,
+disabled, expanded, and open. Review `incomplete` and `cantTell` results; never
+convert them into passes. Do not suppress or baseline a failure instead of
+addressing it; for a false positive, record the evidence, owner, and review
+date. Do not claim verification because code changed, a test file exists, or a
+tool is configured. Do not install a dependency or change an external project
+without authorization.
 
 ---
 
@@ -379,13 +397,8 @@ apply APCA to production WCAG 2.2 decisions; monitor
 
 ## Contributing to This Repository
 
-This skill is for agents working in target projects. Maintainer workflow —
-adding examples or skills, updating synchronization metadata, packaging, and AI
-disclosure — is documented in [`AGENTS.md`](../../AGENTS.md),
-[`README.md`](../../README.md), and
-[`docs/SYNC_WORKFLOW.md`](../../docs/SYNC_WORKFLOW.md). Do not edit `SYNC.md` by
-hand. See [`docs/REPAIR_INTEGRATION.md`](../../docs/REPAIR_INTEGRATION.md) for
-repair-catalogue status and activation.
+Maintainer workflow is documented in `AGENTS.md` and `README.md`; do not edit
+`SYNC.md` by hand. See `docs/REPAIR_INTEGRATION.md` for catalogue status.
 
 ---
 
