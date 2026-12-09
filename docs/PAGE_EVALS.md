@@ -92,6 +92,18 @@ The natural upstream record is a short section in `ACCESSIBILITY.md` that:
 
 No canonical dataset, defect registry, or scanner result is duplicated here.
 
+## Reference results (2026-12-09)
+
+| Check | Result |
+|---|---:|
+| Page-level generation reference | **15/15** |
+| Goose baseline reproduces both defects | **yes** |
+| Goose surgical patch fixes both, preserves structure | **6/6** |
+| Live model response | **not run** |
+
+These results prove the checks execute and the goose baseline is a real failing
+fixture. They do not show that a model can generate or repair the page.
+
 ## Limits
 
 - One Chromium engine; no Firefox, WebKit, native Safari, or Windows Contrast
