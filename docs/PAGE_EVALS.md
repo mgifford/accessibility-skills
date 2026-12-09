@@ -104,6 +104,20 @@ No canonical dataset, defect registry, or scanner result is duplicated here.
 These results prove the checks execute and the goose baseline is a real failing
 fixture. They do not show that a model can generate or repair the page.
 
+## First live smoke (Cloudflare)
+
+The first live run is recorded in
+[`evals/page-level/results/cloudflare-2026-12-09/`](../evals/page-level/results/cloudflare-2026-12-09/README.md).
+It used one 8B Workers AI model and one sample per condition:
+
+| Case | A: no skill | D: general skill |
+|---|---:|---:|
+| Confirmation page generation | 6/15 | 8/15 |
+| Goose repair precision | 2/3 | 3/3 |
+
+Both generated pages were incomplete; the repair contrast is more meaningful.
+This is a smoke test, not a benchmark. Token and API usage were not captured.
+
 ## Limits
 
 - One Chromium engine; no Firefox, WebKit, native Safari, or Windows Contrast
