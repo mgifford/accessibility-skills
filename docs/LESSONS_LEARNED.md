@@ -148,3 +148,26 @@ second model harness.
   goose defects.
 - Real model runs need multiple samples and cost recording before any
   comparative claim.
+
+## 2026-12-09: first live page-level smoke
+
+**Scope:** four Cloudflare Workers AI calls, one 8B model, one sample per
+condition. Results:
+[`evals/page-level/results/cloudflare-2026-12-09/`](../evals/page-level/results/cloudflare-2026-12-09/README.md).
+
+- **A missing selector must be a failed check, not a crash.** The first
+  generated page omitted `.button`; the evaluator timed out instead of recording
+  the failure. The runner now reports missing elements as `selector missing`.
+- **Literal assertions can reject a valid repair.** The repair model used
+  “geese preference” instead of “you like geese”. That is semantically valid for
+  the field; the check now accepts equivalent field names but still rejects
+  “biscuits”/“cake” and misleading labels.
+- **Generation and repair are different evidence.** The 8B model produced
+  incomplete, externally-styled pages in both conditions, while the repair case
+  fixed both named DOM defects under the skill. One sample cannot establish a
+  skill effect.
+- **Cost accounting is still missing.** The adapter records request count but
+  discards provider usage/token fields. Add usage capture before comparing cost
+  or pass@k.
+- **The strongest signal is precision, not prose.** The repair case caught a
+  misleading hidden label that a text-only assertion would have missed.

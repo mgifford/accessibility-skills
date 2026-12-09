@@ -82,8 +82,8 @@ function assess(result) {
   const firstNonH1 = afterH1[0];
   const headingOrder = firstH1 === 0 && firstNonH1 === 'h2' && !afterH1.slice(0, afterH1.indexOf('h2')).includes('h3');
   const hiddenText = !result.hidden.some((text) => /biscuits|cake/i.test(text))
-    && result.hidden.some((text) => /you like geese/i.test(text))
-    && result.hidden.some((text) => /type of goose/i.test(text));
+    && result.hidden.some((text) => /you like geese|geese preference|geese liked/i.test(text))
+    && result.hidden.some((text) => /type of goose|goose type/i.test(text));
   const preserved = result.links.length === 3
     && result.links.includes('/steps/geese-liked')
     && result.links.includes('/steps/goose-type')

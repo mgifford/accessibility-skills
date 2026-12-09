@@ -44,22 +44,41 @@ try {
 
     const prefix = `${testCase.id}: `;
     for (const item of testCase.checks ?? []) {
-      if (item.type === 'selector') {
-        const count = await page.locator(item.selector).count();
-        check(`${prefix}${item.selector} count`, count === (item.count ?? 1), `${count}`);
-      } else if (item.type === 'text') {
-        const text = await page.locator(item.selector).innerText();
-        check(`${prefix}${item.selector} contains ${JSON.stringify(item.contains)}`, text.toLowerCase().includes(item.contains.toLowerCase()));
-      } else if (item.type === 'attribute') {
-        const value = await page.locator(item.selector).getAttribute(item.name);
-        check(`${prefix}${item.selector}[${item.name}]`, value === item.equals, String(value));
-      } else if (item.type === 'min-size') {
-        const box = await page.locator(item.selector).boundingBox();
-        check(
-          `${prefix}${item.selector} target size`,
-          Boolean(box) && box.width >= item.width && box.height >= item.height,
-          box ? `${Math.round(box.width)}x${Math.round(box.height)}` : 'missing',
-        );
+      try {
+        if (item.type === 'selector') {
+          const count = await page.locator(item.selector).count();
+          check(`${prefix}${item.selector} count`, count === (item.count ?? 1), `${count}`);
+        } else if (item.type === 'text') {
+          const count = await page.locator(item.selector).count();
+          if (count === 0) {
+            check(`${prefix}${item.selector} contains ${JSON.stringify(item.contains)}`, false, 'selector missing');
+          } else {
+            const text = await page.locator(item.selector).innerText();
+            check(`${prefix}${item.selector} contains ${JSON.stringify(item.contains)}`, text.toLowerCase().includes(item.contains.toLowerCase()));
+          }
+        } else if (item.type === 'attribute') {
+          const count = await page.locator(item.selector).count();
+          if (count === 0) {
+            check(`${prefix}${item.selector}[${item.name}]`, false, 'selector missing');
+          } else {
+            const value = await page.locator(item.selector).getAttribute(item.name);
+            check(`${prefix}${item.selector}[${item.name}]`, value === item.equals, String(value));
+          }
+        } else if (item.type === 'min-size') {
+          const count = await page.locator(item.selector).count();
+          if (count === 0) {
+            check(`${prefix}${item.selector} target size`, false, 'selector missing');
+          } else {
+            const box = await page.locator(item.selector).boundingBox();
+            check(
+              `${prefix}${item.selector} target size`,
+              Boolean(box) && box.width >= item.width && box.height >= item.height,
+              box ? `${Math.round(box.width)}x${Math.round(box.height)}` : 'missing',
+            );
+          }
+        }
+      } catch (error) {
+        check(`${prefix}${item.type} check`, false, String(error.message ?? error).split('\n')[0]);
       }
     }
 

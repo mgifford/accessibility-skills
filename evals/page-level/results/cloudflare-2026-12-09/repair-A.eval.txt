@@ -1,0 +1,5 @@
+✓ response fixes the heading order ({"headingOrder":true,"hiddenText":false,"preserved":true})
+✗ response fixes the hidden change text ({"headingOrder":true,"hiddenText":false,"preserved":true})
+✓ response preserves links, details and form
+
+1/3 goose repair checks failed.
