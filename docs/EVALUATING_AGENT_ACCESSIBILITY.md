@@ -27,10 +27,11 @@ Keep these separate. A pass at one level does not imply a pass at another.
 | 5. Manual and assistive-technology evaluation | A person completed tasks with a browser, keyboard, and screen reader. | Research evidence about disabled users' experience. |
 | 6. Research with disabled people | Real users' experience and needs in context. | A standards conformance claim. |
 
-The repository implements levels 1 and 2, four narrow fixtures at level 4, and a
-level 3 comparison harness (validated with a stub agent, not yet run with a real
-model). Levels 5 and 6 remain outstanding. Do not report the green deterministic
-suite as a successful model evaluation.
+The repository implements levels 1 and 2, several narrow fixtures at level 4,
+and a level 3 comparison harness. The harness is validated with a deterministic
+stub and has been used for one small Mistral Small review pilot; that pilot is
+exploratory and cannot rank packages. Levels 5 and 6 remain outstanding. Do not
+report the green deterministic suite as a successful model evaluation.
 
 ## Prepare a task
 
@@ -184,6 +185,41 @@ and does not establish skill effectiveness.
 
 A difference in wording is not a difference in accessibility. Report both.
 
+## Review track
+
+The review track asks whether an agent can identify genuine barriers while
+avoiding unsupported findings. It is not a scan and does not generate code. The
+fixtures and key are in [`evals/review/`](../evals/review/README.md).
+
+Scoring is finding-level, not response-level. Each finding is assessed on
+location, diagnosis, root cause, applicability, standards mapping, evidence,
+user impact, repair and regression risk. A correct diagnosis does not earn
+repair credit when the repair keeps the problem. A duplicate finding does not
+increase detection. A provider failure is unavailable, not zero quality. The
+scorer does not use an AI judge, and it does not produce one overall score.
+
+The key distinguishes defect families from occurrences. A family is counted once
+even when several findings describe it. Findings outside the planted key are
+matched to verified non-defects, known functional limitations, enhancements, or
+explicit adjudication. They are not automatically false positives.
+
+Deterministic evidence is a separate adapter, not a second scanner. With
+`--render`, the scorer resolves selectors in Chromium, reads the accessibility
+tree, measures target boxes, inspects focus-visible styles, tests skip-link
+activation, and reuses axe-core for contrast. Claims it cannot resolve stay
+inconclusive. This is not screen-reader or assistive-technology testing.
+
+The clean fixture is axe-clean but not fully accessible: its Change links target
+`#main` and its form is a placeholder. The heading jump in the defective fixture
+is a verified structural anomaly, but a heading-level jump alone does not
+establish a WCAG 1.3.1 failure. The requirement is recorded as conditional and
+needs professional judgment.
+
+Historical automatic scores from the first pilot are preserved. The corrected
+reassessment is versioned separately under
+`evals/review/results/cloudflare-2026-12-09/reassessments/`. It is AI-assisted
+preliminary adjudication, not completed independent human review.
+
 ## Page-level evaluation
 
 Stored-response manifests cannot check generated HTML in a browser. The
@@ -194,7 +230,8 @@ harness; the cases and reference responses stay under `evals/`.
 
 ## Rendered checks
 
-`npm run test:rendered` runs six Playwright check groups:
+`npm run test:rendered` runs six Playwright check groups plus the review
+claim-evidence adapter:
 
 - `enhanced-close-button.html`: rendered target, accessible name, keyboard
   activation, focus indicator, forced-colors outline, baseline axe scan;

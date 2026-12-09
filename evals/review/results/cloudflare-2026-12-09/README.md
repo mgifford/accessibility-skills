@@ -1,5 +1,14 @@
 # Review pilot: Cloudflare, 2026-12-09
 
+> **Historical record — original v1 scoring.** This README and [`scores/`](./scores/)
+> record the automatic scoring published with PR #55. They are preserved
+> unchanged. The v1 scorer searched every field of every finding for keywords;
+> the corrected finding-level reassessment is in
+> [`reassessments/2026-12-09-v2/`](./reassessments/2026-12-09-v2/README.md).
+> The statement below that "no condition found both defects" is **not supported**
+> by the corrected reading. See [Revised assessment](#revised-assessment-2026-12-09-v2)
+> at the end of this file.
+
 Three conditions, two fixtures, three samples each (18 calls). Mistral Small
 3.1 24B via Cloudflare Workers AI, temperature 0.7.
 
@@ -66,3 +75,30 @@ Raw responses are in this directory; per-sample scorer output is in
 [`scores/`](./scores/). JSON validity was true for all 18 responses.
 
 No token/API usage was captured. The run used 18 calls.
+
+## Revised assessment (2026-12-09-v2)
+
+The corrected finding-level scorer and its per-response records are in
+[`reassessments/2026-12-09-v2/`](./reassessments/2026-12-09-v2/README.md).
+This is AI-assisted preliminary adjudication, not independent human review. No
+new model inference was performed.
+
+The main corrections are:
+
+- The control condition identified both defect families in all three samples
+  (one sample fully diagnosed both; the other two had a partial hidden-text
+  diagnosis). The original v1 reading was 1/2 defects per control sample.
+- The hidden-text family was identified in 3/3 "ours" samples and 2/3 zivtech
+  samples. The original v1 scorer required `biscuit` or `cake` anywhere in the
+  response and ignored the key's `alsoAccept` list.
+- `defective-ours-2` still identifies the link-purpose barrier, but its repair
+  contains "Change your biscuit preference" and keeps the semantic error. It
+  receives no repair credit and is recorded as a harmful repair with high
+  regression risk.
+- The clean-page findings are classified as contradicted or misleading claims,
+  functional limitations, or enhancements. They are not converted into a
+  precision percentage.
+
+The original per-sample scores remain in [`scores/`](./scores/). The original
+conclusion that no condition found both defects should not be cited without the
+reassessment and its outstanding human review.

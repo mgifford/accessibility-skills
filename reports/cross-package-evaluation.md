@@ -1,6 +1,8 @@
 # Cross-Package Accessibility Skill Evaluation
 
-**Status:** design and package inventory. No external package has been run yet.
+**Status:** design, package inventory, and one 18-call review pilot. The pilot's
+original automatic scores are superseded by an AI-assisted reassessment; human
+adjudication is still required. This is not a package ranking.
 
 ## Why one score is the wrong first question
 
@@ -126,27 +128,79 @@ AGPL-3.0 and external packages remain under their own licences.
 
 ## Next decision
 
-Pick the first track and budget. A one-model, three-sample review pilot is the
-cheapest defensible start; a build-code comparison needs the package’s native
-tooling or a multi-turn design, not a prompt concatenation.
+The review pilot is recorded. The next decisions are (1) independent human
+adjudication of the corrected assessment, (2) a native zivtech workflow run if
+the author agrees, and (3) the small four-condition experiment comparing a
+control prompt, relevant skills, deterministic evidence, and the combination.
+A build-code comparison still needs the package's native tooling or a
+multi-turn design, not a prompt concatenation.
 
-## Review fixtures ready
+## Review fixtures
 
-The self-contained review fixtures and hidden key are in
-[`evals/review/`](../evals/review/README.md). The clean fixture has zero axe
-violations; the defective fixture has the two intended non-axe defects. No model
-run is recorded yet: the Cloudflare OAuth token expired and could not refresh
-non-interactively. The next step is three samples per condition on Mistral Small
-24B, then a co-review with the package author.
+The self-contained review fixtures and authoritative key are in
+[`evals/review/`](../evals/review/README.md). The clean fixture is axe-clean and
+has no planted defects, but it is **not a fully accessible application**: its
+Change links target `#main`, its form is a placeholder, and it does not define a
+complete task journey. Findings on it are not automatically false positives.
 
-## Review pilot (2026-12-09)
+The defective fixture has two planted defect families. The heading jump is a
+verified structural anomaly, but a heading-level jump alone does not establish a
+WCAG 1.3.1 failure; that conclusion needs professional judgment.
+
+## Review pilot and corrected reassessment (2026-12-09)
 
 The valid 18-call pilot is in
 [`evals/review/results/cloudflare-2026-12-09/`](../evals/review/results/cloudflare-2026-12-09/README.md).
-No condition found both planted defects; every condition also reported findings
-on the clean page. Zivtech was run as its single-shot critic lane, not the full
-Claude Code workflow, so this is not a package ranking. The next step is human
-precision adjudication and a native zivtech run.
+It used Mistral Small 24B, temperature 0.7, three conditions, two fixtures and
+three samples per cell. Zivtech was run as its single-shot critic lane, not the
+full Claude Code workflow.
+
+The original `scores/` records used a keyword scorer that searched every field of
+every finding. It is preserved, but it is not the current methodology. The v2
+scorer assesses location, diagnosis, root cause, applicability, standards
+mapping, evidence, user impact, repair and regression risk separately. The
+versioned reassessment is in
+[`evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/`](../evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/README.md).
+
+Headline corrections, with the caveat that this is AI-assisted preliminary work:
+
+| Reading | Original v1 | Revised v2 |
+|---|---|---|
+| Control samples identifying both families | 0/3 (each 1/2) | 3/3 (one fully diagnosed both) |
+| Ours samples identifying the hidden family | 1/3 | 3/3 |
+| Ours samples fully diagnosing the hidden family | 0/3 | 0/3 |
+| Zivtech samples fully diagnosing the hidden family | 0/3 | 2/3 |
+| `defective-ours-2` biscuit repair | received detection credit | diagnosis partial, repair harmful, risk high |
+
+The v1 scorer missed control's hidden-text finding because the response did not
+use the words `biscuit` or `cake`; it also ignored the key's `alsoAccept` list.
+It credited `defective-ours-2` because the proposed repair contained the word
+`biscuit`, even though the repair kept the semantic error.
+
+What this changes:
+
+- "No condition found both planted defects" is **not supported** by the corrected
+  reading. The control condition identified both families in all three samples,
+  but only one sample fully diagnosed both; the hidden-text diagnosis was
+  partial in the other two.
+- The biscuit response no longer receives repair credit. Its repair is recorded
+  as harmful because it recommends "Change your biscuit preference".
+- The clean-page findings are classified against verified reference behaviour:
+  29 contradicted or misleading claims, one functional concern, one
+  enhancement misclassified as an AA failure, and three findings that still
+  need rendered verification. Zero findings were left unclassified.
+
+What does **not** change:
+
+- This is not a package winner, a model ranking, or a statistically meaningful
+  effect.
+- The zivtech condition is not its native workflow.
+- The clean fixture's axe result is not a conformance claim.
+- Every classification still needs independent human adjudication.
+
+The next controlled experiment should compare a control prompt, relevant skills,
+deterministic evidence, and the combination on the same fixtures. Repair-catalogue
+access and interactive browser verification belong in a later experiment.
 
 ## Invalid review pilot (2026-12-09)
 

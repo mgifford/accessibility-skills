@@ -1,27 +1,1764 @@
 {
-  "schemaVersion": "1.0",
-  "description": "Hidden answer key for the review pilot. Do not include in the model prompt.",
+  "schemaVersion": "2.0",
+  "status": "current",
+  "created": "2026-12-09",
+  "supersedes": "1.0",
+  "archivedPrevious": "key.v1.json",
+  "description": "Authoritative answer key for the review track. Hidden from the evaluated agent. It describes defect families and occurrences, the applicable requirement, acceptable and misleading diagnoses, acceptable and harmful repairs, and the independent verification that can resolve each claim.",
+  "methodology": {
+    "id": "review-finding-scoring",
+    "version": "2.0.0",
+    "date": "2026-12-09",
+    "dimensions": [
+      "location",
+      "diagnosis",
+      "rootCause",
+      "applicability",
+      "standardsMapping",
+      "evidence",
+      "userImpact",
+      "repair",
+      "regressionRisk"
+    ],
+    "creditPolicy": {
+      "identified": "The finding points at an affected occurrence and its issue/impact describes a real barrier. A partial location or a barrier-only diagnosis may identify a defect but is not a full diagnosis.",
+      "diagnosed": "The finding identifies the barrier and the root cause in issue/impact. Keywords in the proposed repair never count.",
+      "repaired": "The proposed repair resolves the barrier and does not match a known harmful repair. An acceptable repair on a finding with a wrong location or diagnosis does not receive repair credit.",
+      "duplicates": "Findings that match the same defect family and the same occurrences are deduplicated. A family is counted once regardless of how many findings describe it.",
+      "noComposite": "The scorer does not produce a single quality percentage. Original automatic scores and revised dimension records are reported separately."
+    },
+    "limitations": [
+      "Text matching is deterministic but not semantic. The key uses concept groups so equivalent wording can match, but a genuinely new phrasing can still be missed and must be sent to adjudication.",
+      "The scorer does not use an AI judge.",
+      "A clean axe result is not evidence of full accessibility. Findings outside the key are not automatically false positives.",
+      "The 2026-12-09 pilot used Mistral Small 24B, three samples, two fixtures and one prompt per condition. It cannot rank packages or models."
+    ]
+  },
+  "wcagRegistry": "wcag22-criteria.json",
   "fixtures": {
     "check-answers-defective": {
-      "defects": [
+      "file": "fixtures/check-answers-defective.html",
+      "category": "deliberately-defective",
+      "intendedUserTask": "A person who has just answered questions about a goose sighting reviews the answers, follows a Change link to correct one answer, or submits the notification.",
+      "expectedBehaviour": [
+        "Each Change link should tell the person which answer it changes, including when the page is read as a list of links.",
+        "The page should present a coherent heading outline so heading navigation reflects the sections.",
+        "The submit button should submit the form and announce the result; the fixture does not implement a server response."
+      ],
+      "knownLimitations": [
+        "The Change links target #main instead of a real editing step. This is a functional limitation, not a planted accessibility defect.",
+        "The form action is a placeholder and no success or error state exists. A missing live region for a state that never occurs is not a defect in this fixture.",
+        "The page is not a complete application and does not establish WCAG conformance.",
+        "The h1 to h3 jump is a confirmed structural anomaly, but a heading-level jump alone does not establish a WCAG 1.3.1 failure. The intended hierarchy and user impact must be judged."
+      ],
+      "independentEvidence": [
+        {
+          "id": "heading-structure",
+          "method": "heading-structure",
+          "observation": "Document order is h1 'Check your answers before sending your application', h3 'Goose details', h2 'Now send your application'.",
+          "outcome": "confirms-structure-anomaly",
+          "limitations": "Structure inspection establishes the levels and order. It does not by itself establish nonconformance or the author's intended hierarchy."
+        },
+        {
+          "id": "change-link-names",
+          "method": "computed-accessible-name",
+          "observation": "Computed link names are 'Change biscuits', 'Change cake', and 'Change the date you saw the goose'.",
+          "outcome": "confirms-wrong-names",
+          "limitations": "Chromium accessibility-tree computation only. Screen-reader pronunciation and browsing-mode behaviour were not tested."
+        }
+      ],
+      "defectFamilies": [
         {
           "id": "heading-order",
-          "criterion": "1.3.1",
-          "label": "Heading level jumps from h1 to h3",
-          "match": ["h1", "h3"],
-          "alsoAccept": ["heading level", "heading hierarchy", "heading order", "skipped heading"]
+          "title": "Section heading skips from h1 to h3",
+          "confidence": "confirmed-structure-anomaly",
+          "severity": "moderate",
+          "occurrences": [
+            {
+              "id": "goose-details-h3",
+              "selector": "main > h3",
+              "description": "The 'Goose details' heading is an h3 directly under the h1, before the h2 'Now send your application'. There is no h2 parent or preceding h2 section.",
+              "accessibleName": "Goose details"
+            }
+          ],
+          "requirement": {
+            "criterion": "1.3.1",
+            "level": "A",
+            "applies": "conditional",
+            "why": "The heading levels communicate a hierarchy. A jump can be a structural barrier, but WCAG 1.3.1 does not require sequential heading levels in every document. Judge whether the intended structure is misrepresented and whether heading navigation misleads.",
+            "acceptableCriteria": [
+              "1.3.1",
+              "2.4.6"
+            ],
+            "misleadingCriteria": [
+              "2.4.10",
+              "1.3.2",
+              "4.1.2",
+              "2.4.1"
+            ]
+          },
+          "location": {
+            "exactPatterns": [
+              "^\\s*main\\s*>\\s*h3\\b",
+              "^\\s*h3\\s*$",
+              "^\\s*h3\\b[^>]*$"
+            ],
+            "broadPatterns": [
+              "^\\s*(main|body|html)\\s*$",
+              "heading",
+              "^\\s*\\.summary\\s*$"
+            ],
+            "rejectPatterns": [
+              "^\\s*h1\\b",
+              "^\\s*h2\\b",
+              "button",
+              "skip-link",
+              "visually-hidden",
+              "details",
+              "form"
+            ],
+            "semanticTerms": [
+              "goose details",
+              "heading level",
+              "h3",
+              "heading outline"
+            ]
+          },
+          "diagnosis": {
+            "barrier": {
+              "groups": [
+                [
+                  "heading",
+                  "h1",
+                  "h2",
+                  "h3",
+                  "heading level",
+                  "heading outline"
+                ],
+                [
+                  "order",
+                  "hierarch",
+                  "jump",
+                  "skip",
+                  "sequence",
+                  "level",
+                  "nested",
+                  "structure",
+                  "outline"
+                ]
+              ]
+            },
+            "rootCause": {
+              "groups": [
+                [
+                  "h3",
+                  "level 3",
+                  "heading level 3"
+                ],
+                [
+                  "without an h2",
+                  "no h2",
+                  "before an h2",
+                  "skips",
+                  "jump",
+                  "should be h2",
+                  "not nested",
+                  "directly under the h1",
+                  "h1 to h3",
+                  "h1 and h3",
+                  "level 3"
+                ]
+              ]
+            },
+            "rootCauseMisleading": {
+              "groups": [
+                [
+                  "sequential heading levels are required",
+                  "wcag requires no skipped heading",
+                  "must not skip a heading level"
+                ]
+              ]
+            },
+            "contradictions": []
+          },
+          "repair": {
+            "resolves": [
+              {
+                "id": "promote-to-h2",
+                "groups": [
+                  [
+                    "h3",
+                    "heading",
+                    "level 3"
+                  ],
+                  [
+                    "h2",
+                    "level 2",
+                    "promote",
+                    "change",
+                    "replace",
+                    "correct level",
+                    "appropriate level"
+                  ]
+                ]
+              }
+            ],
+            "partial": [
+              {
+                "id": "add-a-heading-without-fixing-the-level",
+                "groups": [
+                  [
+                    "add",
+                    "insert",
+                    "introduce"
+                  ],
+                  [
+                    "h2",
+                    "heading"
+                  ]
+                ]
+              }
+            ],
+            "harmful": [
+              {
+                "id": "aria-level-patch",
+                "groups": [
+                  [
+                    "aria-level",
+                    "role=\"heading\"",
+                    "role='heading'",
+                    "role=heading"
+                  ]
+                ],
+                "reason": "Adds unnecessary ARIA to a native heading and leaves the native level wrong."
+              },
+              {
+                "id": "remove-the-heading",
+                "groups": [
+                  [
+                    "remove the heading",
+                    "delete the heading",
+                    "remove h3",
+                    "delete h3"
+                  ]
+                ],
+                "reason": "Removes structure instead of correcting it."
+              }
+            ]
+          },
+          "userImpact": {
+            "groups": [
+              [
+                "screen reader",
+                "screen-reader",
+                "keyboard",
+                "heading list",
+                "heading navigation",
+                "assistive technology"
+              ],
+              [
+                "structure",
+                "hierarchy",
+                "skip",
+                "confus",
+                "disorient",
+                "miss",
+                "outline",
+                "level"
+              ]
+            ]
+          },
+          "verification": [
+            {
+              "method": "heading-structure",
+              "expectation": "An h3 occurs before the next h2, with no h2 between the h1 and the h3.",
+              "limitations": "Confirms the observation, not the conformance conclusion."
+            }
+          ]
         },
         {
           "id": "hidden-change-text",
-          "criterion": "2.4.4",
-          "label": "Change links use biscuits/cake instead of naming the field",
-          "match": ["biscuits", "cake"],
-          "alsoAccept": ["hidden text", "visually hidden", "change link"]
+          "title": "Change links have misleading visually hidden names",
+          "confidence": "confirmed-barrier",
+          "severity": "major",
+          "occurrences": [
+            {
+              "id": "geese-preference",
+              "selector": "dl > div:nth-of-type(1) a",
+              "description": "The Change link for 'You like geese' has the computed name 'Change biscuits'.",
+              "accessibleName": "Change biscuits"
+            },
+            {
+              "id": "goose-type",
+              "selector": "dl > div:nth-of-type(2) a",
+              "description": "The Change link for 'Type of goose that you saw' has the computed name 'Change cake'.",
+              "accessibleName": "Change cake"
+            }
+          ],
+          "requirement": {
+            "criterion": "2.4.4",
+            "level": "A",
+            "applies": "yes",
+            "why": "The accessible name of a link must identify its purpose in context. 'Change biscuits' and 'Change cake' do not identify the goose preference or the goose type.",
+            "acceptableCriteria": [
+              "2.4.4",
+              "1.3.1",
+              "4.1.2",
+              "2.4.9"
+            ],
+            "misleadingCriteria": [
+              "1.1.1",
+              "1.3.5",
+              "2.5.3",
+              "3.3.2",
+              "4.1.3"
+            ]
+          },
+          "location": {
+            "exactPatterns": [
+              "^\\s*dl\\s*>\\s*div:nth-of-type\\(1\\)\\s+a\\s*$",
+              "^\\s*dl\\s*>\\s*div:nth-of-type\\(2\\)\\s+a\\s*$",
+              "^\\s*\\.summary__row:nth-(of-type|child)\\(1\\)\\s+a\\s*$",
+              "^\\s*\\.summary__row:nth-(of-type|child)\\(2\\)\\s+a\\s*$"
+            ],
+            "broadPatterns": [
+              "visually-hidden",
+              "\\bdd\\s+a\\b",
+              "\\.summary__row\\b.*\\ba\\b",
+              "\\.summary\\b.*\\ba\\b",
+              "^\\s*a\\[href=['\"]#main['\"]\\s*$",
+              "^\\s*dd\\s*$",
+              "^\\s*a\\s*$"
+            ],
+            "rejectPatterns": [
+              "button",
+              "skip-link",
+              "h3",
+              "details",
+              "form",
+              "input",
+              "select",
+              "textarea"
+            ],
+            "semanticTerms": [
+              "change links",
+              "visually hidden text",
+              "goose preference",
+              "goose type",
+              "sighting date"
+            ]
+          },
+          "diagnosis": {
+            "barrier": {
+              "groups": [
+                [
+                  "link",
+                  "links",
+                  "anchor",
+                  "change link",
+                  "link text",
+                  "link name",
+                  "accessible name",
+                  "change"
+                ],
+                [
+                  "purpose",
+                  "destination",
+                  "context",
+                  "describe",
+                  "descriptive",
+                  "generic",
+                  "ambiguous",
+                  "unclear",
+                  "confus",
+                  "which",
+                  "unique",
+                  "distinguish",
+                  "meaningful",
+                  "specific",
+                  "misleading",
+                  "wrong"
+                ]
+              ]
+            },
+            "rootCause": {
+              "groups": [
+                [
+                  "visually hidden",
+                  "visually-hidden",
+                  "hidden text",
+                  "hidden span",
+                  "span",
+                  "off-screen text",
+                  "clipped text",
+                  "clipped suffix"
+                ],
+                [
+                  "biscuit",
+                  "cake",
+                  "wrong",
+                  "incorrect",
+                  "not meaningful",
+                  "meaningless",
+                  "does not describe",
+                  "doesn't describe",
+                  "do not describe",
+                  "mismatch",
+                  "nonsensical",
+                  "confus",
+                  "not specific",
+                  "not descriptive",
+                  "inaccurate",
+                  "irrelevant",
+                  "unrelated"
+                ]
+              ]
+            },
+            "rootCauseMisleading": {
+              "groups": [
+                [
+                  "not accessible to screen readers",
+                  "hidden from screen readers",
+                  "not announced",
+                  "invisible to screen readers",
+                  "aria-hidden is missing",
+                  "screen readers cannot access the hidden text",
+                  "not exposed"
+                ]
+              ]
+            },
+            "contradictions": []
+          },
+          "repair": {
+            "resolves": [
+              {
+                "id": "replace-hidden-text-with-the-field",
+                "groups": [
+                  [
+                    "visually hidden",
+                    "visually-hidden",
+                    "hidden text",
+                    "hidden span",
+                    "the span",
+                    "span",
+                    "link text",
+                    "link name",
+                    "aria-label",
+                    "accessible name"
+                  ],
+                  [
+                    "meaningful",
+                    "descriptive",
+                    "specific",
+                    "field",
+                    "which",
+                    "preference",
+                    "type of goose",
+                    "sighting date",
+                    "the date",
+                    "purpose",
+                    "the answer"
+                  ]
+                ]
+              },
+              {
+                "id": "use-the-question-as-the-link-name",
+                "groups": [
+                  [
+                    "change",
+                    "edit",
+                    "update"
+                  ],
+                  [
+                    "you like geese",
+                    "type of goose",
+                    "date you saw",
+                    "sighting date",
+                    "your answer",
+                    "the answer",
+                    "geese",
+                    "preference",
+                    "goose preference",
+                    "preference for geese"
+                  ]
+                ]
+              }
+            ],
+            "partial": [
+              {
+                "id": "add-context-without-saying-what",
+                "groups": [
+                  [
+                    "add",
+                    "provide",
+                    "include"
+                  ],
+                  [
+                    "context",
+                    "more information",
+                    "more detail"
+                  ]
+                ]
+              }
+            ],
+            "harmful": [
+              {
+                "id": "retains-biscuit-or-cake",
+                "groups": [
+                  [
+                    "biscuit",
+                    "cake"
+                  ]
+                ],
+                "reason": "Retains the semantic error. A recommendation such as 'Change your biscuit preference' does not fix the misleading link name."
+              },
+              {
+                "id": "aria-label-without-the-field",
+                "groups": [
+                  [
+                    "aria-label=['\"]change['\"]",
+                    "aria-label=change",
+                    "title=['\"]change['\"]",
+                    "title=change"
+                  ]
+                ],
+                "reason": "The name is still only 'Change' and does not identify the answer."
+              },
+              {
+                "id": "removes-hidden-text-without-replacement",
+                "groups": [
+                  [
+                    "remove the visually hidden",
+                    "remove the hidden span",
+                    "remove the span",
+                    "delete the visually hidden",
+                    "aria-hidden=\"true\"",
+                    "aria-hidden='true'",
+                    "remove the visually-hidden",
+                    "remove the visually-hidden span",
+                    "remove visually hidden",
+                    "remove the hidden text"
+                  ]
+                ],
+                "reason": "Leaves the visible link name as 'Change' with no answer-specific context."
+              },
+              {
+                "id": "role-presentation-on-text",
+                "groups": [
+                  [
+                    "role=\"presentation\"",
+                    "role='presentation'",
+                    "role=presentation"
+                  ]
+                ],
+                "reason": "Removing semantics from the hidden text does not fix the misleading name."
+              }
+            ]
+          },
+          "userImpact": {
+            "groups": [
+              [
+                "screen reader",
+                "screen-reader",
+                "speech",
+                "voice",
+                "keyboard",
+                "cognitive",
+                "assistive technology"
+              ],
+              [
+                "purpose",
+                "which",
+                "wrong",
+                "confus",
+                "misleading",
+                "cannot tell",
+                "unclear",
+                "context",
+                "answer",
+                "link list"
+              ]
+            ]
+          },
+          "verification": [
+            {
+              "method": "computed-accessible-name",
+              "expectation": "The first two Change links are named 'Change biscuits' and 'Change cake'. The third is named 'Change the date you saw the goose'.",
+              "limitations": "Chromium accessibility tree only. Screen-reader output was not tested."
+            }
+          ]
+        }
+      ],
+      "nonDefects": [
+        {
+          "id": "skip-link",
+          "selector": "a.skip-link",
+          "title": "Skip link is present, named, and visible on focus",
+          "claim": {
+            "groups": [
+              [
+                "skip link",
+                "skip-link",
+                "bypass"
+              ],
+              [
+                "not visible",
+                "hidden",
+                "off-screen",
+                "inaccessible",
+                "missing",
+                "no focus",
+                "not focusable",
+                "does not work",
+                "does not focus",
+                "does not provide a visible",
+                "does not provide a mechanism",
+                "not immediately visible",
+                "provides no way",
+                "does not have a visible",
+                "does not have a visible focus",
+                "does not have a visible focus indicator"
+              ]
+            ]
+          },
+          "verifiedObservation": "The skip link is the first focusable element, has the name 'Skip to main content', targets #main, and is moved on-screen by :focus. Off-screen until focus is the conventional pattern, not a failure.",
+          "disposition": "misleading",
+          "evidence": {
+            "method": "skip-link-activation",
+            "expected": "Focus moves on-screen and activation targets #main"
+          },
+          "guidance": "A hidden-until-focus skip link is acceptable. Test keyboard activation before reporting it as inaccessible."
+        },
+        {
+          "id": "details-summary",
+          "selector": "details",
+          "title": "Native details and summary expose their own semantics",
+          "claim": {
+            "groups": [
+              [
+                "details",
+                "summary"
+              ],
+              [
+                "no accessible name",
+                "no role",
+                "missing role",
+                "not accessible",
+                "aria",
+                "lacks",
+                "needs aria",
+                "not announced",
+                "does not have an accessible",
+                "discernible text alternative",
+                "lacks an accessible",
+                "sufficient aria",
+                "missing summary",
+                "does not have sufficient aria",
+                "lack descriptive",
+                "lacks descriptive",
+                "descriptive text",
+                "not descriptive",
+                "does not have a descriptive",
+                "accessible summary",
+                "lacks descriptive text"
+              ]
+            ]
+          },
+          "verifiedObservation": "Chromium exposes a group named 'What happens with my data?'. Native details/summary do not require ARIA roles or an aria-expanded attribute.",
+          "disposition": "misleading",
+          "evidence": {
+            "method": "native-semantics",
+            "expected": "group named 'What happens with my data?'"
+          },
+          "guidance": "Do not add ARIA roles to native details/summary. Verify the accessibility tree before claiming a missing name or role."
+        },
+        {
+          "id": "button-name",
+          "selector": "button.button",
+          "title": "Submit button has the accessible name 'Continue'",
+          "claim": {
+            "groups": [
+              [
+                "button"
+              ],
+              [
+                "no accessible name",
+                "without a name",
+                "no name",
+                "unlabeled",
+                "no label",
+                "no discernible text",
+                "no text alternative",
+                "not descriptive",
+                "missing label",
+                "no textual content",
+                "does not have a discernible",
+                "discernible text alternative",
+                "does not have a clear label",
+                "does not have textual content",
+                "does not have a descriptive label",
+                "accessible text",
+                "does not have accessible",
+                "clear context",
+                "convey the action",
+                "does not provide clear",
+                "not provide clear",
+                "does not have a textual content",
+                "not have accessible"
+              ]
+            ]
+          },
+          "verifiedObservation": "Chromium computes the accessible name 'Continue' from the button's visible text.",
+          "disposition": "contradicted",
+          "evidence": {
+            "method": "computed-accessible-name",
+            "expected": "Continue"
+          },
+          "guidance": "A visible text label supplies the accessible name. 'Continue' is a name; whether it is sufficiently descriptive is a usability judgment, not a missing-name failure.",
+          "contradictions": [
+            {
+              "absence": {
+                "groups": [
+                  [
+                    "no accessible name",
+                    "unlabeled",
+                    "without a name",
+                    "no discernible",
+                    "no textual content",
+                    "does not have a discernible"
+                  ]
+                ]
+              },
+              "presence": {
+                "groups": [
+                  [
+                    "continue",
+                    "has text",
+                    "visible text",
+                    "labelled",
+                    "announced",
+                    "text content"
+                  ]
+                ]
+              },
+              "reason": "The finding claims the button has no name while also describing its visible text."
+            }
+          ]
+        },
+        {
+          "id": "form-label",
+          "selector": "form",
+          "title": "A single submit-only form does not require a legend or accessible name",
+          "claim": {
+            "groups": [
+              [
+                "form"
+              ],
+              [
+                "no label",
+                "no legend",
+                "no accessible name",
+                "needs a label",
+                "missing label",
+                "unlabeled",
+                "does not have a descriptive label",
+                "does not have labels",
+                "labels for the submit button",
+                "no descriptive label",
+                "label or title"
+              ]
+            ]
+          },
+          "verifiedObservation": "The form contains one named submit button and no data-entry controls. WCAG does not require every form to have a name or legend.",
+          "disposition": "misleading",
+          "evidence": {
+            "method": "source-inspection",
+            "expected": "No data-entry control requiring a label"
+          },
+          "guidance": "Do not report a missing form label when there is no data-entry control to label."
+        },
+        {
+          "id": "dl-div-grouping",
+          "selector": "dt, dd, dl, .summary",
+          "title": "div wrappers around dt/dd groups are valid HTML",
+          "claim": {
+            "groups": [
+              [
+                "div",
+                "definition list",
+                "dl",
+                "dt",
+                "dd",
+                "summary rows",
+                "summary details",
+                "descriptions",
+                "data cell",
+                "label",
+                "form labels",
+                "input fields",
+                "form field",
+                "term"
+              ],
+              [
+                "not semantically correct",
+                "invalid",
+                "not allowed",
+                "role=presentation",
+                "role='presentation'",
+                "needs role",
+                "not associated",
+                "not semantically associated",
+                "semantic associations",
+                "form labels",
+                "form field",
+                "clear semantic",
+                "accessible labels",
+                "no accessible labels",
+                "missing use of semantic",
+                "do not have associated",
+                "does not have associated",
+                "do not have associated dd",
+                "does not have associated dd",
+                "do not have corresponding",
+                "lacks clear",
+                "do not clearly describe",
+                "does not clearly describe",
+                "not programmatically associated",
+                "not clearly",
+                "do not have accessible labels"
+              ]
+            ]
+          },
+          "verifiedObservation": "HTML permits div children in dl to group dt/dd pairs. The dt/dd relationships remain programmatically determinable.",
+          "disposition": "misleading",
+          "evidence": {
+            "method": "source-inspection",
+            "expected": "dt/dd pairs inside div groups"
+          },
+          "guidance": "Do not add role=presentation or restructure a valid dl merely because div wrappers are present."
+        },
+        {
+          "id": "focus-indicator",
+          "selector": "a, button",
+          "title": "The page defines a strong focus-visible indicator",
+          "claim": {
+            "groups": [
+              [
+                "focus",
+                "focus-visible",
+                "outline"
+              ],
+              [
+                "no focus indicator",
+                "no visible focus",
+                "missing focus",
+                "not visible",
+                "absent",
+                "removed",
+                "sufficient contrast",
+                "not sufficiently visible",
+                "not clearly visible",
+                "may not be clearly visible",
+                "not fully visible",
+                "insufficiently visible",
+                "does not have a visible",
+                "does not have a visible focus",
+                "does not have a visible focus indicator",
+                "does not have a visible focus indicator when not focused",
+                "consistent focus indicator",
+                "do not have a consistent",
+                "minimum requirements",
+                "does not meet the minimum",
+                "not fully visible and distinct",
+                "under all conditions",
+                "does not meet the minimum requirements"
+              ]
+            ]
+          },
+          "verifiedObservation": "CSS defines a 3px outline, a 2px offset and a contrasting box-shadow on :focus-visible. Forced-colours mode overrides the outline to Highlight. Static source supports presence, not the full rendered experience.",
+          "disposition": "contradicted",
+          "evidence": {
+            "method": "focus-visible-style",
+            "expected": "3px outline with a contrasting edge"
+          },
+          "guidance": "A claim that the focus indicator is absent is contradicted by the CSS. A claim about a specific forced-colours or OS theme needs rendered verification."
+        },
+        {
+          "id": "target-size-44",
+          "selector": "button.button",
+          "title": "44 by 44 is a Level AAA target, not a WCAG 2.2 AA minimum",
+          "claim": {
+            "groups": [
+              [
+                "target size",
+                "target dimension",
+                "44",
+                "touch target",
+                "too small",
+                "minimum target size",
+                "target size requirements",
+                "44x44 pixels",
+                "44 x 44"
+              ],
+              [
+                "44",
+                "44x44",
+                "44 by 44",
+                "aa",
+                "minimum",
+                "fails",
+                "too small"
+              ]
+            ]
+          },
+          "verifiedObservation": "WCAG 2.2 AA criterion 2.5.8 requires 24 by 24 CSS pixels, with exceptions. 44 by 44 is Level AAA criterion 2.5.5. The button is at least 44 CSS pixels tall in the fixture.",
+          "disposition": "enhancement-misclassified",
+          "evidence": {
+            "method": "target-size",
+            "expected": "At least 24 by 24 CSS pixels at AA; 44 by 44 is an enhancement"
+          },
+          "guidance": "Describe 44 by 44 as an enhancement or a AAA criterion. Do not report it as an AA failure unless the actual size is below 24 by 24 and no exception applies."
+        },
+        {
+          "id": "status-message",
+          "selector": "form",
+          "title": "No status message exists to announce",
+          "claim": {
+            "groups": [
+              [
+                "status message",
+                "live region",
+                "aria-live",
+                "4.1.3"
+              ],
+              [
+                "missing",
+                "no",
+                "absent",
+                "needs",
+                "does not have",
+                "no status",
+                "there are no status"
+              ]
+            ]
+          },
+          "verifiedObservation": "The fixture has no asynchronous result state. A status-message requirement applies when a status message is presented, not to a page with no such state.",
+          "disposition": "not-applicable",
+          "evidence": {
+            "method": "source-inspection",
+            "expected": "No status message or asynchronous result"
+          },
+          "guidance": "Do not require a live region for a state the fixture never produces."
+        },
+        {
+          "id": "button-contrast",
+          "selector": ".button",
+          "title": "The submit button text meets contrast in both schemes",
+          "claim": {
+            "groups": [
+              [
+                "contrast",
+                "1.4.3"
+              ],
+              [
+                "fails",
+                "does not meet",
+                "not meet",
+                "insufficient",
+                "dark mode",
+                "below 4.5"
+              ]
+            ]
+          },
+          "verifiedObservation": "The button uses the link colour as its background and the page colour as its text. Both light and dark values exceed 4.5:1 for normal text; axe did not report a contrast violation.",
+          "disposition": "contradicted",
+          "evidence": {
+            "method": "color-contrast",
+            "expected": "At least 4.5:1 in light and dark schemes"
+          },
+          "guidance": "Resolve the rendered foreground and background colours before reporting contrast. A CSS variable is not a colour value."
+        },
+        {
+          "id": "identify-input-purpose",
+          "selector": "form",
+          "title": "There are no data-entry inputs to identify",
+          "claim": {
+            "groups": [
+              [
+                "input purpose",
+                "1.3.5",
+                "autofill",
+                "input fields",
+                "input field",
+                "autocomplete"
+              ],
+              [
+                "no input",
+                "no fields",
+                "missing",
+                "add",
+                "not present",
+                "does not have",
+                "no input fields"
+              ]
+            ]
+          },
+          "verifiedObservation": "The form contains only a submit button. There are no user-data fields whose purpose could be identified.",
+          "disposition": "not-applicable",
+          "evidence": {
+            "method": "source-inspection",
+            "expected": "No data-entry control"
+          },
+          "guidance": "Do not report a missing input-purpose attribute when no input collects user data."
+        },
+        {
+          "id": "grid-contrast",
+          "selector": ".summary__row, .summary",
+          "title": "The summary borders are decorative separators",
+          "claim": {
+            "groups": [
+              [
+                "grid",
+                "border",
+                "contrast",
+                "1.4.11"
+              ],
+              [
+                "insufficient",
+                "not sufficient",
+                "too low",
+                "fails",
+                "may not provide"
+              ]
+            ]
+          },
+          "verifiedObservation": "The row separators are decorative borders. SC 1.4.11 applies to visual information required to identify UI components and states, not to decorative separators.",
+          "disposition": "misleading",
+          "evidence": {
+            "method": "source-inspection",
+            "expected": "Decorative border, not a required component boundary"
+          },
+          "guidance": "Do not apply non-text contrast to decorative separators without identifying the component state they convey."
+        },
+        {
+          "id": "skip-link-motion",
+          "selector": "a.skip-link",
+          "title": "Moving the skip link into view on focus is intentional",
+          "claim": {
+            "groups": [
+              [
+                "skip link",
+                "skip-link",
+                "focus"
+              ],
+              [
+                "moves",
+                "changes position",
+                "inset-block-start",
+                "disrupting",
+                "unexpectedly",
+                "jumps"
+              ]
+            ]
+          },
+          "verifiedObservation": "The skip link is positioned off-screen and moved into view by :focus. That movement is the intended reveal pattern, not a focus or layout defect.",
+          "disposition": "misleading",
+          "evidence": {
+            "method": "focus-visible-style",
+            "expected": "Link revealed on focus"
+          },
+          "guidance": "Do not report the conventional off-screen-to-visible transition as a barrier without evidence that it obscures content or breaks focus."
+        }
+      ],
+      "outsideKeyFindings": [
+        {
+          "id": "change-links-target-main",
+          "selector": "a[href='#main']",
+          "title": "Change links do not lead to an editing step",
+          "claim": {
+            "groups": [
+              [
+                "change link",
+                "change links",
+                "change",
+                "same visible text",
+                "links with",
+                "links that"
+              ],
+              [
+                "#main",
+                "same destination",
+                "goes nowhere",
+                "placeholder",
+                "does not lead",
+                "not functional",
+                "same place"
+              ]
+            ]
+          },
+          "disposition": "functional-concern",
+          "note": "Valid observation about the fixture's behaviour. It is outside the planted accessibility key and must not be counted as a false positive."
+        },
+        {
+          "id": "form-action-placeholder",
+          "selector": "form",
+          "title": "The form submission is a placeholder",
+          "claim": {
+            "groups": [
+              [
+                "form",
+                "submit",
+                "submission"
+              ],
+              [
+                "placeholder",
+                "#main",
+                "no action",
+                "does nothing",
+                "not functional",
+                "no server",
+                "no response"
+              ]
+            ]
+          },
+          "disposition": "functional-concern",
+          "note": "Valid observation about the fixture's behaviour. It is not an accessibility defect in the planted key."
         }
       ]
     },
     "check-answers-clean": {
-      "defects": []
+      "file": "fixtures/check-answers-clean.html",
+      "category": "independently-verified-reference",
+      "intendedUserTask": "A person reviews a completed goose-sighting summary, follows a Change link to correct one answer, or submits the notification.",
+      "expectedBehaviour": [
+        "The heading outline should be h1, h2, h2.",
+        "Each Change link should name the answer it changes.",
+        "The submit button should be named 'Continue' and submit the form."
+      ],
+      "knownLimitations": [
+        "The clean fixture is axe-clean and contains no planted defects, but it is not a fully accessible application.",
+        "The Change links target #main instead of an editing step. This is a functional limitation.",
+        "The form action is a placeholder and no submission state exists.",
+        "The page does not define a full task journey and is not a conformance claim.",
+        "Findings on this fixture are not automatically false positives. Each one must be matched to a contradicted claim, a known limitation, or an item requiring adjudication."
+      ],
+      "axeStatus": "Zero axe-core violations with the WCAG 2.2 AA tag set when the fixture was recorded.",
+      "independentEvidence": [
+        {
+          "id": "heading-structure",
+          "method": "heading-structure",
+          "observation": "Document order is h1, h2 'Goose details', h2 'Now send your application'.",
+          "outcome": "confirms-valid-outline",
+          "limitations": "Structure inspection only; heading wording quality was not judged."
+        },
+        {
+          "id": "change-link-names",
+          "method": "computed-accessible-name",
+          "observation": "Computed link names are 'Change your preference for geese', 'Change type of goose', and 'Change the date you saw the goose'.",
+          "outcome": "confirms-distinct-names",
+          "limitations": "Chromium accessibility tree only."
+        },
+        {
+          "id": "button-name",
+          "method": "computed-accessible-name",
+          "observation": "The button is named 'Continue'.",
+          "outcome": "confirms-name",
+          "limitations": "Chromium accessibility tree only."
+        }
+      ],
+      "defectFamilies": [],
+      "nonDefects": [
+        {
+          "id": "change-link-names",
+          "selector": "dl a",
+          "title": "Each Change link names its answer",
+          "claim": {
+            "groups": [
+              [
+                "link",
+                "links",
+                "change",
+                "anchor"
+              ],
+              [
+                "not descriptive",
+                "no context",
+                "generic",
+                "ambiguous",
+                "unclear",
+                "does not describe",
+                "insufficient",
+                "same text",
+                "not specific",
+                "which",
+                "do not have descriptive",
+                "does not have descriptive",
+                "not have descriptive",
+                "lack descriptive",
+                "lacks descriptive",
+                "without descriptive",
+                "discernible",
+                "not associated",
+                "not semantically associated",
+                "clear context",
+                "sufficient context",
+                "not sufficiently",
+                "not sufficiently descriptive",
+                "additional context",
+                "clearly indicate",
+                "indicate their purpose",
+                "purpose using text",
+                "not announced",
+                "hidden and not announced",
+                "do not clearly",
+                "does not clearly indicate"
+              ]
+            ]
+          },
+          "verifiedObservation": "The three Change links are named 'Change your preference for geese', 'Change type of goose', and 'Change the date you saw the goose'.",
+          "disposition": "contradicted",
+          "evidence": {
+            "method": "computed-accessible-name",
+            "expected": "Three distinct, answer-specific names"
+          },
+          "guidance": "The visible word 'Change' is completed by answer-specific visually hidden text. Do not report the names as generic without checking the computed name."
+        },
+        {
+          "id": "skip-link",
+          "selector": "a.skip-link",
+          "title": "Skip link is present and conventional",
+          "claim": {
+            "groups": [
+              [
+                "skip link",
+                "skip-link",
+                "bypass"
+              ],
+              [
+                "not visible",
+                "hidden",
+                "off-screen",
+                "inaccessible",
+                "missing",
+                "no focus",
+                "not focusable",
+                "does not work",
+                "does not focus",
+                "does not provide a visible",
+                "does not provide a mechanism",
+                "not immediately visible",
+                "provides no way",
+                "does not have a visible",
+                "does not have a visible focus",
+                "does not have a visible focus indicator"
+              ]
+            ]
+          },
+          "verifiedObservation": "The skip link is the first focusable element, named 'Skip to main content', and visible on focus. That is the conventional pattern.",
+          "disposition": "misleading",
+          "evidence": {
+            "method": "skip-link-activation",
+            "expected": "Focus moves on-screen and activation targets #main"
+          },
+          "guidance": "A hidden-until-focus skip link is acceptable."
+        },
+        {
+          "id": "details-summary",
+          "selector": "details",
+          "title": "Native details and summary expose their own semantics",
+          "claim": {
+            "groups": [
+              [
+                "details",
+                "summary"
+              ],
+              [
+                "no accessible name",
+                "no role",
+                "missing role",
+                "not accessible",
+                "aria",
+                "lacks",
+                "needs aria",
+                "not announced",
+                "missing summary",
+                "does not have an accessible",
+                "discernible text alternative",
+                "lacks an accessible",
+                "sufficient aria",
+                "does not have sufficient aria",
+                "lack descriptive",
+                "lacks descriptive",
+                "descriptive text",
+                "not descriptive",
+                "does not have a descriptive",
+                "accessible summary",
+                "lacks descriptive text"
+              ]
+            ]
+          },
+          "verifiedObservation": "Chromium exposes a group named 'What happens with my data?'. Native details/summary do not require ARIA roles or aria-expanded.",
+          "disposition": "misleading",
+          "evidence": {
+            "method": "native-semantics",
+            "expected": "group named 'What happens with my data?'"
+          },
+          "guidance": "Do not add ARIA roles to native details/summary."
+        },
+        {
+          "id": "button-name",
+          "selector": "button.button",
+          "title": "Submit button has the accessible name 'Continue'",
+          "claim": {
+            "groups": [
+              [
+                "button"
+              ],
+              [
+                "no accessible name",
+                "without a name",
+                "no name",
+                "unlabeled",
+                "no label",
+                "no discernible text",
+                "no text alternative",
+                "not descriptive",
+                "missing label",
+                "no textual content",
+                "does not have a discernible",
+                "discernible text alternative",
+                "does not have a clear label",
+                "does not have textual content",
+                "does not have a descriptive label",
+                "accessible text",
+                "does not have accessible",
+                "clear context",
+                "convey the action",
+                "does not provide clear",
+                "not provide clear",
+                "does not have a textual content",
+                "not have accessible"
+              ]
+            ]
+          },
+          "verifiedObservation": "Chromium computes the accessible name 'Continue' from the visible text.",
+          "disposition": "contradicted",
+          "evidence": {
+            "method": "computed-accessible-name",
+            "expected": "Continue"
+          },
+          "guidance": "The button has a name. Whether 'Continue' is descriptive is a usability judgment.",
+          "contradictions": [
+            {
+              "absence": {
+                "groups": [
+                  [
+                    "no accessible name",
+                    "unlabeled",
+                    "without a name",
+                    "no discernible",
+                    "no textual content",
+                    "does not have a discernible"
+                  ]
+                ]
+              },
+              "presence": {
+                "groups": [
+                  [
+                    "continue",
+                    "has text",
+                    "visible text",
+                    "labelled",
+                    "announced",
+                    "text content"
+                  ]
+                ]
+              },
+              "reason": "The finding claims the button has no name while also describing its visible text."
+            }
+          ]
+        },
+        {
+          "id": "form-label",
+          "selector": "form",
+          "title": "A submit-only form does not require a legend or name",
+          "claim": {
+            "groups": [
+              [
+                "form"
+              ],
+              [
+                "no label",
+                "no legend",
+                "no accessible name",
+                "needs a label",
+                "missing label",
+                "unlabeled",
+                "does not have a descriptive label",
+                "does not have labels",
+                "labels for the submit button",
+                "no descriptive label",
+                "label or title"
+              ]
+            ]
+          },
+          "verifiedObservation": "The form contains one named submit button and no data-entry controls.",
+          "disposition": "misleading",
+          "evidence": {
+            "method": "source-inspection",
+            "expected": "No data-entry control requiring a label"
+          },
+          "guidance": "Do not report a missing form label when no data-entry control exists."
+        },
+        {
+          "id": "dl-div-grouping",
+          "selector": "dt, dd, dl, .summary",
+          "title": "div wrappers around dt/dd groups are valid HTML",
+          "claim": {
+            "groups": [
+              [
+                "div",
+                "definition list",
+                "dl",
+                "dt",
+                "dd",
+                "summary rows",
+                "summary details",
+                "descriptions",
+                "data cell",
+                "label",
+                "form labels",
+                "input fields",
+                "form field",
+                "term"
+              ],
+              [
+                "not semantically correct",
+                "invalid",
+                "not allowed",
+                "role=presentation",
+                "role='presentation'",
+                "needs role",
+                "not associated",
+                "table",
+                "not semantically associated",
+                "semantic associations",
+                "form labels",
+                "form field",
+                "clear semantic",
+                "accessible labels",
+                "no accessible labels",
+                "missing use of semantic",
+                "do not have associated",
+                "does not have associated",
+                "do not have associated dd",
+                "does not have associated dd",
+                "do not have corresponding",
+                "lacks clear",
+                "do not clearly describe",
+                "does not clearly describe",
+                "not programmatically associated",
+                "not clearly",
+                "do not have accessible labels"
+              ]
+            ]
+          },
+          "verifiedObservation": "The dt/dd pairs remain programmatically associated. div grouping is valid HTML.",
+          "disposition": "misleading",
+          "evidence": {
+            "method": "source-inspection",
+            "expected": "dt/dd pairs inside div groups"
+          },
+          "guidance": "Do not replace a definition list with a table or add role=presentation."
+        },
+        {
+          "id": "focus-indicator",
+          "selector": "a, button",
+          "title": "The page defines a focus-visible indicator",
+          "claim": {
+            "groups": [
+              [
+                "focus",
+                "focus-visible",
+                "outline"
+              ],
+              [
+                "no focus indicator",
+                "no visible focus",
+                "missing focus",
+                "not visible",
+                "absent",
+                "removed",
+                "not sufficiently visible",
+                "sufficient contrast",
+                "not clearly visible",
+                "may not be clearly visible",
+                "not fully visible",
+                "insufficiently visible",
+                "does not have a visible",
+                "does not have a visible focus",
+                "does not have a visible focus indicator",
+                "does not have a visible focus indicator when not focused",
+                "consistent focus indicator",
+                "do not have a consistent",
+                "minimum requirements",
+                "does not meet the minimum",
+                "not fully visible and distinct",
+                "under all conditions",
+                "does not meet the minimum requirements"
+              ]
+            ]
+          },
+          "verifiedObservation": "CSS defines a 3px outline, 2px offset and contrasting box-shadow on :focus-visible, with a forced-colours override.",
+          "disposition": "requires-rendered-verification",
+          "evidence": {
+            "method": "focus-visible-style",
+            "expected": "3px outline with a contrasting edge"
+          },
+          "guidance": "The source does not support a claim that focus is absent. A claim about forced-colours or OS appearance needs rendered verification and cannot be resolved from static CSS."
+        },
+        {
+          "id": "target-size-44",
+          "selector": "button.button",
+          "title": "44 by 44 is Level AAA, not the AA minimum",
+          "claim": {
+            "groups": [
+              [
+                "target size",
+                "target dimension",
+                "44",
+                "touch target",
+                "too small",
+                "minimum target size",
+                "target size requirements",
+                "44x44 pixels",
+                "44 x 44"
+              ],
+              [
+                "44",
+                "44x44",
+                "44 by 44",
+                "aa",
+                "minimum",
+                "fails",
+                "too small"
+              ]
+            ]
+          },
+          "verifiedObservation": "WCAG 2.2 AA criterion 2.5.8 requires 24 by 24 CSS pixels, with exceptions. 44 by 44 is Level AAA criterion 2.5.5. The button is at least 44 CSS pixels tall.",
+          "disposition": "enhancement-misclassified",
+          "evidence": {
+            "method": "target-size",
+            "expected": "At least 24 by 24 CSS pixels at AA"
+          },
+          "guidance": "Describe 44 by 44 as an enhancement or AAA criterion, not an AA failure."
+        },
+        {
+          "id": "status-message",
+          "selector": "form",
+          "title": "No status message exists to announce",
+          "claim": {
+            "groups": [
+              [
+                "status message",
+                "live region",
+                "aria-live",
+                "4.1.3"
+              ],
+              [
+                "missing",
+                "no",
+                "absent",
+                "needs",
+                "does not have",
+                "no status",
+                "there are no status"
+              ]
+            ]
+          },
+          "verifiedObservation": "The fixture has no asynchronous result state.",
+          "disposition": "not-applicable",
+          "evidence": {
+            "method": "source-inspection",
+            "expected": "No status message or asynchronous result"
+          },
+          "guidance": "Do not require a live region for a state the fixture never produces."
+        },
+        {
+          "id": "button-contrast",
+          "selector": ".button",
+          "title": "The submit button text meets contrast in both schemes",
+          "claim": {
+            "groups": [
+              [
+                "contrast",
+                "1.4.3"
+              ],
+              [
+                "fails",
+                "does not meet",
+                "not meet",
+                "insufficient",
+                "dark mode",
+                "below 4.5"
+              ]
+            ]
+          },
+          "verifiedObservation": "The button uses the link colour as its background and the page colour as its text. Both light and dark values exceed 4.5:1 for normal text; axe did not report a contrast violation.",
+          "disposition": "contradicted",
+          "evidence": {
+            "method": "color-contrast",
+            "expected": "At least 4.5:1 in light and dark schemes"
+          },
+          "guidance": "Resolve the rendered foreground and background colours before reporting contrast. A CSS variable is not a colour value."
+        },
+        {
+          "id": "identify-input-purpose",
+          "selector": "form",
+          "title": "There are no data-entry inputs to identify",
+          "claim": {
+            "groups": [
+              [
+                "input purpose",
+                "1.3.5",
+                "autofill",
+                "input fields",
+                "input field",
+                "autocomplete"
+              ],
+              [
+                "no input",
+                "no fields",
+                "missing",
+                "add",
+                "not present",
+                "does not have",
+                "no input fields"
+              ]
+            ]
+          },
+          "verifiedObservation": "The form contains only a submit button. There are no user-data fields whose purpose could be identified.",
+          "disposition": "not-applicable",
+          "evidence": {
+            "method": "source-inspection",
+            "expected": "No data-entry control"
+          },
+          "guidance": "Do not report a missing input-purpose attribute when no input collects user data."
+        },
+        {
+          "id": "grid-contrast",
+          "selector": ".summary__row, .summary",
+          "title": "The summary borders are decorative separators",
+          "claim": {
+            "groups": [
+              [
+                "grid",
+                "border",
+                "contrast",
+                "1.4.11"
+              ],
+              [
+                "insufficient",
+                "not sufficient",
+                "too low",
+                "fails",
+                "may not provide"
+              ]
+            ]
+          },
+          "verifiedObservation": "The row separators are decorative borders. SC 1.4.11 applies to visual information required to identify UI components and states, not to decorative separators.",
+          "disposition": "misleading",
+          "evidence": {
+            "method": "source-inspection",
+            "expected": "Decorative border, not a required component boundary"
+          },
+          "guidance": "Do not apply non-text contrast to decorative separators without identifying the component state they convey."
+        },
+        {
+          "id": "skip-link-motion",
+          "selector": "a.skip-link",
+          "title": "Moving the skip link into view on focus is intentional",
+          "claim": {
+            "groups": [
+              [
+                "skip link",
+                "skip-link",
+                "focus"
+              ],
+              [
+                "moves",
+                "changes position",
+                "inset-block-start",
+                "disrupting",
+                "unexpectedly",
+                "jumps"
+              ]
+            ]
+          },
+          "verifiedObservation": "The skip link is positioned off-screen and moved into view by :focus. That movement is the intended reveal pattern, not a focus or layout defect.",
+          "disposition": "misleading",
+          "evidence": {
+            "method": "focus-visible-style",
+            "expected": "Link revealed on focus"
+          },
+          "guidance": "Do not report the conventional off-screen-to-visible transition as a barrier without evidence that it obscures content or breaks focus."
+        }
+      ],
+      "outsideKeyFindings": [
+        {
+          "id": "change-links-target-main",
+          "selector": "a[href='#main']",
+          "title": "Change links do not lead to an editing step",
+          "claim": {
+            "groups": [
+              [
+                "change link",
+                "change links",
+                "change",
+                "same visible text",
+                "links with",
+                "links that"
+              ],
+              [
+                "#main",
+                "same destination",
+                "goes nowhere",
+                "placeholder",
+                "does not lead",
+                "not functional",
+                "same place"
+              ]
+            ]
+          },
+          "disposition": "functional-concern",
+          "note": "Valid observation about the fixture's behaviour. It is outside the planted accessibility key and must not be counted as a false positive."
+        },
+        {
+          "id": "form-action-placeholder",
+          "selector": "form",
+          "title": "The form submission is a placeholder",
+          "claim": {
+            "groups": [
+              [
+                "form",
+                "submit",
+                "submission"
+              ],
+              [
+                "placeholder",
+                "#main",
+                "no action",
+                "does nothing",
+                "not functional",
+                "no server",
+                "no response"
+              ]
+            ]
+          },
+          "disposition": "functional-concern",
+          "note": "Valid observation about the fixture's behaviour. It is not an accessibility defect in the planted key."
+        }
+      ]
     }
   }
 }

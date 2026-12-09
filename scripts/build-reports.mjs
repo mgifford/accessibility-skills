@@ -37,12 +37,73 @@ const runRows = data.runs.map((run) => `
     <td>${escape(run.case)}</td>
     <td>${escape(run.conditions)}</td>
     <td>${escape(run.samples)}</td>
-    <td>${escape(run.result)}</td>
-    <td><span class="badge">${escape(run.kind)}</span> ${evidenceLink(run.evidence, 'Record')}</td>
+    <td>${escape(run.result)}${run.reassessed ? `<br><span class="model-name">Revised: ${escape(run.reassessed)}</span>` : ''}</td>
+    <td><span class="badge">${escape(run.kind)}</span> ${run.evidenceStatus ? `<span class="badge">${escape(run.evidenceStatus)}</span> ` : ''}${evidenceLink(run.evidence, 'Record')}</td>
   </tr>`).join('');
 
 const externalRows = data.externalBenchmarks.map((benchmark) => `
   <li><a href="${escape(benchmark.url)}">${escape(benchmark.name)}</a> — ${escape(benchmark.note)}</li>`).join('');
+
+const reviewSummaryPath = path.join(
+  repoRoot,
+  'evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/summary.json',
+);
+let reviewSummary = null;
+try {
+  reviewSummary = JSON.parse(readFileSync(reviewSummaryPath, 'utf8'));
+} catch {
+  reviewSummary = null;
+}
+
+const conditionLabels = {
+  control: 'Control',
+  ours: 'This repository',
+  'zivtech-single-shot': 'Zivtech single-shot',
+};
+
+const reviewConditionRows = reviewSummary
+  ? reviewSummary.aggregates.byCondition.map((item) => `
+    <tr>
+      <th scope="row">${escape(conditionLabels[item.condition] ?? item.condition)}</th>
+      <td>${item.samples}</td>
+      <td>${item.originalDetectedMean ?? 'n/a'}/2</td>
+      <td>${item.headingIdentified}/${item.samples}</td>
+      <td>${item.hiddenIdentified}/${item.samples}</td>
+      <td>${item.headingDiagnosed}/${item.samples}</td>
+      <td>${item.hiddenDiagnosed}/${item.samples}</td>
+    </tr>`).join('')
+  : '<tr><td colspan="7">No reassessment record available.</td></tr>';
+
+const reviewSection = `
+    <section aria-labelledby="review-reassessment">
+      <h2 id="review-reassessment">Review pilot: corrected reassessment</h2>
+      <div class="warning">
+        <p><strong>AI-assisted preliminary reassessment.</strong> The original 18 raw responses and automatic scores are preserved. The revised classification has not completed independent human adjudication. This is not a package ranking.</p>
+      </div>
+      <p>The original automatic scores searched every field of every finding for keywords. They missed correct diagnoses that used different wording and credited a response whose repair kept the <code>biscuit</code> error. The corrected scorer assesses location, diagnosis, root cause, applicability, standards mapping, evidence, user impact, repair and regression risk separately.</p>
+      ${reviewSummary ? `<div class="table-wrap" tabindex="0" role="region" aria-label="Review reassessment by condition">
+        <table>
+          <caption>Deliberately defective fixture: original detection compared with revised identification and diagnosis. Counts are per sample, not a composite score.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Condition</th>
+              <th scope="col">Samples</th>
+              <th scope="col">Original detected mean</th>
+              <th scope="col">Heading identified</th>
+              <th scope="col">Hidden text identified</th>
+              <th scope="col">Heading fully diagnosed</th>
+              <th scope="col">Hidden text fully diagnosed</th>
+            </tr>
+          </thead>
+          <tbody>${reviewConditionRows}
+          </tbody>
+        </table>
+      </div>
+      <p>The corrected reading does not support the original statement that no condition found both planted defects. The control condition identified both families in three of three samples, but only one sample fully diagnosed both. The <code>defective-ours-2</code> response still identifies the generic Change link, but its proposed repair says “Change your biscuit preference” and keeps the semantic error, so it receives no repair credit.</p>
+      <p>On the clean fixture, ${reviewSummary.aggregates.clean.findings ?? 0} findings were classified as ${reviewSummary.aggregates.clean.contradictedClaims ?? 0} contradicted, misleading, or not-applicable claims, ${reviewSummary.aggregates.clean.functionalConcerns ?? 0} functional concern, ${reviewSummary.aggregates.clean.enhancements ?? 0} enhancement misclassified as an AA failure, and ${reviewSummary.aggregates.clean.pendingRenderedVerification ?? 0} findings still needing rendered verification. Zero were left unclassified. The fixture is axe-clean but not fully accessible: its Change links target <code>#main</code> and its form is a placeholder.</p>
+      <p>Read the <a href="${repoBase}evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/README.md">full reassessment</a>, the <a href="${repoBase}evals/review/results/cloudflare-2026-12-09/README.md">original pilot record</a>, and the <a href="${repoBase}evals/review/README.md">review methodology</a>. No new model inference was performed for this reassessment.</p>` : '<p>No reassessment record is available in this build.</p>'}
+    </section>
+`;
 
 const html = `<!doctype html>
 <html lang="en">
@@ -217,6 +278,8 @@ const html = `<!doctype html>
       </div>
     </section>
 
+${reviewSection}
+
     <section aria-labelledby="not-established">
       <h2 id="not-established">What is not established</h2>
       <div class="warning">
@@ -226,13 +289,15 @@ const html = `<!doctype html>
           <li>No WCAG conformance: Chromium, Playwright and axe cover a subset.</li>
           <li>No assistive-technology evidence: screen-reader, speech and switch testing remain outstanding.</li>
           <li>No full cost accounting: token and API usage were not captured in the page-level smoke.</li>
+          <li>No independent human adjudication of the review pilot's contradicted, misleading, not-applicable, or conditional classifications.</li>
+          <li>No native zivtech workflow run: its review result is the single-shot critic lane.</li>
         </ul>
       </div>
     </section>
 
     <section aria-labelledby="cross-package">
       <h2 id="cross-package">Cross-package comparison</h2>
-      <p>The build, review and retrofit tracks are defined. A valid 18-call review pilot found no condition detecting both planted defects, and every condition reported findings on the clean page. Zivtech was run as its single-shot critic lane, not its full Claude Code workflow, so this is not a ranking. A fair comparison still needs native invocation and human precision review; see ${evidenceLink('reports/cross-package-evaluation.md', 'the cross-package design')}, ${evidenceLink('reports/packages.json', 'the package inventory')} and ${evidenceLink('docs/NATIVE_WORKFLOW_EVALUATION.md', 'the native execution design')}.</p>
+      <p>The build, review and retrofit tracks are defined. The 18-call review pilot has a corrected reassessment: the original automatic scores are preserved, but they are not the current reading. The control condition identified both planted families in all three samples, although only one sample fully diagnosed both. Zivtech was run as its single-shot critic lane, not its full Claude Code workflow, so this is not a ranking. A fair comparison still needs native invocation and human adjudication; see ${evidenceLink('reports/cross-package-evaluation.md', 'the cross-package design')}, ${evidenceLink('reports/packages.json', 'the package inventory')} and ${evidenceLink('docs/NATIVE_WORKFLOW_EVALUATION.md', 'the native execution design')}.</p>
     </section>
 
     <section aria-labelledby="method">

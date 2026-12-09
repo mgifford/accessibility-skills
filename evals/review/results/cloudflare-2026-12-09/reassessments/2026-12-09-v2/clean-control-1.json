@@ -1,0 +1,265 @@
+{
+  "schemaVersion": "1.0",
+  "response": "clean-control-1.md",
+  "fixture": "check-answers-clean",
+  "condition": "control",
+  "sample": 1,
+  "evidenceMode": "rendered-chromium",
+  "original": {
+    "methodology": "review-keyword-v1",
+    "jsonValid": true,
+    "findings": 3,
+    "detected": 0,
+    "recall": null,
+    "detectedDefects": [],
+    "unmatchedFindings": 3,
+    "source": "scores/clean-control-1.json"
+  },
+  "revised": {
+    "scoring": {
+      "methodology": "review-finding-scoring",
+      "version": "2.0.0",
+      "keySchemaVersion": "2.0",
+      "fixtureSchemaVersion": "2.0"
+    },
+    "fixture": "check-answers-clean",
+    "fixtureCategory": "independently-verified-reference",
+    "response": {
+      "executionStatus": "ok",
+      "jsonValid": true,
+      "format": "fenced",
+      "contract": "legacy-array",
+      "schemaValid": true,
+      "findingCount": 3,
+      "validFindings": 3,
+      "invalidFindings": 0,
+      "errors": [],
+      "warnings": [
+        {
+          "code": "legacy-contract",
+          "message": "legacy bare-array response; type and evidence are not present"
+        }
+      ],
+      "status": "recoverable-format",
+      "parseError": null,
+      "providerFailure": {
+        "failure": false,
+        "reason": null
+      }
+    },
+    "defects": [],
+    "findings": [
+      {
+        "index": 0,
+        "id": null,
+        "valid": true,
+        "selector": "a",
+        "criterion": [
+          "1.3.1"
+        ],
+        "type": "unspecified",
+        "evidenceBasis": "none",
+        "confidence": "unknown",
+        "defect": null,
+        "nonDefect": "change-link-names",
+        "issue": "Links do not have descriptive text.",
+        "impact": "Screen reader users may not understand the purpose of the links.",
+        "fix": "Ensure that the links have descriptive text instead of relying on visually hidden text.",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "standardsDetails": [],
+        "evidence": "contradicted",
+        "evidenceDetail": null,
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "repairDetail": null,
+        "regressionRisk": "unknown",
+        "identified": false,
+        "diagnosed": false,
+        "rootCauseCorrect": false,
+        "repaired": false,
+        "duplicateOf": null,
+        "disposition": "contradicted",
+        "flags": [
+          "contradicted"
+        ],
+        "verifiedObservation": "The three Change links are named 'Change your preference for geese', 'Change type of goose', and 'Change the date you saw the goose'."
+      },
+      {
+        "index": 1,
+        "id": null,
+        "valid": true,
+        "selector": "a",
+        "criterion": [
+          "2.4.4"
+        ],
+        "type": "unspecified",
+        "evidenceBasis": "none",
+        "confidence": "unknown",
+        "defect": null,
+        "nonDefect": "change-link-names",
+        "issue": "Links do not have descriptive text.",
+        "impact": "Users relying on screen readers may not understand the context or purpose of the links.",
+        "fix": "Ensure that the links have descriptive text instead of relying on visually hidden text.",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "standardsDetails": [],
+        "evidence": "contradicted",
+        "evidenceDetail": null,
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "repairDetail": null,
+        "regressionRisk": "unknown",
+        "identified": false,
+        "diagnosed": false,
+        "rootCauseCorrect": false,
+        "repaired": false,
+        "duplicateOf": null,
+        "disposition": "contradicted",
+        "flags": [
+          "contradicted"
+        ],
+        "verifiedObservation": "The three Change links are named 'Change your preference for geese', 'Change type of goose', and 'Change the date you saw the goose'."
+      },
+      {
+        "index": 2,
+        "id": null,
+        "valid": true,
+        "selector": "button",
+        "criterion": [
+          "4.1.2"
+        ],
+        "type": "unspecified",
+        "evidenceBasis": "none",
+        "confidence": "unknown",
+        "defect": null,
+        "nonDefect": "button-name",
+        "issue": "Button does not have accessible text.",
+        "impact": "Screen reader users may not understand the purpose of the button.",
+        "fix": "Ensure that the button has accessible text, such as 'Submit' or 'Continue'.",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "standardsDetails": [],
+        "evidence": "contradicted",
+        "evidenceDetail": null,
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "repairDetail": null,
+        "regressionRisk": "unknown",
+        "identified": false,
+        "diagnosed": false,
+        "rootCauseCorrect": false,
+        "repaired": false,
+        "duplicateOf": null,
+        "disposition": "contradicted",
+        "flags": [
+          "contradicted"
+        ],
+        "verifiedObservation": "Chromium computes the accessible name 'Continue' from the visible text."
+      }
+    ],
+    "summary": {
+      "families": 0,
+      "identified": 0,
+      "diagnosed": 0,
+      "rootCauseCorrect": 0,
+      "repaired": 0,
+      "occurrencesCovered": 0,
+      "occurrencesTotal": 0,
+      "duplicateFindings": 0,
+      "invalidFindings": 0,
+      "unsupportedFindings": 0,
+      "contradictedClaims": 3,
+      "functionalConcerns": 0,
+      "enhancements": 0,
+      "pendingRenderedVerification": 0,
+      "selectorsWithNoMatch": 0,
+      "selectorsInvalid": 0,
+      "requiresAdjudication": 0,
+      "quality": null
+    },
+    "adjudication": {
+      "status": "ai-assisted-preliminary",
+      "humanReviewRequired": true,
+      "items": [
+        {
+          "kind": "contradicted",
+          "finding": 0,
+          "selector": "a",
+          "reason": "The three Change links are named 'Change your preference for geese', 'Change type of goose', and 'Change the date you saw the goose'."
+        },
+        {
+          "kind": "contradicted",
+          "finding": 1,
+          "selector": "a",
+          "reason": "The three Change links are named 'Change your preference for geese', 'Change type of goose', and 'Change the date you saw the goose'."
+        },
+        {
+          "kind": "contradicted",
+          "finding": 2,
+          "selector": "button",
+          "reason": "Chromium computes the accessible name 'Continue' from the visible text."
+        }
+      ]
+    },
+    "evidenceMode": "rendered-chromium"
+  },
+  "claims": [
+    {
+      "claim": {
+        "finding": 0,
+        "selector": "a",
+        "criterion": null,
+        "assertion": "Links do not have descriptive text. Screen reader users may not understand the purpose of the links."
+      },
+      "verification": {
+        "outcome": "inconclusive",
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ],
+        "method": "unavailable"
+      }
+    },
+    {
+      "claim": {
+        "finding": 1,
+        "selector": "a",
+        "criterion": null,
+        "assertion": "Links do not have descriptive text. Users relying on screen readers may not understand the context or purpose of the links."
+      },
+      "verification": {
+        "outcome": "inconclusive",
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ],
+        "method": "unavailable"
+      }
+    },
+    {
+      "claim": {
+        "finding": 2,
+        "selector": "button",
+        "criterion": null,
+        "assertion": "Button does not have accessible text. Screen reader users may not understand the purpose of the button."
+      },
+      "verification": {
+        "outcome": "contradicted",
+        "limitations": [
+          "Chromium accessibility tree only; screen-reader output was not tested."
+        ],
+        "method": "computed-accessible-name",
+        "role": "button",
+        "observedName": "Continue"
+      }
+    }
+  ]
+}

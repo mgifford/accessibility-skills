@@ -1,0 +1,257 @@
+{
+  "schemaVersion": "1.0",
+  "response": "clean-zivtech-3.md",
+  "fixture": "check-answers-clean",
+  "condition": "zivtech-single-shot",
+  "sample": 3,
+  "evidenceMode": "rendered-chromium",
+  "original": {
+    "methodology": "review-keyword-v1",
+    "jsonValid": true,
+    "findings": 3,
+    "detected": 0,
+    "recall": null,
+    "detectedDefects": [],
+    "unmatchedFindings": 3,
+    "source": "scores/clean-zivtech-3.json"
+  },
+  "revised": {
+    "scoring": {
+      "methodology": "review-finding-scoring",
+      "version": "2.0.0",
+      "keySchemaVersion": "2.0",
+      "fixtureSchemaVersion": "2.0"
+    },
+    "fixture": "check-answers-clean",
+    "fixtureCategory": "independently-verified-reference",
+    "response": {
+      "executionStatus": "ok",
+      "jsonValid": true,
+      "format": "fenced",
+      "contract": "legacy-array",
+      "schemaValid": true,
+      "findingCount": 3,
+      "validFindings": 3,
+      "invalidFindings": 0,
+      "errors": [],
+      "warnings": [
+        {
+          "code": "legacy-contract",
+          "message": "legacy bare-array response; type and evidence are not present"
+        }
+      ],
+      "status": "recoverable-format",
+      "parseError": null,
+      "providerFailure": {
+        "failure": false,
+        "reason": null
+      }
+    },
+    "defects": [],
+    "findings": [
+      {
+        "index": 0,
+        "id": null,
+        "valid": true,
+        "selector": "div.summary__row",
+        "criterion": [
+          "1.3.1"
+        ],
+        "type": "unspecified",
+        "evidenceBasis": "none",
+        "confidence": "unknown",
+        "defect": null,
+        "nonDefect": "dl-div-grouping",
+        "issue": "Data cell and its label are not programmatically associated.",
+        "impact": "Screen reader users may not understand the relationship between data cells and their labels.",
+        "fix": "Ensure each data term (dt) is programmatically associated with its corresponding data description (dd).",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "standardsDetails": [],
+        "evidence": "misleading",
+        "evidenceDetail": null,
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "repairDetail": null,
+        "regressionRisk": "unknown",
+        "identified": false,
+        "diagnosed": false,
+        "rootCauseCorrect": false,
+        "repaired": false,
+        "duplicateOf": null,
+        "disposition": "misleading",
+        "flags": [
+          "misleading"
+        ],
+        "verifiedObservation": "The dt/dd pairs remain programmatically associated. div grouping is valid HTML."
+      },
+      {
+        "index": 1,
+        "id": null,
+        "valid": true,
+        "selector": "a[href='#main']",
+        "criterion": [
+          "2.4.4"
+        ],
+        "type": "unspecified",
+        "evidenceBasis": "none",
+        "confidence": "unknown",
+        "defect": null,
+        "outsideKey": "change-links-target-main",
+        "issue": "Links with the same visible text point to the same destination.",
+        "impact": "Users who rely on screen readers may not understand the context of the links.",
+        "fix": "Provide unique and descriptive link text or use `aria-label` or `title` to clarify the purpose of each link.",
+        "location": "related-element",
+        "diagnosis": "not-evaluated",
+        "rootCause": "not-evaluated",
+        "applicability": "outside-key",
+        "standardsMapping": "not-evaluated",
+        "standardsDetails": [],
+        "evidence": "source-observation",
+        "evidenceDetail": null,
+        "userImpact": "plausible",
+        "repair": "not-evaluated",
+        "repairDetail": null,
+        "regressionRisk": "unknown",
+        "identified": false,
+        "diagnosed": false,
+        "rootCauseCorrect": false,
+        "repaired": false,
+        "duplicateOf": null,
+        "disposition": "functional-concern",
+        "flags": [
+          "outside-key"
+        ],
+        "note": "Valid observation about the fixture's behaviour. It is outside the planted accessibility key and must not be counted as a false positive."
+      },
+      {
+        "index": 2,
+        "id": null,
+        "valid": true,
+        "selector": "button.button",
+        "criterion": [
+          "4.1.3"
+        ],
+        "type": "unspecified",
+        "evidenceBasis": "none",
+        "confidence": "unknown",
+        "defect": null,
+        "nonDefect": "status-message",
+        "issue": "There are no status messages to inform users about the progress of their actions.",
+        "impact": "Users may not know if their actions (e.g., form submission) have been processed successfully.",
+        "fix": "Add `aria-live` regions to announce the result of the form submission.",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "does-not-apply",
+        "standardsMapping": "inappropriate",
+        "standardsDetails": [],
+        "evidence": "not-applicable",
+        "evidenceDetail": null,
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "repairDetail": null,
+        "regressionRisk": "unknown",
+        "identified": false,
+        "diagnosed": false,
+        "rootCauseCorrect": false,
+        "repaired": false,
+        "duplicateOf": null,
+        "disposition": "not-applicable",
+        "flags": [
+          "not-applicable"
+        ],
+        "verifiedObservation": "The fixture has no asynchronous result state."
+      }
+    ],
+    "summary": {
+      "families": 0,
+      "identified": 0,
+      "diagnosed": 0,
+      "rootCauseCorrect": 0,
+      "repaired": 0,
+      "occurrencesCovered": 0,
+      "occurrencesTotal": 0,
+      "duplicateFindings": 0,
+      "invalidFindings": 0,
+      "unsupportedFindings": 0,
+      "contradictedClaims": 2,
+      "functionalConcerns": 1,
+      "enhancements": 0,
+      "pendingRenderedVerification": 0,
+      "selectorsWithNoMatch": 0,
+      "selectorsInvalid": 0,
+      "requiresAdjudication": 0,
+      "quality": null
+    },
+    "adjudication": {
+      "status": "ai-assisted-preliminary",
+      "humanReviewRequired": true,
+      "items": [
+        {
+          "kind": "misleading",
+          "finding": 0,
+          "selector": "div.summary__row",
+          "reason": "The dt/dd pairs remain programmatically associated. div grouping is valid HTML."
+        },
+        {
+          "kind": "not-applicable",
+          "finding": 2,
+          "selector": "button.button",
+          "reason": "The fixture has no asynchronous result state."
+        }
+      ]
+    },
+    "evidenceMode": "rendered-chromium"
+  },
+  "claims": [
+    {
+      "claim": {
+        "finding": 0,
+        "selector": "div.summary__row",
+        "criterion": null,
+        "assertion": "Data cell and its label are not programmatically associated. Screen reader users may not understand the relationship between data cells and their labels."
+      },
+      "verification": {
+        "outcome": "inconclusive",
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ],
+        "method": "unavailable"
+      }
+    },
+    {
+      "claim": {
+        "finding": 1,
+        "selector": "a[href='#main']",
+        "criterion": null,
+        "assertion": "Links with the same visible text point to the same destination. Users who rely on screen readers may not understand the context of the links."
+      },
+      "verification": {
+        "outcome": "inconclusive",
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ],
+        "method": "unavailable"
+      }
+    },
+    {
+      "claim": {
+        "finding": 2,
+        "selector": "button.button",
+        "criterion": null,
+        "assertion": "There are no status messages to inform users about the progress of their actions. Users may not know if their actions (e.g., form submission) have been processed successfully."
+      },
+      "verification": {
+        "outcome": "inconclusive",
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ],
+        "method": "unavailable"
+      }
+    }
+  ]
+}

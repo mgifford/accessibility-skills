@@ -198,3 +198,32 @@ condition. Results:
   costs about double for +5.6pp. Our next run needs samples, pass@k, usage
   capture, and a generation/review split. See
   [`reports/analysis-microsoft.md`](../reports/analysis-microsoft.md).
+
+## 2026-12-09: review scorer integrity
+
+**Scope:** the 18-call review pilot, its original v1 scores, and the corrected
+v2 reassessment under
+[`evals/review/results/cloudflare-2026-12-09/reassessments/`](../evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/README.md).
+
+- **Whole-response keyword matching is not a review scorer.** The v1 scorer
+  searched every field of every finding for `biscuit` or `cake`. It credited
+  `defective-ours-2` even though the proposed repair kept the semantic error.
+  Score the finding's location, diagnosis, repair and regression risk
+  independently.
+- **A correct diagnosis does not imply a correct repair.** The biscuit response
+  identifies a real link-purpose barrier but proposes “Change your biscuit
+  preference”. That is a partial diagnosis and a harmful repair, not a success.
+- **Equivalent wording must be accepted.** A finding that says the hidden suffix
+  names the wrong answer is a correct diagnosis even without the fixture's exact
+  words. Use concept groups, not a single keyword.
+- **A clean axe result is not a clean accessibility result.** The clean fixture
+  is axe-clean but has placeholder links and a placeholder form. Classify
+  functional limitations separately instead of calling them false positives.
+- **A heading-level jump is not automatically a WCAG 1.3.1 failure.** Verify the
+  structure, then require judgment about the intended hierarchy and user impact.
+- **Provider failures are unavailable, not zero.** A failed call must never be
+  converted into an accessibility quality score.
+- **The corrected reading changed the pilot conclusion.** The control condition
+  identified both planted families in all three samples, although only one fully
+  diagnosed both. The original statement that no condition found both is not
+  supported. This is an evaluation-method finding, not a package ranking.

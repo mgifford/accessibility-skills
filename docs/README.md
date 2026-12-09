@@ -23,8 +23,11 @@ maintained and how it relates to `ACCESSIBILITY.md`.
 - [Real model execution](./REAL_MODEL_EXECUTION.md) — headless DSH setup,
   launcher, security, and troubleshooting for `compare:evals`.
 - [Evaluating agent accessibility](./EVALUATING_AGENT_ACCESSIBILITY.md) —
-  evaluation levels, comparative conditions, rendered checks, and reporting
-  limits.
+  evaluation levels, comparative conditions, review scoring, rendered checks,
+  and reporting limits.
+- [Evaluation gap analysis](./EVALUATION_GAP_ANALYSIS.md) — what exists, what
+  needs correction, what is reusable, what is missing, and what should stay
+  outside this repository (dated 2026-12-09).
 - [React form repair evaluation](./REACT_FORM_EVALUATION_RESULTS.md) — a
   ceiling-result A–E run with react-hook-form and catalogue traceability.
 - [Evaluation reports](../reports/README.md) — model/run registry,
