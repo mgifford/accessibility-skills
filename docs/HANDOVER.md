@@ -7,10 +7,11 @@ record, not a timeless description.
 
 | Item | State |
 |---|---|
-| `main` before the adjudication phase | `6a8cc80` — merge commit for PR #56 |
+| `main` before this phase | `b6987a6` — merge commit for PR #57 |
 | PR #55 | **Merged** 2026-12-09T13:29:29Z. The previous handover said it was unmerged; that was outdated. |
 | PR #56 | **Merged** 2026-12-09T14:52:45Z. Corrected scorer, versioned reassessment, dashboard labels. |
-| Current change | Branch `feat/review-adjudication-workflow`; [PR #57](https://github.com/mgifford/accessibility-skills/pull/57) |
+| PR #57 | **Merged** 2026-12-09T15:59:31Z. Human adjudication queue, validator, status and dashboard labels. |
+| Current change | Branch `feat/review-decide-cli`; [PR #58](https://github.com/mgifford/accessibility-skills/pull/58) |
 | Report site | <https://mgifford.github.io/accessibility-skills/> |
 | Code licence | AGPL-3.0 |
 | Results licence | Intended CC BY-SA 4.0, still pending author agreement; see `reports/NOTICE.md` |
@@ -20,8 +21,10 @@ record, not a timeless description.
 PR #55 added the review fixtures, the v1 keyword scorer, the 18-call Cloudflare
 pilot, the original per-sample scores, and the original handover. All of those
 transcripts and scores remain in place. PR #56 corrected the scorer and published
-a versioned reassessment alongside them. This phase adds the human adjudication
-queue, validator and generated status; it does not invent human decisions.
+a versioned reassessment alongside them. PR #57 added the human adjudication
+queue, validator and generated status; it did not invent human decisions. This
+phase adds `--next` and `--decide` so a reviewer can record one decision without
+hand-editing JSON.
 
 ## What this phase implemented
 
@@ -105,7 +108,8 @@ Chromium evidence separately.
 ### Human adjudication workflow
 
 - `scripts/adjudicate-review.mjs` generates a 70-item queue from the
-  reassessment and validates a human decisions file.
+  reassessment, validates a human decisions file, and supports `--next` and
+  `--decide` for recording one decision without hand-editing JSON.
 - `evals/review/ADJUDICATION.md` defines the decision vocabulary, record
   format, priority tiers, and the rule that AI labels cannot be authors.
 - `evals/review/adjudications/2026-12-09-v2/` contains the queue, empty

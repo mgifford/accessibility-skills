@@ -30,8 +30,10 @@ published.
 ```bash
 # From the repository root
 node scripts/adjudicate-review.mjs --init
-node scripts/adjudicate-review.mjs --template
-# Fill decisions.json using decisions.template.json as a guide.
+node scripts/adjudicate-review.mjs --next
+node scripts/adjudicate-review.mjs --decide <reviewId> \
+  --decision <decision> --rationale "<what you checked>" \
+  --author <your-handle> --date YYYY-MM-DD
 node scripts/adjudicate-review.mjs --validate
 node scripts/adjudicate-review.mjs --report
 node scripts/adjudicate-review.mjs --check
