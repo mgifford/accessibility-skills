@@ -17,6 +17,7 @@ timeless plan. Re-verify revisions before relying on them.
 | Pilot corpus | 18 raw responses and original v1 scores, preserved | `evals/review/results/cloudflare-2026-12-09/` |
 | Versioned reassessment | 18 per-response records and summary, original scores untouched | `.../reassessments/2026-12-09-v2/` |
 | Human adjudication workflow | 70-item queue, decision validator, generated status, priority tiers, AI-author rejection | `evals/review/ADJUDICATION.md`, `scripts/adjudicate-review.mjs` |
+| Planted-defect fingerprints | Canonical `a11y/pattern/v1` and `a11y/occurrence/v1` fingerprints for the upstream 19 Record a Goose Sighting issues, plus caught/missed/unplanned engine classification | `evals/labs/record-a-goose-sighting/`, `scripts/fingerprint-planted-defects.mjs`, `scripts/evaluate-planted-defects.mjs` |
 | Deterministic claim evidence | Chromium accessibility tree, selector resolution, heading order, target size, focus style, skip-link activation, axe contrast | `scripts/lib/review-evidence.mjs` |
 | Static dashboard | Generated from structured report data, no client JavaScript | `scripts/build-reports.mjs`, `reports/site/` |
 | CI | Deterministic checks and rendered checks | `.github/workflows/ci.yml` |
@@ -71,6 +72,9 @@ replaced by a pinned `wcag-spine` lookup when an offline interface is available.
    package inventory, not a resource registry.
 5. Progressive retrieval and measurements for discovery, retrieval,
    applicability, interpretation, implementation, verification, and efficiency.
+   Selector-based matching for planted defects is also missing: the upstream
+   issue manifest has no selectors, so two issues on the same route and engine
+   rule are ambiguous.
 6. Explicit resource-configuration records for new experiments. The A–E
    identifiers are preserved but do not describe skills, scan evidence, browser
    tools, or repair-catalogue access.

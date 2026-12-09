@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "planted-defect-overrides/1",
+  "note": "Local occurrence enrichment for the planted-defect fingerprints. It does not replace the upstream issue manifest and contains no duplicate issue text.",
+  "occurrences": {
+    "check-hidden-change-text": [
+      {
+        "id": "geese-preference",
+        "locatorValue": "steps/check-your-answers:check-hidden-change-text:geese-preference",
+        "selector": "dl > div:nth-of-type(1) a"
+      },
+      {
+        "id": "goose-type",
+        "locatorValue": "steps/check-your-answers:check-hidden-change-text:goose-type",
+        "selector": "dl > div:nth-of-type(2) a"
+      }
+    ]
+  }
+}

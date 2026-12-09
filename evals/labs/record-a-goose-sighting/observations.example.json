@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "planted-defect-observations-example/1",
+  "note": "Illustrative reduced observations for the four issues the upstream manifest marks automatable, plus one unplanned finding. This is not a real scan and is not a full a11y-observation/1 artifact.",
+  "observations": [
+    {
+      "observationId": "example-document-title",
+      "engine": { "name": "axe", "label": "axe-core", "ruleId": "document-title" },
+      "outcome": "failed",
+      "url": "https://mgifford.github.io/record-a-goose-sighting/steps/geese-liked/",
+      "message": "Document has no title"
+    },
+    {
+      "observationId": "example-color-contrast",
+      "engine": { "name": "axe", "label": "axe-core", "ruleId": "color-contrast" },
+      "outcome": "failed",
+      "url": "https://mgifford.github.io/record-a-goose-sighting/steps/geese-liked/",
+      "message": "Contrast 2.5:1"
+    },
+    {
+      "observationId": "example-heading-order",
+      "engine": { "name": "axe", "label": "axe-core", "ruleId": "heading-order" },
+      "outcome": "failed",
+      "url": "https://mgifford.github.io/record-a-goose-sighting/steps/check-your-answers/",
+      "message": "Heading levels should only increase by one"
+    },
+    {
+      "observationId": "example-image-alt",
+      "engine": { "name": "axe", "label": "axe-core", "ruleId": "image-alt" },
+      "outcome": "failed",
+      "url": "https://mgifford.github.io/record-a-goose-sighting/steps/end/",
+      "message": "Images must have alternate text"
+    },
+    {
+      "observationId": "example-unplanned-region",
+      "engine": { "name": "axe", "label": "axe-core", "ruleId": "region" },
+      "outcome": "failed",
+      "url": "https://mgifford.github.io/record-a-goose-sighting/steps/start/",
+      "message": "All page content should be contained by landmarks"
+    }
+  ]
+}

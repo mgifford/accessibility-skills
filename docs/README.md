@@ -30,6 +30,9 @@ maintained and how it relates to `ACCESSIBILITY.md`.
   outside this repository (dated 2026-12-09).
 - [Review adjudication](../evals/review/ADJUDICATION.md) — the human decision
   queue, vocabulary, validation rules and status for the review track.
+- [Record a Goose Sighting planted defects](../evals/labs/record-a-goose-sighting/README.md)
+  — canonical `a11y/pattern/v1` and `a11y/occurrence/v1` fingerprints for the
+  deliberate issues, plus engine caught/missed/unplanned classification.
 - [React form repair evaluation](./REACT_FORM_EVALUATION_RESULTS.md) — a
   ceiling-result A–E run with react-hook-form and catalogue traceability.
 - [Evaluation reports](../reports/README.md) — model/run registry,

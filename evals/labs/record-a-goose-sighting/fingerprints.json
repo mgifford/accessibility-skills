@@ -1,0 +1,535 @@
+{
+  "schemaVersion": "planted-defect-fingerprints/1",
+  "source": {
+    "repository": "https://github.com/mgifford/record-a-goose-sighting",
+    "documentedCommit": "3f23c970e39b044f3a8a6808c4981f220a67d1ca",
+    "retrievedRevision": "93cc511f44f9c2b619dd68cf4983e5f90f67d6d2",
+    "issuesFile": "docs/original-goose-issues.json",
+    "issuesSha256": "d161c9d46e2f74fa9cc469638eeee46a785cf5b73a83b5c696128d81af54f001",
+    "canonicalProfileRepository": "https://github.com/mgifford/ACCESSIBILITY.md",
+    "canonicalProfileRevision": "c02b2f39a0801b0ccb4d8bbde41ce9fac77d04cf",
+    "profiles": [
+      "a11y/pattern/v1",
+      "a11y/occurrence/v1"
+    ],
+    "generatedBy": "scripts/fingerprint-planted-defects.mjs"
+  },
+  "issueCount": 19,
+  "occurrenceCount": 20,
+  "issues": [
+    {
+      "id": "start-two-h1",
+      "route": "/steps/start",
+      "occurrences": [
+        {
+          "id": "default",
+          "selector": null,
+          "locator": {
+            "type": "component",
+            "normalization_profile": "a11y/component-state/v1",
+            "value": "steps/start:start-two-h1"
+          },
+          "patternFingerprint": {
+            "profile": "a11y/pattern/v1",
+            "algorithm": "sha-256",
+            "value": "990eb217f47dab9658fac0b20e8e5b5059c1b28217c546ca9dda5d11b84e8a98"
+          },
+          "occurrenceFingerprint": {
+            "profile": "a11y/occurrence/v1",
+            "algorithm": "sha-256",
+            "value": "28fcc3d2c954a2d0531d44cf78e949e0b26983535ddb43b538c1c08e5e07ce65",
+            "locationKey": "/steps/start"
+          }
+        }
+      ]
+    },
+    {
+      "id": "start-dom-visual-order",
+      "route": "/steps/start",
+      "occurrences": [
+        {
+          "id": "default",
+          "selector": null,
+          "locator": {
+            "type": "component",
+            "normalization_profile": "a11y/component-state/v1",
+            "value": "steps/start:start-dom-visual-order"
+          },
+          "patternFingerprint": {
+            "profile": "a11y/pattern/v1",
+            "algorithm": "sha-256",
+            "value": "bb1112b98d1a75f92ce1c3eea86d2be8cb17c22b438cac97863b5c748b6e50a9"
+          },
+          "occurrenceFingerprint": {
+            "profile": "a11y/occurrence/v1",
+            "algorithm": "sha-256",
+            "value": "c23300ce08133643e2e16a458011830a7d1f171921438a3c69c5f0ef43dc1c2d",
+            "locationKey": "/steps/start"
+          }
+        }
+      ]
+    },
+    {
+      "id": "start-new-tab",
+      "route": "/steps/start",
+      "occurrences": [
+        {
+          "id": "default",
+          "selector": null,
+          "locator": {
+            "type": "component",
+            "normalization_profile": "a11y/component-state/v1",
+            "value": "steps/start:start-new-tab"
+          },
+          "patternFingerprint": {
+            "profile": "a11y/pattern/v1",
+            "algorithm": "sha-256",
+            "value": "3df3e1c223fe2ae6afa936fe60dfed852e691b1c9400c2c40924be69c00a1859"
+          },
+          "occurrenceFingerprint": {
+            "profile": "a11y/occurrence/v1",
+            "algorithm": "sha-256",
+            "value": "2c30236b6f4f2d829fab5cd1457281106c9604d71ae035cbc3017034a823e6e3",
+            "locationKey": "/steps/start"
+          }
+        }
+      ]
+    },
+    {
+      "id": "start-ambiguous-link",
+      "route": "/steps/start",
+      "occurrences": [
+        {
+          "id": "default",
+          "selector": null,
+          "locator": {
+            "type": "component",
+            "normalization_profile": "a11y/component-state/v1",
+            "value": "steps/start:start-ambiguous-link"
+          },
+          "patternFingerprint": {
+            "profile": "a11y/pattern/v1",
+            "algorithm": "sha-256",
+            "value": "f5d6426edee161014c314f8975d61f9e814d1dab9c9956f0943420ec2c45dbd9"
+          },
+          "occurrenceFingerprint": {
+            "profile": "a11y/occurrence/v1",
+            "algorithm": "sha-256",
+            "value": "19a45638e559e75d29ccc0a957b952b142670b01a13b2c0054e52a8b15831a11",
+            "locationKey": "/steps/start"
+          }
+        }
+      ]
+    },
+    {
+      "id": "start-focus-style",
+      "route": "/steps/start",
+      "occurrences": [
+        {
+          "id": "default",
+          "selector": null,
+          "locator": {
+            "type": "component",
+            "normalization_profile": "a11y/component-state/v1",
+            "value": "steps/start:start-focus-style"
+          },
+          "patternFingerprint": {
+            "profile": "a11y/pattern/v1",
+            "algorithm": "sha-256",
+            "value": "9073969f40f667a273673cbe7ecbc33dcf80d6af69d5ef5bed6e758a6dbcee96"
+          },
+          "occurrenceFingerprint": {
+            "profile": "a11y/occurrence/v1",
+            "algorithm": "sha-256",
+            "value": "3940f367047f42fd328eed0513fd27c08397c64bd8b4846d0901f86ea67bae13",
+            "locationKey": "/steps/start"
+          }
+        }
+      ]
+    },
+    {
+      "id": "geese-empty-title",
+      "route": "/steps/geese-liked",
+      "occurrences": [
+        {
+          "id": "default",
+          "selector": null,
+          "locator": {
+            "type": "component",
+            "normalization_profile": "a11y/component-state/v1",
+            "value": "steps/geese-liked:geese-empty-title"
+          },
+          "patternFingerprint": {
+            "profile": "a11y/pattern/v1",
+            "algorithm": "sha-256",
+            "value": "606e532386c174309ab9ae330b391e1d00a75c19c39981329dfb4380377b273f"
+          },
+          "occurrenceFingerprint": {
+            "profile": "a11y/occurrence/v1",
+            "algorithm": "sha-256",
+            "value": "c7056f78ed7eb8dd1acc2fd87779169c9ea1ac8678db01cc13e962ca6d11aa13",
+            "locationKey": "/steps/geese-liked"
+          }
+        }
+      ]
+    },
+    {
+      "id": "geese-missing-legend",
+      "route": "/steps/geese-liked",
+      "occurrences": [
+        {
+          "id": "default",
+          "selector": null,
+          "locator": {
+            "type": "component",
+            "normalization_profile": "a11y/component-state/v1",
+            "value": "steps/geese-liked:geese-missing-legend"
+          },
+          "patternFingerprint": {
+            "profile": "a11y/pattern/v1",
+            "algorithm": "sha-256",
+            "value": "1791a9b314471460034dbaa9d348920f8004008ac231e233e2b6c961b0d088b5"
+          },
+          "occurrenceFingerprint": {
+            "profile": "a11y/occurrence/v1",
+            "algorithm": "sha-256",
+            "value": "0a38df41d84573b424e91424ea99da69666329f2bd44c2977948a3c103c3d286",
+            "locationKey": "/steps/geese-liked"
+          }
+        }
+      ]
+    },
+    {
+      "id": "geese-tabindex",
+      "route": "/steps/geese-liked",
+      "occurrences": [
+        {
+          "id": "default",
+          "selector": null,
+          "locator": {
+            "type": "component",
+            "normalization_profile": "a11y/component-state/v1",
+            "value": "steps/geese-liked:geese-tabindex"
+          },
+          "patternFingerprint": {
+            "profile": "a11y/pattern/v1",
+            "algorithm": "sha-256",
+            "value": "dfc55c2143516097915090e47ae55e40926473c68a185f97c0d5a4f8b4ccee3f"
+          },
+          "occurrenceFingerprint": {
+            "profile": "a11y/occurrence/v1",
+            "algorithm": "sha-256",
+            "value": "43724d8e2808ba0b57fa42af861dabf512fb7acae8aac8449b0269173443d02f",
+            "locationKey": "/steps/geese-liked"
+          }
+        }
+      ]
+    },
+    {
+      "id": "geese-low-contrast",
+      "route": "/steps/geese-liked",
+      "occurrences": [
+        {
+          "id": "default",
+          "selector": null,
+          "locator": {
+            "type": "component",
+            "normalization_profile": "a11y/component-state/v1",
+            "value": "steps/geese-liked:geese-low-contrast"
+          },
+          "patternFingerprint": {
+            "profile": "a11y/pattern/v1",
+            "algorithm": "sha-256",
+            "value": "0c46d3eac4de6713b18b1c26ae90e868a7446023b7eb8f0c4d0b4e50031bca35"
+          },
+          "occurrenceFingerprint": {
+            "profile": "a11y/occurrence/v1",
+            "algorithm": "sha-256",
+            "value": "f5704858a329ddd5cef425fd4d02df3a5d9f68ac110597e1696d7ba1472394b1",
+            "locationKey": "/steps/geese-liked"
+          }
+        }
+      ]
+    },
+    {
+      "id": "goose-type-boop-title",
+      "route": "/steps/goose-type",
+      "occurrences": [
+        {
+          "id": "default",
+          "selector": null,
+          "locator": {
+            "type": "component",
+            "normalization_profile": "a11y/component-state/v1",
+            "value": "steps/goose-type:goose-type-boop-title"
+          },
+          "patternFingerprint": {
+            "profile": "a11y/pattern/v1",
+            "algorithm": "sha-256",
+            "value": "d267a7908a742685c54a2c6f2334559f46f883dedcef6cf6ee12fb2c22a62577"
+          },
+          "occurrenceFingerprint": {
+            "profile": "a11y/occurrence/v1",
+            "algorithm": "sha-256",
+            "value": "b005a2d2f503578a31298e883779b33a91dd8a226c8f135ac044d20e5a5cffac",
+            "locationKey": "/steps/goose-type"
+          }
+        }
+      ]
+    },
+    {
+      "id": "goose-type-ghost-goose",
+      "route": "/steps/goose-type",
+      "occurrences": [
+        {
+          "id": "default",
+          "selector": null,
+          "locator": {
+            "type": "component",
+            "normalization_profile": "a11y/component-state/v1",
+            "value": "steps/goose-type:goose-type-ghost-goose"
+          },
+          "patternFingerprint": {
+            "profile": "a11y/pattern/v1",
+            "algorithm": "sha-256",
+            "value": "c95d724667cfba29dc507eea504a4fbe9465060067451cb336616a408112166f"
+          },
+          "occurrenceFingerprint": {
+            "profile": "a11y/occurrence/v1",
+            "algorithm": "sha-256",
+            "value": "fad53d1aa442bafd6cea0774e05593f481161bd676fcf04ab689baef8673eee9",
+            "locationKey": "/steps/goose-type"
+          }
+        }
+      ]
+    },
+    {
+      "id": "goose-type-placeholder",
+      "route": "/steps/goose-type",
+      "occurrences": [
+        {
+          "id": "default",
+          "selector": null,
+          "locator": {
+            "type": "component",
+            "normalization_profile": "a11y/component-state/v1",
+            "value": "steps/goose-type:goose-type-placeholder"
+          },
+          "patternFingerprint": {
+            "profile": "a11y/pattern/v1",
+            "algorithm": "sha-256",
+            "value": "0fd4befdf720514a168b725db8db42061b5f9f2003086baa1f01094a44d820fb"
+          },
+          "occurrenceFingerprint": {
+            "profile": "a11y/occurrence/v1",
+            "algorithm": "sha-256",
+            "value": "9d8793a61f73c73c0e34079aae2c059b951247d64104208a4ae6eb059b98f4ae",
+            "locationKey": "/steps/goose-type"
+          }
+        }
+      ]
+    },
+    {
+      "id": "check-hidden-change-text",
+      "route": "/steps/check-your-answers",
+      "occurrences": [
+        {
+          "id": "geese-preference",
+          "selector": "dl > div:nth-of-type(1) a",
+          "locator": {
+            "type": "component",
+            "normalization_profile": "a11y/component-state/v1",
+            "value": "steps/check-your-answers:check-hidden-change-text:geese-preference"
+          },
+          "patternFingerprint": {
+            "profile": "a11y/pattern/v1",
+            "algorithm": "sha-256",
+            "value": "3d4fa22741c14731703d3aba2c309ba0f9ebadd02a572520e6079ad7c1ece292"
+          },
+          "occurrenceFingerprint": {
+            "profile": "a11y/occurrence/v1",
+            "algorithm": "sha-256",
+            "value": "8cbe83045a0c039232b61d62dc0e210e7d875092df95e030e513708ab09c4648",
+            "locationKey": "/steps/check-your-answers"
+          }
+        },
+        {
+          "id": "goose-type",
+          "selector": "dl > div:nth-of-type(2) a",
+          "locator": {
+            "type": "component",
+            "normalization_profile": "a11y/component-state/v1",
+            "value": "steps/check-your-answers:check-hidden-change-text:goose-type"
+          },
+          "patternFingerprint": {
+            "profile": "a11y/pattern/v1",
+            "algorithm": "sha-256",
+            "value": "f5794b42b41e9aade074c2dedad66c4d5cccb85298b72554a8382043a3f11ea7"
+          },
+          "occurrenceFingerprint": {
+            "profile": "a11y/occurrence/v1",
+            "algorithm": "sha-256",
+            "value": "01693f5f20795abc9674a9087abe12767a76114d800a5a5cf2316a336e07af9f",
+            "locationKey": "/steps/check-your-answers"
+          }
+        }
+      ]
+    },
+    {
+      "id": "check-heading-order",
+      "route": "/steps/check-your-answers",
+      "occurrences": [
+        {
+          "id": "default",
+          "selector": null,
+          "locator": {
+            "type": "component",
+            "normalization_profile": "a11y/component-state/v1",
+            "value": "steps/check-your-answers:check-heading-order"
+          },
+          "patternFingerprint": {
+            "profile": "a11y/pattern/v1",
+            "algorithm": "sha-256",
+            "value": "f81a3d6613301c03b8a63e18a189e263d16910f2f971b5b35cbb780c8649240e"
+          },
+          "occurrenceFingerprint": {
+            "profile": "a11y/occurrence/v1",
+            "algorithm": "sha-256",
+            "value": "e5ef3fce7f0c4b420214032dcace37e77558c73a8922ba3d93aa09e82da89eda",
+            "locationKey": "/steps/check-your-answers"
+          }
+        }
+      ]
+    },
+    {
+      "id": "end-uppercase-heading",
+      "route": "/steps/end",
+      "occurrences": [
+        {
+          "id": "default",
+          "selector": null,
+          "locator": {
+            "type": "component",
+            "normalization_profile": "a11y/component-state/v1",
+            "value": "steps/end:end-uppercase-heading"
+          },
+          "patternFingerprint": {
+            "profile": "a11y/pattern/v1",
+            "algorithm": "sha-256",
+            "value": "ddfd50b9c0354375907d8e9f741d98a79a608039a4004d73cecb705ece6cc869"
+          },
+          "occurrenceFingerprint": {
+            "profile": "a11y/occurrence/v1",
+            "algorithm": "sha-256",
+            "value": "7928336f20fc8859dc1ad6a09673122e92e7627f5b57962c2f8776b2b0aedccd",
+            "locationKey": "/steps/end"
+          }
+        }
+      ]
+    },
+    {
+      "id": "end-justified-text",
+      "route": "/steps/end",
+      "occurrences": [
+        {
+          "id": "default",
+          "selector": null,
+          "locator": {
+            "type": "component",
+            "normalization_profile": "a11y/component-state/v1",
+            "value": "steps/end:end-justified-text"
+          },
+          "patternFingerprint": {
+            "profile": "a11y/pattern/v1",
+            "algorithm": "sha-256",
+            "value": "c0136d3e90f8b3321eedded8de88aeaa13fafb0598eec544b0ad386476e9497e"
+          },
+          "occurrenceFingerprint": {
+            "profile": "a11y/occurrence/v1",
+            "algorithm": "sha-256",
+            "value": "1cc2c9ce5026370e4ad1b67f426bb71992ca04e5db6b9cbf12d7292810609a04",
+            "locationKey": "/steps/end"
+          }
+        }
+      ]
+    },
+    {
+      "id": "end-gif-alt",
+      "route": "/steps/end",
+      "occurrences": [
+        {
+          "id": "default",
+          "selector": null,
+          "locator": {
+            "type": "component",
+            "normalization_profile": "a11y/component-state/v1",
+            "value": "steps/end:end-gif-alt"
+          },
+          "patternFingerprint": {
+            "profile": "a11y/pattern/v1",
+            "algorithm": "sha-256",
+            "value": "50c54ee4ef3741ade652428ede387e0422fc897c43e8eb981cc1c3427611cb8c"
+          },
+          "occurrenceFingerprint": {
+            "profile": "a11y/occurrence/v1",
+            "algorithm": "sha-256",
+            "value": "6400158adc6b11e0c8017d081e8089dfbdfad704a1ffb3268f72095c6428198c",
+            "locationKey": "/steps/end"
+          }
+        }
+      ]
+    },
+    {
+      "id": "end-animation-control",
+      "route": "/steps/end",
+      "occurrences": [
+        {
+          "id": "default",
+          "selector": null,
+          "locator": {
+            "type": "component",
+            "normalization_profile": "a11y/component-state/v1",
+            "value": "steps/end:end-animation-control"
+          },
+          "patternFingerprint": {
+            "profile": "a11y/pattern/v1",
+            "algorithm": "sha-256",
+            "value": "2eeafe6ce410dcc8fef6d21025aae52543a5e24308b6d30ed9a909d9dc0e69c8"
+          },
+          "occurrenceFingerprint": {
+            "profile": "a11y/occurrence/v1",
+            "algorithm": "sha-256",
+            "value": "c2369322bcd3dc9069d49b19aa7d7666ecd2e714843fc432d60ab88276fea0cd",
+            "locationKey": "/steps/end"
+          }
+        }
+      ]
+    },
+    {
+      "id": "start-image-filename-alt",
+      "route": "/steps/start",
+      "occurrences": [
+        {
+          "id": "default",
+          "selector": null,
+          "locator": {
+            "type": "component",
+            "normalization_profile": "a11y/component-state/v1",
+            "value": "steps/start:start-image-filename-alt"
+          },
+          "patternFingerprint": {
+            "profile": "a11y/pattern/v1",
+            "algorithm": "sha-256",
+            "value": "157735b064644343587602cc97f58894a15ba2dec281ac1d9c53f98842a56df1"
+          },
+          "occurrenceFingerprint": {
+            "profile": "a11y/occurrence/v1",
+            "algorithm": "sha-256",
+            "value": "56befb55e299a0c9e9f9d53b0c55a26ecdf4e61c434d03ab905a7d337293a78c",
+            "locationKey": "/steps/start"
+          }
+        }
+      ]
+    }
+  ]
+}

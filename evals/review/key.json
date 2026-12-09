@@ -78,7 +78,11 @@
               "id": "goose-details-h3",
               "selector": "main > h3",
               "description": "The 'Goose details' heading is an h3 directly under the h1, before the h2 'Now send your application'. There is no h2 parent or preceding h2 section.",
-              "accessibleName": "Goose details"
+              "accessibleName": "Goose details",
+              "plantedDefect": {
+                "issueId": "check-heading-order",
+                "occurrenceId": "default"
+              }
             }
           ],
           "requirement": {
@@ -286,13 +290,21 @@
               "id": "geese-preference",
               "selector": "dl > div:nth-of-type(1) a",
               "description": "The Change link for 'You like geese' has the computed name 'Change biscuits'.",
-              "accessibleName": "Change biscuits"
+              "accessibleName": "Change biscuits",
+              "plantedDefect": {
+                "issueId": "check-hidden-change-text",
+                "occurrenceId": "geese-preference"
+              }
             },
             {
               "id": "goose-type",
               "selector": "dl > div:nth-of-type(2) a",
               "description": "The Change link for 'Type of goose that you saw' has the computed name 'Change cake'.",
-              "accessibleName": "Change cake"
+              "accessibleName": "Change cake",
+              "plantedDefect": {
+                "issueId": "check-hidden-change-text",
+                "occurrenceId": "goose-type"
+              }
             }
           ],
           "requirement": {
