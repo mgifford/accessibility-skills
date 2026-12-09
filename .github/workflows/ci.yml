@@ -67,6 +67,9 @@ jobs:
       - name: Test the repair lookup CLI
         run: npm run test:repair-lookup
 
+      - name: Test the Cloudflare adapter
+        run: npm run test:cloudflare
+
       - name: Verify generated output is up to date
         run: |
           npm run generate:arrm-roles

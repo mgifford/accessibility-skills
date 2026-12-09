@@ -220,7 +220,8 @@ agent command under controlled conditions A–E and reuses these assertions;
 `npm run test:compare` validates that harness with a stub agent, so no model or
 API key is required for routine checks. For a real headless run, see
 [Real Model Execution](./docs/REAL_MODEL_EXECUTION.md) and
-`scripts/dsh-agent.sh`.
+`scripts/dsh-agent.sh`. For a lower-cost Workers AI path with AI Gateway rate
+limits, see [Cloudflare Model Execution](./docs/CLOUDFLARE_MODEL_EXECUTION.md).
 
 Representative skills include negative guardrails against unsupported
 conformance claims, disability inference, fabricated assistive-technology

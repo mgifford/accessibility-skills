@@ -20,6 +20,14 @@ When contributing to or using this repository, always follow these principles:
 - **Test with real assistive technologies** — screen readers, keyboard-only navigation, and zoom at 200 %.
 - **Plain language** — write content at the lowest reading level appropriate for the audience.
 
+## AI Usage and Provenance
+
+The skills are static instruction files; they do not call a model or require an
+API key. Development assistance and evaluation models are recorded in
+[`docs/AI_USAGE.md`](./docs/AI_USAGE.md). Do not claim that a model's output is
+verified, that a skill invokes a specific provider, or that an automated check
+establishes accessibility conformance.
+
 ## Skills in This Repository
 
 Before working on a topic area, read the relevant skill file:
