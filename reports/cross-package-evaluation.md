@@ -130,6 +130,15 @@ Pick the first track and budget. A one-model, three-sample review pilot is the
 cheapest defensible start; a build-code comparison needs the package’s native
 tooling or a multi-turn design, not a prompt concatenation.
 
+## Review fixtures ready
+
+The self-contained review fixtures and hidden key are in
+[`evals/review/`](../evals/review/README.md). The clean fixture has zero axe
+violations; the defective fixture has the two intended non-axe defects. No model
+run is recorded yet: the Cloudflare OAuth token expired and could not refresh
+non-interactively. The next step is three samples per condition on Mistral Small
+24B, then a co-review with the package author.
+
 ## Invalid review pilot (2026-12-09)
 
 A one-sample review pilot used Mistral Small 24B with three conditions: control,
