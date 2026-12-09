@@ -1,13 +1,13 @@
 # Human adjudication status — 2026-12-09-v2
 
-> Human review status: PENDING (0/70). This is not a human-reviewed result. Precision is not computed.
+> Human review status: PARTIAL (1/70). Do not cite precision or recall as complete human review.
 
 | Measure | Count |
 |---|---:|
 | Queue | 70 |
-| Reviewed | 0 |
-| Pending | 70 |
-| Critical pending | 6 |
+| Reviewed | 1 |
+| Pending | 69 |
+| Critical pending | 5 |
 | Blocking pending | 9 |
 | High pending | 54 |
 | Normal pending | 1 |
@@ -20,15 +20,27 @@
 | Fixture | Total | Reviewed | Pending |
 |---|---:|---:|---:|
 | check-answers-clean | 34 | 0 | 34 |
-| check-answers-defective | 36 | 0 | 36 |
+| check-answers-defective | 36 | 1 | 35 |
 
 ## By condition (defective fixture)
 
 | Condition | Total | Reviewed | Pending |
 |---|---:|---:|---:|
 | control | 9 | 0 | 9 |
-| ours | 17 | 0 | 17 |
+| ours | 17 | 1 | 16 |
 | zivtech-single-shot | 10 | 0 | 10 |
+
+## Decisions
+
+| Decision | Count |
+|---|---:|
+| correct-diagnosis-with-harmful-repair | 1 |
+
+## Repair quality
+
+| Repair decision | Count |
+|---|---:|
+| harmful | 1 |
 
 ## Family-level status (defective fixture)
 
@@ -41,7 +53,7 @@
 | defective-control-3 | heading-order | pending | 1 |
 | defective-control-3 | hidden-change-text | pending | 1 |
 | defective-ours-1 | hidden-change-text | pending | 2 |
-| defective-ours-2 | hidden-change-text | pending | 1 |
+| defective-ours-2 | hidden-change-text | confirmed | 1 |
 | defective-ours-3 | hidden-change-text | pending | 1 |
 | defective-zivtech-1 | hidden-change-text | pending | 1 |
 | defective-zivtech-3 | hidden-change-text | pending | 1 |
@@ -58,7 +70,6 @@ Not computed. Human adjudication is incomplete or unresolved.
 - `clean-ours-3#0`
 - `clean-zivtech-2#2`
 - `defective-ours-1#3`
-- `defective-ours-2#3`
 - `defective-zivtech-3#0`
 
 ## Blocking pending findings
@@ -72,10 +83,6 @@ Not computed. Human adjudication is incomplete or unresolved.
 - `defective-ours-1#1`
 - `defective-ours-3#2`
 - `defective-zivtech-1#0`
-
-## Warnings
-
-- empty-decisions: no decisions recorded; all findings are pending
 
 ## How to continue
 
