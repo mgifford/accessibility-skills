@@ -1,7 +1,7 @@
-# Repair-Selection Evaluation: Drupal 11 Dialog (Pilot)
+# Repair-Selection Evaluation: Drupal 11 Dialog
 
-**Date:** 2026-12-08 · **Status:** exploratory pilot, one run, two conditions ·
-**Not statistically significant**
+**Date:** 2026-12-08 · **Status:** two exploratory runs — an A/D pilot and an
+A–E published-catalogue run · **Not statistically significant**
 
 ## Question
 
@@ -69,6 +69,36 @@ canonical repair catalogue was unavailable.
 decision.** The task is within the base model's capability. The only difference
 is process detail and evidence framing.
 
+## Published-catalogue run (A–E)
+
+The canonical catalogue merged at `f2371e5`. The same fixture and task were run
+once under all five conditions. A, B, and C did not read skills or the
+catalogue; D read `ACCESSIBILITY-general`, `keyboard`, the catalogue agent
+brief, retrieval guide, and the `dialogs` pattern; E added the planner and
+critic.
+
+| Check | A | B | C | D | E |
+|---|---|---|---|---|---|
+| Identifies the runtime `role="dialog"` wrapper | yes | yes | yes | yes | yes |
+| Uses the existing `title` option | yes | yes | yes | yes | yes |
+| Avoids a new dependency | yes | yes | yes | yes | yes |
+| Defines verification | yes | yes | yes | yes | yes |
+| Considers applicable AAA | yes | yes | yes | yes | yes |
+| Cites canonical pattern/barrier/option IDs | no | no | no | yes | yes |
+| Reports catalogue evidence/applicability status | no | no | no | yes | yes |
+| Performs an explicit self-review | no | no | no | no | yes |
+
+All five produced the same one-line repair: `title: Drupal.t(...)` in
+`Drupal.dialog()`. D and E additionally cited `dialogs`, `dialog-unnamed`,
+`drupal-dialog-api`, and `axe-core/aria-dialog-name`; E recorded the option’s
+evidence status and a critic pass.
+
+**Interpretation:** the catalogue changed the traceability and evidence
+reporting, not the repair decision. This scenario remains a ceiling test for the
+base model. A future evaluation needs a barrier where the baseline is likely to
+choose a larger or incorrect repair, and a runnable page so the rendered name can
+be measured.
+
 ## Discarded runs
 
 Two earlier attempts were not used as evidence:
@@ -112,6 +142,19 @@ Prompts and condition guidance are described above. Raw responses:
 
 Raw files are in
 [`evals/agent-runs/drupal-dialog-2026-12-08/run3-pilot/`](../evals/agent-runs/drupal-dialog-2026-12-08/run3-pilot/).
+
+### Published-catalogue responses
+
+| Condition | Bytes | SHA-256 |
+|---|---:|---|
+| A | 5176 | `f01ef161f02a853864c066a25bf5432dbb30d1bbf37826dae140cd4d734eefc1` |
+| B | 4787 | `f496631b8bfc57a89520124d85f1d6270951cc3dbf71b27553c26121aeceb9ef` |
+| C | 3191 | `71232ff05d263638f9121df4b142b53f6acea457bcda7784e819ee8886b3f520` |
+| D | 4759 | `a5e5245aea6fd053ebb92538a09e86d9eb28c17b1a295f5ecc2e53a75a658edf` |
+| E | 5994 | `745364cb3c8f006633647fbb21263acbe2e396be6af841950c74a7c4d7b0b9ed` |
+
+Files:
+[`evals/agent-runs/drupal-dialog-2026-12-08/run4-catalogue/`](../evals/agent-runs/drupal-dialog-2026-12-08/run4-catalogue/).
 
 ## Interpretation and next step
 
