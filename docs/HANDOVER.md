@@ -9,7 +9,7 @@ record, not a timeless description.
 |---|---|
 | `main` at the start of this work | `e778589` — merge commit for PR #55 |
 | PR #55 | **Merged** 2026-12-09T13:29:29Z. The previous handover said it was unmerged; that was outdated. |
-| Current change | Branch `feat/review-eval-integrity`; PR link added when opened |
+| Current change | Branch `feat/review-eval-integrity`; [PR #56](https://github.com/mgifford/accessibility-skills/pull/56) |
 | Report site | <https://mgifford.github.io/accessibility-skills/> |
 | Code licence | AGPL-3.0 |
 | Results licence | Intended CC BY-SA 4.0, still pending author agreement; see `reports/NOTICE.md` |
