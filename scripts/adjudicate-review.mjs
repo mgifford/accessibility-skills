@@ -9,6 +9,7 @@ import {
   existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync,
 } from 'node:fs';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { isDeepStrictEqual } from 'node:util';
 import { fileURLToPath } from 'node:url';
 import {
@@ -20,6 +21,8 @@ import {
   statusMarkdown,
   validateDecisions,
 } from './lib/review-adjudication.mjs';
+import { createFixtureEvidence } from './lib/review-evidence.mjs';
+import { buildEvidencePack } from './lib/review-evidence-pack.mjs';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -46,6 +49,7 @@ Actions:
   --init       Create the adjudication directory, empty decisions file, queue and status
   --queue      Regenerate queue.json, queue.csv and queue.md from the reassessment
   --next       Show the highest-priority pending finding and a decision command template
+  --evidence ID  Write a source, CSS, accessibility-tree, focus and screenshot pack
   --decide ID  Append one human decision for a finding and regenerate the status
   --validate   Validate decisions.json against the queue
   --report     Validate decisions and regenerate status.json and status.md
@@ -56,8 +60,8 @@ Actions:
 Decision options (with --decide):
   --decision VALUE        Required. One of the decision values in ADJUDICATION.md
   --rationale TEXT        Required. At least 10 characters
-  --author NAME           Required. A human reviewer; AI labels are rejected
-  --date YYYY-MM-DD       Required
+  --author NAME           A human reviewer; defaults to the authenticated gh login
+  --date YYYY-MM-DD       Defaults to today's local date
   --diagnosis VALUE       confirmed | partial | incorrect | not-assessed
   --root-cause VALUE      confirmed | partial | not-stated | misleading | not-assessed
   --standards VALUE       appropriate | inappropriate | not-assessed
@@ -70,6 +74,7 @@ Decision options (with --decide):
   --supersedes ID         Earlier review ID this decision replaces
   --dry-run               Validate and print without writing
   --no-report             Do not regenerate status.json/status.md
+  --print                 With --evidence, print the generated Markdown
 
 Options:
   --review-set NAME       Default: 2026-12-09-v2
@@ -189,6 +194,24 @@ function evidenceFlags() {
   return refs.filter((ref) => typeof ref === 'string' && ref.trim());
 }
 
+function defaultAuthor() {
+  const configured = process.env.ADJUDICATION_AUTHOR;
+  if (configured && configured.trim()) return configured.trim();
+  const gh = spawnSync('gh', ['api', 'user', '--jq', '.login'], { encoding: 'utf8', timeout: 5000 });
+  if (gh.status === 0 && gh.stdout.trim()) return gh.stdout.trim();
+  const git = spawnSync('git', ['config', '--get', 'user.name'], { encoding: 'utf8', timeout: 5000 });
+  if (git.status === 0 && git.stdout.trim()) return git.stdout.trim();
+  return '';
+}
+
+function defaultDate() {
+  return new Intl.DateTimeFormat('en-CA', {
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(new Date());
+}
+
 function printValidation(validation) {
   console.log(`Decisions: ${validation.decisionCount}; reviewed: ${validation.reviewed}/${validation.reviewed + validation.pending}; pending: ${validation.pending}`);
   console.log(`Human-reviewed: ${validation.humanReviewed ? 'yes' : 'no'}`);
@@ -272,6 +295,57 @@ try {
     process.exit(0);
   }
 
+  if (has('--evidence')) {
+    const targetId = arg('--evidence');
+    if (!targetId || targetId.startsWith('--')) {
+      console.error('--evidence requires a finding reviewId, for example clean-ours-2#5.');
+      process.exit(2);
+    }
+    const queue = loadQueue();
+    const item = queue.items.find((entry) => entry.reviewId === targetId);
+    if (!item) {
+      console.error(`Unknown finding: ${targetId}`);
+      process.exit(1);
+    }
+    const key = JSON.parse(readFileSync(path.join(repoRoot, 'evals/review/key.json'), 'utf8'));
+    const fixture = key.fixtures?.[item.fixture];
+    if (!fixture) {
+      console.error(`Unknown fixture for ${targetId}: ${item.fixture}`);
+      process.exit(1);
+    }
+    const responseRef = item.evidenceRefs.find((ref) => ref.endsWith('.md'));
+    if (!responseRef) {
+      console.error(`No raw response reference for ${targetId}.`);
+      process.exit(1);
+    }
+    const evidence = await createFixtureEvidence(path.join(repoRoot, 'evals/review', fixture.file));
+    try {
+      const pack = await buildEvidencePack({
+        item,
+        fixturePath: path.join(repoRoot, 'evals/review', fixture.file),
+        responsePath: path.resolve(repoRoot, responseRef),
+        outDir,
+        evidence,
+      });
+      if (jsonOutput) {
+        console.log(JSON.stringify({
+          reviewId: item.reviewId,
+          dir: path.relative(repoRoot, pack.dir),
+          files: pack.files,
+          markdown: pack.markdown,
+        }, null, 2));
+      } else {
+        console.log(`Wrote evidence pack to ${path.relative(repoRoot, path.join(pack.dir, 'evidence.md'))}`);
+        console.log(`Screenshots: ${pack.files.length}`);
+        if (has('--print')) console.log(`\n${pack.markdown}`);
+        else console.log('Open evidence.md to review the current source, matching CSS, accessibility tree, focus screenshots and proposed repair.');
+      }
+    } finally {
+      await evidence.close();
+    }
+    process.exit(0);
+  }
+
   if (has('--decide')) {
     const targetId = arg('--decide');
     if (!targetId || targetId.startsWith('--')) {
@@ -291,8 +365,10 @@ try {
       process.exit(2);
     }
     const rationale = arg('--rationale', '');
-    const author = arg('--author', '');
-    const date = arg('--date', '');
+    const author = arg('--author', defaultAuthor());
+    const date = arg('--date', defaultDate());
+    if (!jsonOutput && !has('--author')) console.log(`Using author ${author || '(none found; pass --author)'}.`);
+    if (!jsonOutput && !has('--date')) console.log(`Using date ${date}.`);
     const reviewIdOverride = arg('--review-id', targetId);
     const supersedes = arg('--supersedes', null);
     const evidenceRefs = evidenceFlags();

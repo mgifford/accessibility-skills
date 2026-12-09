@@ -16,3 +16,6 @@ reports/agent-runs/
 # Adjudication templates and local working copies
 evals/review/adjudications/*/decisions.template.json
 evals/review/adjudications/*/decisions.local.json
+
+# Generated review evidence packs
+evals/review/adjudications/*/evidence/

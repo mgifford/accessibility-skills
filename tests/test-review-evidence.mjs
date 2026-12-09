@@ -5,9 +5,12 @@
 // not establish WCAG conformance; they prove that the adapter reports what the
 // browser can actually observe, and that unresolved claims stay inconclusive.
 
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createFixtureEvidence, verifyClaim } from '../scripts/lib/review-evidence.mjs';
+import { buildEvidencePack } from '../scripts/lib/review-evidence-pack.mjs';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const fixturePath = path.join(repoRoot, 'evals/review/fixtures/check-answers-defective.html');
@@ -75,6 +78,43 @@ try {
   const skip = await evidence.skipLinkActivation();
   check('skip link focuses visibly', skip.status === 'measured' && skip.focused.visible, JSON.stringify(skip));
   check('skip link activation targets #main', skip.after.hash === '#main', JSON.stringify(skip.after));
+
+  const context = await evidence.elementContext('dd a');
+  check('source context includes the current hidden text', context.status === 'match' && context.first.parentHTML.includes('biscuits'), JSON.stringify(context));
+  check('source context includes the computed name', context.status === 'match' && context.ariaSnapshot.includes('Change biscuits'));
+
+  const css = await evidence.cssRules('body', { includeFocus: true });
+  check('CSS context includes the focus-visible rule', css.some((rule) => rule.selector.includes(':focus-visible')), JSON.stringify(css));
+
+  const focus = await evidence.focusSnapshot('body');
+  check('focus snapshot has a visible outline', focus.status === 'measured' && focus.light.outlineStyle !== 'none' && focus.light.outlineWidth !== '0px', JSON.stringify(focus));
+
+  const shotsDir = mkdtempSync(path.join(os.tmpdir(), 'review-shots-'));
+  try {
+    const shots = await evidence.screenshots('body', shotsDir);
+    check('screenshots include light focus', shots.files.includes('focus-light.png'));
+    check('screenshots include dark focus', shots.files.includes('focus-dark.png'));
+    check('screenshots include forced-colours focus', shots.files.includes('focus-forced.png'));
+    check('screenshots exist on disk', shots.files.every((file) => existsSync(path.join(shotsDir, file))));
+  } finally {
+    rmSync(shotsDir, { recursive: true, force: true });
+  }
+
+  const packDir = mkdtempSync(path.join(os.tmpdir(), 'review-pack-'));
+  try {
+    const queue = JSON.parse(readFileSync(path.join(repoRoot, 'evals/review/adjudications/2026-12-09-v2/queue.json'), 'utf8'));
+    const item = queue.items.find((entry) => entry.reviewId === 'defective-ours-2#3');
+    const responsePath = path.join(repoRoot, item.evidenceRefs.find((ref) => ref.endsWith('.md')));
+    const pack = await buildEvidencePack({ item, fixturePath, responsePath, outDir: packDir, evidence });
+    check('evidence pack writes evidence.md', existsSync(path.join(pack.dir, 'evidence.md')));
+    check('evidence pack includes current markup', pack.markdown.includes('visually-hidden') && pack.markdown.includes('biscuits'));
+    check('evidence pack includes computed name', pack.markdown.includes('Change biscuits'));
+    check('evidence pack includes proposed repair', pack.markdown.includes('biscuit preference'));
+    check('evidence pack is not a decision', pack.markdown.includes('not a decision'));
+    check('evidence pack has before and after sections', pack.markdown.includes('## Before') && pack.markdown.includes('## After'));
+  } finally {
+    rmSync(packDir, { recursive: true, force: true });
+  }
 } finally {
   await evidence.close();
 }

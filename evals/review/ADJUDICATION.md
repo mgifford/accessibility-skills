@@ -110,26 +110,53 @@ node scripts/adjudicate-review.mjs --init
 # 2. Show the highest-priority pending finding
 node scripts/adjudicate-review.mjs --next
 
-# 3. Read the raw response and re-run rendered evidence if needed
+# 3. Generate a reviewable evidence pack for that finding
+node scripts/adjudicate-review.mjs --evidence defective-ours-2#3
+# Open evidence.md: current markup, matching CSS, accessibility tree,
+# focus screenshots and the proposed repair.
+
+# 4. Re-run rendered scoring if you need a second observation
 node scripts/score-review.mjs \
   --response evals/review/results/cloudflare-2026-12-09/defective-ours-2.md \
   --fixture check-answers-defective --render
 
-# 4. Record one human decision
+# 5. Record one human decision
 node scripts/adjudicate-review.mjs --decide defective-ours-2#3 \
   --decision correct-diagnosis-with-harmful-repair \
   --repair harmful \
   --rationale "The repair keeps 'biscuit' and retains the semantic error." \
-  --author your-github-handle --date 2026-12-10 \
   --assisted-by DeepSeek-V4.1-Flash
 
-# 5. Validate and regenerate the status
+# 6. Validate and regenerate the status
 node scripts/adjudicate-review.mjs --validate
 node scripts/adjudicate-review.mjs --report
 
-# 6. Verify the committed records are current
+# 7. Verify the committed records are current
 node scripts/adjudicate-review.mjs --check
 ```
+
+If `--author` is omitted, the CLI uses the authenticated `gh` login, then
+`git config user.name`. If `--date` is omitted, it uses today's local date. Both
+are printed and stored explicitly. Pass `--author`/`--date` to override them.
+
+### Evidence packs
+
+`--evidence <reviewId>` writes a local pack under
+`adjudications/<review-set>/evidence/<reviewId>/`:
+
+- `evidence.md` with the current element markup, parent context, matching CSS,
+  accessibility tree, computed role/name, target size, focus measurements,
+  axe-core contrast result and the response's proposed repair;
+- light, dark and forced-colours focus screenshots;
+- a clear statement that the repair is not applied and that the pack is not a
+  decision.
+
+The pack is evidence, not a decision. It does not apply the proposed repair
+because free-text fixes are not executable patches. To test a repair, copy the
+fixture, apply the change, and run `score-review --render` again.
+
+Evidence directories are gitignored. Regenerate them on demand; do not commit
+screenshots or model output by hand.
 
 `--decide` validates the whole decisions file before writing. If a decision
 already exists for the finding, it refuses and tells you how to supersede it.

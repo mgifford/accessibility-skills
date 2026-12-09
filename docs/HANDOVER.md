@@ -110,6 +110,11 @@ Chromium evidence separately.
 - `scripts/adjudicate-review.mjs` generates a 70-item queue from the
   reassessment, validates a human decisions file, and supports `--next` and
   `--decide` for recording one decision without hand-editing JSON.
+- `--evidence <reviewId>` writes a local review pack with the current markup,
+  matching CSS, accessibility tree, focus measurements, light/dark/forced
+  screenshots and the proposed repair. Packs are gitignored and are not
+  decisions. `--decide` defaults the author to the authenticated `gh` login and
+  the date to today, printing both explicitly.
 - `evals/review/ADJUDICATION.md` defines the decision vocabulary, record
   format, priority tiers, and the rule that AI labels cannot be authors.
 - `evals/review/adjudications/2026-12-09-v2/` contains the queue, empty
