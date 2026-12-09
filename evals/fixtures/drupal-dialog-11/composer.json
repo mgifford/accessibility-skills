@@ -1,0 +1,12 @@
+{
+  "name": "example/drupal-site",
+  "type": "project",
+  "description": "Synthetic Drupal 11 fixture for repair-selection evaluation",
+  "require": {
+    "drupal/core": "^11.0",
+    "drupal/core-recommended": "^11.0"
+  },
+  "config": {
+    "sort-packages": true
+  }
+}

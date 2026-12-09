@@ -201,7 +201,10 @@ Stored-response scenarios cover:
 - rejection of an incompatible catalogue option.
 
 These are fixture assertions, not evidence that a model applies the workflow.
-See [`docs/EVALUATING_AGENT_ACCESSIBILITY.md`](./EVALUATING_AGENT_ACCESSIBILITY.md).
+A small A/D pilot is recorded in
+[`docs/REPAIR_EVALUATION_RESULTS.md`](./REPAIR_EVALUATION_RESULTS.md); it found no
+skill effect on the core repair decision and documents two discarded runs. See
+[`docs/EVALUATING_AGENT_ACCESSIBILITY.md`](./EVALUATING_AGENT_ACCESSIBILITY.md).
 
 ## Token budget
 
