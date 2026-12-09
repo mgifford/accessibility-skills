@@ -7,11 +7,13 @@ record, not a timeless description.
 
 | Item | State |
 |---|---|
-| `main` before this phase | `b6987a6` — merge commit for PR #57 |
+| `main` before this phase | `2851b19` — merge commit for PR #58 |
 | PR #55 | **Merged** 2026-12-09T13:29:29Z. The previous handover said it was unmerged; that was outdated. |
 | PR #56 | **Merged** 2026-12-09T14:52:45Z. Corrected scorer, versioned reassessment, dashboard labels. |
 | PR #57 | **Merged** 2026-12-09T15:59:31Z. Human adjudication queue, validator, status and dashboard labels. |
-| Current change | Branch `feat/review-decide-cli`; [PR #58](https://github.com/mgifford/accessibility-skills/pull/58) |
+| PR #58 | **Merged** 2026-12-09T16:38:36Z. `--next` and `--decide` commands. |
+| PR #59 | **Open.** First human decision (`defective-ours-2#3`), state-aware tests, dashboard update. |
+| Current change | Branch `feat/review-evidence-pack`; [PR #60](https://github.com/mgifford/accessibility-skills/pull/60) |
 | Report site | <https://mgifford.github.io/accessibility-skills/> |
 | Code licence | AGPL-3.0 |
 | Results licence | Intended CC BY-SA 4.0, still pending author agreement; see `reports/NOTICE.md` |
@@ -19,12 +21,11 @@ record, not a timeless description.
 | New inference cost | **None** |
 
 PR #55 added the review fixtures, the v1 keyword scorer, the 18-call Cloudflare
-pilot, the original per-sample scores, and the original handover. All of those
-transcripts and scores remain in place. PR #56 corrected the scorer and published
-a versioned reassessment alongside them. PR #57 added the human adjudication
-queue, validator and generated status; it did not invent human decisions. This
-phase adds `--next` and `--decide` so a reviewer can record one decision without
-hand-editing JSON.
+pilot, the original per-sample scores, and the original handover. PR #56 corrected
+the scorer and published a versioned reassessment. PR #57 added the human
+adjudication queue, validator and generated status. PR #58 added `--next` and
+`--decide`. PR #59 records the first human decision. This phase adds reviewable
+evidence packs and author/date defaults; it does not record a decision.
 
 ## What this phase implemented
 
