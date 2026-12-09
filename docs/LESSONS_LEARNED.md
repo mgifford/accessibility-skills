@@ -112,3 +112,39 @@ in `ACCESSIBILITY.md` at `fe19eb2`; no new preference skill.
 - [Shared vocabulary review](../VOCABULARY_SYNC.md)
 - [Preference evaluation fixtures](../evals/preferences/evals.json)
 - [Evaluation limits](./EVALUATING_AGENT_ACCESSIBILITY.md)
+
+## 2026-12-09: page-level evaluation
+
+**Scope:** add rendered generation and repair-precision cases without creating a
+second model harness.
+
+### What worked
+
+1. **Separate generation from scoring.** The existing adapter produces the
+   response; the existing Playwright/axe setup evaluates it. No new model runner
+   or scoring engine was needed.
+2. **Pin and read the external training app.** The goose case reads
+   `record-a-goose-sighting` at `fef5019`, proves the baseline still reproduces
+   the two named defects, applies a surgical reference patch, and checks that
+   unrelated links, details, and form action survive.
+3. **Reference fixtures test the checks, not the model.** A passing page fixture
+   shows that the assertions, dark-mode emulation, forced-colours query, reflow
+   measurement, and axe integration run. It is not evidence of generation
+   quality.
+4. **Record the external dependency honestly.** The goose test skips when the
+   checkout is absent and never clones or modifies the app. CI therefore does
+   not silently claim coverage it did not run.
+5. **Keep the corpus with the skills.** Prompts, fixtures, adapters, and rendered
+   checks stay in this repository; the canonical guide should link to them, not
+   copy them.
+
+### What to watch
+
+- A single page and a single pair of defects are templates, not a benchmark.
+- Chromium-only results do not transfer automatically to Firefox, WebKit, native
+  Safari, Windows Contrast Themes, or assistive technology.
+- A model can pass the two named DOM checks while introducing visual or
+  interaction regressions elsewhere; the case does not cover the other declared
+  goose defects.
+- Real model runs need multiple samples and cost recording before any
+  comparative claim.
