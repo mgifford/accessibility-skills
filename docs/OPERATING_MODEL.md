@@ -455,6 +455,11 @@ Use reproducible fixtures, explicit expectations, and controlled model configura
 
 Model-based evaluations are optional and should disclose their limitations, model versions, and test conditions.
 
+`scripts/compare-evals.mjs` provides the provider-neutral harness: it runs a task
+under conditions A–E through an external agent command, writes the responses, and
+scores them with the existing deterministic assertions. It is validated by a stub
+agent in `npm run test:compare`; a real model run is still outstanding.
+
 A successful skill evaluation does not establish that every subsequent agent output will be accessible.
 
 ### Deterministic response assertions

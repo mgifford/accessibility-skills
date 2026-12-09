@@ -191,7 +191,10 @@ are hand-authored reference records, not model transcripts; a green suite is a
 regression guard for the fixtures, not evidence that an agent follows the
 guidance. `npm run test:evals` proves the assertions can fail, and
 `npm run test:guidance` guards the 31-criterion list, focus-criterion labels, and
-axe baseline tags.
+axe baseline tags. `npm run compare:evals` feeds the same tasks to an external
+agent command under controlled conditions A–E and reuses these assertions;
+`npm run test:compare` validates that harness with a stub agent, so no model or
+API key is required for routine checks.
 
 Representative skills include negative guardrails against unsupported
 conformance claims, disability inference, fabricated assistive-technology
