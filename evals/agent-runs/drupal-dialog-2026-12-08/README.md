@@ -9,8 +9,9 @@ hand-authored fixtures.
 - Results and limitations:
   [`docs/REPAIR_EVALUATION_RESULTS.md`](../../../docs/REPAIR_EVALUATION_RESULTS.md)
 
-`run3-pilot/` contains the clean A/D run. Two earlier attempts were discarded
-before the pilot because the fixture leaked the intended fix or mixed two runtime
-models; their outputs are not preserved here and must not be cited as results.
+`run3-pilot/` contains the clean A/D pilot. `run4-catalogue/` contains the A–E run
+against the published catalogue. Two earlier attempts were discarded before the
+pilot because the fixture leaked the intended fix or mixed two runtime models;
+their outputs are not preserved here and must not be cited as results.
 Statements inside the response files are the model's claims, not independently
 verified findings.
