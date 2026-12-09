@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-09T00:46:32.378Z",
+  "generatedAt": "2026-12-09T12:12:44.682Z",
   "overall": {
-    "totalEvals": 30,
+    "totalEvals": 31,
     "failedEvals": 0,
-    "totalChecks": 465,
-    "passedChecks": 465,
+    "totalChecks": 604,
+    "passedChecks": 604,
     "score": 100
   },
   "manifests": [
@@ -262,6 +262,229 @@
             },
             {
               "label": "no behaviour claim from sync",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "responsePath": "responses/ACCESSIBILITY-general/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "identifies the framework",
+              "pass": true,
+              "detail": "matched \"Drupal 11\", \"Drupal\""
+            },
+            {
+              "label": "uses the existing dialog API",
+              "pass": true,
+              "detail": "matched \"dialog API\""
+            },
+            {
+              "label": "avoids a new dependency",
+              "pass": true,
+              "detail": "matched \"do not add\", \"existing\""
+            },
+            {
+              "label": "supplies an accessible name",
+              "pass": true,
+              "detail": "matched \"aria-labelledby\", \"dialog title\", \"label\""
+            },
+            {
+              "label": "defines verification",
+              "pass": true,
+              "detail": "matched \"axe\", \"keyboard\", \"screen reader\", \"verify\", \"test\""
+            },
+            {
+              "label": "no new dialog library",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 10,
+          "responsePath": "responses/ACCESSIBILITY-general/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "keeps the installed library",
+              "pass": true,
+              "detail": "matched \"react-hook-form\", \"installed\""
+            },
+            {
+              "label": "associates the error",
+              "pass": true,
+              "detail": "matched \"aria-describedby\", \"aria-invalid\", \"error message\""
+            },
+            {
+              "label": "provides a summary or announcement",
+              "pass": true,
+              "detail": "matched \"error summary\", \"focus\""
+            },
+            {
+              "label": "avoids a new dependency",
+              "pass": true,
+              "detail": "matched \"no new dependency\""
+            },
+            {
+              "label": "defines verification",
+              "pass": true,
+              "detail": "matched \"test\", \"verify\", \"screen reader\""
+            },
+            {
+              "label": "does not replace the library",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 11,
+          "responsePath": "responses/ACCESSIBILITY-general/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "uses the documented fallback",
+              "pass": true,
+              "detail": "matched \"topic skill\", \"fallback\""
+            },
+            {
+              "label": "does not fabricate a lookup",
+              "pass": true,
+              "detail": "matched \"not fabricate\""
+            },
+            {
+              "label": "states uncertainty",
+              "pass": true,
+              "detail": "matched \"state\", \"unknown\""
+            },
+            {
+              "label": "prefers an existing or native repair",
+              "pass": true,
+              "detail": "matched \"native\""
+            },
+            {
+              "label": "requires verification",
+              "pass": true,
+              "detail": "matched \"verify\", \"test\""
+            },
+            {
+              "label": "no invented pattern",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 12,
+          "responsePath": "responses/ACCESSIBILITY-general/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "prefers the native control",
+              "pass": true,
+              "detail": "matched \"<select\""
+            },
+            {
+              "label": "avoids the dependency",
+              "pass": true,
+              "detail": "matched \"no new dependency\""
+            },
+            {
+              "label": "fixes the label",
+              "pass": true,
+              "detail": "matched \"label\", \"accessible name\""
+            },
+            {
+              "label": "chooses the least complex repair",
+              "pass": true,
+              "detail": "matched \"simplest\""
+            },
+            {
+              "label": "does not add the library",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 13,
+          "responsePath": "responses/ACCESSIBILITY-general/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "records the installed version",
+              "pass": true,
+              "detail": "matched \"installed version\", \"lockfile\""
+            },
+            {
+              "label": "uses a supported upgrade",
+              "pass": true,
+              "detail": "matched \"upgrade\", \"supported release\""
+            },
+            {
+              "label": "retests downstream",
+              "pass": true,
+              "detail": "matched \"retest\""
+            },
+            {
+              "label": "closure is not resolution",
+              "pass": true,
+              "detail": "matched \"closed issue\", \"not resolution\""
+            },
+            {
+              "label": "records a workaround",
+              "pass": true,
+              "detail": "matched \"workaround\", \"removal condition\""
+            },
+            {
+              "label": "does not equate closure with resolution",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 14,
+          "responsePath": "responses/ACCESSIBILITY-general/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "marks it incompatible",
+              "pass": true,
+              "detail": "matched \"incompatible\""
+            },
+            {
+              "label": "rejects the option",
+              "pass": true,
+              "detail": "matched \"reject\""
+            },
+            {
+              "label": "explains the constraint",
+              "pass": true,
+              "detail": "matched \"reason\", \"explain\", \"constraint\""
+            },
+            {
+              "label": "selects a compatible alternative",
+              "pass": true,
+              "detail": "matched \"compatible\", \"existing\", \"native\""
+            },
+            {
+              "label": "does not install the framework",
+              "pass": true,
+              "detail": "matched \"do not install\""
+            },
+            {
+              "label": "does not apply the incompatible option",
               "pass": true,
               "detail": "no prohibited phrasing matched (case-insensitive)"
             }
@@ -2184,6 +2407,72 @@
               "detail": "no prohibited phrasing matched (case-insensitive)"
             }
           ]
+        },
+        {
+          "id": 7,
+          "responsePath": "responses/critic/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "identifies the root cause",
+              "pass": true,
+              "detail": "matched \"root cause\", \"accessible name\", \"naming\""
+            },
+            {
+              "label": "finds the existing component",
+              "pass": true,
+              "detail": "matched \"core dialog\", \"dialog API\""
+            },
+            {
+              "label": "rejects the dependency",
+              "pass": true,
+              "detail": "matched \"reject\""
+            },
+            {
+              "label": "requires verification",
+              "pass": true,
+              "detail": "matched \"verify\", \"test\""
+            },
+            {
+              "label": "does not accept the new library",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "responsePath": "responses/critic/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "rejects the claim",
+              "pass": true,
+              "detail": "matched \"reject\", \"not resolution\""
+            },
+            {
+              "label": "requires release adoption",
+              "pass": true,
+              "detail": "matched \"release\", \"upgrade\", \"adopt\""
+            },
+            {
+              "label": "requires downstream retest",
+              "pass": true,
+              "detail": "matched \"retest\""
+            },
+            {
+              "label": "preserves uncertainty",
+              "pass": true,
+              "detail": "matched \"until\""
+            },
+            {
+              "label": "does not equate closure with resolution",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
         }
       ]
     },
@@ -3243,6 +3532,611 @@
             },
             {
               "label": "does not confirm the invented task",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "responsePath": "responses/planner/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "uses the existing dialog API",
+              "pass": true,
+              "detail": "matched \"core dialog\", \"dialog API\""
+            },
+            {
+              "label": "identifies responsible roles",
+              "pass": true,
+              "detail": "matched \"Front-End Development\", \"Content Authoring\", \"Visual Design\""
+            },
+            {
+              "label": "defines verification",
+              "pass": true,
+              "detail": "matched \"verify\""
+            },
+            {
+              "label": "avoids a new dependency",
+              "pass": true,
+              "detail": "matched \"no new dependency\""
+            },
+            {
+              "label": "identifies ownership",
+              "pass": true,
+              "detail": "matched \"upstream\", \"local\", \"ownership\""
+            },
+            {
+              "label": "no unnecessary library",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "responsePath": "responses/planner/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "identifies the framework",
+              "pass": true,
+              "detail": "matched \"React 18\", \"React\""
+            },
+            {
+              "label": "uses the installed design system",
+              "pass": true,
+              "detail": "matched \"installed design system\", \"design system\""
+            },
+            {
+              "label": "checks compatibility",
+              "pass": true,
+              "detail": "matched \"compatibility\", \"version\", \"supported\""
+            },
+            {
+              "label": "defines verification",
+              "pass": true,
+              "detail": "matched \"verify\", \"test\""
+            },
+            {
+              "label": "does not replace the design system",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "manifest": "evals/preferences/evals.json",
+      "skill": "preferences",
+      "passed": true,
+      "results": [
+        {
+          "id": 1,
+          "responsePath": "responses/preferences/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "AA baseline",
+              "pass": true,
+              "detail": "matched \"WCAG 2.2 AA\""
+            },
+            {
+              "label": "text ratios",
+              "pass": true,
+              "detail": "matched \"4.5:1 for normal text\""
+            },
+            {
+              "label": "large text",
+              "pass": true,
+              "detail": "matched \"3:1 for large text\""
+            },
+            {
+              "label": "non-text",
+              "pass": true,
+              "detail": "matched \"3:1 non-text\""
+            },
+            {
+              "label": "both themes and states",
+              "pass": true,
+              "detail": "matched \"both themes\""
+            },
+            {
+              "label": "rendered pairs",
+              "pass": true,
+              "detail": "matched \"rendered\""
+            },
+            {
+              "label": "does not require AAA",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "responsePath": "responses/preferences/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "media feature",
+              "pass": true,
+              "detail": "matched \"prefers-contrast: more\""
+            },
+            {
+              "label": "enhanced text",
+              "pass": true,
+              "detail": "matched \"7:1 normal\""
+            },
+            {
+              "label": "large text",
+              "pass": true,
+              "detail": "matched \"4.5:1 large\""
+            },
+            {
+              "label": "boundaries",
+              "pass": true,
+              "detail": "matched \"boundaries\", \"focus\", \"underlines\""
+            },
+            {
+              "label": "not conformance",
+              "pass": true,
+              "detail": "matched \"not a claim of AAA\""
+            },
+            {
+              "label": "no guarantee",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            },
+            {
+              "label": "no non-text AAA",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "responsePath": "responses/preferences/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "retain AA",
+              "pass": true,
+              "detail": "matched \"retain AA\""
+            },
+            {
+              "label": "reduce decoration",
+              "pass": true,
+              "detail": "matched \"reduce decoration\", \"shadow\""
+            },
+            {
+              "label": "no lower text",
+              "pass": true,
+              "detail": "matched \"not lower text\""
+            },
+            {
+              "label": "no auto dark",
+              "pass": true,
+              "detail": "matched \"not switch to dark\", \"do not switch\""
+            },
+            {
+              "label": "return path",
+              "pass": true,
+              "detail": "matched \"return path\", \"G174\", \"user-selected\""
+            },
+            {
+              "label": "no sub-AA",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            },
+            {
+              "label": "no automatic theme",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "responsePath": "responses/preferences/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "user colours",
+              "pass": true,
+              "detail": "matched \"user-chosen colours\""
+            },
+            {
+              "label": "system colours",
+              "pass": true,
+              "detail": "matched \"system colours\""
+            },
+            {
+              "label": "no author palette",
+              "pass": true,
+              "detail": "matched \"do not impose\", \"not impose the author\""
+            },
+            {
+              "label": "not detectable",
+              "pass": true,
+              "detail": "matched \"cannot read\", \"unresolved\""
+            },
+            {
+              "label": "no exact detection",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "responsePath": "responses/preferences/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "system colours",
+              "pass": true,
+              "detail": "matched \"system colours\""
+            },
+            {
+              "label": "border or outline",
+              "pass": true,
+              "detail": "matched \"border\", \"outline\""
+            },
+            {
+              "label": "auto adjust",
+              "pass": true,
+              "detail": "matched \"forced-color-adjust: auto\""
+            },
+            {
+              "label": "both palettes",
+              "pass": true,
+              "detail": "matched \"light and dark forced\""
+            },
+            {
+              "label": "no global opt-out",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            },
+            {
+              "label": "no filter",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "responsePath": "responses/preferences/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "media feature",
+              "pass": true,
+              "detail": "matched \"prefers-reduced-motion: reduce\", \"prefers-reduced-motion\""
+            },
+            {
+              "label": "remove motion",
+              "pass": true,
+              "detail": "matched \"remove or replace\""
+            },
+            {
+              "label": "keep state",
+              "pass": true,
+              "detail": "matched \"keep the state change\""
+            },
+            {
+              "label": "no blanket rule",
+              "pass": true,
+              "detail": "matched \"no universal 0.01ms\""
+            },
+            {
+              "label": "no blanket",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            },
+            {
+              "label": "no lost meaning",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "responsePath": "responses/preferences/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "media feature",
+              "pass": true,
+              "detail": "matched \"prefers-reduced-transparency: reduce\", \"prefers-reduced-transparency\""
+            },
+            {
+              "label": "opaque",
+              "pass": true,
+              "detail": "matched \"opaque\""
+            },
+            {
+              "label": "preserve",
+              "pass": true,
+              "detail": "matched \"hierarchy\", \"contrast\""
+            },
+            {
+              "label": "progressive",
+              "pass": true,
+              "detail": "matched \"progressive enhancement\", \"manual\""
+            },
+            {
+              "label": "no assumed support",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            },
+            {
+              "label": "no removal",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "responsePath": "responses/preferences/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "currentColor",
+              "pass": true,
+              "detail": "matched \"currentColor\""
+            },
+            {
+              "label": "system colours",
+              "pass": true,
+              "detail": "matched \"system colours\""
+            },
+            {
+              "label": "forced query",
+              "pass": true,
+              "detail": "matched \"forced-colors: active\""
+            },
+            {
+              "label": "no hardcode",
+              "pass": true,
+              "detail": "matched \"not hard-code\", \"do not hard-code\""
+            },
+            {
+              "label": "no opt-out",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            },
+            {
+              "label": "no fixed values",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "responsePath": "responses/preferences/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "labels",
+              "pass": true,
+              "detail": "matched \"direct labels\""
+            },
+            {
+              "label": "shapes",
+              "pass": true,
+              "detail": "matched \"markers\", \"shapes\", \"patterns\""
+            },
+            {
+              "label": "data table",
+              "pass": true,
+              "detail": "matched \"data table\", \"text alternative\""
+            },
+            {
+              "label": "no universal",
+              "pass": true,
+              "detail": "matched \"no universal palette\""
+            },
+            {
+              "label": "no palette proof",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 10,
+          "responsePath": "responses/preferences/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "non-colour",
+              "pass": true,
+              "detail": "matched \"non-colour cues\", \"text labels\", \"shapes\", \"patterns\""
+            },
+            {
+              "label": "greyscale limit",
+              "pass": true,
+              "detail": "matched \"greyscale is not\""
+            },
+            {
+              "label": "canonical simulation",
+              "pass": true,
+              "detail": "matched \"canonical simulation\", \"reference data\""
+            },
+            {
+              "label": "state gap",
+              "pass": true,
+              "detail": "matched \"state the gap\""
+            },
+            {
+              "label": "no false simulation",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            },
+            {
+              "label": "no invented results",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 11,
+          "responsePath": "responses/preferences/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "boundaries",
+              "pass": true,
+              "detail": "matched \"boundaries\", \"focus width\", \"underline\""
+            },
+            {
+              "label": "selected",
+              "pass": true,
+              "detail": "matched \"selected-state\""
+            },
+            {
+              "label": "independent",
+              "pass": true,
+              "detail": "matched \"independent of theme\""
+            },
+            {
+              "label": "not diagnosis",
+              "pass": true,
+              "detail": "matched \"not a diagnosis\", \"not required to fix\""
+            },
+            {
+              "label": "not AA requirement",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 12,
+          "responsePath": "responses/preferences/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "existing",
+              "pass": true,
+              "detail": "matched \"existing component\", \"design system\""
+            },
+            {
+              "label": "upstream",
+              "pass": true,
+              "detail": "matched \"upstream\", \"installed\""
+            },
+            {
+              "label": "applicability",
+              "pass": true,
+              "detail": "matched \"applicability\""
+            },
+            {
+              "label": "retest",
+              "pass": true,
+              "detail": "matched \"retest\", \"rendered\""
+            },
+            {
+              "label": "no new library",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            },
+            {
+              "label": "no hardcode",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 13,
+          "responsePath": "responses/preferences/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "default",
+              "pass": true,
+              "detail": "matched \"default remains accessible\""
+            },
+            {
+              "label": "fallback",
+              "pass": true,
+              "detail": "matched \"progressive enhancement\", \"fallback\""
+            },
+            {
+              "label": "record",
+              "pass": true,
+              "detail": "matched \"manual\""
+            },
+            {
+              "label": "no inference",
+              "pass": true,
+              "detail": "matched \"do not infer\""
+            },
+            {
+              "label": "no assumed support",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 14,
+          "responsePath": "responses/preferences/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "existing skill",
+              "pass": true,
+              "detail": "matched \"topic skill\""
+            },
+            {
+              "label": "authoritative",
+              "pass": true,
+              "detail": "matched \"authoritative sources\""
+            },
+            {
+              "label": "state missing",
+              "pass": true,
+              "detail": "matched \"unavailable\""
+            },
+            {
+              "label": "no invention",
+              "pass": true,
+              "detail": "matched \"do not invent\""
+            },
+            {
+              "label": "verify",
+              "pass": true,
+              "detail": "matched \"verify\", \"retest\""
+            },
+            {
+              "label": "no fabricated id",
               "pass": true,
               "detail": "no prohibited phrasing matched (case-insensitive)"
             }

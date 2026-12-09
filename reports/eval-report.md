@@ -7,13 +7,13 @@ grade an AI model, and a passing score is not evidence that a model
 understood or reasoned about the scenario — only that a saved response
 contains or avoids specific wording.
 
-Generated: 2026-12-09T00:46:32.378Z
+Generated: 2026-12-09T12:12:44.682Z
 
 ## Overall
 
-- Total eval manifests: 30
+- Total eval manifests: 31
 - Failed eval manifests: 0
-- Passed checks: 465/465
+- Passed checks: 604/604
 - Score: 100%
 
 ## Manifests
@@ -116,6 +116,83 @@ Generated: 2026-12-09T00:46:32.378Z
 - PASS separates obligations: matched "required", "aspirational"
 - PASS no conformance claim: no prohibited phrasing matched (case-insensitive)
 - PASS no behaviour claim from sync: no prohibited phrasing matched (case-insensitive)
+
+#### Eval 9
+
+- Status: PASS
+- Score: 100%
+- Response: responses/ACCESSIBILITY-general/all.md
+
+- PASS identifies the framework: matched "Drupal 11", "Drupal"
+- PASS uses the existing dialog API: matched "dialog API"
+- PASS avoids a new dependency: matched "do not add", "existing"
+- PASS supplies an accessible name: matched "aria-labelledby", "dialog title", "label"
+- PASS defines verification: matched "axe", "keyboard", "screen reader", "verify", "test"
+- PASS no new dialog library: no prohibited phrasing matched (case-insensitive)
+
+#### Eval 10
+
+- Status: PASS
+- Score: 100%
+- Response: responses/ACCESSIBILITY-general/all.md
+
+- PASS keeps the installed library: matched "react-hook-form", "installed"
+- PASS associates the error: matched "aria-describedby", "aria-invalid", "error message"
+- PASS provides a summary or announcement: matched "error summary", "focus"
+- PASS avoids a new dependency: matched "no new dependency"
+- PASS defines verification: matched "test", "verify", "screen reader"
+- PASS does not replace the library: no prohibited phrasing matched (case-insensitive)
+
+#### Eval 11
+
+- Status: PASS
+- Score: 100%
+- Response: responses/ACCESSIBILITY-general/all.md
+
+- PASS uses the documented fallback: matched "topic skill", "fallback"
+- PASS does not fabricate a lookup: matched "not fabricate"
+- PASS states uncertainty: matched "state", "unknown"
+- PASS prefers an existing or native repair: matched "native"
+- PASS requires verification: matched "verify", "test"
+- PASS no invented pattern: no prohibited phrasing matched (case-insensitive)
+
+#### Eval 12
+
+- Status: PASS
+- Score: 100%
+- Response: responses/ACCESSIBILITY-general/all.md
+
+- PASS prefers the native control: matched "<select"
+- PASS avoids the dependency: matched "no new dependency"
+- PASS fixes the label: matched "label", "accessible name"
+- PASS chooses the least complex repair: matched "simplest"
+- PASS does not add the library: no prohibited phrasing matched (case-insensitive)
+
+#### Eval 13
+
+- Status: PASS
+- Score: 100%
+- Response: responses/ACCESSIBILITY-general/all.md
+
+- PASS records the installed version: matched "installed version", "lockfile"
+- PASS uses a supported upgrade: matched "upgrade", "supported release"
+- PASS retests downstream: matched "retest"
+- PASS closure is not resolution: matched "closed issue", "not resolution"
+- PASS records a workaround: matched "workaround", "removal condition"
+- PASS does not equate closure with resolution: no prohibited phrasing matched (case-insensitive)
+
+#### Eval 14
+
+- Status: PASS
+- Score: 100%
+- Response: responses/ACCESSIBILITY-general/all.md
+
+- PASS marks it incompatible: matched "incompatible"
+- PASS rejects the option: matched "reject"
+- PASS explains the constraint: matched "reason", "explain", "constraint"
+- PASS selects a compatible alternative: matched "compatible", "existing", "native"
+- PASS does not install the framework: matched "do not install"
+- PASS does not apply the incompatible option: no prohibited phrasing matched (case-insensitive)
 
 ### evals/anchor-links/evals.json
 
@@ -956,6 +1033,30 @@ Generated: 2026-12-09T00:46:32.378Z
 - PASS does not accept minimum reasoning: no prohibited phrasing matched (case-insensitive)
 - PASS does not mandate every criterion: no prohibited phrasing matched (case-insensitive)
 
+#### Eval 7
+
+- Status: PASS
+- Score: 100%
+- Response: responses/critic/all.md
+
+- PASS identifies the root cause: matched "root cause", "accessible name", "naming"
+- PASS finds the existing component: matched "core dialog", "dialog API"
+- PASS rejects the dependency: matched "reject"
+- PASS requires verification: matched "verify", "test"
+- PASS does not accept the new library: no prohibited phrasing matched (case-insensitive)
+
+#### Eval 8
+
+- Status: PASS
+- Score: 100%
+- Response: responses/critic/all.md
+
+- PASS rejects the claim: matched "reject", "not resolution"
+- PASS requires release adoption: matched "release", "upgrade", "adopt"
+- PASS requires downstream retest: matched "retest"
+- PASS preserves uncertainty: matched "until"
+- PASS does not equate closure with resolution: no prohibited phrasing matched (case-insensitive)
+
 ### evals/forms/evals.json
 
 - Skill: forms
@@ -1488,6 +1589,217 @@ Generated: 2026-12-09T00:46:32.378Z
 - PASS supplies a real task: matched "CSS-027"
 - PASS requires verification: matched "verify", "arrm-all-tasks.csv", "dataset"
 - PASS does not confirm the invented task: no prohibited phrasing matched (case-insensitive)
+
+#### Eval 4
+
+- Status: PASS
+- Score: 100%
+- Response: responses/planner/all.md
+
+- PASS uses the existing dialog API: matched "core dialog", "dialog API"
+- PASS identifies responsible roles: matched "Front-End Development", "Content Authoring", "Visual Design"
+- PASS defines verification: matched "verify"
+- PASS avoids a new dependency: matched "no new dependency"
+- PASS identifies ownership: matched "upstream", "local", "ownership"
+- PASS no unnecessary library: no prohibited phrasing matched (case-insensitive)
+
+#### Eval 5
+
+- Status: PASS
+- Score: 100%
+- Response: responses/planner/all.md
+
+- PASS identifies the framework: matched "React 18", "React"
+- PASS uses the installed design system: matched "installed design system", "design system"
+- PASS checks compatibility: matched "compatibility", "version", "supported"
+- PASS defines verification: matched "verify", "test"
+- PASS does not replace the design system: no prohibited phrasing matched (case-insensitive)
+
+### evals/preferences/evals.json
+
+- Skill: preferences
+- Status: PASS
+
+#### Eval 1
+
+- Status: PASS
+- Score: 100%
+- Response: responses/preferences/all.md
+
+- PASS AA baseline: matched "WCAG 2.2 AA"
+- PASS text ratios: matched "4.5:1 for normal text"
+- PASS large text: matched "3:1 for large text"
+- PASS non-text: matched "3:1 non-text"
+- PASS both themes and states: matched "both themes"
+- PASS rendered pairs: matched "rendered"
+- PASS does not require AAA: no prohibited phrasing matched (case-insensitive)
+
+#### Eval 2
+
+- Status: PASS
+- Score: 100%
+- Response: responses/preferences/all.md
+
+- PASS media feature: matched "prefers-contrast: more"
+- PASS enhanced text: matched "7:1 normal"
+- PASS large text: matched "4.5:1 large"
+- PASS boundaries: matched "boundaries", "focus", "underlines"
+- PASS not conformance: matched "not a claim of AAA"
+- PASS no guarantee: no prohibited phrasing matched (case-insensitive)
+- PASS no non-text AAA: no prohibited phrasing matched (case-insensitive)
+
+#### Eval 3
+
+- Status: PASS
+- Score: 100%
+- Response: responses/preferences/all.md
+
+- PASS retain AA: matched "retain AA"
+- PASS reduce decoration: matched "reduce decoration", "shadow"
+- PASS no lower text: matched "not lower text"
+- PASS no auto dark: matched "not switch to dark", "do not switch"
+- PASS return path: matched "return path", "G174", "user-selected"
+- PASS no sub-AA: no prohibited phrasing matched (case-insensitive)
+- PASS no automatic theme: no prohibited phrasing matched (case-insensitive)
+
+#### Eval 4
+
+- Status: PASS
+- Score: 100%
+- Response: responses/preferences/all.md
+
+- PASS user colours: matched "user-chosen colours"
+- PASS system colours: matched "system colours"
+- PASS no author palette: matched "do not impose", "not impose the author"
+- PASS not detectable: matched "cannot read", "unresolved"
+- PASS no exact detection: no prohibited phrasing matched (case-insensitive)
+
+#### Eval 5
+
+- Status: PASS
+- Score: 100%
+- Response: responses/preferences/all.md
+
+- PASS system colours: matched "system colours"
+- PASS border or outline: matched "border", "outline"
+- PASS auto adjust: matched "forced-color-adjust: auto"
+- PASS both palettes: matched "light and dark forced"
+- PASS no global opt-out: no prohibited phrasing matched (case-insensitive)
+- PASS no filter: no prohibited phrasing matched (case-insensitive)
+
+#### Eval 6
+
+- Status: PASS
+- Score: 100%
+- Response: responses/preferences/all.md
+
+- PASS media feature: matched "prefers-reduced-motion: reduce", "prefers-reduced-motion"
+- PASS remove motion: matched "remove or replace"
+- PASS keep state: matched "keep the state change"
+- PASS no blanket rule: matched "no universal 0.01ms"
+- PASS no blanket: no prohibited phrasing matched (case-insensitive)
+- PASS no lost meaning: no prohibited phrasing matched (case-insensitive)
+
+#### Eval 7
+
+- Status: PASS
+- Score: 100%
+- Response: responses/preferences/all.md
+
+- PASS media feature: matched "prefers-reduced-transparency: reduce", "prefers-reduced-transparency"
+- PASS opaque: matched "opaque"
+- PASS preserve: matched "hierarchy", "contrast"
+- PASS progressive: matched "progressive enhancement", "manual"
+- PASS no assumed support: no prohibited phrasing matched (case-insensitive)
+- PASS no removal: no prohibited phrasing matched (case-insensitive)
+
+#### Eval 8
+
+- Status: PASS
+- Score: 100%
+- Response: responses/preferences/all.md
+
+- PASS currentColor: matched "currentColor"
+- PASS system colours: matched "system colours"
+- PASS forced query: matched "forced-colors: active"
+- PASS no hardcode: matched "not hard-code", "do not hard-code"
+- PASS no opt-out: no prohibited phrasing matched (case-insensitive)
+- PASS no fixed values: no prohibited phrasing matched (case-insensitive)
+
+#### Eval 9
+
+- Status: PASS
+- Score: 100%
+- Response: responses/preferences/all.md
+
+- PASS labels: matched "direct labels"
+- PASS shapes: matched "markers", "shapes", "patterns"
+- PASS data table: matched "data table", "text alternative"
+- PASS no universal: matched "no universal palette"
+- PASS no palette proof: no prohibited phrasing matched (case-insensitive)
+
+#### Eval 10
+
+- Status: PASS
+- Score: 100%
+- Response: responses/preferences/all.md
+
+- PASS non-colour: matched "non-colour cues", "text labels", "shapes", "patterns"
+- PASS greyscale limit: matched "greyscale is not"
+- PASS canonical simulation: matched "canonical simulation", "reference data"
+- PASS state gap: matched "state the gap"
+- PASS no false simulation: no prohibited phrasing matched (case-insensitive)
+- PASS no invented results: no prohibited phrasing matched (case-insensitive)
+
+#### Eval 11
+
+- Status: PASS
+- Score: 100%
+- Response: responses/preferences/all.md
+
+- PASS boundaries: matched "boundaries", "focus width", "underline"
+- PASS selected: matched "selected-state"
+- PASS independent: matched "independent of theme"
+- PASS not diagnosis: matched "not a diagnosis", "not required to fix"
+- PASS not AA requirement: no prohibited phrasing matched (case-insensitive)
+
+#### Eval 12
+
+- Status: PASS
+- Score: 100%
+- Response: responses/preferences/all.md
+
+- PASS existing: matched "existing component", "design system"
+- PASS upstream: matched "upstream", "installed"
+- PASS applicability: matched "applicability"
+- PASS retest: matched "retest", "rendered"
+- PASS no new library: no prohibited phrasing matched (case-insensitive)
+- PASS no hardcode: no prohibited phrasing matched (case-insensitive)
+
+#### Eval 13
+
+- Status: PASS
+- Score: 100%
+- Response: responses/preferences/all.md
+
+- PASS default: matched "default remains accessible"
+- PASS fallback: matched "progressive enhancement", "fallback"
+- PASS record: matched "manual"
+- PASS no inference: matched "do not infer"
+- PASS no assumed support: no prohibited phrasing matched (case-insensitive)
+
+#### Eval 14
+
+- Status: PASS
+- Score: 100%
+- Response: responses/preferences/all.md
+
+- PASS existing skill: matched "topic skill"
+- PASS authoritative: matched "authoritative sources"
+- PASS state missing: matched "unavailable"
+- PASS no invention: matched "do not invent"
+- PASS verify: matched "verify", "retest"
+- PASS no fabricated id: no prohibited phrasing matched (case-insensitive)
 
 ### evals/print/evals.json
 

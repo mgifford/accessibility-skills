@@ -27,6 +27,8 @@ maintained and how it relates to `ACCESSIBILITY.md`.
   limits.
 - [React form repair evaluation](./REACT_FORM_EVALUATION_RESULTS.md) — a
   ceiling-result A–E run with react-hook-form and catalogue traceability.
+- [Evaluation reports](../reports/README.md) — model/run registry,
+  dashboard, and the evidence boundary.
 - [Page-level evaluation](./PAGE_EVALS.md) — rendered generation and
   repair-precision cases, model-response workflow, and upstream handoff.
 - [Lessons learned](./LESSONS_LEARNED.md) — dated records of corrections,

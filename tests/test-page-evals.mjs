@@ -105,16 +105,16 @@ try {
 
     if (testCase.forcedColors) {
       await page.emulateMedia({ colorScheme: 'light', forcedColors: 'active' });
-      const forced = await page.evaluate(() => {
-        const panel = document.querySelector('.panel');
+      const forced = await page.evaluate((selector) => {
+        const panel = document.querySelector(selector);
         const style = panel ? getComputedStyle(panel) : null;
         return {
           borderStyle: style?.borderLeftStyle ?? style?.borderTopStyle ?? 'none',
           text: document.body.innerText,
         };
-      });
+      }, testCase.forcedColorsSelector ?? '.panel');
       check(`${prefix}forced-colours boundary`, forced.borderStyle !== 'none', forced.borderStyle);
-      check(`${prefix}forced-colours text remains`, forced.text.includes('Sighting recorded'));
+      check(`${prefix}forced-colours text remains`, forced.text.includes(testCase.forcedColorsText ?? 'Sighting recorded'));
     }
 
     if (testCase.reflowAt) {

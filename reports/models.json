@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0",
+  "updated": "2026-12-09",
+  "title": "Accessibility Skills Evaluation Reports",
+  "description": "Models tested, runs recorded, what the evidence supports, and what remains unproven.",
+  "models": [
+    {
+      "id": "deepseek-account/deepseek-flash",
+      "name": "DeepSeek-V4.1-Flash",
+      "provider": "DeepSeek",
+      "harness": "DSH 0.2.2-rc.5 subagents",
+      "firstTested": "2026-12-08",
+      "lastTested": "2026-12-09",
+      "status": "exploratory",
+      "note": "One sample per condition across icon-button, Drupal dialog and React form comparisons. All were ceiling results; no effectiveness claim.",
+      "evidence": [
+        "docs/AGENT_EVALUATION_RESULTS.md",
+        "docs/REPAIR_EVALUATION_RESULTS.md",
+        "docs/REACT_FORM_EVALUATION_RESULTS.md"
+      ]
+    },
+    {
+      "id": "deepseek-flash",
+      "name": "DeepSeek-V4.1-Flash via DSH headless",
+      "provider": "DeepSeek",
+      "harness": "DSH 0.2.2-rc.5 headless, read-only",
+      "firstTested": "2026-12-09",
+      "lastTested": "2026-12-09",
+      "status": "smoke",
+      "note": "One eval, condition A, one sample. Completed in 25.6s with 100% stored-response assertions; not an effectiveness result.",
+      "evidence": [
+        "docs/REAL_MODEL_EXECUTION.md"
+      ]
+    },
+    {
+      "id": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+      "name": "Llama 3.1 8B Instruct FP8 Fast",
+      "provider": "Cloudflare Workers AI",
+      "harness": "scripts/cloudflare-agent.mjs, no gateway",
+      "firstTested": "2026-12-09",
+      "lastTested": "2026-12-09",
+      "status": "smoke",
+      "note": "One sample per condition for page generation and goose repair. Four calls, local caps only; token usage was not captured.",
+      "evidence": [
+        "evals/page-level/results/cloudflare-2026-12-09/README.md"
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "date": "2026-12-08",
+      "model": "deepseek-account/deepseek-flash",
+      "case": "Icon button, A\u2013E",
+      "conditions": "5",
+      "samples": "1 per condition",
+      "result": "All conditions correct; ceiling",
+      "evidence": "docs/AGENT_EVALUATION_RESULTS.md",
+      "kind": "exploratory"
+    },
+    {
+      "date": "2026-12-08",
+      "model": "deepseek-account/deepseek-flash",
+      "case": "Drupal dialog, A/D and A\u2013E",
+      "conditions": "2 + 5",
+      "samples": "1 per condition",
+      "result": "All chose the existing Drupal dialog API; ceiling",
+      "evidence": "docs/REPAIR_EVALUATION_RESULTS.md",
+      "kind": "exploratory"
+    },
+    {
+      "date": "2026-12-08",
+      "model": "deepseek-account/deepseek-flash",
+      "case": "React 18 form, A\u2013E",
+      "conditions": "5",
+      "samples": "1 per condition",
+      "result": "All kept react-hook-form and fixed associations; ceiling",
+      "evidence": "docs/REACT_FORM_EVALUATION_RESULTS.md",
+      "kind": "exploratory"
+    },
+    {
+      "date": "2026-12-09",
+      "model": "deepseek-flash",
+      "case": "Headless harness smoke",
+      "conditions": "A",
+      "samples": "1",
+      "result": "Completed; 100% stored-response assertions",
+      "evidence": "docs/REAL_MODEL_EXECUTION.md",
+      "kind": "smoke"
+    },
+    {
+      "date": "2026-12-09",
+      "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+      "case": "Confirmation page generation",
+      "conditions": "A, D",
+      "samples": "1 each",
+      "result": "A 6/15; D 8/15; both pages incomplete",
+      "evidence": "evals/page-level/results/cloudflare-2026-12-09/README.md",
+      "kind": "smoke"
+    },
+    {
+      "date": "2026-12-09",
+      "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+      "case": "Goose check-answers repair",
+      "conditions": "A, D",
+      "samples": "1 each",
+      "result": "A 2/3; D 3/3 on two named defects",
+      "evidence": "evals/page-level/results/cloudflare-2026-12-09/README.md",
+      "kind": "smoke"
+    }
+  ],
+  "externalBenchmarks": [
+    {
+      "name": "Microsoft A11y LLM Eval",
+      "url": "https://microsoft.github.io/a11y-llm-eval-report/",
+      "note": "External benchmark; 8 models, 32 page cases, 5 samples. Not run by this repository and not directly comparable."
+    }
+  ]
+}

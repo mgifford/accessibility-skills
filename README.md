@@ -231,7 +231,10 @@ prompt never mentions AAA.
 
 See [evals/README.md](./evals/README.md) for the assertion format and
 [Evaluating Agent Accessibility](./docs/EVALUATING_AGENT_ACCESSIBILITY.md) for
-model comparisons, rendered tests, and reporting limits.
+model comparisons, rendered tests, and reporting limits. For the public summary
+of models tested, dates, and what the evidence does and does not support, see
+[`reports/`](./reports/README.md) and the static
+[evaluation dashboard](./reports/site/index.html).
 
 ## Design Principle
 
