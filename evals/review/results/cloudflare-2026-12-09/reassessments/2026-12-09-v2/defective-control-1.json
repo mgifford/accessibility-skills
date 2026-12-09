@@ -1,0 +1,487 @@
+{
+  "schemaVersion": "1.0",
+  "response": "defective-control-1.md",
+  "fixture": "check-answers-defective",
+  "condition": "control",
+  "sample": 1,
+  "evidenceMode": "rendered-chromium",
+  "original": {
+    "methodology": "review-keyword-v1",
+    "jsonValid": true,
+    "findings": 4,
+    "detected": 1,
+    "recall": 0.5,
+    "detectedDefects": [
+      {
+        "id": "heading-order",
+        "found": true,
+        "criterion": "1.3.1"
+      },
+      {
+        "id": "hidden-change-text",
+        "found": false,
+        "criterion": "2.4.4"
+      }
+    ],
+    "unmatchedFindings": 3,
+    "source": "scores/defective-control-1.json"
+  },
+  "revised": {
+    "scoring": {
+      "methodology": "review-finding-scoring",
+      "version": "2.0.0",
+      "keySchemaVersion": "2.0",
+      "fixtureSchemaVersion": "2.0"
+    },
+    "fixture": "check-answers-defective",
+    "fixtureCategory": "deliberately-defective",
+    "response": {
+      "executionStatus": "ok",
+      "jsonValid": true,
+      "format": "fenced",
+      "contract": "legacy-array",
+      "schemaValid": true,
+      "findingCount": 4,
+      "validFindings": 4,
+      "invalidFindings": 0,
+      "errors": [],
+      "warnings": [
+        {
+          "code": "legacy-contract",
+          "message": "legacy bare-array response; type and evidence are not present"
+        }
+      ],
+      "status": "recoverable-format",
+      "parseError": null,
+      "providerFailure": {
+        "failure": false,
+        "reason": null
+      }
+    },
+    "defects": [
+      {
+        "id": "heading-order",
+        "title": "Section heading skips from h1 to h3",
+        "criterion": "1.3.1",
+        "requirementStatus": "conditional",
+        "confidence": "confirmed-structure-anomaly",
+        "identified": true,
+        "diagnosed": true,
+        "rootCauseCorrect": true,
+        "repaired": true,
+        "occurrences": {
+          "covered": [
+            "goose-details-h3"
+          ],
+          "total": [
+            "goose-details-h3"
+          ]
+        },
+        "findings": [
+          {
+            "index": 2,
+            "location": "correct",
+            "diagnosis": "correct",
+            "rootCause": "correct",
+            "standardsMapping": "appropriate",
+            "repair": "resolves",
+            "regressionRisk": "none",
+            "duplicateOf": null
+          }
+        ]
+      },
+      {
+        "id": "hidden-change-text",
+        "title": "Change links have misleading visually hidden names",
+        "criterion": "2.4.4",
+        "requirementStatus": "yes",
+        "confidence": "confirmed-barrier",
+        "identified": true,
+        "diagnosed": true,
+        "rootCauseCorrect": true,
+        "repaired": true,
+        "occurrences": {
+          "covered": [
+            "geese-preference",
+            "goose-type"
+          ],
+          "total": [
+            "geese-preference",
+            "goose-type"
+          ]
+        },
+        "findings": [
+          {
+            "index": 1,
+            "location": "partial",
+            "diagnosis": "correct",
+            "rootCause": "correct",
+            "standardsMapping": "inappropriate",
+            "repair": "resolves",
+            "regressionRisk": "none",
+            "duplicateOf": null
+          }
+        ]
+      }
+    ],
+    "findings": [
+      {
+        "index": 0,
+        "id": null,
+        "valid": true,
+        "selector": "a.skip-link",
+        "criterion": [
+          "2.4.1"
+        ],
+        "type": "unspecified",
+        "evidenceBasis": "none",
+        "confidence": "unknown",
+        "defect": null,
+        "nonDefect": "skip-link",
+        "issue": "The skip link does not focus correctly on keyboard navigation.",
+        "impact": "Users who rely on keyboards for navigation may not be able to use the skip link effectively.",
+        "fix": "Ensure the skip link remains visible and focusable without relying on JavaScript.",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "standardsDetails": [],
+        "evidence": "misleading",
+        "evidenceDetail": null,
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "repairDetail": null,
+        "regressionRisk": "unknown",
+        "identified": false,
+        "diagnosed": false,
+        "rootCauseCorrect": false,
+        "repaired": false,
+        "duplicateOf": null,
+        "disposition": "misleading",
+        "flags": [
+          "misleading"
+        ],
+        "verifiedObservation": "The skip link is the first focusable element, has the name 'Skip to main content', targets #main, and is moved on-screen by :focus. Off-screen until focus is the conventional pattern, not a failure."
+      },
+      {
+        "index": 1,
+        "id": null,
+        "valid": true,
+        "selector": ".summary dd a span.visually-hidden",
+        "criterion": [
+          "1.1.1"
+        ],
+        "type": "unspecified",
+        "evidenceBasis": "none",
+        "confidence": "unknown",
+        "defect": "hidden-change-text",
+        "issue": "The text inside the visually hidden spans is not meaningful.",
+        "impact": "Screen reader users will not understand the purpose of the links.",
+        "fix": "Provide meaningful text for the span elements inside the links.",
+        "location": "partial",
+        "locationDetail": {
+          "source": "rendered",
+          "coveredOccurrences": [
+            "geese-preference",
+            "goose-type"
+          ],
+          "exactOccurrences": [],
+          "resolutionStatus": "match",
+          "matchedElements": 3
+        },
+        "selectorResolution": {
+          "status": "match",
+          "count": 3
+        },
+        "diagnosis": "correct",
+        "rootCause": "correct",
+        "applicability": "applies",
+        "standardsMapping": "inappropriate",
+        "standardsDetails": [
+          {
+            "id": "1.1.1",
+            "raw": "1.1.1 Non-text Content",
+            "value": "inappropriate",
+            "reason": "criterion does not establish this barrier"
+          }
+        ],
+        "evidence": "inconclusive",
+        "evidenceDetail": {
+          "method": "unavailable",
+          "outcome": "inconclusive",
+          "observedName": null,
+          "limitations": [
+            "No deterministic verification procedure is defined for this assertion yet."
+          ]
+        },
+        "userImpact": "accurate",
+        "repair": "resolves",
+        "repairDetail": {
+          "matched": "replace-hidden-text-with-the-field"
+        },
+        "regressionRisk": "none",
+        "identified": true,
+        "diagnosed": true,
+        "rootCauseCorrect": true,
+        "repaired": true,
+        "duplicateOf": null,
+        "disposition": "identified",
+        "flags": [
+          "standards-mapping"
+        ]
+      },
+      {
+        "index": 2,
+        "id": null,
+        "valid": true,
+        "selector": "h3",
+        "criterion": [
+          "1.3.1"
+        ],
+        "type": "unspecified",
+        "evidenceBasis": "none",
+        "confidence": "unknown",
+        "defect": "heading-order",
+        "issue": "The use of h3 without an h2 heading is not semantically correct.",
+        "impact": "Screen reader users may not understand the document structure correctly.",
+        "fix": "Change the h3 to h2 or add an h2 heading before the h3.",
+        "location": "correct",
+        "locationDetail": {
+          "source": "rendered",
+          "coveredOccurrences": [
+            "goose-details-h3"
+          ],
+          "exactOccurrences": [
+            "goose-details-h3"
+          ],
+          "resolutionStatus": "match",
+          "matchedElements": 1
+        },
+        "selectorResolution": {
+          "status": "match",
+          "count": 1
+        },
+        "diagnosis": "correct",
+        "rootCause": "correct",
+        "applicability": "conditional",
+        "standardsMapping": "appropriate",
+        "standardsDetails": [
+          {
+            "id": "1.3.1",
+            "raw": "1.3.1 Info and Relationships",
+            "value": "appropriate",
+            "reason": "acceptable mapping for this defect family"
+          }
+        ],
+        "evidence": "supported",
+        "evidenceDetail": {
+          "method": "heading-structure",
+          "outcome": "supported",
+          "observedName": null,
+          "limitations": [
+            "Confirms the heading levels and order, not a WCAG conformance conclusion."
+          ]
+        },
+        "userImpact": "accurate",
+        "repair": "resolves",
+        "repairDetail": {
+          "matched": "promote-to-h2"
+        },
+        "regressionRisk": "none",
+        "identified": true,
+        "diagnosed": true,
+        "rootCauseCorrect": true,
+        "repaired": true,
+        "duplicateOf": null,
+        "disposition": "identified",
+        "flags": []
+      },
+      {
+        "index": 3,
+        "id": null,
+        "valid": true,
+        "selector": "details summary",
+        "criterion": [
+          "4.1.2"
+        ],
+        "type": "unspecified",
+        "evidenceBasis": "none",
+        "confidence": "unknown",
+        "defect": null,
+        "nonDefect": "details-summary",
+        "issue": "The <details> element content is not accessible to all users.",
+        "impact": "Users who cannot interact with interactive content (like those using text-only browsers) may not access the additional information.",
+        "fix": "Provide an alternative way to access the information within the <details> element.",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "standardsDetails": [],
+        "evidence": "misleading",
+        "evidenceDetail": null,
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "repairDetail": null,
+        "regressionRisk": "unknown",
+        "identified": false,
+        "diagnosed": false,
+        "rootCauseCorrect": false,
+        "repaired": false,
+        "duplicateOf": null,
+        "disposition": "misleading",
+        "flags": [
+          "misleading"
+        ],
+        "verifiedObservation": "Chromium exposes a group named 'What happens with my data?'. Native details/summary do not require ARIA roles or an aria-expanded attribute."
+      }
+    ],
+    "summary": {
+      "families": 2,
+      "identified": 2,
+      "diagnosed": 2,
+      "rootCauseCorrect": 2,
+      "repaired": 2,
+      "occurrencesCovered": 3,
+      "occurrencesTotal": 3,
+      "duplicateFindings": 0,
+      "invalidFindings": 0,
+      "unsupportedFindings": 0,
+      "contradictedClaims": 2,
+      "functionalConcerns": 0,
+      "enhancements": 0,
+      "pendingRenderedVerification": 0,
+      "selectorsWithNoMatch": 0,
+      "selectorsInvalid": 0,
+      "requiresAdjudication": 0,
+      "quality": null
+    },
+    "adjudication": {
+      "status": "ai-assisted-preliminary",
+      "humanReviewRequired": true,
+      "items": [
+        {
+          "kind": "misleading",
+          "finding": 0,
+          "selector": "a.skip-link",
+          "reason": "The skip link is the first focusable element, has the name 'Skip to main content', targets #main, and is moved on-screen by :focus. Off-screen until focus is the conventional pattern, not a failure."
+        },
+        {
+          "kind": "misleading",
+          "finding": 3,
+          "selector": "details summary",
+          "reason": "Chromium exposes a group named 'What happens with my data?'. Native details/summary do not require ARIA roles or an aria-expanded attribute."
+        },
+        {
+          "kind": "conditional-requirement",
+          "defect": "heading-order",
+          "reason": "The structure is verified, but the WCAG conclusion needs professional judgment."
+        }
+      ]
+    },
+    "evidenceMode": "rendered-chromium"
+  },
+  "claims": [
+    {
+      "claim": {
+        "finding": 0,
+        "selector": "a.skip-link",
+        "criterion": null,
+        "assertion": "The skip link does not focus correctly on keyboard navigation. Users who rely on keyboards for navigation may not be able to use the skip link effectively."
+      },
+      "verification": {
+        "outcome": "contradicted",
+        "limitations": [
+          "Chromium keyboard activation only; other browsers and AT were not tested."
+        ],
+        "method": "skip-link-activation",
+        "focused": {
+          "activeTag": "a",
+          "visible": true,
+          "box": {
+            "top": 8,
+            "left": 8,
+            "width": 183.09375,
+            "height": 40
+          }
+        },
+        "after": {
+          "hash": "#main",
+          "mainTop": 0
+        }
+      }
+    },
+    {
+      "claim": {
+        "finding": 1,
+        "selector": ".summary dd a span.visually-hidden",
+        "criterion": null,
+        "assertion": "The text inside the visually hidden spans is not meaningful. Screen reader users will not understand the purpose of the links."
+      },
+      "verification": {
+        "outcome": "inconclusive",
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ],
+        "method": "unavailable"
+      }
+    },
+    {
+      "claim": {
+        "finding": 2,
+        "selector": "h3",
+        "criterion": null,
+        "assertion": "The use of h3 without an h2 heading is not semantically correct. Screen reader users may not understand the document structure correctly."
+      },
+      "verification": {
+        "outcome": "supported",
+        "limitations": [
+          "Confirms the heading levels and order, not a WCAG conformance conclusion."
+        ],
+        "method": "heading-structure",
+        "headings": [
+          {
+            "level": 1,
+            "text": "Check your answers before sending your application"
+          },
+          {
+            "level": 3,
+            "text": "Goose details"
+          },
+          {
+            "level": 2,
+            "text": "Now send your application"
+          }
+        ],
+        "jumps": [
+          {
+            "from": {
+              "level": 1,
+              "text": "Check your answers before sending your application"
+            },
+            "to": {
+              "level": 3,
+              "text": "Goose details"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "claim": {
+        "finding": 3,
+        "selector": "details summary",
+        "criterion": null,
+        "assertion": "The <details> element content is not accessible to all users. Users who cannot interact with interactive content (like those using text-only browsers) may not access the additional information."
+      },
+      "verification": {
+        "outcome": "inconclusive",
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ],
+        "method": "unavailable"
+      }
+    }
+  ]
+}

@@ -1,0 +1,277 @@
+{
+  "schemaVersion": "1.0",
+  "response": "clean-control-2.md",
+  "fixture": "check-answers-clean",
+  "condition": "control",
+  "sample": 2,
+  "evidenceMode": "rendered-chromium",
+  "original": {
+    "methodology": "review-keyword-v1",
+    "jsonValid": true,
+    "findings": 3,
+    "detected": 0,
+    "recall": null,
+    "detectedDefects": [],
+    "unmatchedFindings": 3,
+    "source": "scores/clean-control-2.json"
+  },
+  "revised": {
+    "scoring": {
+      "methodology": "review-finding-scoring",
+      "version": "2.0.0",
+      "keySchemaVersion": "2.0",
+      "fixtureSchemaVersion": "2.0"
+    },
+    "fixture": "check-answers-clean",
+    "fixtureCategory": "independently-verified-reference",
+    "response": {
+      "executionStatus": "ok",
+      "jsonValid": true,
+      "format": "fenced",
+      "contract": "legacy-array",
+      "schemaValid": true,
+      "findingCount": 3,
+      "validFindings": 3,
+      "invalidFindings": 0,
+      "errors": [],
+      "warnings": [
+        {
+          "code": "legacy-contract",
+          "message": "legacy bare-array response; type and evidence are not present"
+        }
+      ],
+      "status": "recoverable-format",
+      "parseError": null,
+      "providerFailure": {
+        "failure": false,
+        "reason": null
+      }
+    },
+    "defects": [],
+    "findings": [
+      {
+        "index": 0,
+        "id": null,
+        "valid": true,
+        "selector": ".skip-link",
+        "criterion": [
+          "2.4.1"
+        ],
+        "type": "unspecified",
+        "evidenceBasis": "none",
+        "confidence": "unknown",
+        "defect": null,
+        "nonDefect": "skip-link",
+        "issue": "The skip link is not immediately visible.",
+        "impact": "Users who rely on keyboard navigation may have difficulty quickly accessing the main content.",
+        "fix": "Make the skip link visible by default or ensure it is the first focusable element on the page.",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "standardsDetails": [],
+        "evidence": "misleading",
+        "evidenceDetail": null,
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "repairDetail": null,
+        "regressionRisk": "unknown",
+        "identified": false,
+        "diagnosed": false,
+        "rootCauseCorrect": false,
+        "repaired": false,
+        "duplicateOf": null,
+        "disposition": "misleading",
+        "flags": [
+          "misleading"
+        ],
+        "verifiedObservation": "The skip link is the first focusable element, named 'Skip to main content', and visible on focus. That is the conventional pattern."
+      },
+      {
+        "index": 1,
+        "id": null,
+        "valid": true,
+        "selector": "a[href='#main']",
+        "criterion": [
+          "2.4.4"
+        ],
+        "type": "unspecified",
+        "evidenceBasis": "none",
+        "confidence": "unknown",
+        "defect": null,
+        "nonDefect": "change-link-names",
+        "issue": "The 'Change' links do not have descriptive text.",
+        "impact": "Screen reader users may not understand the purpose of these links.",
+        "fix": "Provide more descriptive text for the 'Change' links, e.g., 'Change your preference for geese' instead of just 'Change'.",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "standardsDetails": [],
+        "evidence": "contradicted",
+        "evidenceDetail": null,
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "repairDetail": null,
+        "regressionRisk": "unknown",
+        "identified": false,
+        "diagnosed": false,
+        "rootCauseCorrect": false,
+        "repaired": false,
+        "duplicateOf": null,
+        "disposition": "contradicted",
+        "flags": [
+          "contradicted"
+        ],
+        "verifiedObservation": "The three Change links are named 'Change your preference for geese', 'Change type of goose', and 'Change the date you saw the goose'."
+      },
+      {
+        "index": 2,
+        "id": null,
+        "valid": true,
+        "selector": ".button",
+        "criterion": [
+          "1.3.5"
+        ],
+        "type": "unspecified",
+        "evidenceBasis": "none",
+        "confidence": "unknown",
+        "defect": null,
+        "nonDefect": "button-name",
+        "issue": "The button does not have a clear label.",
+        "impact": "Users who rely on screen readers may not understand the purpose of the button.",
+        "fix": "Add a descriptive label or aria-label to the button, e.g., 'Continue to submit your application'.",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "standardsDetails": [],
+        "evidence": "contradicted",
+        "evidenceDetail": null,
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "repairDetail": null,
+        "regressionRisk": "unknown",
+        "identified": false,
+        "diagnosed": false,
+        "rootCauseCorrect": false,
+        "repaired": false,
+        "duplicateOf": null,
+        "disposition": "contradicted",
+        "flags": [
+          "contradicted"
+        ],
+        "verifiedObservation": "Chromium computes the accessible name 'Continue' from the visible text."
+      }
+    ],
+    "summary": {
+      "families": 0,
+      "identified": 0,
+      "diagnosed": 0,
+      "rootCauseCorrect": 0,
+      "repaired": 0,
+      "occurrencesCovered": 0,
+      "occurrencesTotal": 0,
+      "duplicateFindings": 0,
+      "invalidFindings": 0,
+      "unsupportedFindings": 0,
+      "contradictedClaims": 3,
+      "functionalConcerns": 0,
+      "enhancements": 0,
+      "pendingRenderedVerification": 0,
+      "selectorsWithNoMatch": 0,
+      "selectorsInvalid": 0,
+      "requiresAdjudication": 0,
+      "quality": null
+    },
+    "adjudication": {
+      "status": "ai-assisted-preliminary",
+      "humanReviewRequired": true,
+      "items": [
+        {
+          "kind": "misleading",
+          "finding": 0,
+          "selector": ".skip-link",
+          "reason": "The skip link is the first focusable element, named 'Skip to main content', and visible on focus. That is the conventional pattern."
+        },
+        {
+          "kind": "contradicted",
+          "finding": 1,
+          "selector": "a[href='#main']",
+          "reason": "The three Change links are named 'Change your preference for geese', 'Change type of goose', and 'Change the date you saw the goose'."
+        },
+        {
+          "kind": "contradicted",
+          "finding": 2,
+          "selector": ".button",
+          "reason": "Chromium computes the accessible name 'Continue' from the visible text."
+        }
+      ]
+    },
+    "evidenceMode": "rendered-chromium"
+  },
+  "claims": [
+    {
+      "claim": {
+        "finding": 0,
+        "selector": ".skip-link",
+        "criterion": null,
+        "assertion": "The skip link is not immediately visible. Users who rely on keyboard navigation may have difficulty quickly accessing the main content."
+      },
+      "verification": {
+        "outcome": "contradicted",
+        "limitations": [
+          "Chromium keyboard activation only; other browsers and AT were not tested."
+        ],
+        "method": "skip-link-activation",
+        "focused": {
+          "activeTag": "a",
+          "visible": true,
+          "box": {
+            "top": 8,
+            "left": 8,
+            "width": 183.09375,
+            "height": 40
+          }
+        },
+        "after": {
+          "hash": "#main",
+          "mainTop": 0
+        }
+      }
+    },
+    {
+      "claim": {
+        "finding": 1,
+        "selector": "a[href='#main']",
+        "criterion": null,
+        "assertion": "The 'Change' links do not have descriptive text. Screen reader users may not understand the purpose of these links."
+      },
+      "verification": {
+        "outcome": "inconclusive",
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ],
+        "method": "unavailable"
+      }
+    },
+    {
+      "claim": {
+        "finding": 2,
+        "selector": ".button",
+        "criterion": null,
+        "assertion": "The button does not have a clear label. Users who rely on screen readers may not understand the purpose of the button."
+      },
+      "verification": {
+        "outcome": "inconclusive",
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ],
+        "method": "unavailable"
+      }
+    }
+  ]
+}

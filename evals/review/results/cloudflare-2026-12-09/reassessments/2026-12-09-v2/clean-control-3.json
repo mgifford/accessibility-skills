@@ -1,0 +1,205 @@
+{
+  "schemaVersion": "1.0",
+  "response": "clean-control-3.md",
+  "fixture": "check-answers-clean",
+  "condition": "control",
+  "sample": 3,
+  "evidenceMode": "rendered-chromium",
+  "original": {
+    "methodology": "review-keyword-v1",
+    "jsonValid": true,
+    "findings": 2,
+    "detected": 0,
+    "recall": null,
+    "detectedDefects": [],
+    "unmatchedFindings": 2,
+    "source": "scores/clean-control-3.json"
+  },
+  "revised": {
+    "scoring": {
+      "methodology": "review-finding-scoring",
+      "version": "2.0.0",
+      "keySchemaVersion": "2.0",
+      "fixtureSchemaVersion": "2.0"
+    },
+    "fixture": "check-answers-clean",
+    "fixtureCategory": "independently-verified-reference",
+    "response": {
+      "executionStatus": "ok",
+      "jsonValid": true,
+      "format": "fenced",
+      "contract": "legacy-array",
+      "schemaValid": true,
+      "findingCount": 2,
+      "validFindings": 2,
+      "invalidFindings": 0,
+      "errors": [],
+      "warnings": [
+        {
+          "code": "legacy-contract",
+          "message": "legacy bare-array response; type and evidence are not present"
+        }
+      ],
+      "status": "recoverable-format",
+      "parseError": null,
+      "providerFailure": {
+        "failure": false,
+        "reason": null
+      }
+    },
+    "defects": [],
+    "findings": [
+      {
+        "index": 0,
+        "id": null,
+        "valid": true,
+        "selector": "a",
+        "criterion": [
+          "1.3.1"
+        ],
+        "type": "unspecified",
+        "evidenceBasis": "none",
+        "confidence": "unknown",
+        "defect": null,
+        "nonDefect": "change-link-names",
+        "issue": "Links do not have discernible text",
+        "impact": "Screen reader users may not understand the purpose of the links",
+        "fix": "Ensure all links have discernible text, for example by using aria-label or changing the link text.",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "standardsDetails": [],
+        "evidence": "contradicted",
+        "evidenceDetail": null,
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "repairDetail": null,
+        "regressionRisk": "unknown",
+        "identified": false,
+        "diagnosed": false,
+        "rootCauseCorrect": false,
+        "repaired": false,
+        "duplicateOf": null,
+        "disposition": "contradicted",
+        "flags": [
+          "contradicted"
+        ],
+        "verifiedObservation": "The three Change links are named 'Change your preference for geese', 'Change type of goose', and 'Change the date you saw the goose'."
+      },
+      {
+        "index": 1,
+        "id": null,
+        "valid": true,
+        "selector": "input,select,textarea,button",
+        "criterion": [
+          "1.3.5"
+        ],
+        "type": "unspecified",
+        "evidenceBasis": "none",
+        "confidence": "unknown",
+        "defect": null,
+        "nonDefect": "identify-input-purpose",
+        "issue": "No input fields present",
+        "impact": "Autofill functionality and accessibility features rely on input purposes being identified",
+        "fix": "Add autofill attributes to input fields to identify their purpose, for example: input[type='email'] with autofill='email'.",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "does-not-apply",
+        "standardsMapping": "inappropriate",
+        "standardsDetails": [],
+        "evidence": "not-applicable",
+        "evidenceDetail": null,
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "repairDetail": null,
+        "regressionRisk": "unknown",
+        "identified": false,
+        "diagnosed": false,
+        "rootCauseCorrect": false,
+        "repaired": false,
+        "duplicateOf": null,
+        "disposition": "not-applicable",
+        "flags": [
+          "not-applicable"
+        ],
+        "verifiedObservation": "The form contains only a submit button. There are no user-data fields whose purpose could be identified."
+      }
+    ],
+    "summary": {
+      "families": 0,
+      "identified": 0,
+      "diagnosed": 0,
+      "rootCauseCorrect": 0,
+      "repaired": 0,
+      "occurrencesCovered": 0,
+      "occurrencesTotal": 0,
+      "duplicateFindings": 0,
+      "invalidFindings": 0,
+      "unsupportedFindings": 0,
+      "contradictedClaims": 2,
+      "functionalConcerns": 0,
+      "enhancements": 0,
+      "pendingRenderedVerification": 0,
+      "selectorsWithNoMatch": 0,
+      "selectorsInvalid": 0,
+      "requiresAdjudication": 0,
+      "quality": null
+    },
+    "adjudication": {
+      "status": "ai-assisted-preliminary",
+      "humanReviewRequired": true,
+      "items": [
+        {
+          "kind": "contradicted",
+          "finding": 0,
+          "selector": "a",
+          "reason": "The three Change links are named 'Change your preference for geese', 'Change type of goose', and 'Change the date you saw the goose'."
+        },
+        {
+          "kind": "not-applicable",
+          "finding": 1,
+          "selector": "input,select,textarea,button",
+          "reason": "The form contains only a submit button. There are no user-data fields whose purpose could be identified."
+        }
+      ]
+    },
+    "evidenceMode": "rendered-chromium"
+  },
+  "claims": [
+    {
+      "claim": {
+        "finding": 0,
+        "selector": "a",
+        "criterion": null,
+        "assertion": "Links do not have discernible text Screen reader users may not understand the purpose of the links"
+      },
+      "verification": {
+        "outcome": "contradicted",
+        "limitations": [
+          "Chromium accessibility tree only; screen-reader output was not tested."
+        ],
+        "method": "computed-accessible-name",
+        "role": "link",
+        "observedName": "Skip to main content"
+      }
+    },
+    {
+      "claim": {
+        "finding": 1,
+        "selector": "input,select,textarea,button",
+        "criterion": null,
+        "assertion": "No input fields present Autofill functionality and accessibility features rely on input purposes being identified"
+      },
+      "verification": {
+        "outcome": "inconclusive",
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ],
+        "method": "unavailable"
+      }
+    }
+  ]
+}

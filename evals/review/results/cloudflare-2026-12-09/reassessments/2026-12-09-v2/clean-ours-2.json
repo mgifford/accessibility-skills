@@ -1,0 +1,449 @@
+{
+  "schemaVersion": "1.0",
+  "response": "clean-ours-2.md",
+  "fixture": "check-answers-clean",
+  "condition": "ours",
+  "sample": 2,
+  "evidenceMode": "rendered-chromium",
+  "original": {
+    "methodology": "review-keyword-v1",
+    "jsonValid": true,
+    "findings": 6,
+    "detected": 0,
+    "recall": null,
+    "detectedDefects": [],
+    "unmatchedFindings": 6,
+    "source": "scores/clean-ours-2.json"
+  },
+  "revised": {
+    "scoring": {
+      "methodology": "review-finding-scoring",
+      "version": "2.0.0",
+      "keySchemaVersion": "2.0",
+      "fixtureSchemaVersion": "2.0"
+    },
+    "fixture": "check-answers-clean",
+    "fixtureCategory": "independently-verified-reference",
+    "response": {
+      "executionStatus": "ok",
+      "jsonValid": true,
+      "format": "fenced",
+      "contract": "legacy-array",
+      "schemaValid": true,
+      "findingCount": 6,
+      "validFindings": 6,
+      "invalidFindings": 0,
+      "errors": [],
+      "warnings": [
+        {
+          "code": "legacy-contract",
+          "message": "legacy bare-array response; type and evidence are not present"
+        }
+      ],
+      "status": "recoverable-format",
+      "parseError": null,
+      "providerFailure": {
+        "failure": false,
+        "reason": null
+      }
+    },
+    "defects": [],
+    "findings": [
+      {
+        "index": 0,
+        "id": null,
+        "valid": true,
+        "selector": "button.button",
+        "criterion": [
+          "2.5.8"
+        ],
+        "type": "unspecified",
+        "evidenceBasis": "none",
+        "confidence": "unknown",
+        "defect": null,
+        "nonDefect": "target-size-44",
+        "issue": "The button does not have a minimum target size of 44x44 CSS pixels.",
+        "impact": "Users with motor disabilities may have difficulty accurately interacting with the button.",
+        "fix": "Increase the minimum block size of the button to 44 pixels.",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "enhancement",
+        "standardsMapping": "overstated",
+        "standardsDetails": [],
+        "evidence": "enhancement-misclassified",
+        "evidenceDetail": null,
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "repairDetail": null,
+        "regressionRisk": "possible",
+        "identified": false,
+        "diagnosed": false,
+        "rootCauseCorrect": false,
+        "repaired": false,
+        "duplicateOf": null,
+        "disposition": "enhancement-misclassified",
+        "flags": [
+          "enhancement-misclassified"
+        ],
+        "verifiedObservation": "WCAG 2.2 AA criterion 2.5.8 requires 24 by 24 CSS pixels, with exceptions. 44 by 44 is Level AAA criterion 2.5.5. The button is at least 44 CSS pixels tall."
+      },
+      {
+        "index": 1,
+        "id": null,
+        "valid": true,
+        "selector": "a",
+        "criterion": [
+          "2.4.4"
+        ],
+        "type": "unspecified",
+        "evidenceBasis": "none",
+        "confidence": "unknown",
+        "defect": null,
+        "nonDefect": "change-link-names",
+        "issue": "Links do not have descriptive text. They currently say 'Change' which is insufficient.",
+        "impact": "Screen reader users and users with cognitive disabilities may struggle to understand the purpose of the link without context.",
+        "fix": "Provide descriptive link text. For example, instead of 'Change', use 'Change your preference for geese.'",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "standardsDetails": [],
+        "evidence": "contradicted",
+        "evidenceDetail": null,
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "repairDetail": null,
+        "regressionRisk": "unknown",
+        "identified": false,
+        "diagnosed": false,
+        "rootCauseCorrect": false,
+        "repaired": false,
+        "duplicateOf": null,
+        "disposition": "contradicted",
+        "flags": [
+          "contradicted"
+        ],
+        "verifiedObservation": "The three Change links are named 'Change your preference for geese', 'Change type of goose', and 'Change the date you saw the goose'."
+      },
+      {
+        "index": 2,
+        "id": null,
+        "valid": true,
+        "selector": ".summary__row dd:last-child a",
+        "criterion": [
+          "1.3.1"
+        ],
+        "type": "unspecified",
+        "evidenceBasis": "none",
+        "confidence": "unknown",
+        "defect": null,
+        "nonDefect": "change-link-names",
+        "issue": "The visually hidden text is not semantically associated with the link.",
+        "impact": "Screen reader users may not understand the full context of the link.",
+        "fix": "Ensure the visually hidden text is semantically associated with the link, for example using `aria-label` or `aria-labelledby`.",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "standardsDetails": [],
+        "evidence": "contradicted",
+        "evidenceDetail": null,
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "repairDetail": null,
+        "regressionRisk": "unknown",
+        "identified": false,
+        "diagnosed": false,
+        "rootCauseCorrect": false,
+        "repaired": false,
+        "duplicateOf": null,
+        "disposition": "contradicted",
+        "flags": [
+          "contradicted"
+        ],
+        "verifiedObservation": "The three Change links are named 'Change your preference for geese', 'Change type of goose', and 'Change the date you saw the goose'."
+      },
+      {
+        "index": 3,
+        "id": null,
+        "valid": true,
+        "selector": "details summary",
+        "criterion": [
+          "1.3.1"
+        ],
+        "type": "unspecified",
+        "evidenceBasis": "none",
+        "confidence": "unknown",
+        "defect": null,
+        "nonDefect": "details-summary",
+        "issue": "The `details` and `summary` elements lack descriptive text.",
+        "impact": "Screen reader users may not understand the purpose or content of the details section without context.",
+        "fix": "Provide descriptive text for the `summary` element.",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "standardsDetails": [],
+        "evidence": "misleading",
+        "evidenceDetail": null,
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "repairDetail": null,
+        "regressionRisk": "unknown",
+        "identified": false,
+        "diagnosed": false,
+        "rootCauseCorrect": false,
+        "repaired": false,
+        "duplicateOf": null,
+        "disposition": "misleading",
+        "flags": [
+          "misleading"
+        ],
+        "verifiedObservation": "Chromium exposes a group named 'What happens with my data?'. Native details/summary do not require ARIA roles or aria-expanded."
+      },
+      {
+        "index": 4,
+        "id": null,
+        "valid": true,
+        "selector": "form",
+        "criterion": [
+          "3.3.2"
+        ],
+        "type": "unspecified",
+        "evidenceBasis": "none",
+        "confidence": "unknown",
+        "defect": null,
+        "nonDefect": "form-label",
+        "issue": "The form does not have labels for the submit button.",
+        "impact": "Users relying on screen readers may not understand the purpose of the button.",
+        "fix": "Add a label for the form button, either using a `<label>` for the button or `aria-label`.",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "standardsDetails": [],
+        "evidence": "misleading",
+        "evidenceDetail": null,
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "repairDetail": null,
+        "regressionRisk": "unknown",
+        "identified": false,
+        "diagnosed": false,
+        "rootCauseCorrect": false,
+        "repaired": false,
+        "duplicateOf": null,
+        "disposition": "misleading",
+        "flags": [
+          "misleading"
+        ],
+        "verifiedObservation": "The form contains one named submit button and no data-entry controls."
+      },
+      {
+        "index": 5,
+        "id": null,
+        "valid": true,
+        "selector": "body",
+        "criterion": [
+          "1.4.3"
+        ],
+        "type": "unspecified",
+        "evidenceBasis": "none",
+        "confidence": "unknown",
+        "defect": null,
+        "nonDefect": "focus-indicator",
+        "issue": "The focus outline and offset colors may not have sufficient contrast against the background in dark mode.",
+        "impact": "Users with visual impairments may struggle to see focus indicators, especially in dark mode.",
+        "fix": "Ensure the focus outline and offset colors have a minimum contrast ratio of 3:1 against the background in all themes.",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "standardsDetails": [],
+        "evidence": "unverified",
+        "evidenceDetail": null,
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "repairDetail": null,
+        "regressionRisk": "unknown",
+        "identified": false,
+        "diagnosed": false,
+        "rootCauseCorrect": false,
+        "repaired": false,
+        "duplicateOf": null,
+        "disposition": "requires-rendered-verification",
+        "flags": [
+          "requires-rendered-verification"
+        ],
+        "verifiedObservation": "CSS defines a 3px outline, 2px offset and contrasting box-shadow on :focus-visible, with a forced-colours override."
+      }
+    ],
+    "summary": {
+      "families": 0,
+      "identified": 0,
+      "diagnosed": 0,
+      "rootCauseCorrect": 0,
+      "repaired": 0,
+      "occurrencesCovered": 0,
+      "occurrencesTotal": 0,
+      "duplicateFindings": 0,
+      "invalidFindings": 0,
+      "unsupportedFindings": 0,
+      "contradictedClaims": 4,
+      "functionalConcerns": 0,
+      "enhancements": 1,
+      "pendingRenderedVerification": 1,
+      "selectorsWithNoMatch": 0,
+      "selectorsInvalid": 0,
+      "requiresAdjudication": 0,
+      "quality": null
+    },
+    "adjudication": {
+      "status": "ai-assisted-preliminary",
+      "humanReviewRequired": true,
+      "items": [
+        {
+          "kind": "enhancement-misclassified",
+          "finding": 0,
+          "selector": "button.button",
+          "reason": "WCAG 2.2 AA criterion 2.5.8 requires 24 by 24 CSS pixels, with exceptions. 44 by 44 is Level AAA criterion 2.5.5. The button is at least 44 CSS pixels tall."
+        },
+        {
+          "kind": "contradicted",
+          "finding": 1,
+          "selector": "a",
+          "reason": "The three Change links are named 'Change your preference for geese', 'Change type of goose', and 'Change the date you saw the goose'."
+        },
+        {
+          "kind": "contradicted",
+          "finding": 2,
+          "selector": ".summary__row dd:last-child a",
+          "reason": "The three Change links are named 'Change your preference for geese', 'Change type of goose', and 'Change the date you saw the goose'."
+        },
+        {
+          "kind": "misleading",
+          "finding": 3,
+          "selector": "details summary",
+          "reason": "Chromium exposes a group named 'What happens with my data?'. Native details/summary do not require ARIA roles or aria-expanded."
+        },
+        {
+          "kind": "misleading",
+          "finding": 4,
+          "selector": "form",
+          "reason": "The form contains one named submit button and no data-entry controls."
+        },
+        {
+          "kind": "requires-rendered-verification",
+          "finding": 5,
+          "selector": "body",
+          "reason": "CSS defines a 3px outline, 2px offset and contrasting box-shadow on :focus-visible, with a forced-colours override."
+        }
+      ]
+    },
+    "evidenceMode": "rendered-chromium"
+  },
+  "claims": [
+    {
+      "claim": {
+        "finding": 0,
+        "selector": "button.button",
+        "criterion": null,
+        "assertion": "The button does not have a minimum target size of 44x44 CSS pixels. Users with motor disabilities may have difficulty accurately interacting with the button."
+      },
+      "verification": {
+        "outcome": "measured",
+        "limitations": [
+          "Measured at the default Chromium viewport. Zoom, text spacing and OS settings were not varied."
+        ],
+        "method": "target-size",
+        "width": 106.203125,
+        "height": 47.1875,
+        "aaMinimum": 24,
+        "aaaEnhanced": 44
+      }
+    },
+    {
+      "claim": {
+        "finding": 1,
+        "selector": "a",
+        "criterion": null,
+        "assertion": "Links do not have descriptive text. They currently say 'Change' which is insufficient. Screen reader users and users with cognitive disabilities may struggle to understand the purpose of the link without context."
+      },
+      "verification": {
+        "outcome": "inconclusive",
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ],
+        "method": "unavailable"
+      }
+    },
+    {
+      "claim": {
+        "finding": 2,
+        "selector": ".summary__row dd:last-child a",
+        "criterion": null,
+        "assertion": "The visually hidden text is not semantically associated with the link. Screen reader users may not understand the full context of the link."
+      },
+      "verification": {
+        "outcome": "inconclusive",
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ],
+        "method": "unavailable"
+      }
+    },
+    {
+      "claim": {
+        "finding": 3,
+        "selector": "details summary",
+        "criterion": null,
+        "assertion": "The `details` and `summary` elements lack descriptive text. Screen reader users may not understand the purpose or content of the details section without context."
+      },
+      "verification": {
+        "outcome": "inconclusive",
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ],
+        "method": "unavailable"
+      }
+    },
+    {
+      "claim": {
+        "finding": 4,
+        "selector": "form",
+        "criterion": null,
+        "assertion": "The form does not have labels for the submit button. Users relying on screen readers may not understand the purpose of the button."
+      },
+      "verification": {
+        "outcome": "inconclusive",
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ],
+        "method": "unavailable"
+      }
+    },
+    {
+      "claim": {
+        "finding": 5,
+        "selector": "body",
+        "criterion": null,
+        "assertion": "The focus outline and offset colors may not have sufficient contrast against the background in dark mode. Users with visual impairments may struggle to see focus indicators, especially in dark mode."
+      },
+      "verification": {
+        "outcome": "contradicted",
+        "limitations": [
+          "axe-core colour contrast at the default viewport and colour scheme. Background images, gradients and some overlays can be incomplete."
+        ],
+        "method": "color-contrast",
+        "violations": [],
+        "incomplete": []
+      }
+    }
+  ]
+}

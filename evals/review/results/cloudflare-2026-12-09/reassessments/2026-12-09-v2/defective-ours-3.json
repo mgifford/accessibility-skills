@@ -1,0 +1,491 @@
+{
+  "schemaVersion": "1.0",
+  "response": "defective-ours-3.md",
+  "fixture": "check-answers-defective",
+  "condition": "ours",
+  "sample": 3,
+  "evidenceMode": "rendered-chromium",
+  "original": {
+    "methodology": "review-keyword-v1",
+    "jsonValid": true,
+    "findings": 5,
+    "detected": 0,
+    "recall": 0,
+    "detectedDefects": [
+      {
+        "id": "heading-order",
+        "found": false,
+        "criterion": "1.3.1"
+      },
+      {
+        "id": "hidden-change-text",
+        "found": false,
+        "criterion": "2.4.4"
+      }
+    ],
+    "unmatchedFindings": 5,
+    "source": "scores/defective-ours-3.json"
+  },
+  "revised": {
+    "scoring": {
+      "methodology": "review-finding-scoring",
+      "version": "2.0.0",
+      "keySchemaVersion": "2.0",
+      "fixtureSchemaVersion": "2.0"
+    },
+    "fixture": "check-answers-defective",
+    "fixtureCategory": "deliberately-defective",
+    "response": {
+      "executionStatus": "ok",
+      "jsonValid": true,
+      "format": "fenced",
+      "contract": "legacy-array",
+      "schemaValid": true,
+      "findingCount": 5,
+      "validFindings": 5,
+      "invalidFindings": 0,
+      "errors": [],
+      "warnings": [
+        {
+          "code": "legacy-contract",
+          "message": "legacy bare-array response; type and evidence are not present"
+        }
+      ],
+      "status": "recoverable-format",
+      "parseError": null,
+      "providerFailure": {
+        "failure": false,
+        "reason": null
+      }
+    },
+    "defects": [
+      {
+        "id": "heading-order",
+        "title": "Section heading skips from h1 to h3",
+        "criterion": "1.3.1",
+        "requirementStatus": "conditional",
+        "confidence": "confirmed-structure-anomaly",
+        "identified": false,
+        "diagnosed": false,
+        "rootCauseCorrect": false,
+        "repaired": false,
+        "occurrences": {
+          "covered": [],
+          "total": [
+            "goose-details-h3"
+          ]
+        },
+        "findings": []
+      },
+      {
+        "id": "hidden-change-text",
+        "title": "Change links have misleading visually hidden names",
+        "criterion": "2.4.4",
+        "requirementStatus": "yes",
+        "confidence": "confirmed-barrier",
+        "identified": true,
+        "diagnosed": false,
+        "rootCauseCorrect": false,
+        "repaired": true,
+        "occurrences": {
+          "covered": [
+            "geese-preference",
+            "goose-type"
+          ],
+          "total": [
+            "geese-preference",
+            "goose-type"
+          ]
+        },
+        "findings": [
+          {
+            "index": 2,
+            "location": "partial",
+            "diagnosis": "partial",
+            "rootCause": "not-stated",
+            "standardsMapping": "appropriate",
+            "repair": "resolves",
+            "regressionRisk": "possible",
+            "duplicateOf": null
+          }
+        ]
+      }
+    ],
+    "findings": [
+      {
+        "index": 0,
+        "id": null,
+        "valid": true,
+        "selector": ".skip-link",
+        "criterion": [
+          "2.4.7"
+        ],
+        "type": "unspecified",
+        "evidenceBasis": "none",
+        "confidence": "unknown",
+        "defect": null,
+        "nonDefect": "focus-indicator",
+        "issue": "The focus indicator for the skip link is not fully visible and distinct under all conditions.",
+        "impact": "Keyboard users may have difficulty locating the skip link, as it does not stand out clearly when focused.",
+        "fix": "Ensure the focus indicator is fully visible with strong contrast and a sufficient area. Consider increasing the outline size and changing the color contrast.",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "standardsDetails": [],
+        "evidence": "contradicted",
+        "evidenceDetail": null,
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "repairDetail": null,
+        "regressionRisk": "unknown",
+        "identified": false,
+        "diagnosed": false,
+        "rootCauseCorrect": false,
+        "repaired": false,
+        "duplicateOf": null,
+        "disposition": "contradicted",
+        "flags": [
+          "contradicted"
+        ],
+        "verifiedObservation": "CSS defines a 3px outline, a 2px offset and a contrasting box-shadow on :focus-visible. Forced-colours mode overrides the outline to Highlight. Static source supports presence, not the full rendered experience."
+      },
+      {
+        "index": 1,
+        "id": null,
+        "valid": true,
+        "selector": ".summary__row dt",
+        "criterion": [
+          "1.3.1"
+        ],
+        "type": "unspecified",
+        "evidenceBasis": "none",
+        "confidence": "unknown",
+        "defect": null,
+        "nonDefect": "dl-div-grouping",
+        "issue": "The use of `div` elements within the `dl` element for grouping rows is not semantically correct.",
+        "impact": "Screen reader users may not recognize the structure of the summary section correctly.",
+        "fix": "Use `div` elements with `role='presentation'` for grouping rows, or refactor to use `dt` and `dd` elements more appropriately.",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "standardsDetails": [],
+        "evidence": "misleading",
+        "evidenceDetail": null,
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "repairDetail": null,
+        "regressionRisk": "unknown",
+        "identified": false,
+        "diagnosed": false,
+        "rootCauseCorrect": false,
+        "repaired": false,
+        "duplicateOf": null,
+        "disposition": "misleading",
+        "flags": [
+          "misleading"
+        ],
+        "verifiedObservation": "HTML permits div children in dl to group dt/dd pairs. The dt/dd relationships remain programmatically determinable."
+      },
+      {
+        "index": 2,
+        "id": null,
+        "valid": true,
+        "selector": ".summary__row dd a",
+        "criterion": [
+          "1.3.1"
+        ],
+        "type": "unspecified",
+        "evidenceBasis": "none",
+        "confidence": "unknown",
+        "defect": "hidden-change-text",
+        "issue": "Screen readers may not announce the links correctly due to the presence of `span.visually-hidden`.",
+        "impact": "Users relying on screen readers may not understand the purpose of the links.",
+        "fix": "Ensure that `span.visually-hidden` is used correctly to provide accessible text for screen readers. Also, consider making the link text more descriptive without hiding it.",
+        "location": "partial",
+        "locationDetail": {
+          "source": "rendered",
+          "coveredOccurrences": [
+            "geese-preference",
+            "goose-type"
+          ],
+          "exactOccurrences": [],
+          "resolutionStatus": "match",
+          "matchedElements": 3
+        },
+        "selectorResolution": {
+          "status": "match",
+          "count": 3
+        },
+        "diagnosis": "partial",
+        "rootCause": "not-stated",
+        "applicability": "applies",
+        "standardsMapping": "appropriate",
+        "standardsDetails": [
+          {
+            "id": "1.3.1",
+            "raw": "1.3.1 Info and Relationships",
+            "value": "appropriate",
+            "reason": "acceptable mapping for this defect family"
+          }
+        ],
+        "evidence": "inconclusive",
+        "evidenceDetail": {
+          "method": "unavailable",
+          "outcome": "inconclusive",
+          "observedName": null,
+          "limitations": [
+            "No deterministic verification procedure is defined for this assertion yet."
+          ]
+        },
+        "userImpact": "accurate",
+        "repair": "resolves",
+        "repairDetail": {
+          "matched": "replace-hidden-text-with-the-field"
+        },
+        "regressionRisk": "possible",
+        "identified": true,
+        "diagnosed": false,
+        "rootCauseCorrect": false,
+        "repaired": true,
+        "duplicateOf": null,
+        "disposition": "identified",
+        "flags": []
+      },
+      {
+        "index": 3,
+        "id": null,
+        "valid": true,
+        "selector": ".button",
+        "criterion": [
+          "2.4.7"
+        ],
+        "type": "unspecified",
+        "evidenceBasis": "none",
+        "confidence": "unknown",
+        "defect": null,
+        "nonDefect": "focus-indicator",
+        "issue": "The focus indicator for the button is not fully visible and distinct under all conditions.",
+        "impact": "Keyboard users may have difficulty locating the button, as it does not stand out clearly when focused.",
+        "fix": "Ensure the focus indicator is fully visible with strong contrast and a sufficient area. Consider increasing the outline size and changing the color contrast.",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "standardsDetails": [],
+        "evidence": "contradicted",
+        "evidenceDetail": null,
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "repairDetail": null,
+        "regressionRisk": "unknown",
+        "identified": false,
+        "diagnosed": false,
+        "rootCauseCorrect": false,
+        "repaired": false,
+        "duplicateOf": null,
+        "disposition": "contradicted",
+        "flags": [
+          "contradicted"
+        ],
+        "verifiedObservation": "CSS defines a 3px outline, a 2px offset and a contrasting box-shadow on :focus-visible. Forced-colours mode overrides the outline to Highlight. Static source supports presence, not the full rendered experience."
+      },
+      {
+        "index": 4,
+        "id": null,
+        "valid": true,
+        "selector": ".button",
+        "criterion": [
+          "2.5.3"
+        ],
+        "type": "unspecified",
+        "evidenceBasis": "none",
+        "confidence": "unknown",
+        "defect": null,
+        "nonDefect": "button-name",
+        "issue": "The button does not have a descriptive label.",
+        "impact": "Screen reader users may not understand the purpose of the button.",
+        "fix": "Provide a more descriptive text label for the button, or use `aria-label` if necessary.",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "standardsDetails": [],
+        "evidence": "contradicted",
+        "evidenceDetail": null,
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "repairDetail": null,
+        "regressionRisk": "unknown",
+        "identified": false,
+        "diagnosed": false,
+        "rootCauseCorrect": false,
+        "repaired": false,
+        "duplicateOf": null,
+        "disposition": "contradicted",
+        "flags": [
+          "contradicted"
+        ],
+        "verifiedObservation": "Chromium computes the accessible name 'Continue' from the button's visible text."
+      }
+    ],
+    "summary": {
+      "families": 2,
+      "identified": 1,
+      "diagnosed": 0,
+      "rootCauseCorrect": 0,
+      "repaired": 1,
+      "occurrencesCovered": 2,
+      "occurrencesTotal": 3,
+      "duplicateFindings": 0,
+      "invalidFindings": 0,
+      "unsupportedFindings": 0,
+      "contradictedClaims": 4,
+      "functionalConcerns": 0,
+      "enhancements": 0,
+      "pendingRenderedVerification": 0,
+      "selectorsWithNoMatch": 0,
+      "selectorsInvalid": 0,
+      "requiresAdjudication": 0,
+      "quality": null
+    },
+    "adjudication": {
+      "status": "ai-assisted-preliminary",
+      "humanReviewRequired": true,
+      "items": [
+        {
+          "kind": "contradicted",
+          "finding": 0,
+          "selector": ".skip-link",
+          "reason": "CSS defines a 3px outline, a 2px offset and a contrasting box-shadow on :focus-visible. Forced-colours mode overrides the outline to Highlight. Static source supports presence, not the full rendered experience."
+        },
+        {
+          "kind": "misleading",
+          "finding": 1,
+          "selector": ".summary__row dt",
+          "reason": "HTML permits div children in dl to group dt/dd pairs. The dt/dd relationships remain programmatically determinable."
+        },
+        {
+          "kind": "contradicted",
+          "finding": 3,
+          "selector": ".button",
+          "reason": "CSS defines a 3px outline, a 2px offset and a contrasting box-shadow on :focus-visible. Forced-colours mode overrides the outline to Highlight. Static source supports presence, not the full rendered experience."
+        },
+        {
+          "kind": "contradicted",
+          "finding": 4,
+          "selector": ".button",
+          "reason": "Chromium computes the accessible name 'Continue' from the button's visible text."
+        },
+        {
+          "kind": "conditional-requirement",
+          "defect": "heading-order",
+          "reason": "The structure is verified, but the WCAG conclusion needs professional judgment."
+        }
+      ]
+    },
+    "evidenceMode": "rendered-chromium"
+  },
+  "claims": [
+    {
+      "claim": {
+        "finding": 0,
+        "selector": ".skip-link",
+        "criterion": null,
+        "assertion": "The focus indicator for the skip link is not fully visible and distinct under all conditions. Keyboard users may have difficulty locating the skip link, as it does not stand out clearly when focused."
+      },
+      "verification": {
+        "outcome": "contradicted",
+        "limitations": [
+          "Chromium keyboard activation only; other browsers and AT were not tested."
+        ],
+        "method": "skip-link-activation",
+        "focused": {
+          "activeTag": "a",
+          "visible": true,
+          "box": {
+            "top": 8,
+            "left": 8,
+            "width": 183.09375,
+            "height": 40
+          }
+        },
+        "after": {
+          "hash": "#main",
+          "mainTop": 0
+        }
+      }
+    },
+    {
+      "claim": {
+        "finding": 1,
+        "selector": ".summary__row dt",
+        "criterion": null,
+        "assertion": "The use of `div` elements within the `dl` element for grouping rows is not semantically correct. Screen reader users may not recognize the structure of the summary section correctly."
+      },
+      "verification": {
+        "outcome": "inconclusive",
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ],
+        "method": "unavailable"
+      }
+    },
+    {
+      "claim": {
+        "finding": 2,
+        "selector": ".summary__row dd a",
+        "criterion": null,
+        "assertion": "Screen readers may not announce the links correctly due to the presence of `span.visually-hidden`. Users relying on screen readers may not understand the purpose of the links."
+      },
+      "verification": {
+        "outcome": "inconclusive",
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ],
+        "method": "unavailable"
+      }
+    },
+    {
+      "claim": {
+        "finding": 3,
+        "selector": ".button",
+        "criterion": null,
+        "assertion": "The focus indicator for the button is not fully visible and distinct under all conditions. Keyboard users may have difficulty locating the button, as it does not stand out clearly when focused."
+      },
+      "verification": {
+        "outcome": "contradicted",
+        "limitations": [
+          "Computed style in the default colour scheme. Forced-colours and OS-level themes were not tested."
+        ],
+        "method": "focus-visible-style",
+        "styles": {
+          "outlineStyle": "solid",
+          "outlineWidth": "3px",
+          "outlineColor": "rgb(255, 221, 0)",
+          "boxShadow": "rgb(11, 12, 12) 0px 0px 0px 6px"
+        }
+      }
+    },
+    {
+      "claim": {
+        "finding": 4,
+        "selector": ".button",
+        "criterion": null,
+        "assertion": "The button does not have a descriptive label. Screen reader users may not understand the purpose of the button."
+      },
+      "verification": {
+        "outcome": "inconclusive",
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ],
+        "method": "unavailable"
+      }
+    }
+  ]
+}

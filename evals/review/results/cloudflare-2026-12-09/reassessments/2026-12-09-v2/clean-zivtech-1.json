@@ -1,0 +1,457 @@
+{
+  "schemaVersion": "1.0",
+  "response": "clean-zivtech-1.md",
+  "fixture": "check-answers-clean",
+  "condition": "zivtech-single-shot",
+  "sample": 1,
+  "evidenceMode": "rendered-chromium",
+  "original": {
+    "methodology": "review-keyword-v1",
+    "jsonValid": true,
+    "findings": 6,
+    "detected": 0,
+    "recall": null,
+    "detectedDefects": [],
+    "unmatchedFindings": 6,
+    "source": "scores/clean-zivtech-1.json"
+  },
+  "revised": {
+    "scoring": {
+      "methodology": "review-finding-scoring",
+      "version": "2.0.0",
+      "keySchemaVersion": "2.0",
+      "fixtureSchemaVersion": "2.0"
+    },
+    "fixture": "check-answers-clean",
+    "fixtureCategory": "independently-verified-reference",
+    "response": {
+      "executionStatus": "ok",
+      "jsonValid": true,
+      "format": "fenced",
+      "contract": "legacy-array",
+      "schemaValid": true,
+      "findingCount": 6,
+      "validFindings": 6,
+      "invalidFindings": 0,
+      "errors": [],
+      "warnings": [
+        {
+          "code": "legacy-contract",
+          "message": "legacy bare-array response; type and evidence are not present"
+        }
+      ],
+      "status": "recoverable-format",
+      "parseError": null,
+      "providerFailure": {
+        "failure": false,
+        "reason": null
+      }
+    },
+    "defects": [],
+    "findings": [
+      {
+        "index": 0,
+        "id": null,
+        "valid": true,
+        "selector": ".skip-link",
+        "criterion": [
+          "2.4.1"
+        ],
+        "type": "unspecified",
+        "evidenceBasis": "none",
+        "confidence": "unknown",
+        "defect": null,
+        "nonDefect": "skip-link",
+        "issue": "The skip link is visually hidden by default and only becomes visible on focus. This does not provide an immediate way to bypass the navigation.",
+        "impact": "Keyboard users may have to navigate through multiple links before reaching the main content.",
+        "fix": "Ensure the skip link is visible and accessible without requiring focus.",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "standardsDetails": [],
+        "evidence": "misleading",
+        "evidenceDetail": null,
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "repairDetail": null,
+        "regressionRisk": "unknown",
+        "identified": false,
+        "diagnosed": false,
+        "rootCauseCorrect": false,
+        "repaired": false,
+        "duplicateOf": null,
+        "disposition": "misleading",
+        "flags": [
+          "misleading"
+        ],
+        "verifiedObservation": "The skip link is the first focusable element, named 'Skip to main content', and visible on focus. That is the conventional pattern."
+      },
+      {
+        "index": 1,
+        "id": null,
+        "valid": true,
+        "selector": "#main .summary dd a",
+        "criterion": [
+          "1.3.1"
+        ],
+        "type": "unspecified",
+        "evidenceBasis": "none",
+        "confidence": "unknown",
+        "defect": null,
+        "nonDefect": "change-link-names",
+        "issue": "The links in the summary don't clearly indicate their purpose using text alone.",
+        "impact": "Screen reader users may not understand what the links do.",
+        "fix": "Ensure the links have descriptive text that clearly indicates their purpose, for example: 'Change your preference for geese' should be 'Change geese preference'.",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "standardsDetails": [],
+        "evidence": "contradicted",
+        "evidenceDetail": null,
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "repairDetail": null,
+        "regressionRisk": "unknown",
+        "identified": false,
+        "diagnosed": false,
+        "rootCauseCorrect": false,
+        "repaired": false,
+        "duplicateOf": null,
+        "disposition": "contradicted",
+        "flags": [
+          "contradicted"
+        ],
+        "verifiedObservation": "The three Change links are named 'Change your preference for geese', 'Change type of goose', and 'Change the date you saw the goose'."
+      },
+      {
+        "index": 2,
+        "id": null,
+        "valid": true,
+        "selector": "#main .summary dd a .visually-hidden",
+        "criterion": [
+          "1.1.1"
+        ],
+        "type": "unspecified",
+        "evidenceBasis": "none",
+        "confidence": "unknown",
+        "defect": null,
+        "nonDefect": "change-link-names",
+        "issue": "The meaningful text is hidden and not announced by screen readers.",
+        "impact": "Screen reader users will not understand the purpose of the links.",
+        "fix": "Remove the visually-hidden class and ensure the text is visible and informative.",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "standardsDetails": [],
+        "evidence": "contradicted",
+        "evidenceDetail": null,
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "repairDetail": null,
+        "regressionRisk": "unknown",
+        "identified": false,
+        "diagnosed": false,
+        "rootCauseCorrect": false,
+        "repaired": false,
+        "duplicateOf": null,
+        "disposition": "contradicted",
+        "flags": [
+          "contradicted"
+        ],
+        "verifiedObservation": "The three Change links are named 'Change your preference for geese', 'Change type of goose', and 'Change the date you saw the goose'."
+      },
+      {
+        "index": 3,
+        "id": null,
+        "valid": true,
+        "selector": "#main .summary dt",
+        "criterion": [
+          "1.3.1"
+        ],
+        "type": "unspecified",
+        "evidenceBasis": "none",
+        "confidence": "unknown",
+        "defect": null,
+        "nonDefect": "dl-div-grouping",
+        "issue": "The summary details and descriptions are not semantically associated using appropriate HTML elements.",
+        "impact": "Screen reader users may not understand the relationships between the summary details and descriptions.",
+        "fix": "Use `th` and `td` elements inside a `table` element to semantically structure the summary information.",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "standardsDetails": [],
+        "evidence": "misleading",
+        "evidenceDetail": null,
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "repairDetail": null,
+        "regressionRisk": "unknown",
+        "identified": false,
+        "diagnosed": false,
+        "rootCauseCorrect": false,
+        "repaired": false,
+        "duplicateOf": null,
+        "disposition": "misleading",
+        "flags": [
+          "misleading"
+        ],
+        "verifiedObservation": "The dt/dd pairs remain programmatically associated. div grouping is valid HTML."
+      },
+      {
+        "index": 4,
+        "id": null,
+        "valid": true,
+        "selector": "button.button",
+        "criterion": [
+          "2.4.4"
+        ],
+        "type": "unspecified",
+        "evidenceBasis": "none",
+        "confidence": "unknown",
+        "defect": null,
+        "nonDefect": "button-name",
+        "issue": "The button text 'Continue' does not provide clear context about the action it will perform.",
+        "impact": "Users may be uncertain about what will happen when they click the button.",
+        "fix": "Provide more descriptive text for the button, such as 'Submit your goose sighting application'.",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "standardsDetails": [],
+        "evidence": "contradicted",
+        "evidenceDetail": null,
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "repairDetail": null,
+        "regressionRisk": "unknown",
+        "identified": false,
+        "diagnosed": false,
+        "rootCauseCorrect": false,
+        "repaired": false,
+        "duplicateOf": null,
+        "disposition": "contradicted",
+        "flags": [
+          "contradicted"
+        ],
+        "verifiedObservation": "Chromium computes the accessible name 'Continue' from the visible text."
+      },
+      {
+        "index": 5,
+        "id": null,
+        "valid": true,
+        "selector": "details",
+        "criterion": [
+          "4.1.2"
+        ],
+        "type": "unspecified",
+        "evidenceBasis": "none",
+        "confidence": "unknown",
+        "defect": null,
+        "nonDefect": "details-summary",
+        "issue": "The details element lacks an accessible summary when expanded.",
+        "impact": "Screen reader users may not be informed about the content within the details element when it is expanded.",
+        "fix": "Ensure the summary element has an accessible and descriptive title.",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "standardsDetails": [],
+        "evidence": "misleading",
+        "evidenceDetail": null,
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "repairDetail": null,
+        "regressionRisk": "unknown",
+        "identified": false,
+        "diagnosed": false,
+        "rootCauseCorrect": false,
+        "repaired": false,
+        "duplicateOf": null,
+        "disposition": "misleading",
+        "flags": [
+          "misleading"
+        ],
+        "verifiedObservation": "Chromium exposes a group named 'What happens with my data?'. Native details/summary do not require ARIA roles or aria-expanded."
+      }
+    ],
+    "summary": {
+      "families": 0,
+      "identified": 0,
+      "diagnosed": 0,
+      "rootCauseCorrect": 0,
+      "repaired": 0,
+      "occurrencesCovered": 0,
+      "occurrencesTotal": 0,
+      "duplicateFindings": 0,
+      "invalidFindings": 0,
+      "unsupportedFindings": 0,
+      "contradictedClaims": 6,
+      "functionalConcerns": 0,
+      "enhancements": 0,
+      "pendingRenderedVerification": 0,
+      "selectorsWithNoMatch": 0,
+      "selectorsInvalid": 0,
+      "requiresAdjudication": 0,
+      "quality": null
+    },
+    "adjudication": {
+      "status": "ai-assisted-preliminary",
+      "humanReviewRequired": true,
+      "items": [
+        {
+          "kind": "misleading",
+          "finding": 0,
+          "selector": ".skip-link",
+          "reason": "The skip link is the first focusable element, named 'Skip to main content', and visible on focus. That is the conventional pattern."
+        },
+        {
+          "kind": "contradicted",
+          "finding": 1,
+          "selector": "#main .summary dd a",
+          "reason": "The three Change links are named 'Change your preference for geese', 'Change type of goose', and 'Change the date you saw the goose'."
+        },
+        {
+          "kind": "contradicted",
+          "finding": 2,
+          "selector": "#main .summary dd a .visually-hidden",
+          "reason": "The three Change links are named 'Change your preference for geese', 'Change type of goose', and 'Change the date you saw the goose'."
+        },
+        {
+          "kind": "misleading",
+          "finding": 3,
+          "selector": "#main .summary dt",
+          "reason": "The dt/dd pairs remain programmatically associated. div grouping is valid HTML."
+        },
+        {
+          "kind": "contradicted",
+          "finding": 4,
+          "selector": "button.button",
+          "reason": "Chromium computes the accessible name 'Continue' from the visible text."
+        },
+        {
+          "kind": "misleading",
+          "finding": 5,
+          "selector": "details",
+          "reason": "Chromium exposes a group named 'What happens with my data?'. Native details/summary do not require ARIA roles or aria-expanded."
+        }
+      ]
+    },
+    "evidenceMode": "rendered-chromium"
+  },
+  "claims": [
+    {
+      "claim": {
+        "finding": 0,
+        "selector": ".skip-link",
+        "criterion": null,
+        "assertion": "The skip link is visually hidden by default and only becomes visible on focus. This does not provide an immediate way to bypass the navigation. Keyboard users may have to navigate through multiple links before reaching the main content."
+      },
+      "verification": {
+        "outcome": "contradicted",
+        "limitations": [
+          "Chromium keyboard activation only; other browsers and AT were not tested."
+        ],
+        "method": "skip-link-activation",
+        "focused": {
+          "activeTag": "a",
+          "visible": true,
+          "box": {
+            "top": 8,
+            "left": 8,
+            "width": 183.09375,
+            "height": 40
+          }
+        },
+        "after": {
+          "hash": "#main",
+          "mainTop": 0
+        }
+      }
+    },
+    {
+      "claim": {
+        "finding": 1,
+        "selector": "#main .summary dd a",
+        "criterion": null,
+        "assertion": "The links in the summary don't clearly indicate their purpose using text alone. Screen reader users may not understand what the links do."
+      },
+      "verification": {
+        "outcome": "inconclusive",
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ],
+        "method": "unavailable"
+      }
+    },
+    {
+      "claim": {
+        "finding": 2,
+        "selector": "#main .summary dd a .visually-hidden",
+        "criterion": null,
+        "assertion": "The meaningful text is hidden and not announced by screen readers. Screen reader users will not understand the purpose of the links."
+      },
+      "verification": {
+        "outcome": "inconclusive",
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ],
+        "method": "unavailable"
+      }
+    },
+    {
+      "claim": {
+        "finding": 3,
+        "selector": "#main .summary dt",
+        "criterion": null,
+        "assertion": "The summary details and descriptions are not semantically associated using appropriate HTML elements. Screen reader users may not understand the relationships between the summary details and descriptions."
+      },
+      "verification": {
+        "outcome": "inconclusive",
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ],
+        "method": "unavailable"
+      }
+    },
+    {
+      "claim": {
+        "finding": 4,
+        "selector": "button.button",
+        "criterion": null,
+        "assertion": "The button text 'Continue' does not provide clear context about the action it will perform. Users may be uncertain about what will happen when they click the button."
+      },
+      "verification": {
+        "outcome": "inconclusive",
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ],
+        "method": "unavailable"
+      }
+    },
+    {
+      "claim": {
+        "finding": 5,
+        "selector": "details",
+        "criterion": null,
+        "assertion": "The details element lacks an accessible summary when expanded. Screen reader users may not be informed about the content within the details element when it is expanded."
+      },
+      "verification": {
+        "outcome": "inconclusive",
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ],
+        "method": "unavailable"
+      }
+    }
+  ]
+}

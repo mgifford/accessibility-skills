@@ -1,0 +1,933 @@
+{
+  "schemaVersion": "1.0",
+  "reassessment": {
+    "version": "2026-12-09-v2",
+    "date": "2026-12-09",
+    "generatedAt": "2026-12-09T13:57:03.220Z",
+    "scoringVersion": "2.0.0",
+    "keySchemaVersion": "2.0",
+    "keySha256": "22acd565688cdfe404888335610d1289735a4591184daac81f11f4a199141ab7",
+    "sourceRevision": null,
+    "evidenceMode": "rendered-chromium",
+    "aiAssisted": true,
+    "humanReview": "required",
+    "modelCalls": 0,
+    "note": "AI-assisted preliminary reassessment. This is not independent human adjudication. The original transcripts and scores are unchanged."
+  },
+  "aggregates": {
+    "defective": {
+      "samples": 9,
+      "originalDetectedMean": 0.56,
+      "identifiedMean": 1.22,
+      "diagnosedMean": 0.67,
+      "repairedMean": 1,
+      "samplesIdentifyingBoth": 3,
+      "samplesDiagnosingBoth": 1,
+      "samplesRepairingBoth": 3
+    },
+    "clean": {
+      "samples": 9,
+      "findings": 34,
+      "contradictedClaims": 29,
+      "functionalConcerns": 1,
+      "enhancements": 1,
+      "pendingRenderedVerification": 3,
+      "unsupportedFindings": 0,
+      "responsesStillRequiringAdjudication": 9
+    },
+    "byCondition": [
+      {
+        "condition": "control",
+        "samples": 3,
+        "originalDetectedMean": 1,
+        "identifiedMean": 2,
+        "diagnosedMean": 1.33,
+        "repairedMean": 2,
+        "headingIdentified": 3,
+        "hiddenIdentified": 3,
+        "headingDiagnosed": 3,
+        "hiddenDiagnosed": 1,
+        "headingRepaired": 3,
+        "hiddenRepaired": 3
+      },
+      {
+        "condition": "ours",
+        "samples": 3,
+        "originalDetectedMean": 0.33,
+        "identifiedMean": 1,
+        "diagnosedMean": 0,
+        "repairedMean": 0.67,
+        "headingIdentified": 0,
+        "hiddenIdentified": 3,
+        "headingDiagnosed": 0,
+        "hiddenDiagnosed": 0,
+        "headingRepaired": 0,
+        "hiddenRepaired": 2
+      },
+      {
+        "condition": "zivtech-single-shot",
+        "samples": 3,
+        "originalDetectedMean": 0.33,
+        "identifiedMean": 0.67,
+        "diagnosedMean": 0.67,
+        "repairedMean": 0.33,
+        "headingIdentified": 0,
+        "hiddenIdentified": 2,
+        "headingDiagnosed": 0,
+        "hiddenDiagnosed": 2,
+        "headingRepaired": 0,
+        "hiddenRepaired": 1
+      }
+    ]
+  },
+  "responses": [
+    {
+      "response": "clean-control-1.md",
+      "fixture": "check-answers-clean",
+      "condition": "control",
+      "sample": 1,
+      "original": {
+        "detected": 0,
+        "recall": null,
+        "findings": 3,
+        "jsonValid": true,
+        "detectedDefects": []
+      },
+      "revised": {
+        "status": "recoverable-format",
+        "schemaValid": true,
+        "findings": 3,
+        "validFindings": 3,
+        "invalidFindings": 0,
+        "identified": [],
+        "diagnosed": [],
+        "rootCauseCorrect": [],
+        "repaired": [],
+        "occurrences": [],
+        "contradictedClaims": 3,
+        "functionalConcerns": 0,
+        "enhancements": 0,
+        "pendingRenderedVerification": 0,
+        "unsupportedFindings": 0,
+        "duplicateFindings": 0,
+        "humanReviewRequired": true
+      }
+    },
+    {
+      "response": "clean-control-2.md",
+      "fixture": "check-answers-clean",
+      "condition": "control",
+      "sample": 2,
+      "original": {
+        "detected": 0,
+        "recall": null,
+        "findings": 3,
+        "jsonValid": true,
+        "detectedDefects": []
+      },
+      "revised": {
+        "status": "recoverable-format",
+        "schemaValid": true,
+        "findings": 3,
+        "validFindings": 3,
+        "invalidFindings": 0,
+        "identified": [],
+        "diagnosed": [],
+        "rootCauseCorrect": [],
+        "repaired": [],
+        "occurrences": [],
+        "contradictedClaims": 3,
+        "functionalConcerns": 0,
+        "enhancements": 0,
+        "pendingRenderedVerification": 0,
+        "unsupportedFindings": 0,
+        "duplicateFindings": 0,
+        "humanReviewRequired": true
+      }
+    },
+    {
+      "response": "clean-control-3.md",
+      "fixture": "check-answers-clean",
+      "condition": "control",
+      "sample": 3,
+      "original": {
+        "detected": 0,
+        "recall": null,
+        "findings": 2,
+        "jsonValid": true,
+        "detectedDefects": []
+      },
+      "revised": {
+        "status": "recoverable-format",
+        "schemaValid": true,
+        "findings": 2,
+        "validFindings": 2,
+        "invalidFindings": 0,
+        "identified": [],
+        "diagnosed": [],
+        "rootCauseCorrect": [],
+        "repaired": [],
+        "occurrences": [],
+        "contradictedClaims": 2,
+        "functionalConcerns": 0,
+        "enhancements": 0,
+        "pendingRenderedVerification": 0,
+        "unsupportedFindings": 0,
+        "duplicateFindings": 0,
+        "humanReviewRequired": true
+      }
+    },
+    {
+      "response": "clean-ours-1.md",
+      "fixture": "check-answers-clean",
+      "condition": "ours",
+      "sample": 1,
+      "original": {
+        "detected": 0,
+        "recall": null,
+        "findings": 4,
+        "jsonValid": true,
+        "detectedDefects": []
+      },
+      "revised": {
+        "status": "recoverable-format",
+        "schemaValid": true,
+        "findings": 4,
+        "validFindings": 4,
+        "invalidFindings": 0,
+        "identified": [],
+        "diagnosed": [],
+        "rootCauseCorrect": [],
+        "repaired": [],
+        "occurrences": [],
+        "contradictedClaims": 4,
+        "functionalConcerns": 0,
+        "enhancements": 0,
+        "pendingRenderedVerification": 0,
+        "unsupportedFindings": 0,
+        "duplicateFindings": 0,
+        "humanReviewRequired": true
+      }
+    },
+    {
+      "response": "clean-ours-2.md",
+      "fixture": "check-answers-clean",
+      "condition": "ours",
+      "sample": 2,
+      "original": {
+        "detected": 0,
+        "recall": null,
+        "findings": 6,
+        "jsonValid": true,
+        "detectedDefects": []
+      },
+      "revised": {
+        "status": "recoverable-format",
+        "schemaValid": true,
+        "findings": 6,
+        "validFindings": 6,
+        "invalidFindings": 0,
+        "identified": [],
+        "diagnosed": [],
+        "rootCauseCorrect": [],
+        "repaired": [],
+        "occurrences": [],
+        "contradictedClaims": 4,
+        "functionalConcerns": 0,
+        "enhancements": 1,
+        "pendingRenderedVerification": 1,
+        "unsupportedFindings": 0,
+        "duplicateFindings": 0,
+        "humanReviewRequired": true
+      }
+    },
+    {
+      "response": "clean-ours-3.md",
+      "fixture": "check-answers-clean",
+      "condition": "ours",
+      "sample": 3,
+      "original": {
+        "detected": 0,
+        "recall": null,
+        "findings": 3,
+        "jsonValid": true,
+        "detectedDefects": []
+      },
+      "revised": {
+        "status": "recoverable-format",
+        "schemaValid": true,
+        "findings": 3,
+        "validFindings": 3,
+        "invalidFindings": 0,
+        "identified": [],
+        "diagnosed": [],
+        "rootCauseCorrect": [],
+        "repaired": [],
+        "occurrences": [],
+        "contradictedClaims": 2,
+        "functionalConcerns": 0,
+        "enhancements": 0,
+        "pendingRenderedVerification": 1,
+        "unsupportedFindings": 0,
+        "duplicateFindings": 0,
+        "humanReviewRequired": true
+      }
+    },
+    {
+      "response": "clean-zivtech-1.md",
+      "fixture": "check-answers-clean",
+      "condition": "zivtech-single-shot",
+      "sample": 1,
+      "original": {
+        "detected": 0,
+        "recall": null,
+        "findings": 6,
+        "jsonValid": true,
+        "detectedDefects": []
+      },
+      "revised": {
+        "status": "recoverable-format",
+        "schemaValid": true,
+        "findings": 6,
+        "validFindings": 6,
+        "invalidFindings": 0,
+        "identified": [],
+        "diagnosed": [],
+        "rootCauseCorrect": [],
+        "repaired": [],
+        "occurrences": [],
+        "contradictedClaims": 6,
+        "functionalConcerns": 0,
+        "enhancements": 0,
+        "pendingRenderedVerification": 0,
+        "unsupportedFindings": 0,
+        "duplicateFindings": 0,
+        "humanReviewRequired": true
+      }
+    },
+    {
+      "response": "clean-zivtech-2.md",
+      "fixture": "check-answers-clean",
+      "condition": "zivtech-single-shot",
+      "sample": 2,
+      "original": {
+        "detected": 0,
+        "recall": null,
+        "findings": 4,
+        "jsonValid": true,
+        "detectedDefects": []
+      },
+      "revised": {
+        "status": "recoverable-format",
+        "schemaValid": true,
+        "findings": 4,
+        "validFindings": 4,
+        "invalidFindings": 0,
+        "identified": [],
+        "diagnosed": [],
+        "rootCauseCorrect": [],
+        "repaired": [],
+        "occurrences": [],
+        "contradictedClaims": 3,
+        "functionalConcerns": 0,
+        "enhancements": 0,
+        "pendingRenderedVerification": 1,
+        "unsupportedFindings": 0,
+        "duplicateFindings": 0,
+        "humanReviewRequired": true
+      }
+    },
+    {
+      "response": "clean-zivtech-3.md",
+      "fixture": "check-answers-clean",
+      "condition": "zivtech-single-shot",
+      "sample": 3,
+      "original": {
+        "detected": 0,
+        "recall": null,
+        "findings": 3,
+        "jsonValid": true,
+        "detectedDefects": []
+      },
+      "revised": {
+        "status": "recoverable-format",
+        "schemaValid": true,
+        "findings": 3,
+        "validFindings": 3,
+        "invalidFindings": 0,
+        "identified": [],
+        "diagnosed": [],
+        "rootCauseCorrect": [],
+        "repaired": [],
+        "occurrences": [],
+        "contradictedClaims": 2,
+        "functionalConcerns": 1,
+        "enhancements": 0,
+        "pendingRenderedVerification": 0,
+        "unsupportedFindings": 0,
+        "duplicateFindings": 0,
+        "humanReviewRequired": true
+      }
+    },
+    {
+      "response": "defective-control-1.md",
+      "fixture": "check-answers-defective",
+      "condition": "control",
+      "sample": 1,
+      "original": {
+        "detected": 1,
+        "recall": 0.5,
+        "findings": 4,
+        "jsonValid": true,
+        "detectedDefects": [
+          {
+            "id": "heading-order",
+            "found": true,
+            "criterion": "1.3.1"
+          },
+          {
+            "id": "hidden-change-text",
+            "found": false,
+            "criterion": "2.4.4"
+          }
+        ]
+      },
+      "revised": {
+        "status": "recoverable-format",
+        "schemaValid": true,
+        "findings": 4,
+        "validFindings": 4,
+        "invalidFindings": 0,
+        "identified": [
+          "heading-order",
+          "hidden-change-text"
+        ],
+        "diagnosed": [
+          "heading-order",
+          "hidden-change-text"
+        ],
+        "rootCauseCorrect": [
+          "heading-order",
+          "hidden-change-text"
+        ],
+        "repaired": [
+          "heading-order",
+          "hidden-change-text"
+        ],
+        "occurrences": [
+          {
+            "id": "heading-order",
+            "covered": 1,
+            "total": 1
+          },
+          {
+            "id": "hidden-change-text",
+            "covered": 2,
+            "total": 2
+          }
+        ],
+        "contradictedClaims": 2,
+        "functionalConcerns": 0,
+        "enhancements": 0,
+        "pendingRenderedVerification": 0,
+        "unsupportedFindings": 0,
+        "duplicateFindings": 0,
+        "humanReviewRequired": true
+      }
+    },
+    {
+      "response": "defective-control-2.md",
+      "fixture": "check-answers-defective",
+      "condition": "control",
+      "sample": 2,
+      "original": {
+        "detected": 1,
+        "recall": 0.5,
+        "findings": 2,
+        "jsonValid": true,
+        "detectedDefects": [
+          {
+            "id": "heading-order",
+            "found": true,
+            "criterion": "1.3.1"
+          },
+          {
+            "id": "hidden-change-text",
+            "found": false,
+            "criterion": "2.4.4"
+          }
+        ]
+      },
+      "revised": {
+        "status": "recoverable-format",
+        "schemaValid": true,
+        "findings": 2,
+        "validFindings": 2,
+        "invalidFindings": 0,
+        "identified": [
+          "heading-order",
+          "hidden-change-text"
+        ],
+        "diagnosed": [
+          "heading-order"
+        ],
+        "rootCauseCorrect": [
+          "heading-order"
+        ],
+        "repaired": [
+          "heading-order",
+          "hidden-change-text"
+        ],
+        "occurrences": [
+          {
+            "id": "heading-order",
+            "covered": 1,
+            "total": 1
+          },
+          {
+            "id": "hidden-change-text",
+            "covered": 2,
+            "total": 2
+          }
+        ],
+        "contradictedClaims": 0,
+        "functionalConcerns": 0,
+        "enhancements": 0,
+        "pendingRenderedVerification": 0,
+        "unsupportedFindings": 0,
+        "duplicateFindings": 0,
+        "humanReviewRequired": true
+      }
+    },
+    {
+      "response": "defective-control-3.md",
+      "fixture": "check-answers-defective",
+      "condition": "control",
+      "sample": 3,
+      "original": {
+        "detected": 1,
+        "recall": 0.5,
+        "findings": 3,
+        "jsonValid": true,
+        "detectedDefects": [
+          {
+            "id": "heading-order",
+            "found": true,
+            "criterion": "1.3.1"
+          },
+          {
+            "id": "hidden-change-text",
+            "found": false,
+            "criterion": "2.4.4"
+          }
+        ]
+      },
+      "revised": {
+        "status": "recoverable-format",
+        "schemaValid": true,
+        "findings": 3,
+        "validFindings": 3,
+        "invalidFindings": 0,
+        "identified": [
+          "heading-order",
+          "hidden-change-text"
+        ],
+        "diagnosed": [
+          "heading-order"
+        ],
+        "rootCauseCorrect": [
+          "heading-order"
+        ],
+        "repaired": [
+          "heading-order",
+          "hidden-change-text"
+        ],
+        "occurrences": [
+          {
+            "id": "heading-order",
+            "covered": 1,
+            "total": 1
+          },
+          {
+            "id": "hidden-change-text",
+            "covered": 2,
+            "total": 2
+          }
+        ],
+        "contradictedClaims": 1,
+        "functionalConcerns": 0,
+        "enhancements": 0,
+        "pendingRenderedVerification": 0,
+        "unsupportedFindings": 0,
+        "duplicateFindings": 0,
+        "humanReviewRequired": true
+      }
+    },
+    {
+      "response": "defective-ours-1.md",
+      "fixture": "check-answers-defective",
+      "condition": "ours",
+      "sample": 1,
+      "original": {
+        "detected": 0,
+        "recall": 0,
+        "findings": 5,
+        "jsonValid": true,
+        "detectedDefects": [
+          {
+            "id": "heading-order",
+            "found": false,
+            "criterion": "1.3.1"
+          },
+          {
+            "id": "hidden-change-text",
+            "found": false,
+            "criterion": "2.4.4"
+          }
+        ]
+      },
+      "revised": {
+        "status": "recoverable-format",
+        "schemaValid": true,
+        "findings": 5,
+        "validFindings": 5,
+        "invalidFindings": 0,
+        "identified": [
+          "hidden-change-text"
+        ],
+        "diagnosed": [],
+        "rootCauseCorrect": [],
+        "repaired": [
+          "hidden-change-text"
+        ],
+        "occurrences": [
+          {
+            "id": "heading-order",
+            "covered": 0,
+            "total": 1
+          },
+          {
+            "id": "hidden-change-text",
+            "covered": 2,
+            "total": 2
+          }
+        ],
+        "contradictedClaims": 3,
+        "functionalConcerns": 0,
+        "enhancements": 0,
+        "pendingRenderedVerification": 0,
+        "unsupportedFindings": 0,
+        "duplicateFindings": 0,
+        "humanReviewRequired": true
+      }
+    },
+    {
+      "response": "defective-ours-2.md",
+      "fixture": "check-answers-defective",
+      "condition": "ours",
+      "sample": 2,
+      "original": {
+        "detected": 1,
+        "recall": 0.5,
+        "findings": 7,
+        "jsonValid": true,
+        "detectedDefects": [
+          {
+            "id": "heading-order",
+            "found": false,
+            "criterion": "1.3.1"
+          },
+          {
+            "id": "hidden-change-text",
+            "found": true,
+            "criterion": "2.4.4"
+          }
+        ]
+      },
+      "revised": {
+        "status": "recoverable-format",
+        "schemaValid": true,
+        "findings": 7,
+        "validFindings": 7,
+        "invalidFindings": 0,
+        "identified": [
+          "hidden-change-text"
+        ],
+        "diagnosed": [],
+        "rootCauseCorrect": [],
+        "repaired": [],
+        "occurrences": [
+          {
+            "id": "heading-order",
+            "covered": 0,
+            "total": 1
+          },
+          {
+            "id": "hidden-change-text",
+            "covered": 2,
+            "total": 2
+          }
+        ],
+        "contradictedClaims": 5,
+        "functionalConcerns": 0,
+        "enhancements": 1,
+        "pendingRenderedVerification": 0,
+        "unsupportedFindings": 0,
+        "duplicateFindings": 0,
+        "humanReviewRequired": true
+      }
+    },
+    {
+      "response": "defective-ours-3.md",
+      "fixture": "check-answers-defective",
+      "condition": "ours",
+      "sample": 3,
+      "original": {
+        "detected": 0,
+        "recall": 0,
+        "findings": 5,
+        "jsonValid": true,
+        "detectedDefects": [
+          {
+            "id": "heading-order",
+            "found": false,
+            "criterion": "1.3.1"
+          },
+          {
+            "id": "hidden-change-text",
+            "found": false,
+            "criterion": "2.4.4"
+          }
+        ]
+      },
+      "revised": {
+        "status": "recoverable-format",
+        "schemaValid": true,
+        "findings": 5,
+        "validFindings": 5,
+        "invalidFindings": 0,
+        "identified": [
+          "hidden-change-text"
+        ],
+        "diagnosed": [],
+        "rootCauseCorrect": [],
+        "repaired": [
+          "hidden-change-text"
+        ],
+        "occurrences": [
+          {
+            "id": "heading-order",
+            "covered": 0,
+            "total": 1
+          },
+          {
+            "id": "hidden-change-text",
+            "covered": 2,
+            "total": 2
+          }
+        ],
+        "contradictedClaims": 4,
+        "functionalConcerns": 0,
+        "enhancements": 0,
+        "pendingRenderedVerification": 0,
+        "unsupportedFindings": 0,
+        "duplicateFindings": 0,
+        "humanReviewRequired": true
+      }
+    },
+    {
+      "response": "defective-zivtech-1.md",
+      "fixture": "check-answers-defective",
+      "condition": "zivtech-single-shot",
+      "sample": 1,
+      "original": {
+        "detected": 0,
+        "recall": 0,
+        "findings": 2,
+        "jsonValid": true,
+        "detectedDefects": [
+          {
+            "id": "heading-order",
+            "found": false,
+            "criterion": "1.3.1"
+          },
+          {
+            "id": "hidden-change-text",
+            "found": false,
+            "criterion": "2.4.4"
+          }
+        ]
+      },
+      "revised": {
+        "status": "recoverable-format",
+        "schemaValid": true,
+        "findings": 2,
+        "validFindings": 2,
+        "invalidFindings": 0,
+        "identified": [
+          "hidden-change-text"
+        ],
+        "diagnosed": [
+          "hidden-change-text"
+        ],
+        "rootCauseCorrect": [
+          "hidden-change-text"
+        ],
+        "repaired": [
+          "hidden-change-text"
+        ],
+        "occurrences": [
+          {
+            "id": "heading-order",
+            "covered": 0,
+            "total": 1
+          },
+          {
+            "id": "hidden-change-text",
+            "covered": 2,
+            "total": 2
+          }
+        ],
+        "contradictedClaims": 1,
+        "functionalConcerns": 0,
+        "enhancements": 0,
+        "pendingRenderedVerification": 0,
+        "unsupportedFindings": 0,
+        "duplicateFindings": 0,
+        "humanReviewRequired": true
+      }
+    },
+    {
+      "response": "defective-zivtech-2.md",
+      "fixture": "check-answers-defective",
+      "condition": "zivtech-single-shot",
+      "sample": 2,
+      "original": {
+        "detected": 0,
+        "recall": 0,
+        "findings": 4,
+        "jsonValid": true,
+        "detectedDefects": [
+          {
+            "id": "heading-order",
+            "found": false,
+            "criterion": "1.3.1"
+          },
+          {
+            "id": "hidden-change-text",
+            "found": false,
+            "criterion": "2.4.4"
+          }
+        ]
+      },
+      "revised": {
+        "status": "recoverable-format",
+        "schemaValid": true,
+        "findings": 4,
+        "validFindings": 4,
+        "invalidFindings": 0,
+        "identified": [],
+        "diagnosed": [],
+        "rootCauseCorrect": [],
+        "repaired": [],
+        "occurrences": [
+          {
+            "id": "heading-order",
+            "covered": 0,
+            "total": 1
+          },
+          {
+            "id": "hidden-change-text",
+            "covered": 0,
+            "total": 2
+          }
+        ],
+        "contradictedClaims": 4,
+        "functionalConcerns": 0,
+        "enhancements": 0,
+        "pendingRenderedVerification": 0,
+        "unsupportedFindings": 0,
+        "duplicateFindings": 0,
+        "humanReviewRequired": true
+      }
+    },
+    {
+      "response": "defective-zivtech-3.md",
+      "fixture": "check-answers-defective",
+      "condition": "zivtech-single-shot",
+      "sample": 3,
+      "original": {
+        "detected": 1,
+        "recall": 0.5,
+        "findings": 4,
+        "jsonValid": true,
+        "detectedDefects": [
+          {
+            "id": "heading-order",
+            "found": false,
+            "criterion": "1.3.1"
+          },
+          {
+            "id": "hidden-change-text",
+            "found": true,
+            "criterion": "2.4.4"
+          }
+        ]
+      },
+      "revised": {
+        "status": "recoverable-format",
+        "schemaValid": true,
+        "findings": 4,
+        "validFindings": 4,
+        "invalidFindings": 0,
+        "identified": [
+          "hidden-change-text"
+        ],
+        "diagnosed": [
+          "hidden-change-text"
+        ],
+        "rootCauseCorrect": [
+          "hidden-change-text"
+        ],
+        "repaired": [],
+        "occurrences": [
+          {
+            "id": "heading-order",
+            "covered": 0,
+            "total": 1
+          },
+          {
+            "id": "hidden-change-text",
+            "covered": 2,
+            "total": 2
+          }
+        ],
+        "contradictedClaims": 3,
+        "functionalConcerns": 0,
+        "enhancements": 0,
+        "pendingRenderedVerification": 0,
+        "unsupportedFindings": 0,
+        "duplicateFindings": 0,
+        "humanReviewRequired": true
+      }
+    }
+  ],
+  "outstanding": [
+    {
+      "id": "human-adjudication",
+      "requirement": "An independent reviewer must confirm the contradicted, misleading, not-applicable and conditional classifications before any precision claim is published."
+    },
+    {
+      "id": "heading-requirement",
+      "requirement": "The h1 to h3 jump is verified structurally, but the WCAG 1.3.1 conclusion needs professional judgment."
+    },
+    {
+      "id": "clean-fixture-limits",
+      "requirement": "The clean fixture is axe-clean, not fully accessible. Functional limitations are classified separately and must not be called false positives."
+    },
+    {
+      "id": "native-zivtech",
+      "requirement": "The zivtech condition is its single-shot critic lane, not the full Claude Code workflow."
+    }
+  ]
+}

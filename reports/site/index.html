@@ -316,13 +316,71 @@
     <td>Review pilot: two planted defects</td>
     <td>control, ours, zivtech single-shot</td>
     <td>3 each</td>
-    <td>No condition found both; clean-page findings in every condition</td>
-    <td><span class="badge">pilot</span> <a href="https://github.com/mgifford/accessibility-skills/blob/main/evals/review/results/cloudflare-2026-12-09/README.md">Record</a></td>
+    <td>v1 automatic: no condition found both; clean-page findings in every condition<br><span class="model-name">Revised: v2 preliminary: control identified both families 3/3 (1 fully diagnosed); this repository identified the hidden family 3/3 and fully diagnosed it 0/3; zivtech single-shot identified and fully diagnosed it 2/3. Human review pending.</span></td>
+    <td><span class="badge">pilot</span> <span class="badge">original-automatic-scores-superseded</span> <a href="https://github.com/mgifford/accessibility-skills/blob/main/evals/review/results/cloudflare-2026-12-09/README.md">Record</a></td>
   </tr>
           </tbody>
         </table>
       </div>
     </section>
+
+
+    <section aria-labelledby="review-reassessment">
+      <h2 id="review-reassessment">Review pilot: corrected reassessment</h2>
+      <div class="warning">
+        <p><strong>AI-assisted preliminary reassessment.</strong> The original 18 raw responses and automatic scores are preserved. The revised classification has not completed independent human adjudication. This is not a package ranking.</p>
+      </div>
+      <p>The original automatic scores searched every field of every finding for keywords. They missed correct diagnoses that used different wording and credited a response whose repair kept the <code>biscuit</code> error. The corrected scorer assesses location, diagnosis, root cause, applicability, standards mapping, evidence, user impact, repair and regression risk separately.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Review reassessment by condition">
+        <table>
+          <caption>Deliberately defective fixture: original detection compared with revised identification and diagnosis. Counts are per sample, not a composite score.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Condition</th>
+              <th scope="col">Samples</th>
+              <th scope="col">Original detected mean (out of 2)</th>
+              <th scope="col">Heading identified</th>
+              <th scope="col">Hidden text identified</th>
+              <th scope="col">Heading fully diagnosed</th>
+              <th scope="col">Hidden text fully diagnosed</th>
+            </tr>
+          </thead>
+          <tbody>
+    <tr>
+      <th scope="row">Control</th>
+      <td>3</td>
+      <td>1</td>
+      <td>3/3</td>
+      <td>3/3</td>
+      <td>3/3</td>
+      <td>1/3</td>
+    </tr>
+    <tr>
+      <th scope="row">This repository</th>
+      <td>3</td>
+      <td>0.33</td>
+      <td>0/3</td>
+      <td>3/3</td>
+      <td>0/3</td>
+      <td>0/3</td>
+    </tr>
+    <tr>
+      <th scope="row">Zivtech single-shot</th>
+      <td>3</td>
+      <td>0.33</td>
+      <td>0/3</td>
+      <td>2/3</td>
+      <td>0/3</td>
+      <td>2/3</td>
+    </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The corrected reading does not support the original statement that no condition found both planted defects. The control condition identified both families in three of three samples, but only one sample fully diagnosed both. The <code>defective-ours-2</code> response still identifies the generic Change link, but its proposed repair says “Change your biscuit preference” and keeps the semantic error, so it receives no repair credit.</p>
+      <p>On the clean fixture, 34 findings were classified as 29 contradicted, misleading, or not-applicable claims, 1 functional concern, 1 enhancement misclassified as an AA failure, and 3 findings still needing rendered verification. Zero were left unclassified. The fixture is axe-clean but not fully accessible: its Change links target <code>#main</code> and its form is a placeholder.</p>
+      <p>Read the <a href="https://github.com/mgifford/accessibility-skills/blob/main/evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/README.md">full reassessment</a>, the <a href="https://github.com/mgifford/accessibility-skills/blob/main/evals/review/results/cloudflare-2026-12-09/README.md">original pilot record</a>, and the <a href="https://github.com/mgifford/accessibility-skills/blob/main/evals/review/README.md">review methodology</a>. No new model inference was performed for this reassessment.</p>
+    </section>
+
 
     <section aria-labelledby="not-established">
       <h2 id="not-established">What is not established</h2>
@@ -333,13 +391,15 @@
           <li>No WCAG conformance: Chromium, Playwright and axe cover a subset.</li>
           <li>No assistive-technology evidence: screen-reader, speech and switch testing remain outstanding.</li>
           <li>No full cost accounting: token and API usage were not captured in the page-level smoke.</li>
+          <li>No independent human adjudication of the review pilot's contradicted, misleading, not-applicable, or conditional classifications.</li>
+          <li>No native zivtech workflow run: its review result is the single-shot critic lane.</li>
         </ul>
       </div>
     </section>
 
     <section aria-labelledby="cross-package">
       <h2 id="cross-package">Cross-package comparison</h2>
-      <p>The build, review and retrofit tracks are defined. A valid 18-call review pilot found no condition detecting both planted defects, and every condition reported findings on the clean page. Zivtech was run as its single-shot critic lane, not its full Claude Code workflow, so this is not a ranking. A fair comparison still needs native invocation and human precision review; see <a href="https://github.com/mgifford/accessibility-skills/blob/main/reports/cross-package-evaluation.md">the cross-package design</a>, <a href="https://github.com/mgifford/accessibility-skills/blob/main/reports/packages.json">the package inventory</a> and <a href="https://github.com/mgifford/accessibility-skills/blob/main/docs/NATIVE_WORKFLOW_EVALUATION.md">the native execution design</a>.</p>
+      <p>The build, review and retrofit tracks are defined. The 18-call review pilot has a corrected reassessment: the original automatic scores are preserved, but they are not the current reading. The control condition identified both planted families in all three samples, although only one sample fully diagnosed both. Zivtech was run as its single-shot critic lane, not its full Claude Code workflow, so this is not a ranking. A fair comparison still needs native invocation and human adjudication; see <a href="https://github.com/mgifford/accessibility-skills/blob/main/reports/cross-package-evaluation.md">the cross-package design</a>, <a href="https://github.com/mgifford/accessibility-skills/blob/main/reports/packages.json">the package inventory</a> and <a href="https://github.com/mgifford/accessibility-skills/blob/main/docs/NATIVE_WORKFLOW_EVALUATION.md">the native execution design</a>.</p>
     </section>
 
     <section aria-labelledby="method">

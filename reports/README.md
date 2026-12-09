@@ -12,6 +12,8 @@ The static, no-JavaScript dashboard is
 - what the evidence supports, observes, and does not establish;
 - every model tested, with first/last test dates and evidence status;
 - recorded runs with conditions, samples, results, and links;
+- the review pilot's original automatic scores and the corrected reassessment,
+  labelled separately;
 - the external Microsoft A11y LLM Eval as a benchmark not run here.
 
 GitHub Pages deploys it through
@@ -34,8 +36,10 @@ A comparison with [`zivtech/accessibility-skills`](https://github.com/zivtech/ac
 and the canonical [Related Projects](https://github.com/mgifford/ACCESSIBILITY.md#related-projects)
 needs separate build, review and retrofit tracks. The package inventory and
 scorecard design are in [`packages.json`](./packages.json) and
-[`cross-package-evaluation.md`](./cross-package-evaluation.md). No external
-package has been run yet.
+[`cross-package-evaluation.md`](./cross-package-evaluation.md). One 18-call review
+pilot has been run. Its original automatic scores are preserved, but they are
+superseded for interpretation by the corrected reassessment; neither is a
+package ranking.
 
 ## Results licence
 
@@ -53,6 +57,7 @@ their own licences. See [`NOTICE.md`](./NOTICE.md) for scope and attribution.
 | [`docs/AGENT_EVALUATION_RESULTS.md`](../docs/AGENT_EVALUATION_RESULTS.md) | Icon-button A–E, one sample | Ceiling; all conditions correct |
 | [`docs/REPAIR_EVALUATION_RESULTS.md`](../docs/REPAIR_EVALUATION_RESULTS.md) | Drupal dialog A/D and A–E | Ceiling; all chose the existing API |
 | [`docs/REACT_FORM_EVALUATION_RESULTS.md`](../docs/REACT_FORM_EVALUATION_RESULTS.md) | React 18 form A–E | Ceiling; all kept react-hook-form |
+| [`evals/review/results/cloudflare-2026-12-09/`](../evals/review/results/cloudflare-2026-12-09/README.md) | Review pilot, Mistral Small 24B, 18 calls | Original v1 scores preserved; v2 reassessment: control identified both families 3/3, only 1/3 fully diagnosed both. AI-assisted, human review pending |
 
 ## Models tested
 

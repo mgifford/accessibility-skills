@@ -61,6 +61,9 @@ jobs:
       - name: Test eval assertion strictness
         run: npm run test:evals
 
+      - name: Test the review scorer
+        run: npm run test:review-scorer
+
       - name: Test the comparison harness
         run: npm run test:compare
 

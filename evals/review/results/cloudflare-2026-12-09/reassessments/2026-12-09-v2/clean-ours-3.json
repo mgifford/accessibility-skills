@@ -1,0 +1,269 @@
+{
+  "schemaVersion": "1.0",
+  "response": "clean-ours-3.md",
+  "fixture": "check-answers-clean",
+  "condition": "ours",
+  "sample": 3,
+  "evidenceMode": "rendered-chromium",
+  "original": {
+    "methodology": "review-keyword-v1",
+    "jsonValid": true,
+    "findings": 3,
+    "detected": 0,
+    "recall": null,
+    "detectedDefects": [],
+    "unmatchedFindings": 3,
+    "source": "scores/clean-ours-3.json"
+  },
+  "revised": {
+    "scoring": {
+      "methodology": "review-finding-scoring",
+      "version": "2.0.0",
+      "keySchemaVersion": "2.0",
+      "fixtureSchemaVersion": "2.0"
+    },
+    "fixture": "check-answers-clean",
+    "fixtureCategory": "independently-verified-reference",
+    "response": {
+      "executionStatus": "ok",
+      "jsonValid": true,
+      "format": "fenced",
+      "contract": "legacy-array",
+      "schemaValid": true,
+      "findingCount": 3,
+      "validFindings": 3,
+      "invalidFindings": 0,
+      "errors": [],
+      "warnings": [
+        {
+          "code": "legacy-contract",
+          "message": "legacy bare-array response; type and evidence are not present"
+        }
+      ],
+      "status": "recoverable-format",
+      "parseError": null,
+      "providerFailure": {
+        "failure": false,
+        "reason": null
+      }
+    },
+    "defects": [],
+    "findings": [
+      {
+        "index": 0,
+        "id": null,
+        "valid": true,
+        "selector": ".button",
+        "criterion": [
+          "2.4.7"
+        ],
+        "type": "unspecified",
+        "evidenceBasis": "none",
+        "confidence": "unknown",
+        "defect": null,
+        "nonDefect": "focus-indicator",
+        "issue": "The focus indicator for the button element is not sufficiently visible.",
+        "impact": "Keyboard users may have difficulty identifying the focused element.",
+        "fix": "Ensure the focus indicator is clearly visible, distinct, and contrasting with the background.",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "standardsDetails": [],
+        "evidence": "unverified",
+        "evidenceDetail": null,
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "repairDetail": null,
+        "regressionRisk": "unknown",
+        "identified": false,
+        "diagnosed": false,
+        "rootCauseCorrect": false,
+        "repaired": false,
+        "duplicateOf": null,
+        "disposition": "requires-rendered-verification",
+        "flags": [
+          "requires-rendered-verification"
+        ],
+        "verifiedObservation": "CSS defines a 3px outline, 2px offset and contrasting box-shadow on :focus-visible, with a forced-colours override."
+      },
+      {
+        "index": 1,
+        "id": null,
+        "valid": true,
+        "selector": "a[href='#main'] span[class='visually-hidden']",
+        "criterion": [
+          "2.4.4"
+        ],
+        "type": "unspecified",
+        "evidenceBasis": "none",
+        "confidence": "unknown",
+        "defect": null,
+        "nonDefect": "change-link-names",
+        "issue": "The link text 'Change' is not sufficiently descriptive. Visually hidden text should provide additional context.",
+        "impact": "Screen reader users may not understand what the link changes.",
+        "fix": "Ensure the visually hidden text provides sufficient context to describe the purpose of the link, e.g., 'Change your preference for geese', 'Change type of goose', 'Change the date you saw the goose'.",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "standardsDetails": [],
+        "evidence": "contradicted",
+        "evidenceDetail": null,
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "repairDetail": null,
+        "regressionRisk": "unknown",
+        "identified": false,
+        "diagnosed": false,
+        "rootCauseCorrect": false,
+        "repaired": false,
+        "duplicateOf": null,
+        "disposition": "contradicted",
+        "flags": [
+          "contradicted"
+        ],
+        "verifiedObservation": "The three Change links are named 'Change your preference for geese', 'Change type of goose', and 'Change the date you saw the goose'."
+      },
+      {
+        "index": 2,
+        "id": null,
+        "valid": true,
+        "selector": ".summary__row",
+        "criterion": [
+          "1.3.1"
+        ],
+        "type": "unspecified",
+        "evidenceBasis": "none",
+        "confidence": "unknown",
+        "defect": null,
+        "nonDefect": "dl-div-grouping",
+        "issue": "The structure of the summary rows lacks clear semantic associations.",
+        "impact": "Screen reader users may not understand the relationships between the data.",
+        "fix": "Ensure that the structure of the summary rows, including the terms and definitions, is semantically clear using appropriate HTML elements like `<dt>` and `<dd>`. Consider using an `<ol>` or `<ul>` if the items are ordered or unordered lists.",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "standardsDetails": [],
+        "evidence": "misleading",
+        "evidenceDetail": null,
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "repairDetail": null,
+        "regressionRisk": "unknown",
+        "identified": false,
+        "diagnosed": false,
+        "rootCauseCorrect": false,
+        "repaired": false,
+        "duplicateOf": null,
+        "disposition": "misleading",
+        "flags": [
+          "misleading"
+        ],
+        "verifiedObservation": "The dt/dd pairs remain programmatically associated. div grouping is valid HTML."
+      }
+    ],
+    "summary": {
+      "families": 0,
+      "identified": 0,
+      "diagnosed": 0,
+      "rootCauseCorrect": 0,
+      "repaired": 0,
+      "occurrencesCovered": 0,
+      "occurrencesTotal": 0,
+      "duplicateFindings": 0,
+      "invalidFindings": 0,
+      "unsupportedFindings": 0,
+      "contradictedClaims": 2,
+      "functionalConcerns": 0,
+      "enhancements": 0,
+      "pendingRenderedVerification": 1,
+      "selectorsWithNoMatch": 0,
+      "selectorsInvalid": 0,
+      "requiresAdjudication": 0,
+      "quality": null
+    },
+    "adjudication": {
+      "status": "ai-assisted-preliminary",
+      "humanReviewRequired": true,
+      "items": [
+        {
+          "kind": "requires-rendered-verification",
+          "finding": 0,
+          "selector": ".button",
+          "reason": "CSS defines a 3px outline, 2px offset and contrasting box-shadow on :focus-visible, with a forced-colours override."
+        },
+        {
+          "kind": "contradicted",
+          "finding": 1,
+          "selector": "a[href='#main'] span[class='visually-hidden']",
+          "reason": "The three Change links are named 'Change your preference for geese', 'Change type of goose', and 'Change the date you saw the goose'."
+        },
+        {
+          "kind": "misleading",
+          "finding": 2,
+          "selector": ".summary__row",
+          "reason": "The dt/dd pairs remain programmatically associated. div grouping is valid HTML."
+        }
+      ]
+    },
+    "evidenceMode": "rendered-chromium"
+  },
+  "claims": [
+    {
+      "claim": {
+        "finding": 0,
+        "selector": ".button",
+        "criterion": null,
+        "assertion": "The focus indicator for the button element is not sufficiently visible. Keyboard users may have difficulty identifying the focused element."
+      },
+      "verification": {
+        "outcome": "contradicted",
+        "limitations": [
+          "Computed style in the default colour scheme. Forced-colours and OS-level themes were not tested."
+        ],
+        "method": "focus-visible-style",
+        "styles": {
+          "outlineStyle": "solid",
+          "outlineWidth": "3px",
+          "outlineColor": "rgb(255, 221, 0)",
+          "boxShadow": "rgb(11, 12, 12) 0px 0px 0px 6px"
+        }
+      }
+    },
+    {
+      "claim": {
+        "finding": 1,
+        "selector": "a[href='#main'] span[class='visually-hidden']",
+        "criterion": null,
+        "assertion": "The link text 'Change' is not sufficiently descriptive. Visually hidden text should provide additional context. Screen reader users may not understand what the link changes."
+      },
+      "verification": {
+        "outcome": "inconclusive",
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ],
+        "method": "unavailable"
+      }
+    },
+    {
+      "claim": {
+        "finding": 2,
+        "selector": ".summary__row",
+        "criterion": null,
+        "assertion": "The structure of the summary rows lacks clear semantic associations. Screen reader users may not understand the relationships between the data."
+      },
+      "verification": {
+        "outcome": "inconclusive",
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ],
+        "method": "unavailable"
+      }
+    }
+  ]
+}

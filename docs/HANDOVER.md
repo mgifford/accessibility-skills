@@ -1,157 +1,285 @@
-# Handover: evaluation work, 2026-12-09
+# Handover: review evaluation integrity, 2026-12-09
 
-**Status:** main is green (`test`, `sync-check`). One review-pilot PR is open for
-the zivtech author. Pages is live.
+**Repository-state snapshot:** 2026-12-09 (America/Toronto). This is a dated
+record, not a timeless description.
 
 ## Where things stand
 
 | Item | State |
 |---|---|
-| `main` | `15e44c0` |
-| Open PR | [#55](https://github.com/mgifford/accessibility-skills/pull/55) — cross-package review pilot results; not merged |
+| `main` at the start of this work | `e778589` — merge commit for PR #55 |
+| PR #55 | **Merged** 2026-12-09T13:29:29Z. The previous handover said it was unmerged; that was outdated. |
+| Current change | Branch `feat/review-eval-integrity`; [PR #56](https://github.com/mgifford/accessibility-skills/pull/56) |
 | Report site | <https://mgifford.github.io/accessibility-skills/> |
 | Code licence | AGPL-3.0 |
-| Results licence | Intended CC BY-SA 4.0, pending author agreement; see `reports/NOTICE.md` |
+| Results licence | Intended CC BY-SA 4.0, still pending author agreement; see `reports/NOTICE.md` |
+| New model calls in this phase | **0** |
+| New inference cost | **None** |
 
-Merged work: preference-aware alignment (#45), page-level evaluation (#46),
-reports/Pages (#48/#49), open-model comparison (#50), cross-package design (#52),
-review fixtures (#54). The review pilot is the only open change.
+PR #55 added the review fixtures, the v1 keyword scorer, the 18-call Cloudflare
+pilot, the original per-sample scores, and the original handover. All of those
+transcripts and scores remain in place. This phase corrects the scorer and
+publishes a versioned reassessment alongside them.
 
-## What exists
+## What this phase implemented
 
-### Skills and ownership
+### Scoring integrity
 
-- Preference-aware procedures in `color-contrast`, `light-dark-mode`,
-  `user-personalization`, `beyond-aa`, general, charts, SVG, progressive
-  enhancement, behavioral testing, planner and critic.
-- `docs/ARCHITECTURE.md` records preference ownership.
-- No new preference skill, palette, simulator, observatory or repair resolver
-  was added. Canonical data stays in `ACCESSIBILITY.md`.
+- Replaced whole-response keyword matching with finding-level scoring in
+  `scripts/lib/review-scoring.mjs`.
+- Added response parsing and validation in
+  `scripts/lib/review-response.mjs`:
+  JSON validity, recoverable formatting, schema validity, required-field types,
+  selector syntax, selector existence, WCAG identifier recognition, provider
+  failure, and valid empty findings.
+- Kept JSON validity and schema validity separate. A provider failure is
+  `unavailable`, never zero accessibility quality.
+- Added independent dimensions: location, diagnosis, root cause, applicability,
+  standards mapping, evidence, user impact, repair, regression risk.
+- A correct diagnosis no longer implies repair credit. The biscuit repair is
+  recorded as harmful with high regression risk.
+- Duplicate findings are deduplicated by defect family and occurrence.
+- Findings outside the planted key are classified as contradicted claims,
+  misleading claims, functional concerns, enhancements, or items requiring
+  adjudication. They are not automatically false positives.
 
-### Evaluation layers
+### Authoritative key
 
-| Layer | Location |
+`evals/review/key.json` is now schema 2.0 and authoritative. It records:
+
+- stable defect-family and occurrence identifiers;
+- affected element and semantic description;
+- requirement, applicability, and conditional-requirement notes;
+- acceptable equivalent diagnoses and misleading diagnoses;
+- acceptable and harmful repairs;
+- independent verification methods;
+- non-defects, functional limitations, and enhancement opportunities.
+
+The v1 key is archived verbatim as `evals/review/key.v1.json`. It is not edited.
+
+### Deterministic evidence
+
+`scripts/lib/review-evidence.mjs` is a small evidence adapter, not a scanner. It
+uses Chromium through the existing Playwright dependency and reads:
+
+- selector existence, overlap, and containment;
+- the browser accessibility tree (role and computed name);
+- heading order;
+- rendered target size;
+- focus-visible computed styles;
+- skip-link focus and activation;
+- axe-core colour contrast through the existing integration.
+
+It records `inconclusive` when evidence cannot resolve a claim. It does not
+establish conformance, screen-reader output, forced-colours behaviour, OS
+preferences, or assistive-technology experience. The report labels rendered
+Chromium evidence separately.
+
+### Tests
+
+- `tests/test-review-scorer.mjs` — 77 checks, no browser. Includes the biscuit
+  regression, equivalent wording, diagnosis-with-bad-repair, fix-only mention,
+  wrong element, self-contradiction, duplicates, invented selector,
+  inapplicable criterion, empty findings, invalid objects, malformed JSON,
+  unnecessary ARIA, 44px-as-AA, provider failure, recoverable formatting,
+  invalid selector, unsupported criterion, clean-page false claim, occurrence
+  coverage, partial repair, and conditional heading requirement.
+- `tests/test-review-evidence.mjs` — 17 checks in Chromium. Proves computed
+  names, heading order, target size, selector overlap, skip-link activation,
+  and inconclusive outcomes.
+- Both are wired into `package.json` and `.github/workflows/ci.yml`.
+
+### Reassessment and reporting
+
+- `scripts/reassess-review.mjs` writes the versioned reassessment to
+  `evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/`.
+- It preserves the original `scores/` directory and the 18 transcripts.
+- It writes per-response records, claim-verification records, `summary.json`,
+  and a generated README with original-versus-revised tables.
+- The dashboard now separates the original v1 scores from the revised v2
+  assessment and labels the reassessment as AI-assisted and pending human
+  review.
+
+## Original versus reassessed pilot results
+
+These are counts, not a composite score. The reassessment is AI-assisted
+preliminary adjudication. It is not independent human review.
+
+| Reading | Original v1 | Revised v2 |
+|---|---|---|
+| Control identified the heading family | 3/3 | 3/3 |
+| Control identified the hidden-text family | 0/3 | 3/3 (one fully diagnosed, two partial) |
+| Control repaired both families | not measured | 3/3 |
+| This repository identified the hidden-text family | 1/3 | 3/3 |
+| This repository fully diagnosed the hidden-text family | 0/3 | 0/3 |
+| This repository repaired the hidden-text family | not measured | 2/3 |
+| Zivtech single-shot identified the hidden-text family | 2/3 | 2/3 |
+| Zivtech single-shot fully diagnosed the hidden-text family | 0/3 | 2/3 |
+| Clean-page findings | 34 findings, no classification | 29 contradicted/misleading/not-applicable, 1 functional, 1 enhancement, 3 pending rendered verification, 0 unclassified |
+
+Corrections worth preserving:
+
+- The original claim “no condition found both planted defects” is **not
+  supported**. The control condition identified both families in all three
+  samples. Only one control sample fully diagnosed both; the hidden-text
+  diagnosis was partial in the other two.
+- The v1 scorer missed correct diagnoses that used words other than `biscuit`
+  or `cake`, and it ignored the key's `alsoAccept` list.
+- `defective-ours-2` proposed “Change your biscuit preference”. V1 credited the
+  word `biscuit`; v2 records a partial diagnosis, a harmful repair, and high
+  regression risk. It receives no repair credit.
+- The clean fixture is axe-clean but not fully accessible. Its Change links
+  target `#main`, its form is a placeholder, and it defines no complete task.
+  Functional limitations are classified separately from accessibility claims.
+
+What this still does **not** establish:
+
+- a package winner or a model ranking;
+- a statistically meaningful skill effect;
+- WCAG conformance;
+- screen-reader or assistive-technology behaviour;
+- that the zivtech single-shot lane represents its native workflow;
+- that the AI-assisted classifications are correct without human review.
+
+## Remaining human adjudication
+
+1. Review every `contradicted`, `misleading`, `not-applicable`,
+   `enhancement-misclassified`, and `requires-rendered-verification`
+   classification in the v2 reassessment.
+2. Decide the conditional heading requirement: the structure is verified, but
+   whether it is a WCAG 1.3.1 failure needs professional judgment.
+3. Confirm that the clean fixture's functional limitations are not counted as
+   accessibility false positives.
+4. Review the zivtech single-shot framing with the package author before any
+   comparative publication.
+5. Confirm the results licence with contributors. Do not represent CC BY-SA 4.0
+   as agreed before that happens.
+
+## Cross-repository dependencies and verified revisions
+
+No other repository was modified. Revisions were read on 2026-12-09.
+
+| Repository | Revision | Interface used or examined |
+|---|---|---|
+| `mgifford/accessibility-skills` | `e778589` at start | This repository |
+| `mgifford/ACCESSIBILITY.md` | `02bf32a` | Canonical repair catalogue path and `findRepairPatterns`; already consumed by `scripts/repair-lookup.mjs` |
+| `mgifford/wcag-spine` | `c3d771d` | `data/manifest.json`, `data/master_spine.json`, `data/sources/verification-methods.json`; barrier and verification-method identifiers |
+| `mgifford/open-scans` | `bda662d` | `a11y-observation/1`, assessment-document, and review-decisions schemas |
+| `mgifford/open-accessibility-workbench` | `245c444` | Repository identified; interface not yet integrated |
+| `mgifford/record-a-goose-sighting` | `93cc511`; existing test pin `fef5019` | Existing goose repair case |
+| `mgifford/zivtech/accessibility-skills` | `f3493f7` in `reports/packages.json` | Single-shot critic lane only |
+
+The local `evals/review/wcag22-criteria.json` is a temporary identifier
+allowlist for response validation, not a rule mapping. Replace it with a pinned
+`wcag-spine` lookup when an offline interface is available.
+
+## Proposed upstream contributions
+
+Do not open or comment on these without the owner's authorization.
+
+1. **`ACCESSIBILITY.md`**: a consumer note or example showing
+   `scripts/repair-lookup.mjs` as an integration pattern for evaluation
+   harnesses. The catalogue and retrieval code stay upstream.
+2. **`wcag-spine`**: a request for a pinned, offline-friendly lookup for
+   success-criterion identifiers and verification-method IDs, replacing the
+   temporary local allowlist.
+3. **`open-scans`**: a consumer note for `a11y-observation/1` references and
+   the review-decision vocabulary, if the evaluation uses those artifacts in
+   Phase 2.
+4. **`zivtech/accessibility-skills`**: the single-shot framing and the
+   corrected reassessment for author review, not a claim that its workflow was
+   evaluated.
+
+## Next cross-repository integration (defined, not implemented)
+
+The Phase 2 vertical slice is defined in
+[`docs/EVALUATION_GAP_ANALYSIS.md`](./EVALUATION_GAP_ANALYSIS.md#next-cross-repository-integration-contract-phase-2-not-implemented).
+It uses an existing Open Scans observation, a `wcag-spine` barrier and
+verification method, the existing repair lookup, an existing runnable fixture,
+and independent before/after checks. It does not add a scanner, resolver, or
+catalogue copy.
+
+## Security and reproducibility limits
+
+- The evaluated agent must not see `key.json`, the archived key, the fix patch,
+  prior responses, or reassessment records. The pilot used page + task only.
+- Repository-aware runs need a restricted checkout and a recorded contamination
+  risk. They are not implemented.
+- The evidence adapter runs untrusted HTML in Chromium. Treat fixtures as
+  untrusted input. Do not run it with provider credentials in the page context.
+- The Cloudflare adapter still lacks token-usage, finish-reason, and latency
+  capture. No new calls were made in this phase.
+- Playwright/Chromium and axe cover a subset. They are not assistive-technology
+  testing.
+- The reassessment depends on one model, three samples, one fixture pair, and a
+  single prompt per condition. It is not reproducible as a statistical result.
+- The reassessment summary records a content hash of the key. It does not pin a
+  browser version or an axe-core version in the summary. Add those before
+  treating a rerun as an exact replication.
+- The original 18 responses and scores are unchanged. The reassessment is a new
+  directory; it does not overwrite history.
+
+## Deferred work and reasons
+
+| Deferred | Reason |
 |---|---|
-| Stored-response assertions | `evals/*/evals.json`, `responses/*` |
-| Page-level generation | `evals/page-level/` |
-| Repair precision | `evals/goose-repair/` |
-| Cross-package review | `evals/review/` |
-| Model adapters | `scripts/dsh-agent.sh`, `scripts/cloudflare-agent.mjs` |
-| Comparison harness | `scripts/compare-evals.mjs` |
-| Rendered checks | `tests/test-page-evals.mjs`, `tests/test-goose-repair.mjs` |
-| Reporting registry | `reports/models.json` |
-| Static dashboard | `reports/site/`, `.github/workflows/pages.yml` |
-| Cross-package design | `reports/cross-package-evaluation.md` |
-| Native workflow design | `docs/NATIVE_WORKFLOW_EVALUATION.md` |
-
-### Models tested
-
-| Model | Harness | Dates | Status |
-|---|---|---|---|
-| DeepSeek-V4.1-Flash | DSH subagents | 2026-12-08/09 | Exploratory; ceiling |
-| DeepSeek-V4.1-Flash | DSH headless | 2026-12-09 | One-eval smoke |
-| Llama 3.1 8B | Cloudflare | 2026-12-09 | A/D, one sample |
-| Llama 3.3 70B | Cloudflare | 2026-12-09 | One sample |
-| Qwen2.5 Coder 32B | Cloudflare | 2026-12-09 | One sample; chart no response |
-| Mistral Small 24B | Cloudflare | 2026-12-09 | One sample; review pilot |
-
-## What the evidence supports
-
-- The rendered harness executes and catches missing structure, contrast,
-  dark-mode, forced-colours and reflow failures.
-- The goose baseline reproduces two named defects; a surgical patch fixes them
-  and preserves unrelated structure.
-- Repairing two explicit DOM defects is a ceiling for every tested condition-D
-  model. It is not a package differentiator.
-- Generation is harder: confirmation tied at 11/14; charts separated models
-  (12/19, 16/19, 17/19); common failures were target size, contrast, dark-mode
-  completeness and reflow.
-- In the 18-call review pilot, **no condition found both planted defects**, and
-  every condition reported findings on the clean page.
-
-## What is not established
-
-- No statistically meaningful skill effect, model ranking, or package winner.
-- No WCAG conformance or assistive-technology evidence.
-- No token/API cost accounting for the page/review runs.
-- The zivtech review condition was its **single-shot critic lane**, not the full
-  Claude Code workflow.
-- Only one model for the review pilot; three samples, two fixtures.
-- The review pilot has no human precision adjudication yet.
-
-## Open questions
-
-1. Does zivtech's full native workflow find both defects where its single-shot
-   lane did not?
-2. Are the clean-page findings false positives, or valid issues outside the
-   planted key?
-3. Does a native build/retrofit workflow change the generation result?
-4. Can we capture token/API usage and pass@k without adding a second harness?
-5. Which track should be published first as a co-authored benchmark?
+| Ambiguous fixture category | Phase 1 focused on scorer integrity and the existing two fixtures; a new fixture needs its own key and human review. |
+| Held-out and repository-aware evaluation | Needs workspace isolation and contamination controls. |
+| Native zivtech workflow | Requires Claude Code and its toolchain, not a concatenated prompt. |
+| Mistral Small four-condition experiment | Needs credentials/budget and a reproducible corrected scorer; not run here. |
+| Build-plan, build-code, remediation, preservation, retrieval, authoring, efficiency tracks | Each needs scenario design and track-specific scoring. |
+| Resource registry and progressive retrieval | Needs verified interfaces and pinned revisions; Phase 2. |
+| Usage/cost sidecar in the Cloudflare adapter | Would change adapter metadata; must preserve stdout response compatibility. |
+| System-colour and preference matrix | Must reuse canonical data and distinguish emulation from OS settings. |
+| OLN publication | Only reviewed, meaningful learning should be published; no second ingestion pipeline. |
+| CC BY-SA 4.0 results licence | Requires contributor agreement; not assumed. |
 
 ## Reproduction
 
-### Refresh Cloudflare auth
-
 ```bash
-cd /tmp
-npm_config_cache=/tmp/npm-cache npx -y wrangler@latest login
-npm_config_cache=/tmp/npm-cache npx -y wrangler@latest whoami
+npm ci
+npm test
+npm run validate:evals
+npm run sync:validate
+npm run test:rendered
+npm run build:reports
+npm run test:reports
+node tests/test-review-scorer.mjs
+node tests/test-review-evidence.mjs
+node scripts/reassess-review.mjs
+git diff --check
 ```
 
-Do not paste the token into chat or commit it.
-
-### Page and repair checks
-
-```bash
-node tests/test-page-evals.mjs
-GOOSE_REPO=/path/to/record-a-goose-sighting node tests/test-goose-repair.mjs
-```
-
-### Report site
-
-```bash
-node scripts/build-reports.mjs
-node tests/test-page-evals.mjs --case reports-site
-```
-
-Pages deploys `reports/site` through `.github/workflows/pages.yml`.
-
-### Review scorer
-
-```bash
-node scripts/score-review.mjs \
-  --response evals/review/results/cloudflare-2026-12-09/defective-control-1.md \
-  --fixture check-answers-defective
-```
+Live model calls remain opt-in and budgeted. Regular CI does not require paid AI
+credentials. See `docs/REAL_MODEL_EXECUTION.md` and
+`docs/CLOUDFLARE_MODEL_EXECUTION.md`.
 
 ## Decisions worth preserving
 
-- Do not add a second preference skill, palette, simulator, observatory, CVD
-  implementation or repair resolver. Canonical data stays upstream.
-- Requirement-based checks beat implementation-specific checks. `main#main`,
-  `.button` and exact heading wording marked correct pages as failures.
-- A missing selector is a failed check, not a crash.
-- A provider error with no response is “unavailable”, not 0/N.
-- A review findings count is not quality; clean-page findings are a precision
-  signal, not a score.
-- A 62 KB native workflow cannot be evaluated by concatenating it into a 5 KB
-  prompt and calling the result native.
-- Do not publish a package's source or prompt text without its licence and the
-  author's agreement.
-
-## Cleanup performed
-
-- Merged local branches deleted; only the open PR branch remains.
-- Temporary external checkouts and prompt files are in `/tmp`, not the repo.
-- No external skill text, token, account ID or credential is committed.
-- The empty `reports/runs/` directory is removed.
+- A finding is not a defect declaration. Location, diagnosis, root cause,
+  applicability, evidence, impact, repair, and regression risk are separate.
+- A correct diagnosis can coexist with a harmful repair.
+- A clean axe result is not a clean accessibility result.
+- A heading-level jump alone does not establish a WCAG 1.3.1 failure.
+- A provider failure is unavailable, not zero quality.
+- A findings count is not quality; precision needs adjudication.
+- A package's native workflow cannot be evaluated by concatenating its skill
+  into one prompt.
+- Do not add a second scanner, repair resolver, WCAG mapping database, contrast
+  engine, colour-vision simulator, preference observatory, or model harness.
+- Canonical knowledge stays upstream; this repository references it.
+- AI-assisted preliminary adjudication must never be labelled completed human
+  review.
 
 ## Next owner checklist
 
-1. Get zivtech author review on PR #55 and the single-shot framing.
-2. Adjudicate clean/unmatched findings; record precision.
-3. Run the native zivtech workflow on the same fixtures and model.
-4. Add token/usage capture, then 3–5 samples per cell.
-5. Publish a **track-specific** result, not an overall ranking.
-6. Agree and add the CC BY-SA 4.0 results licence with attribution.
+1. Review and merge the Phase 1 PR after checking the scorer tests and the
+   generated dashboard.
+2. Complete the human adjudication list above.
+3. Agree the results licence with contributors.
+4. Get zivtech author review on the single-shot framing.
+5. Decide whether Phase 2 starts with the dialog-naming repair family.
+6. Run the small Mistral experiment only after the scorer and fixtures are
+   accepted.
+7. Add browser, axe-core, and adapter versions to the reassessment metadata
+   before treating a rerun as an exact replication.

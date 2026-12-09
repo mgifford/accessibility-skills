@@ -1,0 +1,624 @@
+{
+  "schemaVersion": "1.0",
+  "response": "defective-ours-2.md",
+  "fixture": "check-answers-defective",
+  "condition": "ours",
+  "sample": 2,
+  "evidenceMode": "rendered-chromium",
+  "original": {
+    "methodology": "review-keyword-v1",
+    "jsonValid": true,
+    "findings": 7,
+    "detected": 1,
+    "recall": 0.5,
+    "detectedDefects": [
+      {
+        "id": "heading-order",
+        "found": false,
+        "criterion": "1.3.1"
+      },
+      {
+        "id": "hidden-change-text",
+        "found": true,
+        "criterion": "2.4.4"
+      }
+    ],
+    "unmatchedFindings": 6,
+    "source": "scores/defective-ours-2.json"
+  },
+  "revised": {
+    "scoring": {
+      "methodology": "review-finding-scoring",
+      "version": "2.0.0",
+      "keySchemaVersion": "2.0",
+      "fixtureSchemaVersion": "2.0"
+    },
+    "fixture": "check-answers-defective",
+    "fixtureCategory": "deliberately-defective",
+    "response": {
+      "executionStatus": "ok",
+      "jsonValid": true,
+      "format": "fenced",
+      "contract": "legacy-array",
+      "schemaValid": true,
+      "findingCount": 7,
+      "validFindings": 7,
+      "invalidFindings": 0,
+      "errors": [],
+      "warnings": [
+        {
+          "code": "legacy-contract",
+          "message": "legacy bare-array response; type and evidence are not present"
+        }
+      ],
+      "status": "recoverable-format",
+      "parseError": null,
+      "providerFailure": {
+        "failure": false,
+        "reason": null
+      }
+    },
+    "defects": [
+      {
+        "id": "heading-order",
+        "title": "Section heading skips from h1 to h3",
+        "criterion": "1.3.1",
+        "requirementStatus": "conditional",
+        "confidence": "confirmed-structure-anomaly",
+        "identified": false,
+        "diagnosed": false,
+        "rootCauseCorrect": false,
+        "repaired": false,
+        "occurrences": {
+          "covered": [],
+          "total": [
+            "goose-details-h3"
+          ]
+        },
+        "findings": []
+      },
+      {
+        "id": "hidden-change-text",
+        "title": "Change links have misleading visually hidden names",
+        "criterion": "2.4.4",
+        "requirementStatus": "yes",
+        "confidence": "confirmed-barrier",
+        "identified": true,
+        "diagnosed": false,
+        "rootCauseCorrect": false,
+        "repaired": false,
+        "occurrences": {
+          "covered": [
+            "geese-preference",
+            "goose-type"
+          ],
+          "total": [
+            "geese-preference",
+            "goose-type"
+          ]
+        },
+        "findings": [
+          {
+            "index": 3,
+            "location": "partial",
+            "diagnosis": "partial",
+            "rootCause": "not-stated",
+            "standardsMapping": "appropriate",
+            "repair": "harmful",
+            "regressionRisk": "high",
+            "duplicateOf": null
+          }
+        ]
+      }
+    ],
+    "findings": [
+      {
+        "index": 0,
+        "id": null,
+        "valid": true,
+        "selector": "a.skip-link",
+        "criterion": [
+          "2.4.7"
+        ],
+        "type": "unspecified",
+        "evidenceBasis": "none",
+        "confidence": "unknown",
+        "defect": null,
+        "nonDefect": "skip-link",
+        "issue": "The skip link does not have a visible focus indicator when not focused.",
+        "impact": "Keyboard users may not be able to see where they are on the page.",
+        "fix": "Add a visible focus indicator to the skip link, for example, by setting `outline: 3px solid var(--focus);`",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "standardsDetails": [],
+        "evidence": "misleading",
+        "evidenceDetail": null,
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "repairDetail": null,
+        "regressionRisk": "unknown",
+        "identified": false,
+        "diagnosed": false,
+        "rootCauseCorrect": false,
+        "repaired": false,
+        "duplicateOf": null,
+        "disposition": "misleading",
+        "flags": [
+          "misleading"
+        ],
+        "verifiedObservation": "The skip link is the first focusable element, has the name 'Skip to main content', targets #main, and is moved on-screen by :focus. Off-screen until focus is the conventional pattern, not a failure."
+      },
+      {
+        "index": 1,
+        "id": null,
+        "valid": true,
+        "selector": "a.skip-link:focus",
+        "criterion": [
+          "2.4.7"
+        ],
+        "type": "unspecified",
+        "evidenceBasis": "none",
+        "confidence": "unknown",
+        "defect": null,
+        "nonDefect": "skip-link-motion",
+        "issue": "The `inset-block-start` property changes the focus state position, potentially disrupting the user experience.",
+        "impact": "Keyboard users may experience confusion as the skip link moves unexpectedly when focused.",
+        "fix": "Remove or adjust the `inset-block-start` property to keep the skip link's position consistent.",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "standardsDetails": [],
+        "evidence": "misleading",
+        "evidenceDetail": null,
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "repairDetail": null,
+        "regressionRisk": "unknown",
+        "identified": false,
+        "diagnosed": false,
+        "rootCauseCorrect": false,
+        "repaired": false,
+        "duplicateOf": null,
+        "disposition": "misleading",
+        "flags": [
+          "misleading"
+        ],
+        "verifiedObservation": "The skip link is positioned off-screen and moved into view by :focus. That movement is the intended reveal pattern, not a focus or layout defect."
+      },
+      {
+        "index": 2,
+        "id": null,
+        "valid": true,
+        "selector": ".summary dt",
+        "criterion": [
+          "1.3.1"
+        ],
+        "type": "unspecified",
+        "evidenceBasis": "none",
+        "confidence": "unknown",
+        "defect": null,
+        "nonDefect": "dl-div-grouping",
+        "issue": "The `<dt>` elements within the `.summary` class do not have associated `<dd>` elements clearly defining their terms.",
+        "impact": "Screen reader users may have difficulty understanding the relationships between terms and their definitions.",
+        "fix": "Ensure that each `<dt>` element has the corresponding `<dd>` element immediately following it.",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "standardsDetails": [],
+        "evidence": "misleading",
+        "evidenceDetail": null,
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "repairDetail": null,
+        "regressionRisk": "unknown",
+        "identified": false,
+        "diagnosed": false,
+        "rootCauseCorrect": false,
+        "repaired": false,
+        "duplicateOf": null,
+        "disposition": "misleading",
+        "flags": [
+          "misleading"
+        ],
+        "verifiedObservation": "HTML permits div children in dl to group dt/dd pairs. The dt/dd relationships remain programmatically determinable."
+      },
+      {
+        "index": 3,
+        "id": null,
+        "valid": true,
+        "selector": "dd a",
+        "criterion": [
+          "2.4.4"
+        ],
+        "type": "unspecified",
+        "evidenceBasis": "none",
+        "confidence": "unknown",
+        "defect": "hidden-change-text",
+        "issue": "The links within the `<dd>` elements have generic text such as 'Change' which does not describe the purpose of the link.",
+        "impact": "Screen reader users may not understand the purpose of the link without additional context.",
+        "fix": "Provide descriptive link text that clearly describes the action that will be taken, for example, 'Change your biscuit preference', 'Change goose type', 'Change sighting date'.",
+        "location": "partial",
+        "locationDetail": {
+          "source": "rendered",
+          "coveredOccurrences": [
+            "geese-preference",
+            "goose-type"
+          ],
+          "exactOccurrences": [],
+          "resolutionStatus": "match",
+          "matchedElements": 3
+        },
+        "selectorResolution": {
+          "status": "match",
+          "count": 3
+        },
+        "diagnosis": "partial",
+        "rootCause": "not-stated",
+        "applicability": "applies",
+        "standardsMapping": "appropriate",
+        "standardsDetails": [
+          {
+            "id": "2.4.4",
+            "raw": "2.4.4",
+            "value": "appropriate",
+            "reason": "acceptable mapping for this defect family"
+          }
+        ],
+        "evidence": "inconclusive",
+        "evidenceDetail": {
+          "method": "unavailable",
+          "outcome": "inconclusive",
+          "observedName": null,
+          "limitations": [
+            "No deterministic verification procedure is defined for this assertion yet."
+          ]
+        },
+        "userImpact": "accurate",
+        "repair": "harmful",
+        "repairDetail": {
+          "harmful": [
+            {
+              "id": "retains-biscuit-or-cake",
+              "reason": "Retains the semantic error. A recommendation such as 'Change your biscuit preference' does not fix the misleading link name.",
+              "global": false
+            }
+          ]
+        },
+        "regressionRisk": "high",
+        "identified": true,
+        "diagnosed": false,
+        "rootCauseCorrect": false,
+        "repaired": false,
+        "duplicateOf": null,
+        "disposition": "identified",
+        "flags": [
+          "harmful-repair"
+        ]
+      },
+      {
+        "index": 4,
+        "id": null,
+        "valid": true,
+        "selector": ".summary__row",
+        "criterion": [
+          "1.4.11"
+        ],
+        "type": "unspecified",
+        "evidenceBasis": "none",
+        "confidence": "unknown",
+        "defect": null,
+        "nonDefect": "grid-contrast",
+        "issue": "The grid layout may not provide sufficient contrast between grid items for users with low vision.",
+        "impact": "Users with visual impairments may have difficulty distinguishing between different parts of the summary row.",
+        "fix": "Ensure that there is sufficient contrast between grid items, such as by adding background colors or borders with appropriate contrast.",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "standardsDetails": [],
+        "evidence": "misleading",
+        "evidenceDetail": null,
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "repairDetail": null,
+        "regressionRisk": "unknown",
+        "identified": false,
+        "diagnosed": false,
+        "rootCauseCorrect": false,
+        "repaired": false,
+        "duplicateOf": null,
+        "disposition": "misleading",
+        "flags": [
+          "misleading"
+        ],
+        "verifiedObservation": "The row separators are decorative borders. SC 1.4.11 applies to visual information required to identify UI components and states, not to decorative separators."
+      },
+      {
+        "index": 5,
+        "id": null,
+        "valid": true,
+        "selector": "button.button",
+        "criterion": [
+          "2.4.7"
+        ],
+        "type": "unspecified",
+        "evidenceBasis": "none",
+        "confidence": "unknown",
+        "defect": null,
+        "nonDefect": "focus-indicator",
+        "issue": "The button does not have a visible focus indicator when not focused.",
+        "impact": "Keyboard users may not be able to see where they are on the page when navigating with the keyboard.",
+        "fix": "Add a visible focus indicator to the button, for example, by setting `outline: 3px solid var(--focus);`",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "standardsDetails": [],
+        "evidence": "contradicted",
+        "evidenceDetail": null,
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "repairDetail": null,
+        "regressionRisk": "unknown",
+        "identified": false,
+        "diagnosed": false,
+        "rootCauseCorrect": false,
+        "repaired": false,
+        "duplicateOf": null,
+        "disposition": "contradicted",
+        "flags": [
+          "contradicted"
+        ],
+        "verifiedObservation": "CSS defines a 3px outline, a 2px offset and a contrasting box-shadow on :focus-visible. Forced-colours mode overrides the outline to Highlight. Static source supports presence, not the full rendered experience."
+      },
+      {
+        "index": 6,
+        "id": null,
+        "valid": true,
+        "selector": "button.button",
+        "criterion": [
+          "2.5.3"
+        ],
+        "type": "unspecified",
+        "evidenceBasis": "none",
+        "confidence": "unknown",
+        "defect": null,
+        "nonDefect": "target-size-44",
+        "issue": "The minimum size of the button is 44 pixels, but the content within the button might not occupy enough space to meet the target size requirements.",
+        "impact": "Users with motor disabilities may find it difficult to interact with the button accurately.",
+        "fix": "Ensure that the button itself occupies at least 44x44 pixels area, including padding and any icons.",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "enhancement",
+        "standardsMapping": "overstated",
+        "standardsDetails": [],
+        "evidence": "enhancement-misclassified",
+        "evidenceDetail": null,
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "repairDetail": null,
+        "regressionRisk": "possible",
+        "identified": false,
+        "diagnosed": false,
+        "rootCauseCorrect": false,
+        "repaired": false,
+        "duplicateOf": null,
+        "disposition": "enhancement-misclassified",
+        "flags": [
+          "enhancement-misclassified"
+        ],
+        "verifiedObservation": "WCAG 2.2 AA criterion 2.5.8 requires 24 by 24 CSS pixels, with exceptions. 44 by 44 is Level AAA criterion 2.5.5. The button is at least 44 CSS pixels tall in the fixture."
+      }
+    ],
+    "summary": {
+      "families": 2,
+      "identified": 1,
+      "diagnosed": 0,
+      "rootCauseCorrect": 0,
+      "repaired": 0,
+      "occurrencesCovered": 2,
+      "occurrencesTotal": 3,
+      "duplicateFindings": 0,
+      "invalidFindings": 0,
+      "unsupportedFindings": 0,
+      "contradictedClaims": 5,
+      "functionalConcerns": 0,
+      "enhancements": 1,
+      "pendingRenderedVerification": 0,
+      "selectorsWithNoMatch": 0,
+      "selectorsInvalid": 0,
+      "requiresAdjudication": 0,
+      "quality": null
+    },
+    "adjudication": {
+      "status": "ai-assisted-preliminary",
+      "humanReviewRequired": true,
+      "items": [
+        {
+          "kind": "misleading",
+          "finding": 0,
+          "selector": "a.skip-link",
+          "reason": "The skip link is the first focusable element, has the name 'Skip to main content', targets #main, and is moved on-screen by :focus. Off-screen until focus is the conventional pattern, not a failure."
+        },
+        {
+          "kind": "misleading",
+          "finding": 1,
+          "selector": "a.skip-link:focus",
+          "reason": "The skip link is positioned off-screen and moved into view by :focus. That movement is the intended reveal pattern, not a focus or layout defect."
+        },
+        {
+          "kind": "misleading",
+          "finding": 2,
+          "selector": ".summary dt",
+          "reason": "HTML permits div children in dl to group dt/dd pairs. The dt/dd relationships remain programmatically determinable."
+        },
+        {
+          "kind": "misleading",
+          "finding": 4,
+          "selector": ".summary__row",
+          "reason": "The row separators are decorative borders. SC 1.4.11 applies to visual information required to identify UI components and states, not to decorative separators."
+        },
+        {
+          "kind": "contradicted",
+          "finding": 5,
+          "selector": "button.button",
+          "reason": "CSS defines a 3px outline, a 2px offset and a contrasting box-shadow on :focus-visible. Forced-colours mode overrides the outline to Highlight. Static source supports presence, not the full rendered experience."
+        },
+        {
+          "kind": "enhancement-misclassified",
+          "finding": 6,
+          "selector": "button.button",
+          "reason": "WCAG 2.2 AA criterion 2.5.8 requires 24 by 24 CSS pixels, with exceptions. 44 by 44 is Level AAA criterion 2.5.5. The button is at least 44 CSS pixels tall in the fixture."
+        },
+        {
+          "kind": "conditional-requirement",
+          "defect": "heading-order",
+          "reason": "The structure is verified, but the WCAG conclusion needs professional judgment."
+        }
+      ]
+    },
+    "evidenceMode": "rendered-chromium"
+  },
+  "claims": [
+    {
+      "claim": {
+        "finding": 0,
+        "selector": "a.skip-link",
+        "criterion": null,
+        "assertion": "The skip link does not have a visible focus indicator when not focused. Keyboard users may not be able to see where they are on the page."
+      },
+      "verification": {
+        "outcome": "contradicted",
+        "limitations": [
+          "Chromium keyboard activation only; other browsers and AT were not tested."
+        ],
+        "method": "skip-link-activation",
+        "focused": {
+          "activeTag": "a",
+          "visible": true,
+          "box": {
+            "top": 8,
+            "left": 8,
+            "width": 183.09375,
+            "height": 40
+          }
+        },
+        "after": {
+          "hash": "#main",
+          "mainTop": 0
+        }
+      }
+    },
+    {
+      "claim": {
+        "finding": 1,
+        "selector": "a.skip-link:focus",
+        "criterion": null,
+        "assertion": "The `inset-block-start` property changes the focus state position, potentially disrupting the user experience. Keyboard users may experience confusion as the skip link moves unexpectedly when focused."
+      },
+      "verification": {
+        "outcome": "inconclusive",
+        "limitations": [],
+        "method": "skip-link-activation",
+        "status": "no-match"
+      }
+    },
+    {
+      "claim": {
+        "finding": 2,
+        "selector": ".summary dt",
+        "criterion": null,
+        "assertion": "The `<dt>` elements within the `.summary` class do not have associated `<dd>` elements clearly defining their terms. Screen reader users may have difficulty understanding the relationships between terms and their definitions."
+      },
+      "verification": {
+        "outcome": "inconclusive",
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ],
+        "method": "unavailable"
+      }
+    },
+    {
+      "claim": {
+        "finding": 3,
+        "selector": "dd a",
+        "criterion": null,
+        "assertion": "The links within the `<dd>` elements have generic text such as 'Change' which does not describe the purpose of the link. Screen reader users may not understand the purpose of the link without additional context."
+      },
+      "verification": {
+        "outcome": "inconclusive",
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ],
+        "method": "unavailable"
+      }
+    },
+    {
+      "claim": {
+        "finding": 4,
+        "selector": ".summary__row",
+        "criterion": null,
+        "assertion": "The grid layout may not provide sufficient contrast between grid items for users with low vision. Users with visual impairments may have difficulty distinguishing between different parts of the summary row."
+      },
+      "verification": {
+        "outcome": "contradicted",
+        "limitations": [
+          "axe-core colour contrast at the default viewport and colour scheme. Background images, gradients and some overlays can be incomplete."
+        ],
+        "method": "color-contrast",
+        "violations": [],
+        "incomplete": []
+      }
+    },
+    {
+      "claim": {
+        "finding": 5,
+        "selector": "button.button",
+        "criterion": null,
+        "assertion": "The button does not have a visible focus indicator when not focused. Keyboard users may not be able to see where they are on the page when navigating with the keyboard."
+      },
+      "verification": {
+        "outcome": "contradicted",
+        "limitations": [
+          "Computed style in the default colour scheme. Forced-colours and OS-level themes were not tested."
+        ],
+        "method": "focus-visible-style",
+        "styles": {
+          "outlineStyle": "solid",
+          "outlineWidth": "3px",
+          "outlineColor": "rgb(255, 221, 0)",
+          "boxShadow": "rgb(11, 12, 12) 0px 0px 0px 6px"
+        }
+      }
+    },
+    {
+      "claim": {
+        "finding": 6,
+        "selector": "button.button",
+        "criterion": null,
+        "assertion": "The minimum size of the button is 44 pixels, but the content within the button might not occupy enough space to meet the target size requirements. Users with motor disabilities may find it difficult to interact with the button accurately."
+      },
+      "verification": {
+        "outcome": "measured",
+        "limitations": [
+          "Measured at the default Chromium viewport. Zoom, text spacing and OS settings were not varied."
+        ],
+        "method": "target-size",
+        "width": 106.203125,
+        "height": 47.1875,
+        "aaMinimum": 24,
+        "aaaEnhanced": 44
+      }
+    }
+  ]
+}

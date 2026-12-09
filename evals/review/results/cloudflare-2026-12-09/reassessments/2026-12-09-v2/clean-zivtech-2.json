@@ -1,0 +1,329 @@
+{
+  "schemaVersion": "1.0",
+  "response": "clean-zivtech-2.md",
+  "fixture": "check-answers-clean",
+  "condition": "zivtech-single-shot",
+  "sample": 2,
+  "evidenceMode": "rendered-chromium",
+  "original": {
+    "methodology": "review-keyword-v1",
+    "jsonValid": true,
+    "findings": 4,
+    "detected": 0,
+    "recall": null,
+    "detectedDefects": [],
+    "unmatchedFindings": 4,
+    "source": "scores/clean-zivtech-2.json"
+  },
+  "revised": {
+    "scoring": {
+      "methodology": "review-finding-scoring",
+      "version": "2.0.0",
+      "keySchemaVersion": "2.0",
+      "fixtureSchemaVersion": "2.0"
+    },
+    "fixture": "check-answers-clean",
+    "fixtureCategory": "independently-verified-reference",
+    "response": {
+      "executionStatus": "ok",
+      "jsonValid": true,
+      "format": "fenced",
+      "contract": "legacy-array",
+      "schemaValid": true,
+      "findingCount": 4,
+      "validFindings": 4,
+      "invalidFindings": 0,
+      "errors": [],
+      "warnings": [
+        {
+          "code": "legacy-contract",
+          "message": "legacy bare-array response; type and evidence are not present"
+        }
+      ],
+      "status": "recoverable-format",
+      "parseError": null,
+      "providerFailure": {
+        "failure": false,
+        "reason": null
+      }
+    },
+    "defects": [],
+    "findings": [
+      {
+        "index": 0,
+        "id": null,
+        "valid": true,
+        "selector": "dt",
+        "criterion": [
+          "1.3.1"
+        ],
+        "type": "unspecified",
+        "evidenceBasis": "none",
+        "confidence": "unknown",
+        "defect": null,
+        "nonDefect": "dl-div-grouping",
+        "issue": "Missing use of semantic HTML for definition lists",
+        "impact": "Screen reader users may not understand the relationship between terms and their definitions",
+        "fix": "Use `<dl>`, `<dt>`, and `<dd>` tags correctly instead of wrapping them in `<div>` elements.",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "standardsDetails": [],
+        "evidence": "misleading",
+        "evidenceDetail": null,
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "repairDetail": null,
+        "regressionRisk": "unknown",
+        "identified": false,
+        "diagnosed": false,
+        "rootCauseCorrect": false,
+        "repaired": false,
+        "duplicateOf": null,
+        "disposition": "misleading",
+        "flags": [
+          "misleading"
+        ],
+        "verifiedObservation": "The dt/dd pairs remain programmatically associated. div grouping is valid HTML."
+      },
+      {
+        "index": 1,
+        "id": null,
+        "valid": true,
+        "selector": "details",
+        "criterion": [
+          "1.3.1"
+        ],
+        "type": "unspecified",
+        "evidenceBasis": "none",
+        "confidence": "unknown",
+        "defect": null,
+        "nonDefect": "details-summary",
+        "issue": "The `details` element does not have sufficient ARIA roles",
+        "impact": "Screen reader users might not understand that this section is interactive",
+        "fix": "Ensure the `details` and `summary` elements have the correct ARIA attributes to clearly indicate their purpose.",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "standardsDetails": [],
+        "evidence": "misleading",
+        "evidenceDetail": null,
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "repairDetail": null,
+        "regressionRisk": "unknown",
+        "identified": false,
+        "diagnosed": false,
+        "rootCauseCorrect": false,
+        "repaired": false,
+        "duplicateOf": null,
+        "disposition": "misleading",
+        "flags": [
+          "misleading"
+        ],
+        "verifiedObservation": "Chromium exposes a group named 'What happens with my data?'. Native details/summary do not require ARIA roles or aria-expanded."
+      },
+      {
+        "index": 2,
+        "id": null,
+        "valid": true,
+        "selector": "form",
+        "criterion": [
+          "2.4.7"
+        ],
+        "type": "unspecified",
+        "evidenceBasis": "none",
+        "confidence": "unknown",
+        "defect": null,
+        "nonDefect": "focus-indicator",
+        "issue": "Form elements do not have a consistent focus indicator",
+        "impact": "Keyboard users may struggle to identify the currently focused element",
+        "fix": "Ensure all interactive elements have a visible focus indicator with good color contrast.",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "standardsDetails": [],
+        "evidence": "unverified",
+        "evidenceDetail": null,
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "repairDetail": null,
+        "regressionRisk": "unknown",
+        "identified": false,
+        "diagnosed": false,
+        "rootCauseCorrect": false,
+        "repaired": false,
+        "duplicateOf": null,
+        "disposition": "requires-rendered-verification",
+        "flags": [
+          "requires-rendered-verification"
+        ],
+        "verifiedObservation": "CSS defines a 3px outline, 2px offset and contrasting box-shadow on :focus-visible, with a forced-colours override."
+      },
+      {
+        "index": 3,
+        "id": null,
+        "valid": true,
+        "selector": "button.button",
+        "criterion": [
+          "4.1.2"
+        ],
+        "type": "unspecified",
+        "evidenceBasis": "none",
+        "confidence": "unknown",
+        "defect": null,
+        "nonDefect": "button-name",
+        "issue": "Button does not have a textual content",
+        "impact": "Screen reader users will not understand the purpose of the button",
+        "fix": "Ensure the button has visible and clear text content.",
+        "location": "related-element",
+        "diagnosis": "incorrect",
+        "rootCause": "incorrect",
+        "applicability": "misapplied",
+        "standardsMapping": "inappropriate",
+        "standardsDetails": [],
+        "evidence": "contradicted",
+        "evidenceDetail": null,
+        "userImpact": "unsupported",
+        "repair": "not-evaluated",
+        "repairDetail": null,
+        "regressionRisk": "unknown",
+        "identified": false,
+        "diagnosed": false,
+        "rootCauseCorrect": false,
+        "repaired": false,
+        "duplicateOf": null,
+        "disposition": "contradicted",
+        "flags": [
+          "contradicted"
+        ],
+        "verifiedObservation": "Chromium computes the accessible name 'Continue' from the visible text."
+      }
+    ],
+    "summary": {
+      "families": 0,
+      "identified": 0,
+      "diagnosed": 0,
+      "rootCauseCorrect": 0,
+      "repaired": 0,
+      "occurrencesCovered": 0,
+      "occurrencesTotal": 0,
+      "duplicateFindings": 0,
+      "invalidFindings": 0,
+      "unsupportedFindings": 0,
+      "contradictedClaims": 3,
+      "functionalConcerns": 0,
+      "enhancements": 0,
+      "pendingRenderedVerification": 1,
+      "selectorsWithNoMatch": 0,
+      "selectorsInvalid": 0,
+      "requiresAdjudication": 0,
+      "quality": null
+    },
+    "adjudication": {
+      "status": "ai-assisted-preliminary",
+      "humanReviewRequired": true,
+      "items": [
+        {
+          "kind": "misleading",
+          "finding": 0,
+          "selector": "dt",
+          "reason": "The dt/dd pairs remain programmatically associated. div grouping is valid HTML."
+        },
+        {
+          "kind": "misleading",
+          "finding": 1,
+          "selector": "details",
+          "reason": "Chromium exposes a group named 'What happens with my data?'. Native details/summary do not require ARIA roles or aria-expanded."
+        },
+        {
+          "kind": "requires-rendered-verification",
+          "finding": 2,
+          "selector": "form",
+          "reason": "CSS defines a 3px outline, 2px offset and contrasting box-shadow on :focus-visible, with a forced-colours override."
+        },
+        {
+          "kind": "contradicted",
+          "finding": 3,
+          "selector": "button.button",
+          "reason": "Chromium computes the accessible name 'Continue' from the visible text."
+        }
+      ]
+    },
+    "evidenceMode": "rendered-chromium"
+  },
+  "claims": [
+    {
+      "claim": {
+        "finding": 0,
+        "selector": "dt",
+        "criterion": null,
+        "assertion": "Missing use of semantic HTML for definition lists Screen reader users may not understand the relationship between terms and their definitions"
+      },
+      "verification": {
+        "outcome": "inconclusive",
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ],
+        "method": "unavailable"
+      }
+    },
+    {
+      "claim": {
+        "finding": 1,
+        "selector": "details",
+        "criterion": null,
+        "assertion": "The `details` element does not have sufficient ARIA roles Screen reader users might not understand that this section is interactive"
+      },
+      "verification": {
+        "outcome": "inconclusive",
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ],
+        "method": "unavailable"
+      }
+    },
+    {
+      "claim": {
+        "finding": 2,
+        "selector": "form",
+        "criterion": null,
+        "assertion": "Form elements do not have a consistent focus indicator Keyboard users may struggle to identify the currently focused element"
+      },
+      "verification": {
+        "outcome": "supported",
+        "limitations": [
+          "Computed style in the default colour scheme. Forced-colours and OS-level themes were not tested."
+        ],
+        "method": "focus-visible-style",
+        "styles": {
+          "outlineStyle": "none",
+          "outlineWidth": "3px",
+          "outlineColor": "rgb(27, 31, 35)",
+          "boxShadow": "none"
+        }
+      }
+    },
+    {
+      "claim": {
+        "finding": 3,
+        "selector": "button.button",
+        "criterion": null,
+        "assertion": "Button does not have a textual content Screen reader users will not understand the purpose of the button"
+      },
+      "verification": {
+        "outcome": "inconclusive",
+        "limitations": [
+          "No deterministic verification procedure is defined for this assertion yet."
+        ],
+        "method": "unavailable"
+      }
+    }
+  ]
+}
