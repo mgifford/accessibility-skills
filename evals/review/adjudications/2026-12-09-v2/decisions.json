@@ -1,5 +1,29 @@
 {
   "schemaVersion": "review-adjudications/1",
   "reviewSet": "2026-12-09-v2",
-  "decisions": []
+  "decisions": [
+    {
+      "reviewId": "defective-ours-2#3",
+      "target": {
+        "kind": "finding",
+        "id": "defective-ours-2#3"
+      },
+      "decision": "correct-diagnosis-with-harmful-repair",
+      "diagnosis": "partial",
+      "rootCause": "not-stated",
+      "standards": "appropriate",
+      "repair": "harmful",
+      "applicability": "applies",
+      "evidenceStatus": "inconclusive",
+      "rationale": "The repair keeps 'biscuit' and retains the semantic error.",
+      "author": "mgifford",
+      "date": "2026-12-10",
+      "evidenceRefs": [
+        "evals/review/results/cloudflare-2026-12-09/reassessments/2026-12-09-v2/defective-ours-2.json#/revised/findings/3",
+        "evals/review/results/cloudflare-2026-12-09/defective-ours-2.md"
+      ],
+      "assistedBy": "DeepSeek-V4.1-Flash",
+      "supersedes": null
+    }
+  ]
 }

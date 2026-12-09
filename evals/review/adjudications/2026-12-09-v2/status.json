@@ -2,14 +2,18 @@
   "schemaVersion": "review-adjudication-status/1",
   "reviewSet": "2026-12-09-v2",
   "queueSize": 70,
-  "reviewed": 0,
-  "pending": 70,
+  "reviewed": 1,
+  "pending": 69,
   "humanReviewed": false,
   "fullyResolved": false,
   "unresolvedDecisions": 0,
-  "status": "pending",
-  "decisionCounts": {},
-  "repairQuality": {},
+  "status": "partial",
+  "decisionCounts": {
+    "correct-diagnosis-with-harmful-repair": 1
+  },
+  "repairQuality": {
+    "harmful": 1
+  },
   "byFixture": {
     "check-answers-clean": {
       "total": 34,
@@ -18,8 +22,8 @@
     },
     "check-answers-defective": {
       "total": 36,
-      "reviewed": 0,
-      "pending": 36
+      "reviewed": 1,
+      "pending": 35
     }
   },
   "byCondition": {
@@ -30,8 +34,8 @@
     },
     "ours": {
       "total": 17,
-      "reviewed": 0,
-      "pending": 17
+      "reviewed": 1,
+      "pending": 16
     },
     "zivtech-single-shot": {
       "total": 10,
@@ -100,7 +104,7 @@
     {
       "response": "defective-ours-2.md",
       "family": "hidden-change-text",
-      "status": "pending",
+      "status": "confirmed",
       "findings": [
         "defective-ours-2#3"
       ]
@@ -137,7 +141,6 @@
       "clean-ours-3#0",
       "clean-zivtech-2#2",
       "defective-ours-1#3",
-      "defective-ours-2#3",
       "defective-zivtech-3#0"
     ],
     "blocking": [
@@ -212,19 +215,16 @@
     ]
   },
   "pendingCounts": {
-    "critical": 6,
+    "critical": 5,
     "blocking": 9,
     "high": 54,
     "normal": 1
   },
-  "authors": [],
-  "reviewedAt": null,
-  "errors": [],
-  "warnings": [
-    {
-      "code": "empty-decisions",
-      "message": "no decisions recorded; all findings are pending"
-    }
+  "authors": [
+    "mgifford"
   ],
+  "reviewedAt": "2026-12-10",
+  "errors": [],
+  "warnings": [],
   "note": "Human adjudication is not complete. Do not cite precision, recall or package rankings as human-reviewed."
 }
