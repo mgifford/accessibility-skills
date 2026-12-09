@@ -10,7 +10,7 @@ record, not a timeless description.
 | `main` before the adjudication phase | `6a8cc80` — merge commit for PR #56 |
 | PR #55 | **Merged** 2026-12-09T13:29:29Z. The previous handover said it was unmerged; that was outdated. |
 | PR #56 | **Merged** 2026-12-09T14:52:45Z. Corrected scorer, versioned reassessment, dashboard labels. |
-| Current change | Branch `feat/review-adjudication-workflow`; PR link added when opened |
+| Current change | Branch `feat/review-adjudication-workflow`; [PR #57](https://github.com/mgifford/accessibility-skills/pull/57) |
 | Report site | <https://mgifford.github.io/accessibility-skills/> |
 | Code licence | AGPL-3.0 |
 | Results licence | Intended CC BY-SA 4.0, still pending author agreement; see `reports/NOTICE.md` |
