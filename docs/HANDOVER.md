@@ -14,7 +14,7 @@ record, not a timeless description.
 | PR #58 | **Merged** 2026-12-09T16:38:36Z. `--next` and `--decide` commands. |
 | PR #59 | **Merged** 2026-12-09T18:09:53Z. First human decision (`defective-ours-2#3`), state-aware tests, dashboard update. |
 | PR #60 | **Merged** 2026-12-09T18:10:10Z. Review evidence packs and author/date defaults. |
-| Current change | Branch `feat/planted-defect-fingerprints`; PR link added when opened |
+| Current change | Branch `feat/planted-defect-fingerprints`; [PR #61](https://github.com/mgifford/accessibility-skills/pull/61) |
 | Report site | <https://mgifford.github.io/accessibility-skills/> |
 | Code licence | AGPL-3.0 |
 | Results licence | Intended CC BY-SA 4.0, still pending author agreement; see `reports/NOTICE.md` |
