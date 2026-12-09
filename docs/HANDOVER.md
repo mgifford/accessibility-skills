@@ -11,7 +11,7 @@ record, not a timeless description.
 | PR #55 | **Merged** 2026-12-09T13:29:29Z. The previous handover said it was unmerged; that was outdated. |
 | PR #56 | **Merged** 2026-12-09T14:52:45Z. Corrected scorer, versioned reassessment, dashboard labels. |
 | PR #57 | **Merged** 2026-12-09T15:59:31Z. Human adjudication queue, validator, status and dashboard labels. |
-| Current change | Branch `feat/review-decide-cli`; PR link added when opened |
+| Current change | Branch `feat/review-decide-cli`; [PR #58](https://github.com/mgifford/accessibility-skills/pull/58) |
 | Report site | <https://mgifford.github.io/accessibility-skills/> |
 | Code licence | AGPL-3.0 |
 | Results licence | Intended CC BY-SA 4.0, still pending author agreement; see `reports/NOTICE.md` |
