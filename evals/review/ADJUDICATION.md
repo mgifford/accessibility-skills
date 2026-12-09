@@ -107,24 +107,39 @@ the earlier one; the latest decision wins.
 # 1. Create the empty decisions file, queue and status
 node scripts/adjudicate-review.mjs --init
 
-# 2. Review the high-priority findings first
-#    Open queue.md; read the raw response and the reassessment record.
-#    Re-run a claim with rendered evidence if needed:
+# 2. Show the highest-priority pending finding
+node scripts/adjudicate-review.mjs --next
+
+# 3. Read the raw response and re-run rendered evidence if needed
 node scripts/score-review.mjs \
   --response evals/review/results/cloudflare-2026-12-09/defective-ours-2.md \
   --fixture check-answers-defective --render
 
-# 3. Add decisions to decisions.json
-#    Use decisions.template.json as a starting point if useful:
-node scripts/adjudicate-review.mjs --template
+# 4. Record one human decision
+node scripts/adjudicate-review.mjs --decide defective-ours-2#3 \
+  --decision correct-diagnosis-with-harmful-repair \
+  --repair harmful \
+  --rationale "The repair keeps 'biscuit' and retains the semantic error." \
+  --author your-github-handle --date 2026-12-10 \
+  --assisted-by DeepSeek-V4.1-Flash
 
-# 4. Validate and regenerate the status
+# 5. Validate and regenerate the status
 node scripts/adjudicate-review.mjs --validate
 node scripts/adjudicate-review.mjs --report
 
-# 5. Verify the committed records are current
+# 6. Verify the committed records are current
 node scripts/adjudicate-review.mjs --check
 ```
+
+`--decide` validates the whole decisions file before writing. If a decision
+already exists for the finding, it refuses and tells you how to supersede it.
+Omitted sub-fields (`diagnosis`, `rootCause`, `standards`, `repair`,
+`applicability`, `evidenceStatus`) are copied from the queue's preliminary
+values and can be overridden with the matching flags. `--dry-run` validates and
+prints without writing. `--no-report` skips status regeneration.
+
+Editing `decisions.json` by hand remains supported; `--validate` catches
+structural and semantic errors either way.
 
 `--queue` regenerates the queue from the versioned reassessment. `--check`
 fails if the committed queue or status is stale, or if the decisions are

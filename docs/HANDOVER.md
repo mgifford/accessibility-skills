@@ -105,7 +105,8 @@ Chromium evidence separately.
 ### Human adjudication workflow
 
 - `scripts/adjudicate-review.mjs` generates a 70-item queue from the
-  reassessment and validates a human decisions file.
+  reassessment, validates a human decisions file, and supports `--next` and
+  `--decide` for recording one decision without hand-editing JSON.
 - `evals/review/ADJUDICATION.md` defines the decision vocabulary, record
   format, priority tiers, and the rule that AI labels cannot be authors.
 - `evals/review/adjudications/2026-12-09-v2/` contains the queue, empty

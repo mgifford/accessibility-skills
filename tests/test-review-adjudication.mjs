@@ -5,8 +5,9 @@
 // queue for integration. They never write to the repository.
 
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -299,6 +300,88 @@ const queue = makeQueue([cleanItem, defectItem]);
   const pendingStatus = buildStatus(queue, validateDecisions({ schemaVersion: 'review-adjudications/1', reviewSet: 'test-v1', decisions: [] }, queue));
   check('status Markdown says pending', statusMarkdown(pendingStatus).includes('PENDING'));
   check('status Markdown says precision not computed', statusMarkdown(pendingStatus).includes('Precision is not computed'));
+}
+
+// CLI decision workflow on a temporary copy of the queue.
+{
+  function tempAdjudication() {
+    const dir = mkdtempSync(path.join(os.tmpdir(), 'adj-decide-'));
+    cpSync(path.join(adjudicationDir, 'queue.json'), path.join(dir, 'queue.json'));
+    writeFileSync(path.join(dir, 'decisions.json'), JSON.stringify({
+      schemaVersion: 'review-adjudications/1',
+      reviewSet: '2026-12-09-v2',
+      decisions: [],
+    }, null, 2));
+    return dir;
+  }
+
+  function decideArgs(dir, extra = []) {
+    return [
+      path.join(repoRoot, 'scripts/adjudicate-review.mjs'),
+      '--decide', 'defective-ours-2#3',
+      '--decision', 'correct-diagnosis-with-harmful-repair',
+      '--repair', 'harmful',
+      '--rationale', "The repair keeps 'biscuit' and retains the semantic error.",
+      '--author', 'mgifford',
+      '--date', '2026-12-10',
+      '--assisted-by', 'DeepSeek-V4.1-Flash',
+      '--out', dir,
+      ...extra,
+    ];
+  }
+
+  const dir = tempAdjudication();
+  try {
+    const result = spawnSync(process.execPath, decideArgs(dir), { cwd: repoRoot, encoding: 'utf8' });
+    const decisions = JSON.parse(readFileSync(path.join(dir, 'decisions.json'), 'utf8'));
+    const status = JSON.parse(readFileSync(path.join(dir, 'status.json'), 'utf8'));
+    check('decide command exits 0', result.status === 0, result.stderr);
+    check('decide command writes one decision', decisions.decisions.length === 1);
+    check('decide command preserves the human author', decisions.decisions[0].author === 'mgifford');
+    check('decide command records AI assistance separately', decisions.decisions[0].assistedBy === 'DeepSeek-V4.1-Flash');
+    check('decide command records harmful repair', decisions.decisions[0].repair === 'harmful');
+    check('decide command advances reviewed count', status.reviewed === 1 && status.pending === 69);
+    check('decide command does not claim human review', status.humanReviewed === false);
+
+    const duplicate = spawnSync(process.execPath, decideArgs(dir), { cwd: repoRoot, encoding: 'utf8' });
+    const afterDuplicate = JSON.parse(readFileSync(path.join(dir, 'decisions.json'), 'utf8'));
+    check('decide command rejects a duplicate', duplicate.status === 1 && /already exists/i.test(duplicate.stderr));
+    check('decide command does not add a duplicate', afterDuplicate.decisions.length === 1);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+
+  const aiDir = tempAdjudication();
+  try {
+    const result = spawnSync(process.execPath, decideArgs(aiDir, ['--author', 'assistant']), { cwd: repoRoot, encoding: 'utf8' });
+    const decisions = JSON.parse(readFileSync(path.join(aiDir, 'decisions.json'), 'utf8'));
+    check('decide command rejects an AI author', result.status === 1 && /ai-author/i.test(result.stderr));
+    check('decide command does not write an AI decision', decisions.decisions.length === 0);
+  } finally {
+    rmSync(aiDir, { recursive: true, force: true });
+  }
+
+  const dryDir = tempAdjudication();
+  try {
+    const result = spawnSync(process.execPath, decideArgs(dryDir, ['--dry-run']), { cwd: repoRoot, encoding: 'utf8' });
+    const decisions = JSON.parse(readFileSync(path.join(dryDir, 'decisions.json'), 'utf8'));
+    const statusExists = existsSync(path.join(dryDir, 'status.json'));
+    check('decide --dry-run exits 0', result.status === 0, result.stderr);
+    check('decide --dry-run does not write', decisions.decisions.length === 0 && !statusExists);
+    check('decide --dry-run prints the record', result.stdout.includes('defective-ours-2#3'));
+  } finally {
+    rmSync(dryDir, { recursive: true, force: true });
+  }
+
+  const nextDir = tempAdjudication();
+  try {
+    const result = spawnSync(process.execPath, [path.join(repoRoot, 'scripts/adjudicate-review.mjs'), '--next', '--out', nextDir], { cwd: repoRoot, encoding: 'utf8' });
+    check('next command exits 0', result.status === 0, result.stderr);
+    check('next command shows a critical finding first', result.stdout.includes('clean-ours-2#5') && /critical/i.test(result.stdout));
+    check('next command does not choose a decision', /--decision <decision>/.test(result.stdout));
+  } finally {
+    rmSync(nextDir, { recursive: true, force: true });
+  }
 }
 
 // Integration with the committed queue and status.
