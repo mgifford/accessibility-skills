@@ -1,0 +1,106 @@
+# Page-Level Evaluation
+
+The stored-response manifests under `evals/<skill>/` test wording. They cannot
+tell whether generated HTML is operable, reflows, survives forced colours, or
+passes a browser check. This page adds a rendered layer **without creating a
+second model harness**.
+
+The model still runs through `scripts/compare-evals.mjs`. The rendered checks
+run through the existing Playwright and axe-core setup, using `node:test`-style
+scripts under `tests/`. The evaluation cases live together under `evals/`.
+
+## What is covered
+
+| Case | Type | What it checks |
+|---|---|---|
+| `evals/page-level/prompts/goose-confirmation.md` | Generation | A complete confirmation page: landmarks, heading, skip link, non-colour success, summary, targets, dark mode, forced colours, 320px reflow, axe light/dark. |
+| `evals/goose-repair/cases/check-your-answers` | Repair precision | Two named defects in `mgifford/record-a-goose-sighting`: heading jump and incorrect hidden change text. Checks the baseline fails, a surgical patch passes, and unrelated links/details/form stay intact. |
+
+The generation response in `evals/page-level/responses/` is a **hand-authored
+reference fixture**, not model output. The goose case reads the external app at
+the pinned commit `fef5019` and does not copy its HTML or defect registry into
+this repository.
+
+## Run the reference checks
+
+```bash
+node tests/test-page-evals.mjs
+GOOSE_REPO=/path/to/record-a-goose-sighting node tests/test-goose-repair.mjs
+```
+
+`npm run test:rendered` includes both. The goose test reports a skip and exits
+successfully when no external checkout is available; it never clones or
+modifies the app.
+
+## Evaluate a model response
+
+Run the task prompt through the existing comparison harness:
+
+For a single page prompt, send it through the configured adapter directly:
+
+```bash
+{ printf 'Task:\n\n'; cat evals/page-level/prompts/goose-confirmation.md; } \
+  | scripts/dsh-agent.sh > /tmp/page-response.md
+```
+
+For an A–E comparison, add the page prompt to a manifest or use
+`scripts/compare-evals.mjs` with the existing task manifest; the harness writes
+one response per condition. Extract the HTML:
+
+```bash
+node scripts/extract-html.mjs reports/agent-runs/page-evals/D-eval-4.md > /tmp/page.html
+node tests/test-page-evals.mjs --response /tmp/page.html --case goose-confirmation
+```
+
+For the repair case:
+
+```bash
+node scripts/extract-html.mjs /tmp/goose-response.md > /tmp/goose.html
+GOOSE_REPO=/path/to/record-a-goose-sighting \
+  node tests/test-goose-repair.mjs --response /tmp/goose.html
+```
+
+If the response is not a complete HTML document, the extractor fails rather than
+repairing it. A passing rendered check is evidence for the named conditions; it
+is not a WCAG conformance result and does not cover assistive technology.
+
+## Evidence labels
+
+| Label | Meaning |
+|---|---|
+| Reference fixture | Hand-authored HTML that proves the checks execute. Not model output. |
+| Baseline reproduction | The unmodified external page still exhibits the declared defects. |
+| Model response | A saved output from a recorded model and harness; record the model, version, prompt hash, and skills. |
+| Rendered pass | The named DOM/axe/viewport checks passed in Chromium. |
+| AT tested | A person used a screen reader or other AT. This is not claimed here. |
+
+Do not merge these labels into a single “accessibility score”.
+
+## Joint evaluation with ACCESSIBILITY.md
+
+The cases stay in `accessibility-skills` so the prompts, reference fixtures,
+model adapters, and rendered checks remain together and versioned. The canonical
+repository should link to this corpus and to the results, not copy the cases or
+maintain a parallel set.
+
+The natural upstream record is a short section in `ACCESSIBILITY.md` that:
+
+- links to `accessibility-skills/evals/` and this document;
+- states that the corpus is exploratory, uses automated/rendered checks, and is
+  not a conformance or model-ranking result;
+- points to the model/harness metadata and the recorded limitations.
+
+No canonical dataset, defect registry, or scanner result is duplicated here.
+
+## Limits
+
+- One Chromium engine; no Firefox, WebKit, native Safari, or Windows Contrast
+  Themes.
+- Axe and Playwright cover only a subset of WCAG. Human review and AT remain
+  required.
+- The generation reference is one page. It is a template for cases, not a
+  benchmark.
+- The goose repair case covers two named defects, not the other declared
+  defects or visual regressions.
+- No live model run is recorded yet. The adapters are available, but a real run
+  needs an explicitly configured provider and budget.
