@@ -2,10 +2,10 @@
 
 ```yaml
 canonical_source: examples/ANCHOR_LINKS_ACCESSIBILITY_BEST_PRACTICES.md
-last_synced_commit: "20135f40782c739be5afe78bba21a14c7eba1daf"
-last_synced_date: "2026-12-08"
+last_synced_commit: "ca1058b047ebafe6362bbdaa601cd98347eb445b"
+last_synced_date: "2026-12-09"
 review_decision: updated
-last_reviewed_commit: "20135f40782c739be5afe78bba21a14c7eba1daf"
+last_reviewed_commit: "ca1058b047ebafe6362bbdaa601cd98347eb445b"
 skill_maintainer: ""
 notes: >
   Canonical example file exists in mgifford/ACCESSIBILITY.md.
@@ -35,3 +35,4 @@ When the canonical source changes and CI flags drift:
 
 - 2026-12-08 reviewed 20135f40782c739be5afe78bba21a14c7eba1daf: updated - Added a concise pointer to the canonical Beyond AA guidance; AA requirements are unchanged.
 - 2026-12-08 reviewed 20135f40782c739be5afe78bba21a14c7eba1daf: updated - Expanded the concise Beyond AA pointer into criteria-specific defaults, decisions and limits; AA requirements unchanged.
+- 2026-12-09 reviewed ca1058b047ebafe6362bbdaa601cd98347eb445b: updated - Added distilled page-structure menu (SkipTo) guidance: keep the native skip link, load as progressive enhancement, short destinations, access-key and CDN caveats.

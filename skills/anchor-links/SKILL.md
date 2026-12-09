@@ -183,6 +183,23 @@ tab order. Test at 400% zoom and with long translated text; the focused link
 must not be clipped by the viewport, a cookie banner, a fixed header, or an
 `overflow: hidden` ancestor.
 
+### Page-structure menus
+
+A native skip link is the baseline. When a page has many landmarks and headings,
+an author-provided page-structure menu (for example
+[SkipTo](https://github.com/paypal/skipto)) can supplement it — never replace it.
+
+- Keep the skip link, semantic landmarks, and headings; load the menu as a
+  progressive enhancement so the no-JavaScript skip link still works.
+- Keep the menu short and useful (upstream suggests roughly 7–12 destinations).
+- Test the menu button as an early Tab stop with a clear name, arrow-key
+  movement, Enter to move focus, Escape to close, and screen-reader behavior.
+- A default access key (`0`) can collide with browser, OS, or site shortcuts;
+  document it and test it on mobile (SkipTo notes limited iOS/iPadOS support
+  and none on Android).
+- Self-host or pin an audited runtime copy; a CDN adds availability and
+  supply-chain risk.
+
 ---
 
 ## Moderate: Focus Management for Ordinary In-Page Links

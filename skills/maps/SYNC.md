@@ -2,8 +2,10 @@
 
 ```yaml
 canonical_source: examples/MAPS_ACCESSIBILITY_BEST_PRACTICES.md
-last_synced_commit: "bb235f3"
-last_synced_date: "2026-07-22"
+last_synced_commit: "fc948c0b4347e892c5b281fe30cf98a09a7be182"
+last_synced_date: "2026-12-09"
+review_decision: updated
+last_reviewed_commit: "fc948c0b4347e892c5b281fe30cf98a09a7be182"
 skill_maintainer: ""
 notes: >
   Canonical example file exists in mgifford/ACCESSIBILITY.md. Complete
@@ -32,3 +34,7 @@ When the canonical source changes and CI flags drift:
 3. Update `SKILL.md` to reflect new requirements, changed patterns, or removed guidance
 4. Set `last_synced_commit` to the current commit SHA of `mgifford/ACCESSIBILITY.md`
 5. Rebuild: `cd skills && zip -r maps.skill maps/`
+
+## Review history
+
+- 2026-12-09 reviewed fc948c0b4347e892c5b281fe30cf98a09a7be182: updated - Added the alt-text drafting formula; basemap/marker halo-contrast guidance; rate/batching guidance; OpenLayers and Esri upstream links; checklist items for basemap visibility and announcement rate.

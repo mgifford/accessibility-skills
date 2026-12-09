@@ -416,6 +416,11 @@ redundant role attributes (`<header>` not `<header role="banner">`) unless the
 element's native landmark role isn't exposed in context. Give multiple
 navigation landmarks distinct accessible names.
 
+When a page has many landmarks and headings, a page-structure menu such as
+[SkipTo](https://github.com/paypal/skipto) can supplement the skip link; see the
+`anchor-links` skill for its requirements and caveats. It never replaces the
+native skip link or landmarks.
+
 ---
 
 ## Moderate: Hidden, Unavailable, and Inert Content
