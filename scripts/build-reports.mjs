@@ -158,17 +158,17 @@ const html = `<!doctype html>
         <article class="report-card">
           <p class="status-label">Demonstrated: the checks work</p>
           <h3>Reference fixtures and failure detection</h3>
-          <p>The confirmation-page reference passes 15/15 rendered checks. The goose baseline reproduces both named defects; the surgical patch passes 6/6 and preserves unrelated structure. A missing selector is recorded as a failure, not a crash.</p>
+          <p>The confirmation-page reference passes 14/14 rendered checks; the chart reference passes 19/19. The goose baseline reproduces both named defects; the surgical patch passes 6/6 and preserves unrelated structure. A missing selector is recorded as a failure, not a crash.</p>
         </article>
         <article class="report-card">
           <p class="status-label">Observed: a repair signal</p>
-          <h3>Two named defects, one sample</h3>
-          <p>With the general skill, the goose repair passed 3/3; without it, 2/3. The control's hidden label was misleading. This is a useful signal, not a measured skill effect.</p>
+          <h3>Two named defects, four models</h3>
+          <p>Every tested condition-D model repaired the two goose defects 3/3; the 8B control was 2/3. The case is now a ceiling and does not distinguish models. That is a finding, not a skill effect.</p>
         </article>
         <article class="report-card">
           <p class="status-label">Not yet working: page generation</p>
-          <h3>Incomplete pages at 8B</h3>
-          <p>The generation run scored 6/15 without a skill and 8/15 with the general skill. Both pages were incomplete and failed dark-mode and forced-colours checks. One sample proves nothing about the model class.</p>
+          <h3>Generation separates the models</h3>
+          <p>Confirmation generation tied at 11/14 across four open models. Chart generation separated them at 12/19, 16/19 and 17/19; Qwen returned no response. The common failures were target size, contrast, dark-mode completeness and reflow.</p>
         </article>
       </div>
     </section>

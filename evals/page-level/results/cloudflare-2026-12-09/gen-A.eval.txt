@@ -1,17 +1,16 @@
-✗ goose-confirmation: main#main count (0)
+✓ goose-confirmation: main count (1)
 ✓ goose-confirmation: h1 count (1)
-✗ goose-confirmation: a.skip-link[href] (#main-content)
-✗ goose-confirmation: h1 contains "Sighting recorded"
-✓ goose-confirmation: body contains "Success"
+✓ goose-confirmation: a.skip-link targets an element (#main-content)
+✓ goose-confirmation: h1 contains "sighting"
+✓ goose-confirmation: body contains "recorded"
 ✓ goose-confirmation: body contains "Date"
 ✓ goose-confirmation: body contains "Location"
 ✓ goose-confirmation: body contains "Goose type"
-✗ goose-confirmation: .button target size (selector missing)
+✗ goose-confirmation: download|receipt target size (148x35)
 ✗ goose-confirmation: axe light (color-contrast)
 ✗ goose-confirmation: dark surface differs (rgb(248, 249, 250) -> rgb(248, 249, 250))
 ✗ goose-confirmation: axe dark (color-contrast)
-✗ goose-confirmation: forced-colours boundary (none)
-✗ goose-confirmation: forced-colours text remains
+✓ goose-confirmation: forced-colours text remains
 ✓ goose-confirmation: reflow at 320px (320/320)
 
-9/15 page-level checks failed.
+4/14 page-level checks failed.

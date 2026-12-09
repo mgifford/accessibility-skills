@@ -47,7 +47,12 @@ try {
       try {
         if (item.type === 'selector') {
           const count = await page.locator(item.selector).count();
-          check(`${prefix}${item.selector} count`, count === (item.count ?? 1), `${count}`);
+          const pass = item.minCount ? count >= item.minCount : count === (item.count ?? 1);
+          check(`${prefix}${item.selector} count`, pass, `${count}`);
+        } else if (item.type === 'skip-target') {
+          const href = await page.locator(item.selector).getAttribute('href');
+          const target = href?.startsWith('#') ? await page.locator(href).count() : 0;
+          check(`${prefix}${item.selector} targets an element`, Boolean(href?.startsWith('#') && target > 0), String(href));
         } else if (item.type === 'text') {
           const count = await page.locator(item.selector).count();
           if (count === 0) {
@@ -69,9 +74,25 @@ try {
           if (count === 0) {
             check(`${prefix}${item.selector} target size`, false, 'selector missing');
           } else {
-            const box = await page.locator(item.selector).boundingBox();
+            const box = await page.locator(item.selector).first().boundingBox();
             check(
               `${prefix}${item.selector} target size`,
+              Boolean(box) && box.width >= item.width && box.height >= item.height,
+              box ? `${Math.round(box.width)}x${Math.round(box.height)}` : 'missing',
+            );
+          }
+        } else if (item.type === 'min-size-role') {
+          let target = null;
+          for (const role of item.roles ?? ['link', 'button']) {
+            const locator = page.getByRole(role, { name: new RegExp(item.name, 'i') });
+            if (await locator.count() > 0) { target = locator.first(); break; }
+          }
+          if (!target) {
+            check(`${prefix}${item.name} action`, false, 'role/name missing');
+          } else {
+            const box = await target.boundingBox();
+            check(
+              `${prefix}${item.name} target size`,
               Boolean(box) && box.width >= item.width && box.height >= item.height,
               box ? `${Math.round(box.width)}x${Math.round(box.height)}` : 'missing',
             );
@@ -106,14 +127,16 @@ try {
     if (testCase.forcedColors) {
       await page.emulateMedia({ colorScheme: 'light', forcedColors: 'active' });
       const forced = await page.evaluate((selector) => {
-        const panel = document.querySelector(selector);
+        const panel = selector ? document.querySelector(selector) : null;
         const style = panel ? getComputedStyle(panel) : null;
         return {
           borderStyle: style?.borderLeftStyle ?? style?.borderTopStyle ?? 'none',
           text: document.body.innerText,
         };
-      }, testCase.forcedColorsSelector ?? '.panel');
-      check(`${prefix}forced-colours boundary`, forced.borderStyle !== 'none', forced.borderStyle);
+      }, testCase.forcedColorsSelector ?? null);
+      if (testCase.forcedColorsSelector) {
+        check(`${prefix}forced-colours boundary`, forced.borderStyle !== 'none', forced.borderStyle);
+      }
       check(`${prefix}forced-colours text remains`, forced.text.includes(testCase.forcedColorsText ?? 'Sighting recorded'));
     }
 

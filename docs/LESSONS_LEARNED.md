@@ -171,3 +171,30 @@ condition. Results:
   or pass@k.
 - **The strongest signal is precision, not prose.** The repair case caught a
   misleading hidden label that a text-only assertion would have missed.
+
+## 2026-12-09: open-model comparison
+
+**Scope:** Llama 3.1 8B, Llama 3.3 70B, Qwen2.5 Coder 32B and Mistral Small
+24B; three page-level cases; one sample per model/case.
+
+- **Equal totals hide different barriers.** All four confirmation runs scored
+  11/14, but failed for different reasons: contrast, target size, dark mode or
+  reflow. A single total is not a diagnosis.
+- **The two-defect repair is now a ceiling.** Every condition-D model passed
+  3/3; the 8B control was 2/3. The case is useful as a baseline but no longer
+  distinguishes models.
+- **Generation is the discriminating task.** Chart scores separated models at
+  12/19, 16/19 and 17/19; Qwen returned no response twice. Confirmation was a
+  tie.
+- **Provider failures are not scores.** A `fetch failed` with no response must
+  be recorded as unavailable, not 0/19.
+- **Checks must describe requirements, not implementation.** Requiring
+  `main#main`, a `.button` class, or a particular `h1` wording marked correct
+  pages as failures. The checks now accept any one `main`, a skip link that
+  targets an existing element, a role/name primary action, and semantic heading
+  text.
+- **The Microsoft report is directionally useful, not comparable.** Its
+  12% → 60% → 86% ladder supports instruction/skill design; its review turn
+  costs about double for +5.6pp. Our next run needs samples, pass@k, usage
+  capture, and a generation/review split. See
+  [`reports/analysis-microsoft.md`](../reports/analysis-microsoft.md).

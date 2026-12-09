@@ -14,6 +14,7 @@ scripts under `tests/`. The evaluation cases live together under `evals/`.
 | Case | Type | What it checks |
 |---|---|---|
 | `evals/page-level/prompts/goose-confirmation.md` | Generation | A complete confirmation page: landmarks, heading, skip link, non-colour success, summary, targets, dark mode, forced colours, 320px reflow, axe light/dark. |
+| `evals/page-level/prompts/goose-chart.md` | Generation | A chart with a figure, SVG role/name, labels, three marker shapes, line styles, a data table, dark mode, reduced motion, forced colours, and 320px reflow. |
 | `evals/goose-repair/cases/check-your-answers` | Repair precision | Two named defects in `mgifford/record-a-goose-sighting`: heading jump and incorrect hidden change text. Checks the baseline fails, a surgical patch passes, and unrelated links/details/form stay intact. |
 
 The generation response in `evals/page-level/responses/` is a **hand-authored
@@ -103,10 +104,11 @@ No canonical dataset, defect registry, or scanner result is duplicated here.
 
 | Check | Result |
 |---|---:|
-| Page-level generation reference | **15/15** |
+| Page-level generation reference | **14/14** |
 | Goose baseline reproduces both defects | **yes** |
 | Goose surgical patch fixes both, preserves structure | **6/6** |
-| Live model response | **not run** |
+| Chart generation reference | **19/19** |
+| Live model response | **run; see below** |
 
 These results prove the checks execute and the goose baseline is a real failing
 fixture. They do not show that a model can generate or repair the page.
@@ -119,11 +121,29 @@ It used one 8B Workers AI model and one sample per condition:
 
 | Case | A: no skill | D: general skill |
 |---|---:|---:|
-| Confirmation page generation | 6/15 | 8/15 |
+| Confirmation page generation | 10/14 | 11/14 |
 | Goose repair precision | 2/3 | 3/3 |
 
 Both generated pages were incomplete; the repair contrast is more meaningful.
 This is a smoke test, not a benchmark. Token and API usage were not captured.
+
+## Open-model comparison (Cloudflare)
+
+Four open-weight models, one sample per model/case, all with the general skill:
+
+| Model | Confirmation | Chart | Repair |
+|---|---:|---:|---:|
+| Llama 3.1 8B | 11/14 | 12/19 | 3/3 |
+| Llama 3.3 70B | 11/14 | 16/19 | 3/3 |
+| Qwen2.5 Coder 32B | 11/14 | no response | 3/3 |
+| Mistral Small 24B | 11/14 | 17/19 | 3/3 |
+
+Repair is now a ceiling; generation separates the models. Qwen's chart failure
+was a provider `fetch failed`, not a zero score. Full failures and raw outputs:
+[`evals/page-level/results/cloudflare-open-models-2026-12-09/`](../evals/page-level/results/cloudflare-open-models-2026-12-09/README.md).
+
+The external Microsoft report and what it can/cannot support are analyzed in
+[`reports/analysis-microsoft.md`](../reports/analysis-microsoft.md).
 
 ## Limits
 

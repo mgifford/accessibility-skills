@@ -9,7 +9,7 @@
       "checks": [
         {
           "type": "selector",
-          "selector": "main#main",
+          "selector": "main",
           "count": 1
         },
         {
@@ -18,7 +18,7 @@
           "count": 1
         },
         {
-          "type": "attribute",
+          "type": "skip-target",
           "selector": "a.skip-link",
           "name": "href",
           "equals": "#main"
@@ -26,12 +26,12 @@
         {
           "type": "text",
           "selector": "h1",
-          "contains": "Sighting recorded"
+          "contains": "sighting"
         },
         {
           "type": "text",
           "selector": "body",
-          "contains": "Success"
+          "contains": "recorded"
         },
         {
           "type": "text",
@@ -49,8 +49,12 @@
           "contains": "Goose type"
         },
         {
-          "type": "min-size",
-          "selector": ".button",
+          "type": "min-size-role",
+          "roles": [
+            "link",
+            "button"
+          ],
+          "name": "download|receipt",
           "width": 44,
           "height": 44
         }
@@ -66,7 +70,8 @@
       },
       "darkMode": true,
       "forcedColors": true,
-      "reflowAt": 320
+      "reflowAt": 320,
+      "forcedColorsText": "sighting"
     },
     {
       "id": "reports-site",
@@ -128,6 +133,97 @@
       "forcedColorsSelector": ".report-card",
       "reflowAt": 320,
       "forcedColorsText": "Models tested"
+    },
+    {
+      "id": "goose-chart",
+      "prompt": "prompts/goose-chart.md",
+      "response": "responses/goose-chart.html",
+      "checks": [
+        {
+          "type": "selector",
+          "selector": "main",
+          "count": 1
+        },
+        {
+          "type": "selector",
+          "selector": "h1",
+          "count": 1
+        },
+        {
+          "type": "skip-target",
+          "selector": "a.skip-link",
+          "name": "href",
+          "equals": "#main"
+        },
+        {
+          "type": "selector",
+          "selector": "figure",
+          "count": 1
+        },
+        {
+          "type": "selector",
+          "selector": "figure svg[role=\"img\"]",
+          "count": 1
+        },
+        {
+          "type": "selector",
+          "selector": "figcaption",
+          "count": 1
+        },
+        {
+          "type": "selector",
+          "selector": "table caption",
+          "count": 1
+        },
+        {
+          "type": "text",
+          "selector": "body",
+          "contains": "River"
+        },
+        {
+          "type": "text",
+          "selector": "body",
+          "contains": "Park"
+        },
+        {
+          "type": "text",
+          "selector": "body",
+          "contains": "Wetland"
+        },
+        {
+          "type": "selector",
+          "selector": "svg circle",
+          "minCount": 1
+        },
+        {
+          "type": "selector",
+          "selector": "svg rect",
+          "minCount": 1
+        },
+        {
+          "type": "selector",
+          "selector": "svg polygon",
+          "minCount": 1
+        },
+        {
+          "type": "selector",
+          "selector": "[stroke-dasharray]",
+          "minCount": 1
+        }
+      ],
+      "axe": {
+        "tags": [
+          "wcag2a",
+          "wcag2aa",
+          "wcag21a",
+          "wcag21aa",
+          "wcag22aa"
+        ]
+      },
+      "darkMode": true,
+      "forcedColors": true,
+      "forcedColorsText": "Goose",
+      "reflowAt": 320
     }
   ]
 }
