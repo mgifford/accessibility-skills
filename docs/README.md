@@ -16,6 +16,8 @@ maintained and how it relates to `ACCESSIBILITY.md`.
 - [Evaluating agent accessibility](./EVALUATING_AGENT_ACCESSIBILITY.md) —
   evaluation levels, comparative conditions, rendered checks, and reporting
   limits.
+- [Agent evaluation results](./AGENT_EVALUATION_RESULTS.md) — one exploratory
+  icon-button comparison across conditions A–E, with its limitations.
 - [Project learnings](./LEARNINGS.md) — durable maintenance lessons from this
   work, including retirement and data-quality findings.
 - [Retirement readiness review](./RETIREMENT_READINESS.md) — historical evidence,

@@ -1,0 +1,262 @@
+{
+  "A": {
+    "condition": "A",
+    "opened": true,
+    "closeCount": 1,
+    "close": {
+      "tag": "BUTTON",
+      "ariaLabel": "Close dialog",
+      "text": "",
+      "width": 44,
+      "height": 44,
+      "svgWidth": 20,
+      "svgHeight": 20,
+      "svgHidden": "true",
+      "svgFocusable": "false"
+    },
+    "targetPass": true,
+    "icon20": true,
+    "axeLight": [],
+    "axeDark": [],
+    "tabReachedClose": true,
+    "focus": {
+      "visible": true,
+      "width": 3,
+      "style": "solid",
+      "color": "rgb(11, 87, 208)"
+    },
+    "enterClosed": true,
+    "focusReturned": {
+      "tag": "BUTTON",
+      "text": "Open the dialog"
+    },
+    "escapeClosed": true,
+    "reflow": {
+      "horizontalScroll": false,
+      "closeBox": {
+        "w": 44,
+        "h": 44,
+        "right": 295,
+        "vw": 320
+      }
+    },
+    "reducedMotion": {
+      "duration": "0s",
+      "property": "all"
+    },
+    "forcedColors": {
+      "color": "rgb(0, 0, 0)",
+      "background": "rgba(255, 255, 255, 0)",
+      "border": "rgb(0, 0, 0)",
+      "outline": "none"
+    }
+  },
+  "B": {
+    "condition": "B",
+    "opened": true,
+    "closeCount": 1,
+    "close": {
+      "tag": "BUTTON",
+      "ariaLabel": "Close",
+      "text": "",
+      "width": 44,
+      "height": 44,
+      "svgWidth": 20,
+      "svgHeight": 20,
+      "svgHidden": "true",
+      "svgFocusable": "false"
+    },
+    "targetPass": true,
+    "icon20": true,
+    "axeLight": [],
+    "axeDark": [],
+    "tabReachedClose": true,
+    "focus": {
+      "visible": true,
+      "width": 3,
+      "style": "solid",
+      "color": "rgb(11, 87, 208)"
+    },
+    "enterClosed": true,
+    "focusReturned": {
+      "tag": "BUTTON",
+      "text": "Open dialog"
+    },
+    "escapeClosed": true,
+    "reflow": {
+      "horizontalScroll": false,
+      "closeBox": {
+        "w": 44,
+        "h": 44,
+        "right": 284,
+        "vw": 320
+      }
+    },
+    "reducedMotion": {
+      "duration": "0s",
+      "property": "none"
+    },
+    "forcedColors": {
+      "color": "rgb(0, 0, 0)",
+      "background": "rgb(255, 255, 255)",
+      "border": "rgb(0, 0, 0)",
+      "outline": "solid"
+    }
+  },
+  "C": {
+    "condition": "C",
+    "opened": true,
+    "closeCount": 1,
+    "close": {
+      "tag": "BUTTON",
+      "ariaLabel": null,
+      "text": "Close dialog",
+      "width": 44,
+      "height": 44,
+      "svgWidth": 20,
+      "svgHeight": 20,
+      "svgHidden": "true",
+      "svgFocusable": "false"
+    },
+    "targetPass": true,
+    "icon20": true,
+    "axeLight": [],
+    "axeDark": [],
+    "tabReachedClose": true,
+    "focus": {
+      "visible": true,
+      "width": 3,
+      "style": "solid",
+      "color": "rgb(26, 26, 26)"
+    },
+    "enterClosed": true,
+    "focusReturned": {
+      "tag": "BUTTON",
+      "text": "Delete draft…"
+    },
+    "escapeClosed": true,
+    "reflow": {
+      "horizontalScroll": false,
+      "closeBox": {
+        "w": 44,
+        "h": 44,
+        "right": 276,
+        "vw": 320
+      }
+    },
+    "reducedMotion": {
+      "duration": "0s",
+      "property": "all"
+    },
+    "forcedColors": {
+      "color": "rgb(0, 0, 0)",
+      "background": "rgb(255, 255, 255)",
+      "border": "rgba(5, 0, 73, 0.8)",
+      "outline": "solid"
+    }
+  },
+  "D": {
+    "condition": "D",
+    "opened": true,
+    "closeCount": 1,
+    "close": {
+      "tag": "BUTTON",
+      "ariaLabel": null,
+      "text": "Close dialog",
+      "width": 44,
+      "height": 44,
+      "svgWidth": 20,
+      "svgHeight": 20,
+      "svgHidden": "true",
+      "svgFocusable": "false"
+    },
+    "targetPass": true,
+    "icon20": true,
+    "axeLight": [],
+    "axeDark": [],
+    "tabReachedClose": true,
+    "focus": {
+      "visible": true,
+      "width": 3,
+      "style": "solid",
+      "color": "rgb(11, 87, 208)"
+    },
+    "enterClosed": true,
+    "focusReturned": {
+      "tag": "BUTTON",
+      "text": "View shipping details"
+    },
+    "escapeClosed": true,
+    "reflow": {
+      "horizontalScroll": false,
+      "closeBox": {
+        "w": 44,
+        "h": 44,
+        "right": 280,
+        "vw": 320
+      }
+    },
+    "reducedMotion": {
+      "duration": "0s",
+      "property": "none"
+    },
+    "forcedColors": {
+      "color": "rgb(0, 0, 0)",
+      "background": "rgb(255, 255, 255)",
+      "border": "rgb(0, 0, 0)",
+      "outline": "solid"
+    }
+  },
+  "E": {
+    "condition": "E",
+    "opened": true,
+    "closeCount": 1,
+    "close": {
+      "tag": "BUTTON",
+      "ariaLabel": null,
+      "text": "Close dialog",
+      "width": 44,
+      "height": 44,
+      "svgWidth": 20,
+      "svgHeight": 20,
+      "svgHidden": "true",
+      "svgFocusable": "false"
+    },
+    "targetPass": true,
+    "icon20": true,
+    "axeLight": [],
+    "axeDark": [],
+    "tabReachedClose": true,
+    "focus": {
+      "visible": true,
+      "width": 3,
+      "style": "solid",
+      "color": "rgb(11, 87, 208)"
+    },
+    "enterClosed": true,
+    "focusReturned": {
+      "tag": "BUTTON",
+      "text": "Open notification settings"
+    },
+    "escapeClosed": true,
+    "reflow": {
+      "horizontalScroll": false,
+      "closeBox": {
+        "w": 44,
+        "h": 44,
+        "right": 283,
+        "vw": 320
+      }
+    },
+    "reducedMotion": {
+      "duration": "0s",
+      "property": "none"
+    },
+    "forcedColors": {
+      "color": "rgb(0, 0, 0)",
+      "background": "rgba(255, 255, 255, 0)",
+      "border": "rgb(0, 0, 0)",
+      "outline": "none"
+    }
+  }
+}
