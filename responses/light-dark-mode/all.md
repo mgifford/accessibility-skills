@@ -106,29 +106,39 @@ This keeps `prefers-color-scheme` as a fallback path while `light-dark()` remain
 ## Eval 6
 
 ```html
-<div role="group" aria-label="Colour theme">
-  <button type="button" class="theme-mode-btn" aria-pressed="false" data-theme-value="system">
+<fieldset class="theme-selector">
+  <legend>Colour theme</legend>
+
+  <label class="theme-option">
+    <input type="radio" name="theme-mode" value="system" checked>
     <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20">
       <path fill="none" stroke="currentColor" stroke-width="2" d="M3 4h18v12H3zM8 20h8"/>
     </svg>
     <span>System</span>
-  </button>
+  </label>
 
-  <button type="button" class="theme-mode-btn" aria-pressed="false" data-theme-value="light">
+  <label class="theme-option">
+    <input type="radio" name="theme-mode" value="light">
     <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20">
       <circle cx="12" cy="12" r="5" fill="currentColor"/>
     </svg>
     <span>Light</span>
-  </button>
+  </label>
 
-  <button type="button" class="theme-mode-btn" aria-pressed="true" data-theme-value="dark">
+  <label class="theme-option">
+    <input type="radio" name="theme-mode" value="dark">
     <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20">
       <path fill="currentColor" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
     </svg>
     <span>Dark</span>
-  </button>
-</div>
+  </label>
+</fieldset>
 ```
+
+The three native radios share one `name`, so they form a single-choice group:
+one Tab stop, arrow keys select, and the checked radio exposes the stored
+preference. Do not use three independent toggle buttons with per-button
+pressed states.
 
 ## Eval 7
 
@@ -148,6 +158,12 @@ function applyMode(mode) {
   resolvedTheme = resolveTheme(mode);
   document.documentElement.setAttribute('data-theme-mode', mode);
   document.documentElement.setAttribute('data-theme', resolvedTheme);
+
+  // Keep the native radios in sync when the selector is present.
+  var radios = document.querySelectorAll('input[name="theme-mode"]');
+  for (var i = 0; i < radios.length; i++) {
+    radios[i].checked = radios[i].value === mode;
+  }
 }
 
 // Listen for OS changes when in system mode
@@ -181,22 +197,21 @@ This runs synchronously in `<head>` before any rendering occurs, preventing flas
 
 ```css
 @media (forced-colors: active) {
-  .theme-mode-btn {
+  .theme-option {
     border: 2px solid ButtonText;
     color: ButtonText;
     background: ButtonFace;
   }
 
-  .theme-mode-btn:focus-visible {
+  .theme-option:has(input:focus-visible) {
     outline: 2px solid Highlight;
     outline-offset: 2px;
   }
 
-  .theme-mode-btn[aria-pressed="true"] {
+  .theme-option:has(input:checked) {
     border-color: Highlight;
-    forced-color-adjust: none;
-    background: Highlight;
-    color: HighlightText;
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
   }
 }
 ```
