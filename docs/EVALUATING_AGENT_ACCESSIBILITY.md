@@ -141,7 +141,8 @@ deliberately.
 
 The harness is itself tested with a deterministic stub agent
 (`npm run test:compare`), so the orchestration and scoring can be validated
-without a model, network, or API key.
+without a model, network, or API key. A real headless DSH path is documented in
+[Real Model Execution](./REAL_MODEL_EXECUTION.md).
 
 Harness limitations:
 
