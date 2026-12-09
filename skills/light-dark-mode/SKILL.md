@@ -861,7 +861,8 @@ Satisfying individual criteria does not establish Level AAA conformance.
 * 1.4.1 Use of Color (A)
 * 1.4.3 Contrast Minimum (AA) — **Serious if failing in either mode**
 * 1.4.11 Non-text Contrast (AA)
-* 2.4.11 Focus Appearance (AA, WCAG 2.2)
+* 2.4.11 Focus Not Obscured (Minimum) (AA, WCAG 2.2)
+* 2.4.13 Focus Appearance (AAA, WCAG 2.2)
 
 ---
 
@@ -870,7 +871,8 @@ Satisfying individual criteria does not establish Level AAA conformance.
 * [Full best practices guide](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/LIGHT_DARK_MODE_ACCESSIBILITY_BEST_PRACTICES.md)
 * [Modern CSS Theme Architecture](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/MODERN_CSS_THEME_ARCHITECTURE.md) — complementary guidance on separating design decisions from implementation via semantic design tokens
 * [WCAG 2.2 Understanding 1.4.3 Contrast Minimum](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)
-* [WCAG 2.2 Understanding 2.4.11 Focus Appearance](https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html)
+* [WCAG 2.2 Understanding 2.4.13 Focus Appearance](https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html)
+* [WCAG 2.2 Understanding 2.4.11 Focus Not Obscured (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html)
 * [MDN: light-dark()](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/light-dark)
 * [MDN: contrast-color()](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/contrast-color)
 * [CSS prefers-color-scheme (Media Queries Level 5)](https://www.w3.org/TR/mediaqueries-5/#prefers-color-scheme)

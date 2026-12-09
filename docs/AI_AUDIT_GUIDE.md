@@ -23,6 +23,8 @@ The short version: automated tools find many code-level issues quickly, while AI
 - Mapping issues to repository rules and WCAG success criteria with context.
 - Spotting likely behavior risks from structure and semantics (focus flow risk, naming quality, heading logic, state announcements).
 - Building prioritized remediation plans by severity, effort, and user impact.
+- Identifying relevant AAA improvements and regressions from previously achieved
+  enhanced accessibility.
 - Generating audit narratives for reports, tickets, and stakeholder communication.
 
 ## How Bundled Skills Help With Specific Problems
@@ -82,18 +84,78 @@ Use this quick rule:
 
 ## Recommended Audit Workflow (Practical)
 
-1. Run automated scan(s).
-2. Export JSON (or structured results).
-3. Ask AI to analyze with relevant skills from this repo.
-4. Ask AI to identify likely false positives and unclear items needing manual checks.
-5. Convert findings into remediation tickets with severity and acceptance criteria.
-6. Re-test after fixes with scanner + manual checks.
+1. Establish the scope, the project's target, and any locally elevated AAA
+   criteria.
+2. Run automated scan(s) and keep the raw `violations` and `incomplete` results.
+3. Ask AI to analyze the results with the relevant skills from this repo.
+4. Ask AI to identify likely false positives and unclear items needing manual
+   checks.
+5. Look beyond the scanner: identify relevant enhanced opportunities, regressions
+   from previously achieved accessibility, and untested behavior.
+6. Convert findings into remediation tickets with severity, obligation, and
+   acceptance criteria.
+7. Re-test after fixes with the scanner plus behavioral and manual checks.
+
+A scanner result is not a precondition for identifying an accessibility
+opportunity. An automated tool cannot decide that focus is fully visible, that
+link text makes sense alone, that help is available at the point of need, or that
+a prior enhancement was lost. The agent must assess those directly.
+
+When a scan returns no violations, still consider:
+
+- whether enhanced contrast (7:1 / 4.5:1) is practical for the palette;
+- whether focus remains fully visible under sticky headers, overlays, and clipping;
+- whether pointer targets could reasonably be larger than the AA minimum;
+- whether links make sense independently of surrounding context;
+- whether users can prevent, correct, review, or recover from errors;
+- whether existing accessibility strengths were preserved; and
+- which important behavior remains untested.
 
 ## Example Prompt Pattern for AI Analysis
 
-Use a prompt like:
+```text
+Review this implementation using ACCESSIBILITY-general and the
+applicable topic skills.
 
-"Analyze this accessibility scan output using skills/ACCESSIBILITY-general/SKILL.md plus skills/forms/SKILL.md and skills/keyboard/SKILL.md. Group by severity, map to WCAG 2.2 SC where applicable, identify false-positive candidates, and provide fix recommendations and QA verification steps."
+Evaluate the WCAG 2.2 AA baseline and identify relevant AAA
+improvements that can reasonably be implemented without compromising
+functionality, security, or maintainability.
+
+Preserve existing enhanced accessibility. Distinguish required
+findings, aspirational improvements, advisory recommendations,
+and untested behavior.
+
+Use available browser, automated testing, and assistive technology
+tools to gather evidence.
+
+Provide actionable remediation recommendations and verification
+steps. Do not infer conformance from automated results.
+```
+
+Add scope to that prompt: the pages, states, themes, browsers, and assistive
+technologies tested; the tool versions; and the evidence that was not collected.
+For a scan-only request, include the exported JSON and ask explicitly which
+results need contextual review.
+
+## Reporting Enhanced Accessibility
+
+Use five separate sections so required findings are not mixed with opportunities:
+
+1. **Required accessibility findings** — established requirements, confirmed
+   failures, unresolved indicators, and remediation priority.
+2. **Enhanced accessibility opportunities** — applicable AAA criteria recorded as
+   verified, confirmed opportunity, requires evaluation, not tested, or not
+   applicable.
+3. **Existing accessibility strengths** — behavior that must be preserved,
+   including verified enhanced behavior.
+4. **Broader accessibility opportunities** — cognitive accessibility,
+   personalization, usability, and inclusive-design work beyond WCAG.
+5. **Verification limitations** — tools, versions, states, browsers, assistive
+   technologies, and the evidence still outstanding.
+
+Criterion-level assessment records are not finding records. A finding's lifecycle
+status is not a substitute for assessment coverage, and "not tested" is not "not
+applicable". Do not produce a conformance percentage or an AAA score.
 
 ## When To Use the `cli-audit` Skill
 

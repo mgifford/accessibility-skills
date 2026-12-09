@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Form recovery fixture</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 2rem; max-inline-size: 40rem; }
+  .field { margin-block-end: 1rem; }
+  label { display: block; font-weight: 600; margin-block-end: 0.25rem; }
+  input { min-block-size: 44px; padding: 0.5rem; inline-size: 100%; box-sizing: border-box; }
+  button { min-block-size: 44px; padding: 0.5rem 1rem; }
+  .error { color: #b3261e; margin-block-start: 0.25rem; }
+  .error:empty { display: none; }
+  :focus-visible { outline: 3px solid #005fcc; outline-offset: 3px; }
+</style>
+</head>
+<body>
+  <main>
+    <h1>Contact details</h1>
+    <form id="contact-form" novalidate>
+      <div class="field">
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" value="Ada" autocomplete="name"
+               aria-describedby="name-error">
+        <p class="error" id="name-error" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email"
+               aria-describedby="email-error">
+        <p class="error" id="email-error" role="alert"></p>
+      </div>
+
+      <button type="submit">Save details</button>
+      <p id="status" role="status" aria-live="polite"></p>
+    </form>
+  </main>
+  <script>
+    const form = document.getElementById('contact-form');
+    const name = document.getElementById('name');
+    const email = document.getElementById('email');
+    const nameError = document.getElementById('name-error');
+    const emailError = document.getElementById('email-error');
+    const status = document.getElementById('status');
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      nameError.textContent = '';
+      emailError.textContent = '';
+      name.removeAttribute('aria-invalid');
+      email.removeAttribute('aria-invalid');
+      status.textContent = '';
+
+      if (!name.value.trim()) {
+        nameError.textContent = 'Enter your name.';
+        name.setAttribute('aria-invalid', 'true');
+        name.focus();
+        return;
+      }
+
+      if (!email.value.includes('@')) {
+        emailError.textContent = 'Enter an email address that includes @.';
+        email.setAttribute('aria-invalid', 'true');
+        email.focus();
+        return;
+      }
+
+      status.textContent = 'Details saved.';
+    });
+  </script>
+</body>
+</html>

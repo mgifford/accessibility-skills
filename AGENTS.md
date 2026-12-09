@@ -11,6 +11,10 @@ This repository contains **AI agent skills** for web accessibility work — dist
 When contributing to or using this repository, always follow these principles:
 
 - **Follow WCAG 2.2 AA** as the baseline standard for all accessibility guidance.
+  Consider applicable AAA improvements by default; do not stop at AA when a safe,
+  maintainable enhancement is reasonably achievable. Preserve existing enhanced
+  accessibility, and escalate decisions that need human, security, or content
+  input rather than silently accepting the minimum.
 - **Prefer semantic HTML** over ARIA engineering. Native elements (`<button>`, `<dialog>`, `<details>`) carry built-in accessibility semantics.
 - **ARIA supplements HTML** — it does not replace it. Only use ARIA when a native element cannot meet the need.
 - **Test with real assistive technologies** — screen readers, keyboard-only navigation, and zoom at 200 %.

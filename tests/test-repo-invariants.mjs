@@ -77,10 +77,11 @@ test('sync engine has no network dependency', () => {
   assert.doesNotMatch(engine, /\bcp\s+.*examples\//, 'engine must not tell maintainers to copy the canonical guide');
 });
 
-test('README does not install skills from the wrong repository', () => {
+test('README installs skills from this repository', () => {
   const readme = read('README.md');
   assert.doesNotMatch(readme, /ACCESSIBILITY\.md\/raw\/main\/skills/);
-  assert.match(readme, /accessibility-skills\/raw\/main\/skills/);
+  assert.doesNotMatch(readme, /raw\/main\/skills\/[\w-]+\.skill/, 'README must not link to archives that are not published');
+  assert.match(readme, /npx skills add mgifford\/accessibility-skills/);
 });
 
 

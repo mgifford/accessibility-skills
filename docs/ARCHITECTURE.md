@@ -14,33 +14,39 @@ The system provides a framework for making accessibility decisions that respect 
 
 ```
 accessibility-skills/
-├── skills/                 # Existing topic-specific accessibility knowledge
+├── skills/                 # Topic-specific accessibility knowledge
 ├── roles/                  # Human professional roles derived from ARRM
-│   ├── content-authoring/  # Role definition and task mapping
+│   ├── content-authoring/  # README.md + generated/ task indexes
 │   ├── front-end-development/
 │   ├── user-experience-design/
 │   ├── visual-design/
-│   └── testing/
-├── ai-workflows/           # AI assistance functions
-│   ├── planner/            # Identifies tasks and role-specific questions
-│   ├── critic/             # Reviews decisions and identifies missing perspectives
-│   ├── tester/             # Runs tests and collects evidence
-│   ├── perspective-auditor/ # Examines impacts for specific user groups
-│   └── bug-reporter/       # Converts findings to structured reports
-├── perspectives/           # Disability and situational access perspectives
-├── tasks/                  # ARRM task data and generated indexes
-├── workflows/              # End-to-end process documentation
-└── evals/                  # Evaluation fixtures and expectations
+│   ├── testing/
+│   └── business-analysis/
+├── ai-workflows/
+│   ├── planner/            # Identifies tasks, roles, and enhanced opportunities
+│   └── critic/             # Reviews decisions and evidence
+├── perspectives/           # Disability and situational access lenses
+├── data/arrm/              # ARRM task CSV (source for generated indexes)
+├── workflows/              # End-to-end process and decision states
+└── evals/                  # Evaluation scenarios and response assertions
 ```
+
+The planner and critic are implemented as skills. Tester, perspective-auditor,
+and bug-reporter are documented workflow responsibilities rather than separate
+skill directories; the perspective definitions exist, but the automated auditor
+does not.
 
 ## Roles Directory
 
 Each role directory contains:
 
-1. **ROLE.md** - Role definition, ownership, and considerations
-2. **primary-tasks.csv** - Tasks where this role has Primary ownership
-3. **secondary-tasks.csv** - Tasks where this role has Secondary ownership  
-4. **contributor-tasks.csv** - Tasks where this role is a Contributor
+1. **README.md** - Curated role definition, perspective, and collaboration guidance
+2. **generated/** - Task indexes generated from the ARRM dataset, including
+   `task-summary.md` and the primary/secondary/contributor CSV files
+
+The generator writes into `generated/` and must not overwrite the curated
+`README.md`. Regenerate with `npm run generate:arrm-roles`; verify with
+`npm run check:arrm-roles`.
 
 ## ARRM Task Mapping
 
@@ -95,6 +101,25 @@ Each AI workflow has specific purposes:
 - Converts evidence to structured findings
 - Preserves ARRM ownership assignments
 - Distinguishes automatic fixes from cross-role decisions
+
+## Enhanced Accessibility
+
+WCAG 2.2 Level AA is the required baseline; applicable Level AAA criteria are a
+stretch goal and are considered by default. The behaviour is distributed, not
+concentrated in one optional skill:
+
+| Layer | Responsibility |
+|---|---|
+| `skills/ACCESSIBILITY-general` | Sets the AA baseline, the enhanced defaults, the four-way decision model, and regression protection. |
+| Topic skills | Carry the concrete implementation and assessment behavior for their area. |
+| `skills/beyond-aa` | Optional cross-cutting decision aid for comprehensive reviews, design-system planning, and trade-offs. |
+| Planner | Identifies applicable AAA opportunities, obligation, risk, testability, and decision owners before implementation. |
+| Critic | Checks required findings, enhanced improvements, preservation of strengths, evidence, escalation, and conformance claims. |
+| `bug-reporting` + finding schema | Keeps obligation, evidence status, severity, lifecycle, and decision state independent. |
+
+A project does not have to claim or achieve full Level AAA conformance. A
+criterion can be elevated to a local requirement; record the policy basis when it
+is. Satisfying individual criteria never establishes Level AAA conformance.
 
 ## Perspectives
 

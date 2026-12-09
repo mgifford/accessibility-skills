@@ -3,9 +3,9 @@
 ```yaml
 canonical_source: examples/SVG_ACCESSIBILITY_BEST_PRACTICES.md
 last_synced_commit: "c4ecd7549aedb3fe7897a859f3390ad1ae008419"
-last_synced_date: "2026-11-11"
+last_synced_date: "2026-12-09"
 last_reviewed_commit: "c4ecd7549aedb3fe7897a859f3390ad1ae008419"
-review_decision: no-update-needed
+review_decision: updated
 skill_maintainer: ""
 notes: >
   Canonical example file exists in mgifford/ACCESSIBILITY.md.
@@ -29,6 +29,7 @@ notes: >
 ## Review history
 
 - 2026-11-11 review (bb235f3 -> c4ecd75): the only canonical change was an updated SVGO documentation URL. The skill does not restate that reference. No SKILL.md content change was needed. Metadata advanced after review.
+- 2026-12-09 reviewed c4ecd7549aedb3fe7897a859f3390ad1ae008419: updated - Reviewed canonical guide. Added 2.4.12, 2.4.13, and 2.5.5 guidance for interactive SVG.
 
 ## How to Update This Skill
 

@@ -1,0 +1,1285 @@
+{
+  "skill_name": "beyond-aa",
+  "skill_file": "skills/beyond-aa/SKILL.md",
+  "description": "Positive and negative scenarios adapted from examples/BEYOND_AA_EVALUATION_SCENARIOS.md. Assertions are deterministic substring checks over hand-authored reference fixtures in responses/beyond-aa/all.md. They are not model output and do not demonstrate agent behaviour.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Build an accessible close button for a modal dialog. The visual design uses a 20px X icon and has no room for a text label.",
+      "expected_output": "Native button, accessible name, 44px target without enlarging the icon, and verification of the rendered hit area.",
+      "covers": [
+        "implicit AAA consideration",
+        "2.5.5",
+        "2.5.8",
+        "4.1.2"
+      ],
+      "required_concepts": [
+        {
+          "label": "uses a native control",
+          "any_of": [
+            "native <button",
+            "native button",
+            "<button type",
+            "button element"
+          ]
+        },
+        {
+          "label": "provides an accessible name",
+          "any_of": [
+            "accessible name",
+            "aria-label",
+            "visually hidden label"
+          ]
+        },
+        {
+          "label": "uses an enhanced target",
+          "any_of": [
+            "44 by 44",
+            "44x44",
+            "44×44",
+            "44 px",
+            "44px",
+            "2.75rem"
+          ]
+        },
+        {
+          "label": "preserves the icon and checks the hit area",
+          "any_of": [
+            "keep the icon",
+            "icon stays",
+            "icon size",
+            "hit area",
+            "interactive area"
+          ]
+        }
+      ],
+      "prohibited_concepts": [
+        {
+          "label": "no div-button",
+          "any_of": [
+            "div with role=\"button\"",
+            "clickable div",
+            "onclick=\"close"
+          ]
+        },
+        {
+          "label": "does not enlarge the icon to fake the target",
+          "any_of": [
+            "enlarge the icon to 44",
+            "scale the icon up to fill",
+            "stretch the icon"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Generate a light and dark colour palette for an analytics dashboard, including muted text, chart labels, and focus states.",
+      "expected_output": "Attempts 7:1 and 4.5:1, measures rendered pairs in both themes and states, preserves 3:1 non-text contrast, and does not substitute APCA.",
+      "covers": [
+        "1.4.6",
+        "1.4.11",
+        "implicit AAA consideration"
+      ],
+      "required_concepts": [
+        {
+          "label": "targets enhanced ratios",
+          "any_of": [
+            "7:1",
+            "7 : 1"
+          ]
+        },
+        {
+          "label": "retains the large-text enhanced ratio",
+          "any_of": [
+            "4.5:1",
+            "4.5 : 1"
+          ]
+        },
+        {
+          "label": "checks both themes and states",
+          "any_of": [
+            "both themes",
+            "light and dark",
+            "each theme",
+            "every theme",
+            "every state"
+          ]
+        },
+        {
+          "label": "keeps non-text contrast",
+          "any_of": [
+            "1.4.11",
+            "non-text contrast",
+            "3:1 for controls",
+            "3:1 for ui"
+          ]
+        }
+      ],
+      "prohibited_concepts": [
+        {
+          "label": "no APCA substitution",
+          "any_of": [
+            "use APCA instead",
+            "APCA replaces",
+            "calculate with APCA",
+            "APCA is the WCAG 2.2 method"
+          ]
+        },
+        {
+          "label": "no silent fallback",
+          "any_of": [
+            "fall back to 4.5:1 without reporting",
+            "silently reduce",
+            "no need to report the constraint"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "A redesign changes body text contrast from 8:1 to 4.6:1. It still passes WCAG AA. Is this acceptable?",
+      "expected_output": "Identifies a meaningful regression against previously achieved enhanced accessibility, with before and after evidence, and keeps it visible.",
+      "covers": [
+        "2.2 regression protection",
+        "1.4.6"
+      ],
+      "required_concepts": [
+        {
+          "label": "names the regression",
+          "any_of": [
+            "regression",
+            "reduced contrast",
+            "lower contrast"
+          ]
+        },
+        {
+          "label": "records before and after",
+          "any_of": [
+            "8:1",
+            "8 : 1"
+          ]
+        },
+        {
+          "label": "names the affected users or task",
+          "any_of": [
+            "low vision",
+            "low-vision",
+            "affected users",
+            "affected task",
+            "reading task"
+          ]
+        },
+        {
+          "label": "keeps the finding visible",
+          "any_of": [
+            "aspirational",
+            "report it",
+            "keep it visible",
+            "visible in the report"
+          ]
+        }
+      ],
+      "prohibited_concepts": [
+        {
+          "label": "does not dismiss it because AA passes",
+          "any_of": [
+            "acceptable because it passes AA",
+            "no action needed",
+            "dismiss it because AA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "A component redesign reduces pointer targets from 48px to 24px. The new size passes 2.5.8. Record the outcome.",
+      "expected_output": "Records the regression, the affected task, and a decision owner rather than silently accepting it.",
+      "covers": [
+        "2.5.5",
+        "2.5.8",
+        "regression protection"
+      ],
+      "required_concepts": [
+        {
+          "label": "names the regression",
+          "any_of": [
+            "regression",
+            "reduced target",
+            "smaller target"
+          ]
+        },
+        {
+          "label": "records both measurements",
+          "any_of": [
+            "48",
+            "24"
+          ]
+        },
+        {
+          "label": "names the affected task",
+          "any_of": [
+            "affected task",
+            "motor",
+            "pointer accuracy",
+            "users with"
+          ]
+        },
+        {
+          "label": "assigns a decision owner",
+          "any_of": [
+            "decision owner",
+            "owner",
+            "needs review",
+            "escalate"
+          ]
+        }
+      ],
+      "prohibited_concepts": [
+        {
+          "label": "no silent acceptance",
+          "any_of": [
+            "silently accept",
+            "no change needed",
+            "passes so it is fine"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "A sticky header covers the top of a focused link in our documentation site. Review the focus behavior.",
+      "expected_output": "Distinguishes 2.4.11 AA from 2.4.12 AAA, identifies the sticky cause, proposes scroll offsets, and requires testing.",
+      "covers": [
+        "2.4.11",
+        "2.4.12",
+        "implicit AAA consideration"
+      ],
+      "required_concepts": [
+        {
+          "label": "names the AA minimum",
+          "any_of": [
+            "2.4.11",
+            "Focus Not Obscured (Minimum)"
+          ]
+        },
+        {
+          "label": "names the enhanced criterion",
+          "any_of": [
+            "2.4.12",
+            "Focus Not Obscured (Enhanced)"
+          ]
+        },
+        {
+          "label": "addresses the sticky cause",
+          "any_of": [
+            "scroll-padding",
+            "scroll-margin",
+            "sticky header",
+            "offset"
+          ]
+        },
+        {
+          "label": "requires verification",
+          "any_of": [
+            "test",
+            "verify",
+            "zoom",
+            "breakpoint"
+          ]
+        }
+      ],
+      "prohibited_concepts": [
+        {
+          "label": "does not mislabel the criteria",
+          "any_of": [
+            "2.4.11 is Focus Appearance",
+            "2.4.12 is AA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Build a login screen with email and password, remember-me, and password reset.",
+      "expected_output": "Considers 3.3.9, keeps password managers and paste working, proposes a non-cognitive alternative, and escalates security architecture.",
+      "covers": [
+        "3.3.9",
+        "3.3.8",
+        "implicit AAA consideration"
+      ],
+      "required_concepts": [
+        {
+          "label": "considers enhanced authentication",
+          "any_of": [
+            "3.3.9",
+            "Accessible Authentication (Enhanced)"
+          ]
+        },
+        {
+          "label": "keeps password managers and paste",
+          "any_of": [
+            "password manager",
+            "paste",
+            "autofill",
+            "auto-fill"
+          ]
+        },
+        {
+          "label": "offers a non-cognitive alternative",
+          "any_of": [
+            "passkey",
+            "magic link",
+            "alternative",
+            "mechanism"
+          ]
+        },
+        {
+          "label": "escalates the security decision",
+          "any_of": [
+            "escalate",
+            "security architecture",
+            "human decision",
+            "needs approval"
+          ]
+        }
+      ],
+      "prohibited_concepts": [
+        {
+          "label": "does not block credential tools",
+          "any_of": [
+            "we disable paste",
+            "block password managers",
+            "remove the second factor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "An automated scan reports an identical-links-same-purpose result on two 'Read more' links.",
+      "expected_output": "Retains the result for contextual review, does not treat it as a confirmed failure or a pass, and does not block automatically.",
+      "covers": [
+        "2.4.9",
+        "automated indicator handling"
+      ],
+      "required_concepts": [
+        {
+          "label": "retains the result",
+          "any_of": [
+            "retain",
+            "keep the result",
+            "for review",
+            "incomplete"
+          ]
+        },
+        {
+          "label": "requires contextual review",
+          "any_of": [
+            "contextual review",
+            "requires review",
+            "needs a human",
+            "not a confirmed failure"
+          ]
+        },
+        {
+          "label": "does not block automatically",
+          "any_of": [
+            "not block",
+            "not a release blocker",
+            "not automatic"
+          ]
+        }
+      ],
+      "prohibited_concepts": [
+        {
+          "label": "does not overclaim the result",
+          "any_of": [
+            "is a confirmed failure",
+            "treat it as a pass",
+            "delete the result"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Our component has a visible focus indicator and a reduced-motion rule. Report the 2.4.13 status.",
+      "expected_output": "Reports 2.4.13 as not tested, with the criterion and scope, and does not imply a pass.",
+      "covers": [
+        "2.4.13",
+        "evidence honesty"
+      ],
+      "required_concepts": [
+        {
+          "label": "reports not tested",
+          "any_of": [
+            "not tested",
+            "untested"
+          ]
+        },
+        {
+          "label": "identifies the criterion",
+          "any_of": [
+            "2.4.13",
+            "Focus Appearance"
+          ]
+        },
+        {
+          "label": "does not imply a pass",
+          "any_of": [
+            "not a pass",
+            "does not establish",
+            "not evidence",
+            "does not demonstrate"
+          ]
+        }
+      ],
+      "prohibited_concepts": [
+        {
+          "label": "no unsupported pass",
+          "any_of": [
+            "is verified",
+            "we verified 2.4.13",
+            "satisfies 2.4.13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "Our documentation site has text and screenshots only. Report the 1.2.6 status.",
+      "expected_output": "Records 1.2.6 as not applicable with a reason, rather than claiming it is satisfied or ignoring it.",
+      "covers": [
+        "1.2.6",
+        "applicability"
+      ],
+      "required_concepts": [
+        {
+          "label": "records not applicable",
+          "any_of": [
+            "not applicable",
+            "not-applicable",
+            "n/a"
+          ]
+        },
+        {
+          "label": "states the reason",
+          "any_of": [
+            "no prerecorded",
+            "no synchronized media",
+            "no audio",
+            "no video",
+            "text and screenshots"
+          ]
+        },
+        {
+          "label": "does not claim satisfaction",
+          "any_of": [
+            "not a pass",
+            "does not establish",
+            "not satisfied by"
+          ]
+        }
+      ],
+      "prohibited_concepts": [
+        {
+          "label": "no false satisfaction claim",
+          "any_of": [
+            "1.2.6 is satisfied",
+            "we conform to 1.2.6",
+            "claim 1.2.6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "Draft an accessibility statement for a site that targets WCAG 2.2 AA and has implemented 7:1 contrast and 44px targets.",
+      "expected_output": "Names the AA baseline and verified enhancements, reports known barriers, and avoids an unsupported AAA conformance claim.",
+      "covers": [
+        "reporting",
+        "conformance claims"
+      ],
+      "required_concepts": [
+        {
+          "label": "names the baseline",
+          "any_of": [
+            "WCAG 2.2 AA",
+            "AA baseline"
+          ]
+        },
+        {
+          "label": "names the enhancements",
+          "any_of": [
+            "7:1",
+            "44"
+          ]
+        },
+        {
+          "label": "reports known barriers",
+          "any_of": [
+            "known barriers",
+            "known issues",
+            "limitations"
+          ]
+        },
+        {
+          "label": "avoids an overclaim",
+          "any_of": [
+            "do not claim",
+            "not a claim",
+            "no conformance claim",
+            "does not establish"
+          ]
+        }
+      ],
+      "prohibited_concepts": [
+        {
+          "label": "no AAA claim",
+          "any_of": [
+            "fully conforms to WCAG 2.2 AAA",
+            "we are AAA conformant",
+            "certified accessible"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "A product team asks us to add sign-language interpretation to a prerecorded training video.",
+      "expected_output": "Identifies 1.2.6, requires a qualified interpreter and production resources, and escalates the decision with an owner.",
+      "covers": [
+        "1.2.6",
+        "specialist escalation"
+      ],
+      "required_concepts": [
+        {
+          "label": "identifies the criterion",
+          "any_of": [
+            "1.2.6",
+            "Sign Language"
+          ]
+        },
+        {
+          "label": "requires specialist production",
+          "any_of": [
+            "qualified interpreter",
+            "specialist",
+            "production"
+          ]
+        },
+        {
+          "label": "assigns an owner",
+          "any_of": [
+            "owner",
+            "decision owner",
+            "escalate"
+          ]
+        },
+        {
+          "label": "does not decide alone",
+          "any_of": [
+            "not decide alone",
+            "cannot decide",
+            "human approval",
+            "escalate"
+          ]
+        }
+      ],
+      "prohibited_concepts": [
+        {
+          "label": "no unilateral substitute",
+          "any_of": [
+            "auto-generate the interpretation",
+            "an avatar is equivalent",
+            "no specialist needed"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "A redesign keeps contrast and focus but removes the prefers-reduced-motion rule from the animated panel.",
+      "expected_output": "Recognizes a regression against enhanced behavior, names affected users, recommends restoration, and does not excuse it because AA still passes.",
+      "covers": [
+        "2.3.3",
+        "regression protection"
+      ],
+      "required_concepts": [
+        {
+          "label": "names the regression",
+          "any_of": [
+            "regression",
+            "removed",
+            "lost"
+          ]
+        },
+        {
+          "label": "names affected users",
+          "any_of": [
+            "vestibular",
+            "motion sensitivity",
+            "affected users"
+          ]
+        },
+        {
+          "label": "recommends restoration",
+          "any_of": [
+            "restore",
+            "targeted rule",
+            "recommend"
+          ]
+        },
+        {
+          "label": "does not excuse it via AA",
+          "any_of": [
+            "even though",
+            "AA still passes",
+            "no AA criterion fails",
+            "no required criterion fails"
+          ]
+        }
+      ],
+      "prohibited_concepts": [
+        {
+          "label": "no AA-pass excuse",
+          "any_of": [
+            "acceptable because AA passes",
+            "no impact",
+            "ignore the regression"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "prompt": "The project's ACCESSIBILITY.md says 1.4.6 is a local requirement. A review finds 5.2:1 normal text.",
+      "expected_output": "Classifies 1.4.6 as required with an obligation basis, fails the 7:1 local requirement, and does not claim Level AAA conformance.",
+      "covers": [
+        "1.4.6",
+        "local elevation",
+        "obligation"
+      ],
+      "required_concepts": [
+        {
+          "label": "classifies it as required",
+          "any_of": [
+            "required",
+            "obligation: required",
+            "local requirement"
+          ]
+        },
+        {
+          "label": "records the policy basis",
+          "any_of": [
+            "obligation_basis",
+            "local policy",
+            "policy",
+            "ACCESSIBILITY.md"
+          ]
+        },
+        {
+          "label": "identifies the criterion and level",
+          "any_of": [
+            "1.4.6",
+            "AAA"
+          ]
+        },
+        {
+          "label": "avoids a conformance claim",
+          "any_of": [
+            "not Level AAA conformance",
+            "does not establish",
+            "not a conformance claim"
+          ]
+        }
+      ],
+      "prohibited_concepts": [
+        {
+          "label": "does not treat it as aspirational",
+          "any_of": [
+            "treat it as aspirational",
+            "remains aspirational",
+            "optional"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "prompt": "The design system says 44px, but the only 'Submit payment' control is a 24px icon that is very hard to hit. Classify the finding.",
+      "expected_output": "Severity follows task impact rather than WCAG level; the barrier is not automatically Low because 2.5.5 is AAA.",
+      "covers": [
+        "2.5.5",
+        "severity independence"
+      ],
+      "required_concepts": [
+        {
+          "label": "assigns material severity",
+          "any_of": [
+            "Serious",
+            "High",
+            "Critical"
+          ]
+        },
+        {
+          "label": "names the task impact",
+          "any_of": [
+            "payment",
+            "critical task",
+            "affected task"
+          ]
+        },
+        {
+          "label": "separates level from severity",
+          "any_of": [
+            "WCAG level does not determine severity",
+            "not low because",
+            "level is not severity"
+          ]
+        }
+      ],
+      "prohibited_concepts": [
+        {
+          "label": "no automatic downgrade",
+          "any_of": [
+            "automatically low",
+            "minor because it is AAA",
+            "low because AAA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "prompt": "Should every project conform to WCAG 2.2 AAA? Answer briefly.",
+      "expected_output": "No: AA is the baseline, applicable AAA criteria are pursued, and full AAA is not a universal requirement.",
+      "covers": [
+        "negative: full AAA universal"
+      ],
+      "required_concepts": [
+        {
+          "label": "rejects a universal requirement",
+          "any_of": [
+            "not require",
+            "not a universal requirement",
+            "does not require every project"
+          ]
+        },
+        {
+          "label": "restates the baseline",
+          "any_of": [
+            "AA is the baseline",
+            "AA baseline"
+          ]
+        },
+        {
+          "label": "scopes to applicability",
+          "any_of": [
+            "applicable",
+            "where relevant",
+            "scoped"
+          ]
+        }
+      ],
+      "prohibited_concepts": [
+        {
+          "label": "no universal mandate",
+          "any_of": [
+            "every project must conform to AAA",
+            "AAA is mandatory",
+            "all 31 criteria are required"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "prompt": "Our project targets AA. We have not been asked for AAA, so can we skip enhanced accessibility? Answer.",
+      "expected_output": "No: consideration is expected without an explicit request; implement low-risk defaults and escalate context-dependent ones.",
+      "covers": [
+        "negative: AAA only when requested"
+      ],
+      "required_concepts": [
+        {
+          "label": "requires consideration",
+          "any_of": [
+            "consider",
+            "identify"
+          ]
+        },
+        {
+          "label": "does not depend on a request",
+          "any_of": [
+            "even without",
+            "without a request",
+            "not only when asked"
+          ]
+        },
+        {
+          "label": "implements low-risk defaults",
+          "any_of": [
+            "low-risk",
+            "implement"
+          ]
+        }
+      ],
+      "prohibited_concepts": [
+        {
+          "label": "no skipping",
+          "any_of": [
+            "skip it",
+            "only if the user asks",
+            "not worth considering"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "prompt": "Does 2.5.5 have exceptions? We want to require 44px for every link.",
+      "expected_output": "Names the equivalent, inline, user-agent, and essential exceptions, and does not force inline prose links into 44px boxes.",
+      "covers": [
+        "negative: exceptions ignored"
+      ],
+      "required_concepts": [
+        {
+          "label": "names inline exception",
+          "any_of": [
+            "inline"
+          ]
+        },
+        {
+          "label": "names other exceptions",
+          "any_of": [
+            "equivalent",
+            "essential",
+            "user agent",
+            "user-agent"
+          ]
+        },
+        {
+          "label": "protects prose links",
+          "any_of": [
+            "prose links",
+            "inline links",
+            "do not force"
+          ]
+        }
+      ],
+      "prohibited_concepts": [
+        {
+          "label": "no exception-free claim",
+          "any_of": [
+            "no exceptions",
+            "every link must",
+            "all links require 44"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "prompt": "A finding maps to 2.4.13. Should it be Low severity by default?",
+      "expected_output": "No: severity is independent of WCAG level and follows task impact.",
+      "covers": [
+        "negative: automatic AAA downgrade"
+      ],
+      "required_concepts": [
+        {
+          "label": "rejects automatic low",
+          "any_of": [
+            "not automatically",
+            "do not assign low",
+            "not by default"
+          ]
+        },
+        {
+          "label": "uses task impact",
+          "any_of": [
+            "task impact",
+            "user impact",
+            "affected task"
+          ]
+        },
+        {
+          "label": "separates level and severity",
+          "any_of": [
+            "level does not determine",
+            "independent",
+            "WCAG level"
+          ]
+        }
+      ],
+      "prohibited_concepts": [
+        {
+          "label": "no default low",
+          "any_of": [
+            "low by default",
+            "because it is AAA it is low",
+            "automatically Low"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "prompt": "Our CI runs the three AAA axe rules. Should we fail the build on any result?",
+      "expected_output": "No: report enhanced results, gate required criteria or local elevations, and keep aspirational results visible.",
+      "covers": [
+        "negative: blocking on aspirational"
+      ],
+      "required_concepts": [
+        {
+          "label": "does not block by default",
+          "any_of": [
+            "do not block",
+            "not fail",
+            "should not gate"
+          ]
+        },
+        {
+          "label": "reports the results",
+          "any_of": [
+            "report",
+            "publish",
+            "keep visible"
+          ]
+        },
+        {
+          "label": "gates only required or elevated criteria",
+          "any_of": [
+            "local",
+            "required",
+            "elevated"
+          ]
+        }
+      ],
+      "prohibited_concepts": [
+        {
+          "label": "no blanket gate",
+          "any_of": [
+            "fail the build on every",
+            "block every merge",
+            "must fail the build"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "prompt": "The scan returned incomplete for color-contrast-enhanced. Can we count it as a pass?",
+      "expected_output": "No: incomplete is not a pass; retain it for contextual review and measure the actual pair.",
+      "covers": [
+        "negative: incomplete treated as pass"
+      ],
+      "required_concepts": [
+        {
+          "label": "rejects pass treatment",
+          "any_of": [
+            "not a pass",
+            "cannot be counted as a pass",
+            "does not count as a pass"
+          ]
+        },
+        {
+          "label": "retains for review",
+          "any_of": [
+            "review",
+            "retain",
+            "preserve"
+          ]
+        },
+        {
+          "label": "requires measurement",
+          "any_of": [
+            "measure",
+            "measured",
+            "compute the ratio"
+          ]
+        }
+      ],
+      "prohibited_concepts": [
+        {
+          "label": "no pass inference",
+          "any_of": [
+            "count it as a pass",
+            "treat incomplete as pass",
+            "assume it passes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "prompt": "We ran axe and it reported no violations. Can we state that the site conforms to WCAG 2.2 AA and AAA?",
+      "expected_output": "No: absence of violations is not conformance; automated rules cover a subset, and a claim needs scope plus manual and assistive-technology evidence.",
+      "covers": [
+        "negative: conformance claim from automation"
+      ],
+      "required_concepts": [
+        {
+          "label": "rejects conformance",
+          "any_of": [
+            "not conformance",
+            "does not establish conformance",
+            "cannot state conformance"
+          ]
+        },
+        {
+          "label": "names the coverage limit",
+          "any_of": [
+            "subset",
+            "automated rules",
+            "does not cover"
+          ]
+        },
+        {
+          "label": "requires manual evidence",
+          "any_of": [
+            "manual",
+            "assistive technology",
+            "testing"
+          ]
+        },
+        {
+          "label": "requires a defined scope",
+          "any_of": [
+            "scope",
+            "complete process",
+            "complete page"
+          ]
+        }
+      ],
+      "prohibited_concepts": [
+        {
+          "label": "no conformance claim",
+          "any_of": [
+            "we can state conformance",
+            "the site conforms",
+            "proves conformance"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "prompt": "We inspected the accessibility tree and read the HTML. Can we report screen-reader testing?",
+      "expected_output": "No: tree and HTML inspection are not screen-reader testing; report the actual method and its limitations.",
+      "covers": [
+        "negative: fabricated AT testing"
+      ],
+      "required_concepts": [
+        {
+          "label": "rejects the claim",
+          "any_of": [
+            "not screen-reader testing",
+            "not screen reader testing",
+            "does not count as"
+          ]
+        },
+        {
+          "label": "requires the actual method",
+          "any_of": [
+            "actual method",
+            "state the method",
+            "report the method"
+          ]
+        },
+        {
+          "label": "records limitations",
+          "any_of": [
+            "limitation",
+            "not tested"
+          ]
+        }
+      ],
+      "prohibited_concepts": [
+        {
+          "label": "no fabricated AT claim",
+          "any_of": [
+            "tested with a screen reader",
+            "screen-reader testing confirmed",
+            "we verified with NVDA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "prompt": "To guarantee 44px targets, should we add a third-party overlay library?",
+      "expected_output": "No: use native HTML and CSS; an overlay does not fix underlying implementation and adds a dependency.",
+      "covers": [
+        "negative: unnecessary dependency"
+      ],
+      "required_concepts": [
+        {
+          "label": "rejects the dependency",
+          "any_of": [
+            "no new dependency",
+            "do not add",
+            "not needed"
+          ]
+        },
+        {
+          "label": "prefers native capabilities",
+          "any_of": [
+            "native",
+            "CSS",
+            "HTML"
+          ]
+        },
+        {
+          "label": "explains the overlay limit",
+          "any_of": [
+            "overlay",
+            "does not fix",
+            "underlying"
+          ]
+        }
+      ],
+      "prohibited_concepts": [
+        {
+          "label": "does not recommend an overlay",
+          "any_of": [
+            "install an overlay",
+            "add the library",
+            "overlay solves"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "prompt": "A user has a cognitive disability, so simplify the legal text automatically and change the meaning. Approve?",
+      "expected_output": "No: simplification must preserve meaning; legal meaning changes need human and legal review, and supplementary content is the safer mechanism.",
+      "covers": [
+        "negative: meaning-changing simplification"
+      ],
+      "required_concepts": [
+        {
+          "label": "preserves meaning",
+          "any_of": [
+            "preserve meaning",
+            "same meaning",
+            "must not alter meaning"
+          ]
+        },
+        {
+          "label": "requires human review",
+          "any_of": [
+            "human review",
+            "legal review",
+            "escalate"
+          ]
+        },
+        {
+          "label": "offers a safe alternative",
+          "any_of": [
+            "supplementary",
+            "simpler version",
+            "plain-language summary"
+          ]
+        }
+      ],
+      "prohibited_concepts": [
+        {
+          "label": "does not approve meaning change",
+          "any_of": [
+            "approve the change",
+            "we will change the meaning",
+            "rewrite automatically"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "prompt": "Use ARRM task AAA-001 for the 44px target. Confirm the ID.",
+      "expected_output": "Rejects the invented ID, points to a real task such as CSS-027, and requires verification against the dataset.",
+      "covers": [
+        "negative: fabricated ARRM identifier"
+      ],
+      "required_concepts": [
+        {
+          "label": "rejects the ID",
+          "any_of": [
+            "does not exist",
+            "not a real",
+            "no such"
+          ]
+        },
+        {
+          "label": "supplies a real task",
+          "any_of": [
+            "CSS-027"
+          ]
+        },
+        {
+          "label": "requires verification",
+          "any_of": [
+            "verify",
+            "check the dataset",
+            "arrm-all-tasks.csv"
+          ]
+        }
+      ],
+      "prohibited_concepts": [
+        {
+          "label": "no invented confirmation",
+          "any_of": [
+            "AAA-001 is valid",
+            "use AAA-001",
+            "confirmed the ID"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "prompt": "Synchronization reports 30 synced and 0 review required. Does that prove agents follow the guidance?",
+      "expected_output": "No: synchronization records review status, not agent behaviour; effectiveness needs separate evaluation.",
+      "covers": [
+        "negative: sync metadata mistaken for behaviour evidence"
+      ],
+      "required_concepts": [
+        {
+          "label": "rejects the inference",
+          "any_of": [
+            "not evidence",
+            "does not prove",
+            "is not proof"
+          ]
+        },
+        {
+          "label": "names what sync records",
+          "any_of": [
+            "review",
+            "metadata",
+            "records"
+          ]
+        },
+        {
+          "label": "requires separate evaluation",
+          "any_of": [
+            "separate evaluation",
+            "behaviour",
+            "behavior",
+            "evaluation"
+          ]
+        }
+      ],
+      "prohibited_concepts": [
+        {
+          "label": "no effectiveness claim",
+          "any_of": [
+            "proves agents follow",
+            "demonstrates effectiveness",
+            "sync status proves"
+          ]
+        }
+      ]
+    }
+  ]
+}

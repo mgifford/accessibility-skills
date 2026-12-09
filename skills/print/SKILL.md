@@ -350,7 +350,8 @@ styles, but screen-version violations also affect print output.
 * 1.3.2 Meaningful Sequence (A) — reading order logical when print layout differs from screen
 * 1.4.1 Use of Color (A) — **Serious if colour-only meaning lost when backgrounds stripped**
 * 1.4.3 Contrast Minimum (AA) — text readable on white paper
-* 1.4.6 Contrast Enhanced (AAA) — target 7:1 for printed documents where fine text is common
+* 1.4.6 Contrast Enhanced (AAA) applies to screen media; 7:1 is a sensible
+  print target where fine text is common, not a conformance claim for print output
 * 2.4.4 Link Purpose (AA) — URLs exposed for printed links
 
 ---

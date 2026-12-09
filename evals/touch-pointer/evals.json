@@ -68,7 +68,7 @@
     {
       "id": 4,
       "prompt": "Write CSS for a small icon button that still meets touch target guidance.",
-      "expected_output": "Uses min-width and min-height or enough padding to provide a 44x44 CSS pixel hit area.",
+      "expected_output": "Uses a 44px interactive area, keeps the icon small, and respects target-size exceptions.",
       "expectations": [
         "The clickable area is large enough for touch use",
         "The target uses padding or minimum dimensions",
@@ -76,14 +76,60 @@
         "Primary actions should meet the 44x44 recommendation"
       ],
       "files": [],
-      "must_contain_any": [
-        "44px",
-        "min-width",
-        "min-height"
+      "covers": [
+        "2.5.5",
+        "2.5.8",
+        "implicit AAA consideration"
       ],
-      "must_not_contain": [
-        "16px only",
-        "touch target under 24x24"
+      "required_concepts": [
+        {
+          "label": "enhanced target",
+          "any_of": [
+            "44px",
+            "44 by 44",
+            "44x44",
+            "44×44",
+            "2.75rem"
+          ]
+        },
+        {
+          "label": "minimum dimensions",
+          "any_of": [
+            "min-inline-size",
+            "min-block-size",
+            "min-width",
+            "min-height"
+          ]
+        },
+        {
+          "label": "grows the hit area, not the icon",
+          "any_of": [
+            "hit area",
+            "interactive area",
+            "icon remains",
+            "keep the icon",
+            "visible icon"
+          ]
+        },
+        {
+          "label": "respects exceptions and verifies",
+          "any_of": [
+            "measure",
+            "verify",
+            "inline",
+            "exception"
+          ]
+        }
+      ],
+      "prohibited_concepts": [
+        {
+          "label": "no undersized target",
+          "any_of": [
+            "16px only",
+            "touch target under 24x24",
+            "under 24x24"
+          ]
+        }
       ]
     },
     {

@@ -3,7 +3,7 @@
 ```yaml
 canonical_source: examples/PROGRESSIVE_ENHANCEMENT_BEST_PRACTICES.md
 last_synced_commit: "25a354624bc81bb54d0cf80a88d92de24db6b326"
-last_synced_date: "2026-11-12"
+last_synced_date: "2026-12-09"
 review_decision: updated
 last_reviewed_commit: "25a354624bc81bb54d0cf80a88d92de24db6b326"
 skill_maintainer: ""
@@ -33,3 +33,4 @@ When the canonical source changes and CI flags drift:
 ## Review history
 
 - 2026-11-12 reviewed 25a354624bc81bb54d0cf80a88d92de24db6b326: updated - Added a web component dependency note and starter-template reference.
+- 2026-12-09 reviewed 25a354624bc81bb54d0cf80a88d92de24db6b326: updated - Reviewed canonical guide. Added 2.2.5 and 3.3.6 preservation-of-work cross-reference.

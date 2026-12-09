@@ -41,6 +41,32 @@ The Planner knows which topic skills may be relevant:
 * color-contrast → color-contrast, light-dark-mode, visual-design
 * etc.
 
+## Enhanced Accessibility in Planning
+
+Identify enhanced opportunities before implementation decisions harden. For each
+relevant feature, determine:
+
+* applicable A and AA requirements;
+* applicable AAA opportunities — filtered by applicability, not all 31 criteria;
+* additional project-specific requirements and locally elevated criteria;
+* existing accessibility strengths that must be preserved;
+* affected user needs and tasks;
+* implementation alternatives;
+* relative effort, change risk, and testability;
+* the responsible role for each decision;
+* whether the agent can decide safely.
+
+Keep this proportional. A trivial copy change does not need a planning document.
+A new native button can take an enhanced target without approval. Escalate
+changes involving authentication, data retention, editorial meaning, brand
+identity, information architecture, or significant application behavior.
+
+Do not create a second criteria vocabulary. Attach the obligation
+(`required`, `aspirational`, `advisory`, `unmapped`, `not-applicable`) to each
+criterion mapping, and keep the decision state independent of it: an
+aspirational improvement can be auto-fixable, and a required failure can need a
+complex human decision.
+
 ## ARRM Task Identification
 
 For a finding, the Planner:
@@ -62,7 +88,7 @@ The Planner uses a criteria-based approach to classify decision states:
 - High testability
 - Meets automation eligibility threshold
 
-** Judgement Required**:
+**Judgement Required**:
 - Multiple valid approaches exist
 - Trade-offs between accessibility and other requirements
 - Need human expertise or user research
@@ -112,6 +138,69 @@ The Planner uses a criteria-based approach to classify decision states:
   },
   
   "escalation": "user-research-needed"
+}
+```
+
+### Illustrative enhanced planning record
+
+This extends the structure above with criterion-level obligations and enhanced
+opportunities. It is an example, not a replacement for the existing finding
+schema. Task IDs and role names are taken from `data/arrm/arrm-all-tasks.csv`.
+
+```json
+{
+  "feature": "Icon-only dialog close button",
+  "required_criteria": ["2.4.7", "2.5.8", "4.1.2"],
+  "arrm_tasks": [
+    {
+      "task_id": "INP-018",
+      "wcag_sc": "2.4.7",
+      "level": "AA",
+      "primary": "Front-End Development",
+      "secondary": "Visual Design"
+    },
+    {
+      "task_id": "INP-025",
+      "wcag_sc": "2.5.8",
+      "level": "AA",
+      "primary": "Front-End Development",
+      "secondary": "Visual Design"
+    }
+  ],
+  "existing_strengths": [
+    "Native button and accessible name already present",
+    "Focus ring meets 2.4.7"
+  ],
+  "enhanced_opportunities": [
+    {
+      "criterion": "2.5.5",
+      "level": "AAA",
+      "obligation": "aspirational",
+      "decision": "implement",
+      "arrm_task": "CSS-027",
+      "reason": "The interactive area can be enlarged without changing the icon or dialog behavior.",
+      "risk": "low",
+      "verification": "Measure rendered target dimensions and test pointer and keyboard activation."
+    },
+    {
+      "criterion": "2.4.13",
+      "level": "AAA",
+      "obligation": "aspirational",
+      "decision": "evaluate",
+      "arrm_task": "CSS-025",
+      "reason": "Indicator area and pixel contrast need measurement; the current 3px ring may meet the criterion.",
+      "risk": "low",
+      "verification": "Capture focused and unfocused renders and measure indicator area and 3:1 change."
+    }
+  ],
+  "decision": {
+    "state": "auto-fixable",
+    "rule_certainty": "high",
+    "intent_certainty": "high",
+    "change_risk": "low",
+    "testability": "high"
+  },
+  "escalation": "none"
 }
 ```
 

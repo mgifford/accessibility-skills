@@ -380,6 +380,16 @@ behavior for `title`. Do not use `title` as the only:
 
 ---
 
+## Beyond AA (enhanced accessibility)
+
+A tooltip can contribute to 3.3.5 Help (AAA) by placing context-sensitive help
+at the point of need, but it is rarely sufficient alone: essential help must
+also be reachable without hover, persist long enough to read, and be available
+to touch and screen-reader users. If help exists only in a tooltip, fix that
+before claiming 3.3.5.
+
+---
+
 ## Key WCAG Criteria
 
 * 1.3.1 Info and Relationships (A)

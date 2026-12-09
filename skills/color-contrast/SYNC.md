@@ -3,7 +3,7 @@
 ```yaml
 canonical_source: examples/COLOR_CONTRAST_ACCESSIBILITY_BEST_PRACTICES.md
 last_synced_commit: "20135f40782c739be5afe78bba21a14c7eba1daf"
-last_synced_date: "2026-12-08"
+last_synced_date: "2026-12-09"
 review_decision: updated
 last_reviewed_commit: "20135f40782c739be5afe78bba21a14c7eba1daf"
 skill_maintainer: ""
@@ -36,3 +36,4 @@ When the canonical source changes and CI flags drift:
 
 - 2026-12-08 reviewed 20135f40782c739be5afe78bba21a14c7eba1daf: updated - Added a concise pointer to the canonical Beyond AA guidance; AA requirements are unchanged.
 - 2026-12-08 reviewed 20135f40782c739be5afe78bba21a14c7eba1daf: updated - Expanded the concise Beyond AA pointer into criteria-specific defaults, decisions and limits; AA requirements unchanged.
+- 2026-12-09 reviewed 20135f40782c739be5afe78bba21a14c7eba1daf: updated - Reviewed canonical contrast guidance. Added the token-generation sequence, rendered-pair measurement, constraint reporting, and added wcag21a to the axe baseline example.

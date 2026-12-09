@@ -29,6 +29,7 @@ This directory contains **AI assistance functions** that support accessibility w
 **What It Does:**
 - Maps findings to ARRM tasks and professional roles
 - Distinguishes deterministic from judgement-call work  
+- Identifies applicable AAA opportunities, their obligation, and decision owners
 - Identifies likely affected user perspectives
 - Generates role-specific questions when human judgement is needed
 - Recommends which humans should be involved
@@ -73,6 +74,8 @@ This directory contains **AI assistance functions** that support accessibility w
 - Reviews accessibility decisions from multiple professional perspectives
 - Identifies missing role perspectives in proposed solutions
 - Challenges assumptions unsupported by evidence
+- Challenges minimum-compliance reasoning when a safe improvement is available
+- Checks that enhanced accessibility is implemented or preserved, and that AAA claims are not overstated
 - Distinguishes technical non-conformance from design judgement
 - Recommends specific people or roles who should be involved
 - Identifies missing user evidence

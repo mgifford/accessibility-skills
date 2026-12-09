@@ -22,6 +22,12 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Install Chromium for rendered checks
+        run: npx playwright install chromium
+
+      - name: Run rendered implementation checks
+        run: npm run test:rendered
+
       - name: Run CSV parsing tests
         run: npm run test:csv
 
@@ -48,6 +54,12 @@ jobs:
 
       - name: Test repository invariants
         run: npm run test:invariants
+
+      - name: Test guidance invariants
+        run: npm run test:guidance
+
+      - name: Test eval assertion strictness
+        run: npm run test:evals
 
       - name: Verify generated output is up to date
         run: |

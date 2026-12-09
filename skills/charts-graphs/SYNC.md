@@ -2,8 +2,10 @@
 
 ```yaml
 canonical_source: examples/CHARTS_GRAPHS_ACCESSIBILITY_BEST_PRACTICES.md
-last_synced_commit: "bb235f3"
-last_synced_date: "2026-07-21"
+last_synced_commit: "3e0cb1231f9e0afe7454017658aec922047eb0b8"
+last_synced_date: "2026-12-09"
+review_decision: updated
+last_reviewed_commit: "3e0cb1231f9e0afe7454017658aec922047eb0b8"
 skill_maintainer: ""
 notes: >
   Canonical example file exists in mgifford/ACCESSIBILITY.md.
@@ -30,3 +32,7 @@ When the canonical source changes and CI flags drift:
 3. Update `SKILL.md` to reflect new requirements, changed patterns, or removed guidance
 4. Set `last_synced_commit` to the current commit SHA of `mgifford/ACCESSIBILITY.md`
 5. Rebuild: `cd skills && zip -r charts-graphs.skill charts-graphs/`
+
+## Review history
+
+- 2026-12-09 reviewed 3e0cb1231f9e0afe7454017658aec922047eb0b8: updated - Reviewed canonical guide. Added 1.4.6 chart-text guidance and clarified that 1.4.11 is AA, not an enhanced AAA non-text criterion.

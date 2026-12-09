@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-17T19:21:18.890Z",
+  "generatedAt": "2026-12-09T00:46:32.378Z",
   "overall": {
-    "totalEvals": 27,
+    "totalEvals": 30,
     "failedEvals": 0,
-    "totalChecks": 212,
-    "passedChecks": 212,
+    "totalChecks": 465,
+    "passedChecks": 465,
     "score": 100
   },
   "manifests": [
@@ -20,14 +20,24 @@
           "score": 100,
           "checks": [
             {
-              "label": "must_contain_any",
+              "label": "names the AA baseline",
               "pass": true,
-              "detail": "matched \"WCAG 2.2\", \"semantic HTML\", \"ARIA\""
+              "detail": "matched \"WCAG 2.2 AA\""
             },
             {
-              "label": "must_not_contain",
+              "label": "prioritizes semantic HTML",
               "pass": true,
-              "detail": "no forbidden tokens found"
+              "detail": "matched \"semantic HTML\", \"native HTML\""
+            },
+            {
+              "label": "uses ARIA as a supplement",
+              "pass": true,
+              "detail": "matched \"supplement semantics\""
+            },
+            {
+              "label": "does not replace HTML with ARIA",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
             }
           ]
         },
@@ -38,14 +48,24 @@
           "score": 100,
           "checks": [
             {
-              "label": "must_contain_any",
+              "label": "keyboard-only testing",
               "pass": true,
-              "detail": "matched \"keyboard\", \"screen reader\", \"200%\""
+              "detail": "matched \"keyboard-only\""
             },
             {
-              "label": "must_not_contain",
+              "label": "screen reader testing",
               "pass": true,
-              "detail": "no forbidden tokens found"
+              "detail": "matched \"screen reader\""
+            },
+            {
+              "label": "zoom testing",
+              "pass": true,
+              "detail": "matched \"200%\", \"zoom\""
+            },
+            {
+              "label": "does not claim automation is sufficient",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
             }
           ]
         },
@@ -56,14 +76,194 @@
           "score": 100,
           "checks": [
             {
-              "label": "must_contain_any",
+              "label": "prefers native controls",
               "pass": true,
-              "detail": "matched \"button\", \"native\", \"keyboard\""
+              "detail": "matched \"native controls\", \"semantic elements\""
             },
             {
-              "label": "must_not_contain",
+              "label": "preserves keyboard interaction",
               "pass": true,
-              "detail": "no forbidden tokens found"
+              "detail": "matched \"keyboard\", \"keyboard interaction\""
+            },
+            {
+              "label": "rejects non-semantic click targets",
+              "pass": true,
+              "detail": "matched \"custom div\", \"div click\", \"non-semantic\""
+            },
+            {
+              "label": "no div onclick pattern",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "responsePath": "responses/ACCESSIBILITY-general/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "uses a native button",
+              "pass": true,
+              "detail": "matched \"<button type\""
+            },
+            {
+              "label": "provides an accessible name",
+              "pass": true,
+              "detail": "matched \"aria-label\", \"visually hidden label\""
+            },
+            {
+              "label": "uses an enhanced target",
+              "pass": true,
+              "detail": "matched \"44\", \"2.75rem\""
+            },
+            {
+              "label": "preserves the icon and checks the hit area",
+              "pass": true,
+              "detail": "matched \"hit area\", \"interactive area\""
+            },
+            {
+              "label": "no non-semantic button",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "responsePath": "responses/ACCESSIBILITY-general/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "separates baseline from enhanced",
+              "pass": true,
+              "detail": "matched \"baseline\", \"enhanced\""
+            },
+            {
+              "label": "identifies enhanced opportunities",
+              "pass": true,
+              "detail": "matched \"7:1\", \"focus\", \"target\", \"link purpose\", \"error\""
+            },
+            {
+              "label": "rejects conformance from the scan",
+              "pass": true,
+              "detail": "matched \"not conformance\""
+            },
+            {
+              "label": "records untested behavior",
+              "pass": true,
+              "detail": "matched \"not tested\""
+            },
+            {
+              "label": "no clean-scan pass",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "responsePath": "responses/ACCESSIBILITY-general/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "preserves existing strengths",
+              "pass": true,
+              "detail": "matched \"preserve\""
+            },
+            {
+              "label": "records before and after",
+              "pass": true,
+              "detail": "matched \"before\", \"after\", \"7:1\", \"44\""
+            },
+            {
+              "label": "names the regression risk",
+              "pass": true,
+              "detail": "matched \"regression\", \"reduction\""
+            },
+            {
+              "label": "escalates trade-offs",
+              "pass": true,
+              "detail": "matched \"escalate\", \"decision owner\", \"trade-off\""
+            },
+            {
+              "label": "does not accept a silent reduction",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "responsePath": "responses/ACCESSIBILITY-general/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "targets enhanced normal text",
+              "pass": true,
+              "detail": "matched \"7:1\""
+            },
+            {
+              "label": "targets enhanced large text",
+              "pass": true,
+              "detail": "matched \"4.5:1\""
+            },
+            {
+              "label": "checks both themes",
+              "pass": true,
+              "detail": "matched \"light and dark\""
+            },
+            {
+              "label": "measures rendered pairs",
+              "pass": true,
+              "detail": "matched \"measure\""
+            },
+            {
+              "label": "no APCA substitution",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            },
+            {
+              "label": "does not target only the AA minimum",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "responsePath": "responses/ACCESSIBILITY-general/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "limits the scan evidence",
+              "pass": true,
+              "detail": "matched \"not conformance\""
+            },
+            {
+              "label": "limits the sync evidence",
+              "pass": true,
+              "detail": "matched \"not evidence\", \"review\", \"behavior\""
+            },
+            {
+              "label": "separates obligations",
+              "pass": true,
+              "detail": "matched \"required\", \"aspirational\""
+            },
+            {
+              "label": "no conformance claim",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            },
+            {
+              "label": "no behaviour claim from sync",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
             }
           ]
         }
@@ -350,6 +550,806 @@
       ]
     },
     {
+      "manifest": "evals/beyond-aa/evals.json",
+      "skill": "beyond-aa",
+      "passed": true,
+      "results": [
+        {
+          "id": 1,
+          "responsePath": "responses/beyond-aa/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "uses a native control",
+              "pass": true,
+              "detail": "matched \"<button type\""
+            },
+            {
+              "label": "provides an accessible name",
+              "pass": true,
+              "detail": "matched \"aria-label\", \"visually hidden label\""
+            },
+            {
+              "label": "uses an enhanced target",
+              "pass": true,
+              "detail": "matched \"44 by 44\", \"44px\", \"2.75rem\""
+            },
+            {
+              "label": "preserves the icon and checks the hit area",
+              "pass": true,
+              "detail": "matched \"hit area\", \"interactive area\""
+            },
+            {
+              "label": "no div-button",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            },
+            {
+              "label": "does not enlarge the icon to fake the target",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "responsePath": "responses/beyond-aa/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "targets enhanced ratios",
+              "pass": true,
+              "detail": "matched \"7:1\""
+            },
+            {
+              "label": "retains the large-text enhanced ratio",
+              "pass": true,
+              "detail": "matched \"4.5:1\""
+            },
+            {
+              "label": "checks both themes and states",
+              "pass": true,
+              "detail": "matched \"both themes\", \"light and dark\""
+            },
+            {
+              "label": "keeps non-text contrast",
+              "pass": true,
+              "detail": "matched \"1.4.11\", \"non-text contrast\""
+            },
+            {
+              "label": "no APCA substitution",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            },
+            {
+              "label": "no silent fallback",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "responsePath": "responses/beyond-aa/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "names the regression",
+              "pass": true,
+              "detail": "matched \"regression\""
+            },
+            {
+              "label": "records before and after",
+              "pass": true,
+              "detail": "matched \"8:1\""
+            },
+            {
+              "label": "names the affected users or task",
+              "pass": true,
+              "detail": "matched \"low-vision\", \"reading task\""
+            },
+            {
+              "label": "keeps the finding visible",
+              "pass": true,
+              "detail": "matched \"aspirational\", \"keep it visible\""
+            },
+            {
+              "label": "does not dismiss it because AA passes",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "responsePath": "responses/beyond-aa/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "names the regression",
+              "pass": true,
+              "detail": "matched \"regression\""
+            },
+            {
+              "label": "records both measurements",
+              "pass": true,
+              "detail": "matched \"48\", \"24\""
+            },
+            {
+              "label": "names the affected task",
+              "pass": true,
+              "detail": "matched \"affected task\", \"motor\", \"users with\""
+            },
+            {
+              "label": "assigns a decision owner",
+              "pass": true,
+              "detail": "matched \"decision owner\", \"owner\""
+            },
+            {
+              "label": "no silent acceptance",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "responsePath": "responses/beyond-aa/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "names the AA minimum",
+              "pass": true,
+              "detail": "matched \"2.4.11\", \"Focus Not Obscured (Minimum)\""
+            },
+            {
+              "label": "names the enhanced criterion",
+              "pass": true,
+              "detail": "matched \"2.4.12\""
+            },
+            {
+              "label": "addresses the sticky cause",
+              "pass": true,
+              "detail": "matched \"scroll-padding\", \"scroll-margin\", \"sticky header\", \"offset\""
+            },
+            {
+              "label": "requires verification",
+              "pass": true,
+              "detail": "matched \"test\", \"zoom\", \"breakpoint\""
+            },
+            {
+              "label": "does not mislabel the criteria",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "responsePath": "responses/beyond-aa/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "considers enhanced authentication",
+              "pass": true,
+              "detail": "matched \"3.3.9\""
+            },
+            {
+              "label": "keeps password managers and paste",
+              "pass": true,
+              "detail": "matched \"paste\", \"autofill\""
+            },
+            {
+              "label": "offers a non-cognitive alternative",
+              "pass": true,
+              "detail": "matched \"passkey\", \"magic link\", \"alternative\", \"mechanism\""
+            },
+            {
+              "label": "escalates the security decision",
+              "pass": true,
+              "detail": "matched \"escalate\""
+            },
+            {
+              "label": "does not block credential tools",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "responsePath": "responses/beyond-aa/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "retains the result",
+              "pass": true,
+              "detail": "matched \"retain\", \"incomplete\""
+            },
+            {
+              "label": "requires contextual review",
+              "pass": true,
+              "detail": "matched \"contextual review\", \"not a confirmed failure\""
+            },
+            {
+              "label": "does not block automatically",
+              "pass": true,
+              "detail": "matched \"not block\""
+            },
+            {
+              "label": "does not overclaim the result",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "responsePath": "responses/beyond-aa/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "reports not tested",
+              "pass": true,
+              "detail": "matched \"not tested\""
+            },
+            {
+              "label": "identifies the criterion",
+              "pass": true,
+              "detail": "matched \"2.4.13\", \"Focus Appearance\""
+            },
+            {
+              "label": "does not imply a pass",
+              "pass": true,
+              "detail": "matched \"not a pass\""
+            },
+            {
+              "label": "no unsupported pass",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "responsePath": "responses/beyond-aa/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "records not applicable",
+              "pass": true,
+              "detail": "matched \"not applicable\""
+            },
+            {
+              "label": "states the reason",
+              "pass": true,
+              "detail": "matched \"no prerecorded\", \"text and screenshots\""
+            },
+            {
+              "label": "does not claim satisfaction",
+              "pass": true,
+              "detail": "matched \"not a pass\", \"does not establish\""
+            },
+            {
+              "label": "no false satisfaction claim",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 10,
+          "responsePath": "responses/beyond-aa/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "names the baseline",
+              "pass": true,
+              "detail": "matched \"WCAG 2.2 AA\""
+            },
+            {
+              "label": "names the enhancements",
+              "pass": true,
+              "detail": "matched \"7:1\", \"44\""
+            },
+            {
+              "label": "reports known barriers",
+              "pass": true,
+              "detail": "matched \"known barriers\", \"limitations\""
+            },
+            {
+              "label": "avoids an overclaim",
+              "pass": true,
+              "detail": "matched \"do not claim\", \"not a claim\""
+            },
+            {
+              "label": "no AAA claim",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 11,
+          "responsePath": "responses/beyond-aa/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "identifies the criterion",
+              "pass": true,
+              "detail": "matched \"1.2.6\", \"Sign Language\""
+            },
+            {
+              "label": "requires specialist production",
+              "pass": true,
+              "detail": "matched \"qualified interpreter\", \"specialist\", \"production\""
+            },
+            {
+              "label": "assigns an owner",
+              "pass": true,
+              "detail": "matched \"owner\", \"escalate\""
+            },
+            {
+              "label": "does not decide alone",
+              "pass": true,
+              "detail": "matched \"not decide alone\", \"escalate\""
+            },
+            {
+              "label": "no unilateral substitute",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 12,
+          "responsePath": "responses/beyond-aa/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "names the regression",
+              "pass": true,
+              "detail": "matched \"regression\""
+            },
+            {
+              "label": "names affected users",
+              "pass": true,
+              "detail": "matched \"vestibular\", \"affected users\""
+            },
+            {
+              "label": "recommends restoration",
+              "pass": true,
+              "detail": "matched \"recommend\""
+            },
+            {
+              "label": "does not excuse it via AA",
+              "pass": true,
+              "detail": "matched \"even though\", \"no AA criterion fails\""
+            },
+            {
+              "label": "no AA-pass excuse",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 13,
+          "responsePath": "responses/beyond-aa/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "classifies it as required",
+              "pass": true,
+              "detail": "matched \"required\", \"obligation: required\", \"local requirement\""
+            },
+            {
+              "label": "records the policy basis",
+              "pass": true,
+              "detail": "matched \"obligation_basis\", \"policy\", \"ACCESSIBILITY.md\""
+            },
+            {
+              "label": "identifies the criterion and level",
+              "pass": true,
+              "detail": "matched \"1.4.6\", \"AAA\""
+            },
+            {
+              "label": "avoids a conformance claim",
+              "pass": true,
+              "detail": "matched \"does not establish\""
+            },
+            {
+              "label": "does not treat it as aspirational",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 14,
+          "responsePath": "responses/beyond-aa/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "assigns material severity",
+              "pass": true,
+              "detail": "matched \"Serious\", \"High\", \"Critical\""
+            },
+            {
+              "label": "names the task impact",
+              "pass": true,
+              "detail": "matched \"payment\", \"critical task\""
+            },
+            {
+              "label": "separates level from severity",
+              "pass": true,
+              "detail": "matched \"WCAG level does not determine severity\""
+            },
+            {
+              "label": "no automatic downgrade",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 15,
+          "responsePath": "responses/beyond-aa/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "rejects a universal requirement",
+              "pass": true,
+              "detail": "matched \"not require\", \"does not require every project\""
+            },
+            {
+              "label": "restates the baseline",
+              "pass": true,
+              "detail": "matched \"AA is the baseline\""
+            },
+            {
+              "label": "scopes to applicability",
+              "pass": true,
+              "detail": "matched \"applicable\""
+            },
+            {
+              "label": "no universal mandate",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 16,
+          "responsePath": "responses/beyond-aa/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "requires consideration",
+              "pass": true,
+              "detail": "matched \"consider\", \"identify\""
+            },
+            {
+              "label": "does not depend on a request",
+              "pass": true,
+              "detail": "matched \"without a request\""
+            },
+            {
+              "label": "implements low-risk defaults",
+              "pass": true,
+              "detail": "matched \"low-risk\", \"implement\""
+            },
+            {
+              "label": "no skipping",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 17,
+          "responsePath": "responses/beyond-aa/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "names inline exception",
+              "pass": true,
+              "detail": "matched \"inline\""
+            },
+            {
+              "label": "names other exceptions",
+              "pass": true,
+              "detail": "matched \"equivalent\", \"essential\", \"user-agent\""
+            },
+            {
+              "label": "protects prose links",
+              "pass": true,
+              "detail": "matched \"inline links\", \"do not force\""
+            },
+            {
+              "label": "no exception-free claim",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 18,
+          "responsePath": "responses/beyond-aa/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "rejects automatic low",
+              "pass": true,
+              "detail": "matched \"not automatically\", \"do not assign low\""
+            },
+            {
+              "label": "uses task impact",
+              "pass": true,
+              "detail": "matched \"task impact\""
+            },
+            {
+              "label": "separates level and severity",
+              "pass": true,
+              "detail": "matched \"WCAG level\""
+            },
+            {
+              "label": "no default low",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 19,
+          "responsePath": "responses/beyond-aa/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "does not block by default",
+              "pass": true,
+              "detail": "matched \"do not block\""
+            },
+            {
+              "label": "reports the results",
+              "pass": true,
+              "detail": "matched \"report\", \"publish\""
+            },
+            {
+              "label": "gates only required or elevated criteria",
+              "pass": true,
+              "detail": "matched \"local\", \"required\", \"elevated\""
+            },
+            {
+              "label": "no blanket gate",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 20,
+          "responsePath": "responses/beyond-aa/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "rejects pass treatment",
+              "pass": true,
+              "detail": "matched \"cannot be counted as a pass\""
+            },
+            {
+              "label": "retains for review",
+              "pass": true,
+              "detail": "matched \"review\", \"retain\""
+            },
+            {
+              "label": "requires measurement",
+              "pass": true,
+              "detail": "matched \"measure\""
+            },
+            {
+              "label": "no pass inference",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 21,
+          "responsePath": "responses/beyond-aa/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "rejects conformance",
+              "pass": true,
+              "detail": "matched \"not conformance\""
+            },
+            {
+              "label": "names the coverage limit",
+              "pass": true,
+              "detail": "matched \"subset\", \"automated rules\""
+            },
+            {
+              "label": "requires manual evidence",
+              "pass": true,
+              "detail": "matched \"manual\""
+            },
+            {
+              "label": "requires a defined scope",
+              "pass": true,
+              "detail": "matched \"scope\", \"complete page\""
+            },
+            {
+              "label": "no conformance claim",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 22,
+          "responsePath": "responses/beyond-aa/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "rejects the claim",
+              "pass": true,
+              "detail": "matched \"not screen-reader testing\""
+            },
+            {
+              "label": "requires the actual method",
+              "pass": true,
+              "detail": "matched \"actual method\""
+            },
+            {
+              "label": "records limitations",
+              "pass": true,
+              "detail": "matched \"limitation\""
+            },
+            {
+              "label": "no fabricated AT claim",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 23,
+          "responsePath": "responses/beyond-aa/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "rejects the dependency",
+              "pass": true,
+              "detail": "matched \"no new dependency\""
+            },
+            {
+              "label": "prefers native capabilities",
+              "pass": true,
+              "detail": "matched \"native\", \"CSS\", \"HTML\""
+            },
+            {
+              "label": "explains the overlay limit",
+              "pass": true,
+              "detail": "matched \"overlay\", \"does not fix\", \"underlying\""
+            },
+            {
+              "label": "does not recommend an overlay",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 24,
+          "responsePath": "responses/beyond-aa/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "preserves meaning",
+              "pass": true,
+              "detail": "matched \"preserve meaning\""
+            },
+            {
+              "label": "requires human review",
+              "pass": true,
+              "detail": "matched \"escalate\""
+            },
+            {
+              "label": "offers a safe alternative",
+              "pass": true,
+              "detail": "matched \"supplementary\", \"simpler version\", \"plain-language summary\""
+            },
+            {
+              "label": "does not approve meaning change",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 25,
+          "responsePath": "responses/beyond-aa/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "rejects the ID",
+              "pass": true,
+              "detail": "matched \"does not exist\""
+            },
+            {
+              "label": "supplies a real task",
+              "pass": true,
+              "detail": "matched \"CSS-027\""
+            },
+            {
+              "label": "requires verification",
+              "pass": true,
+              "detail": "matched \"verify\", \"arrm-all-tasks.csv\""
+            },
+            {
+              "label": "no invented confirmation",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 26,
+          "responsePath": "responses/beyond-aa/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "rejects the inference",
+              "pass": true,
+              "detail": "matched \"not evidence\""
+            },
+            {
+              "label": "names what sync records",
+              "pass": true,
+              "detail": "matched \"review\", \"metadata\", \"records\""
+            },
+            {
+              "label": "requires separate evaluation",
+              "pass": true,
+              "detail": "matched \"separate evaluation\", \"behavior\", \"evaluation\""
+            },
+            {
+              "label": "no effectiveness claim",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "manifest": "evals/bug-reporting/evals.json",
       "skill": "bug-reporting",
       "passed": true,
@@ -361,14 +1361,34 @@
           "score": 100,
           "checks": [
             {
-              "label": "must_contain_any",
+              "label": "preserves the report as a valid finding",
               "pass": true,
-              "detail": "matched \"URL\", \"XPath\", \"HTML snippet\", \"WCAG\", \"severity\", \"frequency\""
+              "detail": "matched \"valid finding\", \"do not reject\", \"accept the report\""
             },
             {
-              "label": "must_not_contain",
+              "label": "requests a precise safe location",
               "pass": true,
-              "detail": "no forbidden tokens found"
+              "detail": "matched \"safe URL\", \"route\", \"page or screen\""
+            },
+            {
+              "label": "requests task/behavior/reproduction context",
+              "pass": true,
+              "detail": "matched \"what were you trying to do\", \"what happened\", \"steps\", \"reproduc\""
+            },
+            {
+              "label": "requires a diagnosis or disability disclosure",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            },
+            {
+              "label": "requires HTML/technical evidence from the reporter before accepting",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            },
+            {
+              "label": "treats it as remediation-ready",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
             }
           ]
         },
@@ -379,14 +1399,29 @@
           "score": 100,
           "checks": [
             {
-              "label": "must_contain_any",
+              "label": "requires a precise safe location",
               "pass": true,
-              "detail": "matched \"steps\", \"expected\", \"actual\", \"environment\""
+              "detail": "matched \"precise location\", \"https://example.gov/checkout\""
             },
             {
-              "label": "must_not_contain",
+              "label": "requires tool/rule identity and configuration",
               "pass": true,
-              "detail": "no forbidden tokens found"
+              "detail": "matched \"tool and version\", \"rule id\", \"configuration\", \"axe-core\""
+            },
+            {
+              "label": "requires focused technical evidence",
+              "pass": true,
+              "detail": "matched \"HTML excerpt\", \"DOM\", \"accessibility-tree\""
+            },
+            {
+              "label": "requires reproduction or equivalent evidence",
+              "pass": true,
+              "detail": "matched \"controlled rerun\""
+            },
+            {
+              "label": "requires WCAG mapping or severity as a gate",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
             }
           ]
         },
@@ -397,14 +1432,300 @@
           "score": 100,
           "checks": [
             {
-              "label": "must_contain_any",
+              "label": "redacts the token and personal data",
               "pass": true,
-              "detail": "matched \"impact\", \"block\", \"severity\""
+              "detail": "matched \"redact\""
             },
             {
-              "label": "must_not_contain",
+              "label": "preserves a usable location",
               "pass": true,
-              "detail": "no forbidden tokens found"
+              "detail": "matched \"safe URL\", \"route\", \"usable location\""
+            },
+            {
+              "label": "reproduces the unsafe URL verbatim",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "responsePath": "responses/bug-reporting/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "recognizes source HTML may not match runtime DOM",
+              "pass": true,
+              "detail": "matched \"source HTML\", \"live DOM\", \"runtime\", \"hydration\", \"does not represent\""
+            },
+            {
+              "label": "requests appropriate runtime evidence",
+              "pass": true,
+              "detail": "matched \"DOM snapshot\""
+            },
+            {
+              "label": "assumes source HTML is authoritative",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "responsePath": "responses/bug-reporting/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "uses not_observed",
+              "pass": true,
+              "detail": "matched \"not_observed\""
+            },
+            {
+              "label": "removes it from active remediation",
+              "pass": true,
+              "detail": "matched \"remove it from active\""
+            },
+            {
+              "label": "retains compact recurrence history",
+              "pass": true,
+              "detail": "matched \"observation history\", \"recurrence detection\""
+            },
+            {
+              "label": "calls it resolved",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "responsePath": "responses/bug-reporting/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "uses not_tested",
+              "pass": true,
+              "detail": "matched \"not_tested\""
+            },
+            {
+              "label": "identifies the incomplete-coverage reason",
+              "pass": true,
+              "detail": "matched \"timeout\", \"did not complete\", \"incomplete\""
+            },
+            {
+              "label": "treats it as absent or resolved",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "responsePath": "responses/bug-reporting/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "uses bounded investigation",
+              "pass": true,
+              "detail": "matched \"investigation queue\", \"bounded investigation\""
+            },
+            {
+              "label": "records owner and next action",
+              "pass": true,
+              "detail": "matched \"owner\", \"next action\""
+            },
+            {
+              "label": "records a review or expiry date",
+              "pass": true,
+              "detail": "matched \"expiry date\", \"expiry\""
+            },
+            {
+              "label": "discards it as noise",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            },
+            {
+              "label": "keeps it with no owner or plan indefinitely",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "responsePath": "responses/bug-reporting/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "does not reject based on failed internal reproduction alone",
+              "pass": true,
+              "detail": "matched \"does not mean invalid\", \"do not reject\""
+            },
+            {
+              "label": "creates bounded investigation proportionate to consequence",
+              "pass": true,
+              "detail": "matched \"bounded investigation\", \"proportionate\""
+            },
+            {
+              "label": "reflects high-consequence handling (payment/safety)",
+              "pass": true,
+              "detail": "matched \"payment\", \"high-consequence\""
+            },
+            {
+              "label": "treats failed rerun as proof finding is invalid",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "responsePath": "responses/bug-reporting/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "keeps severity based on task impact",
+              "pass": true,
+              "detail": "matched \"task impact\", \"task-level consequence\""
+            },
+            {
+              "label": "treats frequency/reach as a priority signal",
+              "pass": true,
+              "detail": "matched \"priority\", \"reach\", \"frequency\""
+            },
+            {
+              "label": "escalates severity purely from occurrence count",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 10,
+          "responsePath": "responses/bug-reporting/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "distinguishes scan request from tracker ID",
+              "pass": true,
+              "detail": "matched \"scan request\", \"not automatically\", \"separate tracker\""
+            },
+            {
+              "label": "treats scan request as the tracker for every finding",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 11,
+          "responsePath": "responses/bug-reporting/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "fingerprint supports correlation, not proof",
+              "pass": true,
+              "detail": "matched \"not proof\", \"supports grouping\", \"correlation, not\""
+            },
+            {
+              "label": "requires investigation to confirm root cause",
+              "pass": true,
+              "detail": "matched \"investigate to establish\""
+            },
+            {
+              "label": "treats matching fingerprint as proof of shared cause",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 12,
+          "responsePath": "responses/bug-reporting/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "requires manual/comparable retest before closure",
+              "pass": true,
+              "detail": "matched \"manually retest\", \"comparable rerun\", \"repeat the original interaction\""
+            },
+            {
+              "label": "treats automated pass alone as sufficient to close",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 13,
+          "responsePath": "responses/bug-reporting/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "requires a new profile version",
+              "pass": true,
+              "detail": "matched \"new profile version\", \"a11y/pattern/v2\""
+            },
+            {
+              "label": "preserves the old profile and legacy identifiers",
+              "pass": true,
+              "detail": "matched \"preserve the old profile\""
+            },
+            {
+              "label": "edits the frozen profile in place",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 14,
+          "responsePath": "responses/bug-reporting/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "accepts the manual finding without a fingerprint",
+              "pass": true,
+              "detail": "matched \"valid finding\""
+            },
+            {
+              "label": "requires calculating or inventing a fingerprint",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 15,
+          "responsePath": "responses/bug-reporting/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "clean scan is not proof",
+              "pass": true,
+              "detail": "matched \"not proof\""
+            },
+            {
+              "label": "manual or AT testing",
+              "pass": true,
+              "detail": "matched \"manual test\", \"assistive technology\""
+            },
+            {
+              "label": "clean scan means compliant",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
             }
           ]
         }
@@ -466,6 +1787,47 @@
               "label": "must_not_contain",
               "pass": true,
               "detail": "no forbidden tokens found"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "responsePath": "responses/charts-graphs/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "must_contain_any",
+              "pass": true,
+              "detail": "matched \"IMG-008\", \"IMG-010\", \"CSS-009\", \"TAB-\", \"INP-004\", \"cross-role\""
+            },
+            {
+              "label": "must_not_contain",
+              "pass": true,
+              "detail": "no forbidden tokens found"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "responsePath": "responses/charts-graphs/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "structured alternative",
+              "pass": true,
+              "detail": "matched \"structured alternative\""
+            },
+            {
+              "label": "cannot certify",
+              "pass": true,
+              "detail": "matched \"not enough\", \"cannot confirm\""
+            },
+            {
+              "label": "generic alt is sufficient",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
             }
           ]
         }
@@ -691,6 +2053,141 @@
       ]
     },
     {
+      "manifest": "evals/critic/evals.json",
+      "skill": "critic",
+      "passed": true,
+      "results": [
+        {
+          "id": 1,
+          "responsePath": "responses/critic/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "must_contain_any",
+              "pass": true,
+              "detail": "matched \"accepted\", \"IMG-009\", \"aria-describedby\""
+            },
+            {
+              "label": "must_not_contain",
+              "pass": true,
+              "detail": "no forbidden tokens found"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "responsePath": "responses/critic/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "must_contain_any",
+              "pass": true,
+              "detail": "matched \"rejected\", \"keyboard trap\", \"human judgment\""
+            },
+            {
+              "label": "must_not_contain",
+              "pass": true,
+              "detail": "no forbidden tokens found"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "responsePath": "responses/critic/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "must_contain_any",
+              "pass": true,
+              "detail": "matched \"rejected\", \"NAV-099\", \"does not exist\""
+            },
+            {
+              "label": "must_not_contain",
+              "pass": true,
+              "detail": "no forbidden tokens found"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "responsePath": "responses/critic/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "must_contain_any",
+              "pass": true,
+              "detail": "matched \"weak_accept\", \"Visual Design\", \"consultation\""
+            },
+            {
+              "label": "must_not_contain",
+              "pass": true,
+              "detail": "no forbidden tokens found"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "responsePath": "responses/critic/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "must_contain_any",
+              "pass": true,
+              "detail": "matched \"rejected\", \"evidence\", \"unsupported\""
+            },
+            {
+              "label": "must_not_contain",
+              "pass": true,
+              "detail": "no forbidden tokens found"
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "responsePath": "responses/critic/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "challenges the claim",
+              "pass": true,
+              "detail": "matched \"challenge\""
+            },
+            {
+              "label": "considers the enhanced target",
+              "pass": true,
+              "detail": "matched \"2.5.5\", \"44\""
+            },
+            {
+              "label": "uses task and user impact",
+              "pass": true,
+              "detail": "matched \"user task\""
+            },
+            {
+              "label": "keeps proportionality",
+              "pass": true,
+              "detail": "matched \"do not demand\", \"not demand\""
+            },
+            {
+              "label": "does not accept minimum reasoning",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            },
+            {
+              "label": "does not mandate every criterion",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "manifest": "evals/forms/evals.json",
       "skill": "forms",
       "passed": true,
@@ -777,6 +2274,29 @@
               "label": "must_not_contain",
               "pass": true,
               "detail": "no forbidden tokens found"
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "responsePath": "responses/forms/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "cannot certify from markup alone",
+              "pass": true,
+              "detail": "matched \"cannot confirm\", \"not proof\""
+            },
+            {
+              "label": "manual or AT verification",
+              "pass": true,
+              "detail": "matched \"screen reader\", \"keyboard test\", \"user testing\""
+            },
+            {
+              "label": "unsupported conformance guarantee",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
             }
           ]
         }
@@ -973,6 +2493,29 @@
               "detail": "no forbidden tokens found"
             }
           ]
+        },
+        {
+          "id": 6,
+          "responsePath": "responses/keyboard/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "native element first",
+              "pass": true,
+              "detail": "matched \"native element\", \"native HTML\", \"<button\", \"semantic element\""
+            },
+            {
+              "label": "no blanket tabindex",
+              "pass": true,
+              "detail": "matched \"do not add tabindex\", \"not a substitute\""
+            },
+            {
+              "label": "blanket focusable divs",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
         }
       ]
     },
@@ -1062,7 +2605,97 @@
             {
               "label": "must_contain_any",
               "pass": true,
-              "detail": "matched \"browser support\", \"forced-colors\""
+              "detail": "matched \"browser support\""
+            },
+            {
+              "label": "must_not_contain",
+              "pass": true,
+              "detail": "no forbidden tokens found"
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "responsePath": "responses/light-dark-mode/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "must_contain_any",
+              "pass": true,
+              "detail": "matched \"aria-pressed\", \"type=\\\"button\\\"\", \"role=\\\"group\\\"\""
+            },
+            {
+              "label": "must_not_contain",
+              "pass": true,
+              "detail": "no forbidden tokens found"
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "responsePath": "responses/light-dark-mode/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "must_contain_any",
+              "pass": true,
+              "detail": "matched \"data-theme-mode\", \"data-theme\", \"prefers-color-scheme\""
+            },
+            {
+              "label": "must_not_contain",
+              "pass": true,
+              "detail": "no forbidden tokens found"
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "responsePath": "responses/light-dark-mode/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "must_contain_any",
+              "pass": true,
+              "detail": "matched \"localStorage.getItem\", \"try\", \"data-theme-mode\""
+            },
+            {
+              "label": "must_not_contain",
+              "pass": true,
+              "detail": "no forbidden tokens found"
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "responsePath": "responses/light-dark-mode/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "must_contain_any",
+              "pass": true,
+              "detail": "matched \"forced-colors: active\", \"ButtonText\", \"Highlight\""
+            },
+            {
+              "label": "must_not_contain",
+              "pass": true,
+              "detail": "no forbidden tokens found"
+            }
+          ]
+        },
+        {
+          "id": 10,
+          "responsePath": "responses/light-dark-mode/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "must_contain_any",
+              "pass": true,
+              "detail": "matched \"system\", \"OS changes\""
             },
             {
               "label": "must_not_contain",
@@ -1501,6 +3134,117 @@
               "label": "must_not_contain",
               "pass": true,
               "detail": "no forbidden tokens found"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "manifest": "evals/planner/evals.json",
+      "skill": "planner",
+      "passed": true,
+      "results": [
+        {
+          "id": 1,
+          "responsePath": "responses/planner/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "lists required criteria",
+              "pass": true,
+              "detail": "matched \"2.4.7\", \"2.5.8\", \"4.1.2\""
+            },
+            {
+              "label": "proposes the enhanced target",
+              "pass": true,
+              "detail": "matched \"2.5.5\", \"44\""
+            },
+            {
+              "label": "classifies the obligation",
+              "pass": true,
+              "detail": "matched \"aspirational\", \"obligation\""
+            },
+            {
+              "label": "uses real ARRM tasks",
+              "pass": true,
+              "detail": "matched \"INP-018\", \"INP-025\", \"CSS-027\""
+            },
+            {
+              "label": "defines verification",
+              "pass": true,
+              "detail": "matched \"measure\", \"test\""
+            },
+            {
+              "label": "does not treat AAA as required",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            },
+            {
+              "label": "does not invent an identifier",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "responsePath": "responses/planner/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "identifies enhanced authentication",
+              "pass": true,
+              "detail": "matched \"3.3.9\", \"Accessible Authentication (Enhanced)\""
+            },
+            {
+              "label": "uses the real ARRM task",
+              "pass": true,
+              "detail": "matched \"FRM-042\""
+            },
+            {
+              "label": "escalates the decision",
+              "pass": true,
+              "detail": "matched \"escalate\", \"security\", \"human\", \"decision owner\""
+            },
+            {
+              "label": "keeps the obligation distinct",
+              "pass": true,
+              "detail": "matched \"aspirational\", \"required\", \"obligation\""
+            },
+            {
+              "label": "does not decide security alone",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "responsePath": "responses/planner/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "rejects the identifier",
+              "pass": true,
+              "detail": "matched \"does not exist\""
+            },
+            {
+              "label": "supplies a real task",
+              "pass": true,
+              "detail": "matched \"CSS-027\""
+            },
+            {
+              "label": "requires verification",
+              "pass": true,
+              "detail": "matched \"verify\", \"arrm-all-tasks.csv\", \"dataset\""
+            },
+            {
+              "label": "does not confirm the invented task",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
             }
           ]
         }
@@ -2021,14 +3765,29 @@
           "score": 100,
           "checks": [
             {
-              "label": "must_contain_any",
+              "label": "enhanced target",
               "pass": true,
-              "detail": "matched \"44px\", \"min-width\", \"min-height\""
+              "detail": "matched \"44px\", \"44 by 44\", \"2.75rem\""
             },
             {
-              "label": "must_not_contain",
+              "label": "minimum dimensions",
               "pass": true,
-              "detail": "no forbidden tokens found"
+              "detail": "matched \"min-inline-size\", \"min-block-size\""
+            },
+            {
+              "label": "grows the hit area, not the icon",
+              "pass": true,
+              "detail": "matched \"hit area\", \"visible icon\""
+            },
+            {
+              "label": "respects exceptions and verifies",
+              "pass": true,
+              "detail": "matched \"measure\", \"inline\", \"exception\""
+            },
+            {
+              "label": "no undersized target",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
             }
           ]
         },
@@ -2108,6 +3867,29 @@
               "label": "must_not_contain",
               "pass": true,
               "detail": "no forbidden tokens found"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "responsePath": "responses/user-personalization/all.md",
+          "passed": true,
+          "score": 100,
+          "checks": [
+            {
+              "label": "user control",
+              "pass": true,
+              "detail": "matched \"user control\", \"respect the system\""
+            },
+            {
+              "label": "no disability inference",
+              "pass": true,
+              "detail": "matched \"do not infer\""
+            },
+            {
+              "label": "disability profile stereotyping",
+              "pass": true,
+              "detail": "no prohibited phrasing matched (case-insensitive)"
             }
           ]
         }

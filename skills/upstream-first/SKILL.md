@@ -114,6 +114,16 @@ if this project tracks findings with that schema.
   *how* to fix a barrier once ownership is decided. This skill decides
   *where* the fix belongs.
 
+## Enhanced accessibility across dependencies
+
+A dependency update can silently remove enhanced behavior that a project had
+already achieved: focus indicators, 7:1 token pairs, reduced-motion support, or
+44-pixel targets. When recording a local divergence or an upstream regression,
+include the before-and-after evidence and the affected user task, not just the
+version number.
+
+---
+
 ## References
 
 - [Upstream First](https://github.com/mgifford/upstream-first)

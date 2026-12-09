@@ -241,16 +241,23 @@ evaluate the licence, tests, limitations, and context before using it. Check the
 ## Moderate: Apply Presentation With CSS Variables, Not Raw Stored Strings
 
 ```css
-:root { --content-measure: 80ch; --reading-line-height: 1.5; }
+:root { --content-measure: 65ch; --reading-line-height: 1.5; }
 :root[data-text-size="large"] { font-size: 125%; }
 :root[data-reading-layout="comfortable"] { --content-measure: 70ch; --reading-line-height: 1.7; }
-.reading-content { max-inline-size: var(--content-measure); }
+.reading-content {
+  max-inline-size: var(--content-measure);
+  line-height: var(--reading-line-height);
+  text-align: start;
+  overflow-wrap: break-word;
+}
 ```
 
 Use relative sizing so browser zoom and user font settings keep working —
 root percentages scale from the user's default rather than replacing it.
 Avoid fixed-height text containers or clipping that fail when font/text
-size/language/spacing changes.
+size/language/spacing changes. 65ch is a preferred reading default, not the
+1.4.8 maximum (80 characters, 40 for CJK); the user must still be able to
+change measure, spacing, alignment, colours, and zoom.
 
 ---
 

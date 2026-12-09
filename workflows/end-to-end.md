@@ -47,7 +47,7 @@ graph TD
 ### Stage 2: Execution Details
 
 #### Finding Collection
-- **Planner**: Identifies ARRM tasks and role ownership
+- **Planner**: Identifies ARRM tasks, role ownership, and applicable AAA opportunities
 - **Tester**: Collects reproducible evidence and runs automated checks
 - **Perspective Auditor**: Examines impacts for specific user groups
 
@@ -62,6 +62,9 @@ graph TD
    An unreviewed automated result stays `evidence_status: automated-indicator`
    with `handling: review` until Stage 4 confirms it; it is never assigned
    `handling: suppress` at collection time.
+7. Record relevant AAA opportunities separately from required findings, with
+   applicability, obligation, evidence status, and decision owner. Do not drop
+   an opportunity because it is not a blocker.
 
 #### Decision Making
 - **Auto-fixable**: Clear technical violation, low risk, can be automated
@@ -118,6 +121,18 @@ Each finding is examined for impacts on:
 - **Evidence-based**: Decisions supported by documented evidence
 - **Transparent**: Conflicts and uncertainty are visible
 - **Accountable**: Human decision-makers are identified
+
+#### Enhanced Accessibility Gate
+- **Considered**: Relevant AAA opportunities were identified, or the review
+  records why none apply.
+- **Preserved**: Previously achieved enhancements are compared before and after.
+- **Classified**: Enhanced results are `aspirational` unless locally elevated,
+  and are never presented as AA requirements.
+- **Evidenced**: Claims are based on measured or observed behavior, not on the
+  presence of a pattern.
+- **Proportionate**: No release is blocked solely on an aspirational finding
+  unless local policy elevates it.
+
 
 ## Role-Specific Workflows
 

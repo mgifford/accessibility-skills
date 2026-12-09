@@ -540,6 +540,16 @@ accessibility does not automatically transfer to an export.
 
 ---
 
+## Beyond AA (enhanced accessibility)
+
+Chart text can be measured against 1.4.6 (AAA: 7:1 normal, 4.5:1 large). There
+is no AAA "enhanced non-text contrast" criterion: 1.4.11 remains the AA
+requirement at 3:1 for graphical objects. Do not relabel 1.4.11 as AAA, and do
+not treat a passing contrast check as proof that series, labels, and values are
+distinguishable without colour.
+
+---
+
 ## Key WCAG Criteria
 
 * 1.1.1 Non-text Content (A) — **Critical if no text alternative**

@@ -3,7 +3,7 @@
 ```yaml
 canonical_source: examples/TOUCH_POINTER_ACCESSIBILITY_BEST_PRACTICES.md
 last_synced_commit: "20135f40782c739be5afe78bba21a14c7eba1daf"
-last_synced_date: "2026-12-08"
+last_synced_date: "2026-12-09"
 review_decision: updated
 last_reviewed_commit: "20135f40782c739be5afe78bba21a14c7eba1daf"
 skill_maintainer: ""
@@ -35,3 +35,4 @@ notes: >
 
 - 2026-12-08 reviewed 20135f40782c739be5afe78bba21a14c7eba1daf: updated - Added a concise pointer to the canonical Beyond AA guidance; AA requirements are unchanged.
 - 2026-12-08 reviewed 20135f40782c739be5afe78bba21a14c7eba1daf: updated - Expanded the concise Beyond AA pointer into criteria-specific defaults, decisions and limits; AA requirements unchanged.
+- 2026-12-09 reviewed 20135f40782c739be5afe78bba21a14c7eba1daf: updated - Reviewed canonical target-size guidance. Replaced the unconditional 44px description with the 2.5.8/2.5.5 requirements and exceptions; updated the pattern to max(44px, 2.75rem) and corrected severity wording.

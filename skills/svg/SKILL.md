@@ -555,6 +555,16 @@ pass replaces manual SVG review.
 
 ---
 
+## Beyond AA (enhanced accessibility)
+
+Interactive SVG controls still need keyboard focus and pointer targets. Apply
+2.4.12 and 2.4.13 (AAA) to the focus indicator and 2.5.5 (AAA) to the
+interactive area; an SVG shape used as a button is subject to the same target
+and focus requirements as an HTML control. Decorative SVG remains outside these
+checks.
+
+---
+
 ## Key WCAG Criteria
 
 * 1.1.1 Non-text Content (A) — **Critical if meaningful SVG has no text alternative**

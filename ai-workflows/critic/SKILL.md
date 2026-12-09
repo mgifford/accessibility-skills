@@ -12,6 +12,8 @@ The Critic's role is to:
 4. **Evaluate evidence quality** - Verify claims are supported and evidence types are distinguished
 5. **Handle perspectives responsibly** - Identify user impacts and avoid simulating lived experience
 6. **Maintain decision quality** - Ensure disagreements and unresolved risks are visible
+7. **Check enhanced accessibility** - Verify relevant baseline requirements, practical AAA improvements, and protection of existing strengths
+8. **Challenge minimum-compliance reasoning** - Reject "it passes, so it is good enough" when a safe improvement is available
 
 ## When to Use
 
@@ -68,11 +70,11 @@ For each accessibility finding, the Critic verifies:
 ```json
 {
   "arrm": {
-    "task_id": "CSS-010",  // Real ARRM task ID
-    "wcag_sc": "1.4.1",
-    "level": "A",
-    "primary": ["Visual Design"],
-    "secondary": ["Content Authoring"],
+    "task_id": "INP-018",  // Real ARRM task: visible focus indicator
+    "wcag_sc": "2.4.7",
+    "level": "AA",
+    "primary": ["Front-End Development"],
+    "secondary": ["Visual Design"],
     "contributors": []
   }
 }
@@ -82,7 +84,7 @@ For each accessibility finding, the Critic verifies:
 ```json
 {
   "arrm": {
-    "task_id": "IMG-001",  // Placeholder ID
+    "task_id": "MY-TASK-001",  // Invented ID
     "wcag_sc": "1.1.1",
     "primary": ["Content Authoring"],
     "secondary": ["UX Design"],  // Made-up role
@@ -90,6 +92,11 @@ For each accessibility finding, the Critic verifies:
   }
 }
 ```
+
+Verify every ID against `data/arrm/arrm-all-tasks.csv` and every role against
+the repository's six role names. `IMG-001`, `IMG-009`, `INP-018`, and
+`CSS-027` are real tasks; `NAV-099` is not. Do not describe a real ID as a
+placeholder.
 
 ## Automation Safety Assessment
 
@@ -154,6 +161,42 @@ The Critic assesses whether an automated fix is appropriate based on:
   }
 }
 ```
+
+## Enhanced Accessibility Review
+
+For every review, assess whether the implementation:
+
+1. Meets the applicable baseline requirements.
+2. Implements relevant, practical enhanced accessibility.
+3. Preserves existing enhanced accessibility.
+4. Avoids unnecessary dependencies and complexity.
+5. States normative requirements and recommended practice correctly.
+6. Provides appropriate evidence for each claim.
+7. Escalates significant decisions.
+8. Avoids unsupported conformance claims.
+
+### Challenge minimum-compliance reasoning
+
+Do not accept "it passes" as "it is accessible".
+
+> The button is 24 pixels, so it is accessible.
+
+A stronger assessment: "The rendered target may satisfy 2.5.8, but a 44-pixel
+target appears practical without changing the visual design. Consider 2.5.5 and
+verify the actual hit area."
+
+> The text contrast is 4.6:1, so no improvement is needed.
+
+Consider the actual user task, the contrast before the change, whether 7:1 is
+feasible, whether the lower ratio is a meaningful regression, and any legitimate
+design constraint.
+
+The Critic must not demand changes solely to increase the number of satisfied
+criteria. The objective is improved user experience, not a larger score. It must
+not block a release on an aspirational finding unless local policy elevates the
+criterion, and it must not delete an aspirational finding from the report.
+
+---
 
 ## Role Engagement Review
 
@@ -399,6 +442,34 @@ The Critic produces structured output with the following sections:
       "urgency": "high|medium|low"
     }
   ],
+
+  "enhanced_accessibility": {
+    "verified_strengths": [
+      "Enhanced behavior with evidence that should be preserved"
+    ],
+    "opportunities": [
+      {
+        "criterion": "2.5.5",
+        "status": "verified|confirmed-opportunity|requires-evaluation|not-tested|not-applicable",
+        "obligation": "required|aspirational|advisory|unmapped|not-applicable",
+        "note": "Reason, evidence, and decision owner"
+      }
+    ],
+    "regressions": [
+      {
+        "measurement": "Normal-text contrast reduced from 8:1 to 4.6:1",
+        "impact": "Affected user task and practical significance",
+        "recommendation": "Restore, accept with rationale, or escalate"
+      }
+    ]
+  },
+
+  "minimum_compliance_challenges": [
+    {
+      "claim": "24px passes, so the control is accessible",
+      "stronger_assessment": "2.5.8 may pass, but 44px appears practical and should be verified"
+    }
+  ],
   
   "recommended_decision_state": "human-confirmation-needed|cross-role-decision-needed|user-research-needed|specialist-review-needed|governance-decision-needed|insufficient-evidence",
   
@@ -437,11 +508,11 @@ The Critic reviews Bug Reporter findings for:
 
 ### Example 1: Safe Deterministic Fix
 
-**Input:** Finding about duplicate IDs
+**Input:** Finding about a missing document language
 
 **Critic Review:**
 
-- ✅ **ARRM Grounding**: Uses real ARRM task SEM-026 (ID attribute requirements)
+- ✅ **ARRM Grounding**: Uses real ARRM task SCT-018 (3.1.1 language)
 - ✅ **Automation Safety**: High rule certainty, high intent certainty, low change risk
 - ✅ **Role Engagement**: Questions directed to Front-End Development (primary)
 - ✅ **Evidence**: Clear automated detection with automated testing verification
@@ -536,6 +607,8 @@ The Critic enforces quality standards:
 3. **Professional Perspective**: Must engage appropriate roles
 4. **Decision Transparency**: Must document uncertainties and disagreements
 5. **User Impact Awareness**: Must identify potential user impacts
+6. **Enhanced Accessibility**: Must check practical AAA opportunities, preservation of existing strengths, and unsupported conformance claims
+7. **Proportionality**: Must not demand changes only to raise a criteria count or block releases on aspirational findings
 
 ## Future Work
 

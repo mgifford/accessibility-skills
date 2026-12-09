@@ -257,6 +257,16 @@ evidence; a reference is not permission to add a dependency.
 
 ---
 
+## Beyond AA (enhanced accessibility)
+
+Progressive enhancement keeps 2.2.5 Re-authenticating (AAA) and 3.3.6 Error
+Prevention (All) (AAA) credible: server-side validation, preserved entered
+values, and a recoverable session must not depend on a script that may fail.
+Record which enhanced behavior degrades and what the fallback preserves. A
+JavaScript-only "recovery" is not recovery when the script is unavailable.
+
+---
+
 ## Key WCAG Criteria
 
 * 2.1.1 Keyboard (A) — native elements have built-in keyboard support

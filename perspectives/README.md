@@ -29,6 +29,26 @@ Apply a perspective when a finding, proposal, or design decision involves:
 | Navigation and orientation | keyboard-motor, screen-reader-semantic, cognitive-neurodivergent |
 | Media controls and player UI | keyboard-motor, auditory-access |
 
+## Enhanced Accessibility Through Each Perspective
+
+Each perspective also surfaces enhanced opportunities that the AA baseline does
+not require. Use this table to decide what to look for; it is not evidence that
+a criterion applies or is satisfied.
+
+| Perspective | Enhanced opportunities to consider | Criteria |
+|-------------|-----------------------------------|----------|
+| screen-reader-semantic | Link purpose from link text alone, programmatically identified purpose, complete media alternatives | 2.4.9, 1.3.6, 1.2.8 |
+| keyboard-motor | Fully unobscured focus, enhanced focus appearance, 44-pixel targets, keyboard operation without exception | 2.4.12, 2.4.13, 2.5.5, 2.1.3 |
+| magnification-reflow | Enhanced contrast, a real visual-presentation mechanism, readable line length | 1.4.6, 1.4.8 |
+| cognitive-neurodivergent | Reading-level alternatives, interruption and timeout control, session recovery, help, error prevention, accessible authentication | 3.1.5, 2.2.3, 2.2.4, 2.2.5, 2.2.6, 3.3.5, 3.3.6, 3.3.9 |
+| auditory-access | Sign-language interpretation, extended audio description, media alternatives, live audio alternatives, clean foreground audio | 1.2.6, 1.2.7, 1.2.8, 1.2.9, 1.4.7 |
+| environmental-contrast | Enhanced contrast across themes and states | 1.4.6 |
+| vestibular-motion | Disable non-essential interaction motion, avoid flashing above threshold | 2.3.2, 2.3.3 |
+
+A perspective can identify a probable opportunity; confirming it needs the
+criterion's applicability conditions, rendered evidence, and sometimes
+specialist review.
+
 ## Barrier Evidence Levels
 
 Each perspective uses three evidence levels:
