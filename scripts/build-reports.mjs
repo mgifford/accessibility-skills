@@ -66,7 +66,7 @@ const reviewConditionRows = reviewSummary
     <tr>
       <th scope="row">${escape(conditionLabels[item.condition] ?? item.condition)}</th>
       <td>${item.samples}</td>
-      <td>${item.originalDetectedMean ?? 'n/a'}/2</td>
+      <td>${item.originalDetectedMean ?? 'n/a'}</td>
       <td>${item.headingIdentified}/${item.samples}</td>
       <td>${item.hiddenIdentified}/${item.samples}</td>
       <td>${item.headingDiagnosed}/${item.samples}</td>
@@ -88,7 +88,7 @@ const reviewSection = `
             <tr>
               <th scope="col">Condition</th>
               <th scope="col">Samples</th>
-              <th scope="col">Original detected mean</th>
+              <th scope="col">Original detected mean (out of 2)</th>
               <th scope="col">Heading identified</th>
               <th scope="col">Hidden text identified</th>
               <th scope="col">Heading fully diagnosed</th>
