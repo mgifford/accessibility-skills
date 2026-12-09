@@ -49,6 +49,7 @@ in the `mgifford/ACCESSIBILITY.md` `examples/` directory.
 | When the project includes… | Load skill |
 | --- | --- |
 | Color themes, dark/light mode | `skills/light-dark-mode/SKILL.md` |
+| Choosing or measuring colour pairs, tokens, or focus contrast | `skills/color-contrast/SKILL.md` *(when a colour decision is in scope)* |
 | Forms, inputs, validation | `skills/forms/SKILL.md` *(if forms are present)* |
 | SVG graphics | `skills/svg/SKILL.md` *(if SVGs are present)* |
 | Charts and data visualization | `skills/charts-graphs/SKILL.md` *(if charts are present)* |
@@ -67,6 +68,12 @@ in the `mgifford/ACCESSIBILITY.md` `examples/` directory.
 | Manual / assistive-technology testing | `skills/manual-testing/SKILL.md` |
 | A barrier that may originate in a shared component or dependency | `skills/upstream-first/SKILL.md` *(before implementing a fix — see below)* |
 | Pursuing accessibility beyond the AA baseline | `skills/beyond-aa/SKILL.md` *(optional decision aid; AAA consideration also belongs in the topic skill)* |
+
+Preference work is cross-cutting. Load `user-personalization` for preference
+controls and persistence, `light-dark-mode` for theme mechanics, and
+`color-contrast` for measurement — not all three for every task. The canonical
+preference policy, palettes, laboratory, observatory and colour-vision data
+remain owned by `ACCESSIBILITY.md`; do not copy or reimplement them here.
 
 If a skill file is not present, fall back to the corresponding file in the
 `mgifford/ACCESSIBILITY.md` `examples/` directory.

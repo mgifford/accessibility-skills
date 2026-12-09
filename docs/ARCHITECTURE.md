@@ -124,6 +124,28 @@ A project does not have to claim or achieve full Level AAA conformance. A
 criterion can be elevated to a local requirement; record the policy basis when it
 is. Satisfying individual criteria never establishes Level AAA conformance.
 
+## Preference Ownership
+
+Preference guidance is distributed and deliberately does not create a second
+policy, palette, laboratory, observatory, or simulator.
+
+| Capability | Owner |
+|---|---|
+| Preference policy, contrast rules, precedence, browser support, system colours, colour-vision analysis | `ACCESSIBILITY.md` (`examples/preferences/`) |
+| Semantic palette contracts, laboratory, System Colour Observatory, CVD data | `ACCESSIBILITY.md`; linked, never copied |
+| Topic procedure: contrast measurement | `skills/color-contrast` |
+| Topic procedure: light/dark implementation and system/native theme controls | `skills/light-dark-mode` |
+| Topic procedure: preference discovery, controls, persistence, privacy, enhanced distinctions | `skills/user-personalization` |
+| Cross-cutting routing and AA/AAA boundary | `skills/ACCESSIBILITY-general`, `skills/beyond-aa` |
+| Chart/SVG non-colour cues and forced-colours behaviour | `skills/charts-graphs`, `skills/svg` |
+| Planning and review of preference states | `ai-workflows/planner`, `ai-workflows/critic` |
+| Synchronization and evaluation | `scripts/sync.mjs`, `scripts/compare-evals.mjs`, `evals/` |
+
+No dedicated preference skill is added. The existing four skills express the
+workflow; a new skill would duplicate the canonical policy and increase routing
+cost without independent behaviour. Revisit only with evidence that a distinct
+workflow cannot be expressed in these skills.
+
 ## Repair Selection
 
 Repair selection is distributed rather than owned by one skill. The general

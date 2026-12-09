@@ -2,9 +2,9 @@
 
 ```yaml
 canonical_source: AGENTS.md
-last_synced_commit: "5d8af9f8799df028d421f1c6f848c22494a7390a"
+last_synced_commit: "438f8744a34a7634f2b7c946aeda9c22af69c281"
 last_synced_date: "2026-12-09"
-last_reviewed_commit: "5d8af9f8799df028d421f1c6f848c22494a7390a"
+last_reviewed_commit: "438f8744a34a7634f2b7c946aeda9c22af69c281"
 review_decision: updated
 skill_maintainer: ""
 notes: >
@@ -33,6 +33,7 @@ notes: >
 - 2026-12-09 reviewed 5d8af9f8799df028d421f1c6f848c22494a7390a: updated - Reviewed the merged repair-catalogue AGENTS.md section at 5d8af9f. Added retrieval/evidence distinctions (unknown vs incompatible, ranking is advice, records are not authoritative, incomplete is not a pass) and pointed the repair workflow at the published catalogue. Catalogue recorded as a shared vocabulary source.
 - 2026-12-09 reviewed 5d8af9f8799df028d421f1c6f848c22494a7390a: updated - Final review after pointing retrieval at the published catalogue and adding the canonical retrieve.mjs example. Catalogue recorded as shared vocabulary at f2371e5.
 - 2026-12-09 reviewed 5d8af9f8799df028d421f1c6f848c22494a7390a: updated - Final review after trimming the maintainer-only section and aligning retrieval wording with the published catalogue. Catalogue recorded as shared vocabulary at f2371e5.
+- 2026-12-09 reviewed 438f8744a34a7634f2b7c946aeda9c22af69c281: updated - Updated routing for contrast/preference specialists and recorded canonical ownership; no new preference skill.
 
 ## How to Update This Skill
 

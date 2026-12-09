@@ -1,0 +1,114 @@
+# Lessons Learned
+
+Dated, scoped records of what worked, what was corrected, and what remains
+unverified. This is not a second policy document.
+
+## 2026-12-09: preference-aware alignment
+
+**Scope:** synchronize `accessibility-skills` with preference guidance published
+in `ACCESSIBILITY.md` at `fe19eb2`; no new preference skill.
+**Starting commits:** skills `5f1a086`, canonical `fe19eb2` (content commit
+`438f874`; repair-catalogue preference commit `3dafd0a`).
+
+### What worked
+
+1. **Check the actual canonical HEAD before assuming a proposal is unimplemented.**
+   The preference policy, palette contracts, laboratory, System Colour
+   Observatory, browser-preference inventory and CVD analysis were already
+   implemented and merged. Treating them as “proposed” would have produced
+   invented guidance and duplicated data.
+
+2. **Use a clean clone at the exact revision for sync review.** The local
+   canonical checkout was on a different branch with uncommitted changes.
+   Comparing against its working tree would have mixed review targets. A
+   detached clone at `fe19eb2` kept the diff and vocabulary checks reproducible.
+
+3. **Let ownership decide the edit.** The useful changes were procedures:
+   precedence, native-before-custom choices, evidence boundaries and routing.
+   The palette values, laboratory, observatory and CVD algorithm stayed
+   canonical. No new preference skill, dataset, simulator or resolver was
+   justified.
+
+4. **Audit the instructions that were already there.** The most consequential
+   corrections were pre-existing:
+   - `prefers-reduced-data` was treated as a minor feature with CSS; canonical
+     policy defers it and warns against adding a dependency.
+   - The selected theme control used `forced-color-adjust: none`; canonical
+     policy keeps `auto` by default.
+   - `light-dark()` was described as the primary token mechanism; canonical
+     policy evaluates it but requires a testable contrast × scheme matrix.
+   - Charts called Okabe-Ito/ColorBrewer “colorblind-safe palettes”; a palette
+     is a starting point, not proof.
+
+5. **Vocabulary drift is not limited to the obvious files.** The repair
+   catalogue changed between `f2371e5` and `3dafd0a` to add optional
+   `preferences.mediaFeatures` and a `preference` retrieval filter. The additive
+   schema did not require skill edits, but it did require a recorded review and a
+   vocabulary revision update. `sync:validate` caught this only after a clean
+   run; do not stop at the four primary guide diffs.
+
+6. **Narrow routing is a correctness fix, not just a token optimization.**
+   “Load this skill whenever the project contains text…” caused the full
+   contrast procedure to load for nearly every task. The general skill already
+   carries the cross-cutting baseline; specialist procedures can be loaded when
+   the decision is actually present.
+
+7. **Hand-authored reference fixtures are useful for asserting wording, and
+   must be labelled as such.** The 14 preference scenarios and 83 assertions
+   prove the manifest and expected vocabulary are consistent. They do not prove
+   that a model follows the skill. The report must keep that distinction.
+
+### What almost went wrong
+
+- **Assuming preference features were only proposed.** The local canonical
+  branch name and uncommitted README suggested ongoing work. The merged `main`
+  was the authority.
+- **Duplicating the policy in three skills.** Precedence, `custom` and forced
+  colours recur in contrast, theme and personalization procedures. Standalone
+  clarity justified short summaries, but the full policy stayed a canonical
+  reference; duplicated theme CSS and reduced-data implementation were removed.
+- **Treating “AAA” as a blanket ratio.** SC 1.4.6 is text; SC 1.4.11 remains
+  3:1 with no AAA counterpart. The skills now state this explicitly.
+- **Treating forced colours as “high contrast.”** The canonical record shows
+  forced palettes can be increased, reduced or custom. The skills now require
+  both light and dark forced-palette testing where available.
+- **Claiming a palette guarantees colour independence.** Non-colour cues and
+  rendered verification carry the meaning, not the palette name.
+- **Letting stored-response scores stand in for model evidence.** 604/604 is a
+  deterministic fixture result, not an accessibility or model-effectiveness
+  result.
+
+### What remains unverified
+
+- No live model run against the updated skills. The Cloudflare adapter is
+  mock-tested only; no Cloudflare credentials were configured.
+- No native browser or operating-system testing of system colours, forced
+  palettes, `custom` contrast, inverted colours or reduced transparency.
+- No assistive-technology testing.
+- No evaluation with people with low vision, colour-vision deficiency,
+  photophobia or cognitive disabilities.
+- Token figures use `characters / 4`; no tokenizer was run.
+
+### Rules for the next preference sync
+
+1. Run `sync:status` and `sync:list`; use a clean canonical clone at `main`.
+2. Read `PREFERENCE_POLICY.md`, `AGENT_CONTEXT.md`, `browser-preferences.json`,
+   and the relevant topic-guide diff before editing.
+3. Separate implemented, proposed, unsupported and untested behaviour.
+4. Change procedures, not canonical datasets. No new preference skill without
+   evidence of an independent workflow.
+5. Review the repair-catalogue `preferences` change and update the vocabulary
+   revision, even when the schema change is additive.
+6. Prefer CSS media queries and native controls; keep `forced-color-adjust:
+   auto`; system colours are not fixed values.
+7. Keep AA mandatory, enhanced targets separate, and never invent a AAA
+   non-text ratio.
+8. Record real model, browser and AT evidence separately from deterministic
+   reference fixtures.
+
+### Related records
+
+- [Preference ownership](./ARCHITECTURE.md#preference-ownership)
+- [Shared vocabulary review](../VOCABULARY_SYNC.md)
+- [Preference evaluation fixtures](../evals/preferences/evals.json)
+- [Evaluation limits](./EVALUATING_AGENT_ACCESSIBILITY.md)

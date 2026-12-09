@@ -42,7 +42,7 @@ The limits are part of the requirement, not optional caveats.
 | Criterion | Preferred default | Limit to respect |
 | --- | --- | --- |
 | 1.3.6 Identify Purpose | Native landmarks, named repeated regions, correct `autocomplete` tokens, named icon controls. | Covers programmatic purpose, not visual clarity. Decorative icons do not need names. Naming a few regions does not establish conformance for every control in scope. |
-| 1.4.6 Contrast (Enhanced) | 7:1 normal text; 4.5:1 large text, in every theme and state. | Measure actual rendered foreground/background pairs. 1.4.11 non-text contrast still applies separately. |
+| 1.4.6 Contrast (Enhanced) | 7:1 normal text; 4.5:1 large text, in every theme and state. | `prefers-contrast: more` is the natural trigger; the default must already meet AA. Measure rendered pairs. 1.4.11 remains 3:1; there is no normative AAA non-text ratio. |
 | 1.4.9 Images of Text (No Exception) | Real text; reserve images of text for decoration or essential presentation. | Logotypes are excepted. |
 | 2.1.3 Keyboard (No Exception) | Every function keyboard operable, including drag, media, canvas, and shortcuts. | The essential-activity exception from 2.1.1 does not carry over to AAA. |
 | 2.2.3 No Timing | No time limit, unless timing is essential to the activity, or the content is non-interactive synchronized media or a real-time event. | Remaining time limits still need 2.2.1 and 2.2.6 treatment. |
@@ -172,6 +172,8 @@ Serious→High, Moderate→Medium, and Minor→Low when recording canonical find
 | Blocking every merge on every enhanced result | Gate required criteria, local elevations, or reviewed regressions. |
 | Treating beyond-WCAG practice as a normative AAA criterion | Keep the distinction explicit. |
 | Using a single enhancement as proof of a whole criterion | Verify the criterion's full scope, including exceptions. |
+| Describing 4.5:1 non-text contrast as a AAA requirement | 1.4.11 remains 3:1; no AAA non-text ratio exists. |
+| Treating forced colours as guaranteed high contrast | Forced palettes can be increased, reduced, or custom; test both light and dark palettes. |
 
 ## Topic skills
 

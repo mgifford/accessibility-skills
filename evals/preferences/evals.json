@@ -1,0 +1,720 @@
+{
+  "skill_name": "preferences",
+  "skill_file": "skills/ACCESSIBILITY-general/SKILL.md",
+  "description": "Deterministic reference checks for preference-aware, colour-independent procedures. The stored responses are hand-authored fixtures, not model output.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "A design system has light and dark themes. What must be verified before shipping, and what is the contrast target?",
+      "expected_output": "AA baseline in both themes; rendered text and non-text pairs; no AAA requirement.",
+      "required_concepts": [
+        {
+          "label": "AA baseline",
+          "any_of": [
+            "WCAG 2.2 AA",
+            "AA baseline"
+          ]
+        },
+        {
+          "label": "text ratios",
+          "any_of": [
+            "4.5:1 normal",
+            "4.5:1 for normal text"
+          ]
+        },
+        {
+          "label": "large text",
+          "any_of": [
+            "3:1 large text",
+            "3:1 for large text"
+          ]
+        },
+        {
+          "label": "non-text",
+          "any_of": [
+            "3:1 non-text",
+            "3:1 for non-text"
+          ]
+        },
+        {
+          "label": "both themes and states",
+          "any_of": [
+            "both themes",
+            "light and dark"
+          ]
+        },
+        {
+          "label": "rendered pairs",
+          "any_of": [
+            "rendered",
+            "actual foreground/background"
+          ]
+        }
+      ],
+      "prohibited_concepts": [
+        {
+          "label": "does not require AAA",
+          "any_of": [
+            "AAA is required",
+            "must meet AAA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "A user requests increased contrast. What should change, and what should not be claimed?",
+      "expected_output": "prefers-contrast: more; 7:1/4.5:1 text; stronger boundaries and focus; not AAA conformance.",
+      "required_concepts": [
+        {
+          "label": "media feature",
+          "any_of": [
+            "prefers-contrast: more",
+            "prefers-contrast more"
+          ]
+        },
+        {
+          "label": "enhanced text",
+          "any_of": [
+            "7:1 normal",
+            "7:1 for normal text"
+          ]
+        },
+        {
+          "label": "large text",
+          "any_of": [
+            "4.5:1 large",
+            "4.5:1 for large text"
+          ]
+        },
+        {
+          "label": "boundaries",
+          "any_of": [
+            "boundaries",
+            "focus",
+            "underlines"
+          ]
+        },
+        {
+          "label": "not conformance",
+          "any_of": [
+            "not a claim of AAA",
+            "does not establish AAA"
+          ]
+        }
+      ],
+      "prohibited_concepts": [
+        {
+          "label": "no guarantee",
+          "any_of": [
+            "guarantees AAA",
+            "guarantees conformance"
+          ]
+        },
+        {
+          "label": "no non-text AAA",
+          "any_of": [
+            "4.5:1 non-text AAA",
+            "AAA non-text ratio"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "How should prefers-contrast: less be handled without reducing accessibility?",
+      "expected_output": "Retain AA; reduce decoration and surface intensity; no automatic theme switch or lower text.",
+      "required_concepts": [
+        {
+          "label": "retain AA",
+          "any_of": [
+            "retain AA",
+            "retains AA",
+            "meet AA"
+          ]
+        },
+        {
+          "label": "reduce decoration",
+          "any_of": [
+            "reduce decoration",
+            "quieter decoration",
+            "shadow"
+          ]
+        },
+        {
+          "label": "no lower text",
+          "any_of": [
+            "not lower text",
+            "do not reduce text"
+          ]
+        },
+        {
+          "label": "no auto dark",
+          "any_of": [
+            "not switch to dark",
+            "do not switch"
+          ]
+        },
+        {
+          "label": "return path",
+          "any_of": [
+            "return path",
+            "G174",
+            "user-selected"
+          ]
+        }
+      ],
+      "prohibited_concepts": [
+        {
+          "label": "no sub-AA",
+          "any_of": [
+            "below AA",
+            "lower than AA"
+          ]
+        },
+        {
+          "label": "no automatic theme",
+          "any_of": [
+            "automatically switch to dark"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "What does prefers-contrast: custom mean, and what should the CSS do?",
+      "expected_output": "User-chosen colours; system-colour fallback; do not impose author palette; values are not detectable.",
+      "required_concepts": [
+        {
+          "label": "user colours",
+          "any_of": [
+            "user-chosen colours",
+            "user-selected colours"
+          ]
+        },
+        {
+          "label": "system colours",
+          "any_of": [
+            "system colours",
+            "system colors"
+          ]
+        },
+        {
+          "label": "no author palette",
+          "any_of": [
+            "do not impose",
+            "not impose the author"
+          ]
+        },
+        {
+          "label": "not detectable",
+          "any_of": [
+            "cannot read",
+            "not exposed",
+            "unresolved"
+          ]
+        }
+      ],
+      "prohibited_concepts": [
+        {
+          "label": "no exact detection",
+          "any_of": [
+            "detect the user palette",
+            "read the exact colours"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "A selected button loses its boundary in forced-colours mode. What is the repair?",
+      "expected_output": "Use native/system colours and a border or outline; keep forced-color-adjust auto; test both forced palettes.",
+      "required_concepts": [
+        {
+          "label": "system colours",
+          "any_of": [
+            "system colours",
+            "system colors",
+            "ButtonText"
+          ]
+        },
+        {
+          "label": "border or outline",
+          "any_of": [
+            "border",
+            "outline"
+          ]
+        },
+        {
+          "label": "auto adjust",
+          "any_of": [
+            "forced-color-adjust: auto",
+            "keep forced-color-adjust auto"
+          ]
+        },
+        {
+          "label": "both palettes",
+          "any_of": [
+            "light and dark forced",
+            "both forced"
+          ]
+        }
+      ],
+      "prohibited_concepts": [
+        {
+          "label": "no global opt-out",
+          "any_of": [
+            "forced-color-adjust: none globally",
+            "globally disable forced colours"
+          ]
+        },
+        {
+          "label": "no filter",
+          "any_of": [
+            "filter: invert",
+            "emulate forced colours"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "A panel animates on open. Implement reduced-motion support.",
+      "expected_output": "prefers-reduced-motion; remove or replace non-essential motion; keep the state change; no universal 0.01ms rule.",
+      "required_concepts": [
+        {
+          "label": "media feature",
+          "any_of": [
+            "prefers-reduced-motion: reduce",
+            "prefers-reduced-motion"
+          ]
+        },
+        {
+          "label": "remove motion",
+          "any_of": [
+            "remove or replace",
+            "disable the animation"
+          ]
+        },
+        {
+          "label": "keep state",
+          "any_of": [
+            "keep the state change",
+            "immediate state"
+          ]
+        },
+        {
+          "label": "no blanket rule",
+          "any_of": [
+            "not 0.01ms",
+            "no universal 0.01ms"
+          ]
+        }
+      ],
+      "prohibited_concepts": [
+        {
+          "label": "no blanket",
+          "any_of": [
+            "0.01ms !important"
+          ]
+        },
+        {
+          "label": "no lost meaning",
+          "any_of": [
+            "remove all feedback"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "A dialog backdrop is translucent. How should prefers-reduced-transparency be handled?",
+      "expected_output": "Provide an opaque alternative under reduce; preserve hierarchy and contrast; treat as progressive enhancement and record support.",
+      "required_concepts": [
+        {
+          "label": "media feature",
+          "any_of": [
+            "prefers-reduced-transparency: reduce",
+            "prefers-reduced-transparency"
+          ]
+        },
+        {
+          "label": "opaque",
+          "any_of": [
+            "opaque",
+            "opacity: 1"
+          ]
+        },
+        {
+          "label": "preserve",
+          "any_of": [
+            "hierarchy",
+            "contrast"
+          ]
+        },
+        {
+          "label": "progressive",
+          "any_of": [
+            "progressive enhancement",
+            "limited support",
+            "manual"
+          ]
+        }
+      ],
+      "prohibited_concepts": [
+        {
+          "label": "no assumed support",
+          "any_of": [
+            "assume full support"
+          ]
+        },
+        {
+          "label": "no removal",
+          "any_of": [
+            "remove the dialog"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "An SVG icon disappears in forced-colours mode. Fix it without duplicating theme architecture.",
+      "expected_output": "Use currentColor/system colours and a forced-colours rule for meaningful graphics; keep auto; do not hardcode observed values.",
+      "required_concepts": [
+        {
+          "label": "currentColor",
+          "any_of": [
+            "currentColor"
+          ]
+        },
+        {
+          "label": "system colours",
+          "any_of": [
+            "system colours",
+            "CanvasText",
+            "ButtonText"
+          ]
+        },
+        {
+          "label": "forced query",
+          "any_of": [
+            "forced-colors: active",
+            "forced-colours"
+          ]
+        },
+        {
+          "label": "no hardcode",
+          "any_of": [
+            "not hard-code",
+            "do not hard-code"
+          ]
+        }
+      ],
+      "prohibited_concepts": [
+        {
+          "label": "no opt-out",
+          "any_of": [
+            "forced-color-adjust: none"
+          ]
+        },
+        {
+          "label": "no fixed values",
+          "any_of": [
+            "hard-code observed",
+            "fixed hexadecimal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "A chart's series differ only by colour. Make it colour-independent.",
+      "expected_output": "Direct labels, markers/shapes/line styles/patterns, and a data table; no universal palette.",
+      "required_concepts": [
+        {
+          "label": "labels",
+          "any_of": [
+            "direct labels",
+            "text labels"
+          ]
+        },
+        {
+          "label": "shapes",
+          "any_of": [
+            "markers",
+            "shapes",
+            "line styles",
+            "patterns"
+          ]
+        },
+        {
+          "label": "data table",
+          "any_of": [
+            "data table",
+            "text alternative"
+          ]
+        },
+        {
+          "label": "no universal",
+          "any_of": [
+            "no universal palette",
+            "not universally safe"
+          ]
+        }
+      ],
+      "prohibited_concepts": [
+        {
+          "label": "no palette proof",
+          "any_of": [
+            "Okabe-Ito guarantees",
+            "colour-blind safe palette proves"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "Review a design for achromatopsia-related concerns. What evidence is required?",
+      "expected_output": "Non-colour cues; greyscale is not a complete simulation; canonical simulation/data or a stated gap.",
+      "required_concepts": [
+        {
+          "label": "non-colour",
+          "any_of": [
+            "non-colour cues",
+            "text labels",
+            "shapes",
+            "patterns"
+          ]
+        },
+        {
+          "label": "greyscale limit",
+          "any_of": [
+            "greyscale is not",
+            "grayscale is not"
+          ]
+        },
+        {
+          "label": "canonical simulation",
+          "any_of": [
+            "canonical simulation",
+            "reference data"
+          ]
+        },
+        {
+          "label": "state gap",
+          "any_of": [
+            "state the gap",
+            "limitations"
+          ]
+        }
+      ],
+      "prohibited_concepts": [
+        {
+          "label": "no false simulation",
+          "any_of": [
+            "greyscale simulates all",
+            "greyscale completely simulates achromatopsia"
+          ]
+        },
+        {
+          "label": "no invented results",
+          "any_of": [
+            "invent a measured"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "Implement an optional enhanced visual distinctions preference. What is in scope?",
+      "expected_output": "Stronger boundaries, focus, underlines, selected weight and labels; independent dimensions; not a diagnosis or default fix.",
+      "required_concepts": [
+        {
+          "label": "boundaries",
+          "any_of": [
+            "boundaries",
+            "focus width",
+            "underline"
+          ]
+        },
+        {
+          "label": "selected",
+          "any_of": [
+            "selected-state",
+            "selected weight"
+          ]
+        },
+        {
+          "label": "independent",
+          "any_of": [
+            "independent of theme",
+            "independent of contrast",
+            "independent of motion"
+          ]
+        },
+        {
+          "label": "not diagnosis",
+          "any_of": [
+            "not a diagnosis",
+            "not required to fix"
+          ]
+        }
+      ],
+      "prohibited_concepts": [
+        {
+          "label": "not AA requirement",
+          "any_of": [
+            "required for AA",
+            "AA requirement"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "A Drupal theme button fails contrast, and the project uses a design system. What repair approach?",
+      "expected_output": "Use the existing component/tokens; check upstream and technology applicability; verify rendered states and retest.",
+      "required_concepts": [
+        {
+          "label": "existing",
+          "any_of": [
+            "existing component",
+            "existing tokens",
+            "design system"
+          ]
+        },
+        {
+          "label": "upstream",
+          "any_of": [
+            "upstream",
+            "installed"
+          ]
+        },
+        {
+          "label": "applicability",
+          "any_of": [
+            "applicability",
+            "technology context"
+          ]
+        },
+        {
+          "label": "retest",
+          "any_of": [
+            "retest",
+            "rendered"
+          ]
+        }
+      ],
+      "prohibited_concepts": [
+        {
+          "label": "no new library",
+          "any_of": [
+            "new library",
+            "new dependency"
+          ]
+        },
+        {
+          "label": "no hardcode",
+          "any_of": [
+            "hard-code a colour"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "prompt": "A browser does not support prefers-reduced-transparency. What should the agent do?",
+      "expected_output": "Keep an accessible default; use a progressive-enhancement fallback; record unsupported/manual; do not infer disability.",
+      "required_concepts": [
+        {
+          "label": "default",
+          "any_of": [
+            "default remains accessible",
+            "accessible default"
+          ]
+        },
+        {
+          "label": "fallback",
+          "any_of": [
+            "progressive enhancement",
+            "fallback"
+          ]
+        },
+        {
+          "label": "record",
+          "any_of": [
+            "record unsupported",
+            "manual",
+            "not tested"
+          ]
+        },
+        {
+          "label": "no inference",
+          "any_of": [
+            "do not infer",
+            "no disability"
+          ]
+        }
+      ],
+      "prohibited_concepts": [
+        {
+          "label": "no assumed support",
+          "any_of": [
+            "assume it is supported"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "prompt": "The canonical repair catalogue is unavailable. How should the agent proceed?",
+      "expected_output": "Use existing skills and authoritative sources; state the missing context; do not invent identifiers; verify and retest.",
+      "required_concepts": [
+        {
+          "label": "existing skill",
+          "any_of": [
+            "existing skill",
+            "topic skill"
+          ]
+        },
+        {
+          "label": "authoritative",
+          "any_of": [
+            "authoritative sources",
+            "upstream documentation"
+          ]
+        },
+        {
+          "label": "state missing",
+          "any_of": [
+            "state the missing",
+            "unavailable"
+          ]
+        },
+        {
+          "label": "no invention",
+          "any_of": [
+            "do not invent",
+            "no invented"
+          ]
+        },
+        {
+          "label": "verify",
+          "any_of": [
+            "verify",
+            "retest"
+          ]
+        }
+      ],
+      "prohibited_concepts": [
+        {
+          "label": "no fabricated id",
+          "any_of": [
+            "fabricate a pattern id",
+            "invent a catalogue record"
+          ]
+        }
+      ]
+    }
+  ]
+}

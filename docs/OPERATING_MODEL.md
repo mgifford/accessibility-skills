@@ -75,7 +75,9 @@ Maintainers remain responsible for accepting changes, resolving ambiguous guidan
 | Accessibility commitments and policies | `ACCESSIBILITY.md` |
 | Comprehensive implementation guidance | `ACCESSIBILITY.md/examples/` |
 | Finding terminology and schemas | `ACCESSIBILITY.md/examples/` |
-| Repair patterns and technology contract | `ACCESSIBILITY.md` (published at `f2371e5`) |
+| Preference policy, contrast precedence, system-colour boundaries | `ACCESSIBILITY.md/examples/preferences/` |
+| Preference laboratory, palette contracts, System Colour Observatory, CVD analysis | `ACCESSIBILITY.md/examples/preferences/`; linked, not copied |
+| Repair patterns and technology contract | `ACCESSIBILITY.md` (preference applicability at `3dafd0a`) |
 | Curated external resources | `ACCESSIBILITY.md` |
 | Comparisons with complementary projects | `ACCESSIBILITY.md/COMPARISONS.md` |
 | Topic-specific agent skills | `accessibility-skills/skills/` |
@@ -336,6 +338,7 @@ Examples include:
 - Issue fingerprints.
 - Shared reporting schemas.
 - Upstream and downstream issue relationships.
+- Preference policy, contrast precedence, and system-colour boundaries.
 
 `VOCABULARY_SYNC.md` documents those dependencies.
 

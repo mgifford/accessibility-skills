@@ -2,10 +2,10 @@
 
 ```yaml
 canonical_source: examples/USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.md
-last_synced_commit: "20135f40782c739be5afe78bba21a14c7eba1daf"
+last_synced_commit: "438f8744a34a7634f2b7c946aeda9c22af69c281"
 last_synced_date: "2026-12-09"
 review_decision: updated
-last_reviewed_commit: "20135f40782c739be5afe78bba21a14c7eba1daf"
+last_reviewed_commit: "438f8744a34a7634f2b7c946aeda9c22af69c281"
 skill_maintainer: ""
 notes: >
   Canonical example file exists in mgifford/ACCESSIBILITY.md.
@@ -40,3 +40,4 @@ When the canonical source changes and CI flags drift:
 - 2026-12-08 reviewed 20135f40782c739be5afe78bba21a14c7eba1daf: updated - Added a concise pointer to the canonical Beyond AA guidance; AA requirements are unchanged.
 - 2026-12-08 reviewed 20135f40782c739be5afe78bba21a14c7eba1daf: updated - Expanded the concise Beyond AA pointer into criteria-specific defaults, decisions and limits; AA requirements unchanged.
 - 2026-12-09 reviewed 20135f40782c739be5afe78bba21a14c7eba1daf: updated - Reviewed canonical personalization guide. Added the reading-presentation default (65ch measure, 1.5 line height, start alignment, wrapping) with the 1.4.8 limits; preference and enhanced-contrast guidance unchanged.
+- 2026-12-09 reviewed 438f8744a34a7634f2b7c946aeda9c22af69c281: updated - Updated: site-control precedence, custom fallback, inverted colours, enhanced distinctions; prefers-reduced-data changed from a minor feature to deferred/no dependency.

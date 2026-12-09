@@ -222,6 +222,27 @@ schema. Task IDs and role names are taken from `data/arrm/arrm-all-tasks.csv`.
 }
 ```
 
+## Preference-Aware Planning
+
+When a task involves colour, themes, contrast, motion, transparency, or a
+settings panel, add these decisions before choosing a repair:
+
+- Read the project's ACCESSIBILITY.md and canonical preference policy. Use the
+  canonical palette, token and repair contracts; do not invent a second palette,
+  laboratory, simulator, or preference dataset.
+- Identify each relevant dimension separately: scheme, contrast, forced
+  colours, motion, transparency, inverted colours, and optional enhanced visual
+  distinctions. Do not let one dimension select another.
+- Prefer native controls, CSS media queries, semantic tokens and existing
+  components before JavaScript or a new dependency. A site control is an
+  override that keeps System/Default reachable, not a correction of the user's
+  browser preference.
+- Define the verification matrix: light, dark, `more`, `less`, `custom`
+  fallback, forced colours, zoom/text spacing, and keyboard/focus states. State
+  which environments are emulated, native, unsupported, or untested.
+- Keep AA mandatory and list applicable AAA enhancements separately. Do not
+  claim 7:1 text guarantees AAA conformance or invent a AAA non-text ratio.
+
 ## Role-Aware Questions
 
 The Planner generates questions targeted to specific ARRM roles:
