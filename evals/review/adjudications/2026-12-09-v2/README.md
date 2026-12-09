@@ -31,6 +31,7 @@ published.
 # From the repository root
 node scripts/adjudicate-review.mjs --init
 node scripts/adjudicate-review.mjs --next
+node scripts/adjudicate-review.mjs --evidence <reviewId>
 node scripts/adjudicate-review.mjs --decide <reviewId> \
   --decision <decision> --rationale "<what you checked>" \
   --author <your-handle> --date YYYY-MM-DD
@@ -42,6 +43,10 @@ node scripts/adjudicate-review.mjs --check
 The queue is finding-level. A response that produced no finding for a defect
 family has no queue item; the reassessment records the family as not identified.
 Confirming a miss is a separate review step and is not counted in this queue.
+
+`--evidence` writes a local pack with the current source, matching CSS,
+accessibility tree, focus measurements and screenshots under `evidence/`.
+Evidence directories are gitignored and are not decisions.
 
 Do not edit `queue.json`, `queue.csv`, `queue.md`, `status.json` or `status.md`
 by hand. Regenerate them with the script.

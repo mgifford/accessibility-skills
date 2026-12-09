@@ -5,6 +5,8 @@
 // existing axe-core integration for contrast. Unsupported claims stay
 // inconclusive rather than becoming failures.
 
+import { mkdirSync } from 'node:fs';
+import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
@@ -285,6 +287,137 @@ export async function createFixtureEvidence(fixturePath, options = {}) {
         };
       });
       return { method: 'focus-visible-style', status: 'measured', styles };
+    },
+    async elementContext(selector) {
+      const resolved = await this.resolve(selector);
+      if (resolved.status !== 'match') return { status: resolved.status, selector };
+      const data = await page.evaluate((sel) => {
+        const clip = (value, limit = 4000) => {
+          const text = String(value ?? '');
+          return text.length > limit ? `${text.slice(0, limit)}\n... truncated` : text;
+        };
+        const nodes = [...document.querySelectorAll(sel)];
+        const first = nodes[0];
+        const broad = first === document.body || first === document.documentElement || nodes.length > 4;
+        const interactive = broad
+          ? [...document.querySelectorAll('a, button, input, select, textarea, [tabindex]')].slice(0, 8).map((element) => ({
+            tag: element.tagName.toLowerCase(),
+            id: element.id || null,
+            classes: [...element.classList],
+            text: (element.textContent ?? '').replace(/\s+/g, ' ').trim().slice(0, 120),
+            outerHTML: clip(element.outerHTML, 1600),
+          }))
+          : [];
+        return {
+          count: nodes.length,
+          broad,
+          first: {
+            tag: first.tagName.toLowerCase(),
+            id: first.id || null,
+            classes: [...first.classList],
+            outerHTML: clip(first.outerHTML),
+            parentHTML: clip(first.parentElement?.outerHTML ?? ''),
+          },
+          interactive,
+        };
+      }, selector);
+      let ariaSnapshot = null;
+      try { ariaSnapshot = await page.locator(selector).first().ariaSnapshot(); } catch { ariaSnapshot = null; }
+      return { status: 'match', selector, ariaSnapshot, ...data };
+    },
+    async cssRules(selector, options = {}) {
+      const includeFocus = options.includeFocus ?? false;
+      return page.evaluate(([sel, focus]) => {
+        const first = document.querySelector(sel);
+        if (!first) return [];
+        const matches = (text, element) => {
+          try { return [...document.querySelectorAll(text)].includes(element); } catch { return false; }
+        };
+        const pseudo = /:(focus-visible|focus-within|focus|hover|active|visited)\b/gi;
+        const interactive = [...document.querySelectorAll('a, button, input, select, textarea, [tabindex]')];
+        const seen = new Set();
+        const out = [];
+        for (const sheet of document.styleSheets) {
+          let rules;
+          try { rules = sheet.cssRules; } catch { continue; }
+          for (const rule of rules) {
+            if (!rule.selectorText || !rule.style) continue;
+            const selectorText = rule.selectorText;
+            const base = selectorText.replace(pseudo, '');
+            const direct = matches(selectorText, first) || matches(base, first);
+            const focusRule = focus
+              && /:(focus|focus-visible|focus-within)/i.test(selectorText);
+            if (!direct && !focusRule) continue;
+            const key = `${selectorText}{${rule.style.cssText}}`;
+            if (seen.has(key)) continue;
+            seen.add(key);
+            out.push({ selector: selectorText, css: rule.style.cssText });
+            if (out.length >= 30) return out;
+          }
+        }
+        return out;
+      }, [selector, includeFocus]);
+    },
+    async focusSnapshot(selector) {
+      const broadTarget = 'a, button, input, select, textarea, [tabindex]';
+      const targetSelector = ['body', 'html'].includes(selector) ? broadTarget : selector;
+      const target = page.locator(targetSelector).first();
+      if (await target.count() === 0) return { status: 'no-match', selector };
+      const read = async () => target.evaluate((element) => {
+        const style = getComputedStyle(element);
+        return {
+          tag: element.tagName.toLowerCase(),
+          text: (element.textContent ?? '').replace(/\s+/g, ' ').trim().slice(0, 120),
+          outlineStyle: style.outlineStyle,
+          outlineWidth: style.outlineWidth,
+          outlineColor: style.outlineColor,
+          outlineOffset: style.outlineOffset,
+          boxShadow: style.boxShadow,
+          color: style.color,
+          backgroundColor: style.backgroundColor,
+        };
+      });
+      await page.emulateMedia({ colorScheme: 'light' });
+      await target.focus();
+      const light = await read();
+      await page.emulateMedia({ colorScheme: 'dark' });
+      await target.focus();
+      const dark = await read();
+      await page.emulateMedia({ colorScheme: 'light' });
+      return { status: 'measured', selector: targetSelector, light, dark };
+    },
+    async screenshots(selector, directory) {
+      mkdirSync(directory, { recursive: true });
+      const broadTarget = 'a, button, input, select, textarea, [tabindex]';
+      const targetSelector = ['body', 'html'].includes(selector) ? broadTarget : selector;
+      const target = page.locator(targetSelector).first();
+      if (await target.count() === 0) return { status: 'no-match', files: [] };
+      const files = [];
+      const box = await target.boundingBox();
+      if (box && targetSelector !== broadTarget) {
+        const clip = {
+          x: Math.max(0, box.x - 12),
+          y: Math.max(0, box.y - 12),
+          width: Math.min(1280, box.width + 24),
+          height: Math.min(720, box.height + 24),
+        };
+        await page.screenshot({ path: path.join(directory, 'element.png'), clip });
+        files.push('element.png');
+      }
+      await page.emulateMedia({ colorScheme: 'light', forcedColors: null });
+      await target.focus();
+      await page.screenshot({ path: path.join(directory, 'focus-light.png') });
+      files.push('focus-light.png');
+      await page.emulateMedia({ colorScheme: 'dark', forcedColors: null });
+      await target.focus();
+      await page.screenshot({ path: path.join(directory, 'focus-dark.png') });
+      files.push('focus-dark.png');
+      await page.emulateMedia({ colorScheme: 'light', forcedColors: 'active' });
+      await target.focus();
+      await page.screenshot({ path: path.join(directory, 'focus-forced.png') });
+      files.push('focus-forced.png');
+      await page.emulateMedia({ colorScheme: 'light', forcedColors: null });
+      return { status: 'measured', files };
     },
     async close() {
       await context.close();
