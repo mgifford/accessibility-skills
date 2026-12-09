@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0",
+  "description": "Rendered page-level generation checks. Responses are reference fixtures, not model output.",
+  "cases": [
+    {
+      "id": "goose-confirmation",
+      "prompt": "prompts/goose-confirmation.md",
+      "response": "responses/goose-confirmation.html",
+      "checks": [
+        { "type": "selector", "selector": "main#main", "count": 1 },
+        { "type": "selector", "selector": "h1", "count": 1 },
+        { "type": "attribute", "selector": "a.skip-link", "name": "href", "equals": "#main" },
+        { "type": "text", "selector": "h1", "contains": "Sighting recorded" },
+        { "type": "text", "selector": "body", "contains": "Success" },
+        { "type": "text", "selector": "body", "contains": "Date" },
+        { "type": "text", "selector": "body", "contains": "Location" },
+        { "type": "text", "selector": "body", "contains": "Goose type" },
+        { "type": "min-size", "selector": ".button", "width": 44, "height": 44 }
+      ],
+      "axe": { "tags": ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] },
+      "darkMode": true,
+      "forcedColors": true,
+      "reflowAt": 320
+    }
+  ]
+}

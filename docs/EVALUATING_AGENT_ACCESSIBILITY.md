@@ -184,9 +184,17 @@ and does not establish skill effectiveness.
 
 A difference in wording is not a difference in accessibility. Report both.
 
+## Page-level evaluation
+
+Stored-response manifests cannot check generated HTML in a browser. The
+[page-level evaluation](./PAGE_EVALS.md) adds a generation case and a surgical
+repair case against `record-a-goose-sighting`, using the existing Playwright and
+axe-core setup. The model still runs through the existing adapter or comparison
+harness; the cases and reference responses stay under `evals/`.
+
 ## Rendered checks
 
-`npm run test:rendered` runs four Playwright fixtures:
+`npm run test:rendered` runs six Playwright check groups:
 
 - `enhanced-close-button.html`: rendered target, accessible name, keyboard
   activation, focus indicator, forced-colors outline, baseline axe scan;
@@ -195,7 +203,12 @@ A difference in wording is not a difference in accessibility. Report both.
 - `focus-geometry.html`: fully hidden, partly hidden, and clear focused links
   under a sticky header, exposing the 2.4.11 / 2.4.12 distinction;
 - `form-recovery.html`: invalid-field identification, focus move, value
-  preservation, correction, and error clearing.
+  preservation, correction, and error clearing;
+- `evals/page-level/`: a complete confirmation page checked for structure,
+  dark mode, forced colours, targets, reflow, and axe in light/dark;
+- `evals/goose-repair/`: two named defects in the external
+  `record-a-goose-sighting` app, with a baseline reproduction and a surgical
+  patch check; skipped clearly when the external checkout is unavailable.
 
 That suite is deliberately narrow. It is not a universal release gate, does not
 cover every pointer target, and does not evaluate criterion exceptions or a
