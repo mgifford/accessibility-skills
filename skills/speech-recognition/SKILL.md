@@ -407,6 +407,16 @@ following patterns increase effort or reduce reliability for speech users.
 
 ---
 
+## Beyond AA (enhanced accessibility)
+
+2.5.6 Concurrent Input Mechanisms (AAA) means a speech user can switch to
+keyboard, touch, or pointer mid-task without losing state or being blocked. Do
+not lock an interface to one input method; test the same task across input
+switches. The 2.5.3 Label in Name requirement above still applies at the
+baseline and is the usual reason voice activation fails.
+
+---
+
 ## Key WCAG Criteria
 
 * 1.3.1 Info and Relationships (A)

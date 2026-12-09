@@ -1,12 +1,14 @@
 ---
 name: accessibility-general
 description: >
-  Load this skill immediately whenever a project contains an ACCESSIBILITY.md
-  file, or whenever you are contributing to the mgifford/ACCESSIBILITY.md
-  repository. Absolutely always read ACCESSIBILITY.md before proposing or
-  writing any changes. Under no circumstances skip this skill when an
-  ACCESSIBILITY.md file is present. This skill governs when and how all other
-  accessibility topic skills must be loaded.
+  Load this skill for accessibility implementation, review, repair, or
+  assessment work, and immediately whenever a project contains an
+  ACCESSIBILITY.md file or you are contributing to the mgifford/ACCESSIBILITY.md
+  repository. Read ACCESSIBILITY.md before proposing changes when one exists.
+  WCAG 2.2 Level AA is the required baseline; applicable Level AAA
+  improvements are an expected stretch goal, not an optional extra. Consider
+  AAA whenever AA is considered, without waiting for the user to ask for it.
+  This skill governs when and how topic skills load.
 ---
 
 # ACCESSIBILITY.md Agent Skill
@@ -82,27 +84,73 @@ criteria:
 
 * 1.4.3 Contrast Minimum (4.5:1 text, 3:1 large text)
 * 1.4.11 Non-text Contrast (3:1 for UI components)
-* 2.4.7 Focus Visible
-* 2.4.11 Focus Appearance (WCAG 2.2)
 * 1.3.1 Info and Relationships
 * 4.1.2 Name, Role, Value
+* 2.4.7 Focus Visible (AA)
+* 2.4.11 Focus Not Obscured (Minimum) (AA, WCAG 2.2)
+
+Focus criteria are easy to mislabel. Use this mapping exactly:
+
+| Criterion | Name | Level |
+| --- | --- | --- |
+| 2.4.7 | Focus Visible | AA |
+| 2.4.11 | Focus Not Obscured (Minimum) | AA |
+| 2.4.12 | Focus Not Obscured (Enhanced) | AAA |
+| 2.4.13 | Focus Appearance | AAA |
+
+2.4.11 is **not** Focus Appearance. Do not cite 2.4.13 as an AA requirement.
 
 ### AA is the baseline, not the ceiling
 
-Applicable WCAG 2.2 Level AAA criteria are an explicit stretch goal. Prefer the
-most accessible, maintainable implementation that reasonably meets users' needs.
-Do not design to the AA minimum when a low-risk enhancement is available.
+Do not stop at WCAG 2.2 AA when a more accessible implementation is reasonably
+achievable. Prefer applicable AAA improvements when they can be implemented
+safely and maintainably without introducing material functional constraints.
+Preserve existing enhanced accessibility, and identify significant opportunities
+that need a human decision.
 
-For each new or modified feature:
+Keep four decisions separate:
 
-1. Identify the required criteria and the applicable AAA opportunities.
-2. Preserve existing accessibility strengths.
-3. Implement low-risk enhancements within scope.
-4. Escalate significant trade-offs to a human decision-maker.
-5. Report verified improvements, remaining opportunities, and untested criteria.
+| Decision | What it covers | Agent default |
+| --- | --- | --- |
+| Mandatory consideration | Applicable A/AA obligations and the user needs they protect | Always identify and meet |
+| Preferred enhanced defaults | Low-risk AAA improvements that fit the requested scope | Implement without asking |
+| Context-dependent changes | AAA improvements needing product, content, security, brand, or specialist input | Propose with options, then escalate |
+| Conformance claim | A whole-scope WCAG claim that needs complete evidence | Never infer or assert |
 
-Never assign low severity to a finding only because its mapping is AAA. Never
-claim Level AAA conformance from satisfying individual criteria.
+Consideration is mandatory and proportional. A one-line copy fix does not need a
+full AAA audit; a new component, flow, or design system does. Do not require
+downstream projects to claim or achieve full AAA conformance.
+
+### Before, during, and after the work
+
+**Before implementation:**
+
+1. Identify the project's applicable requirements and any locally elevated AAA
+   criteria.
+2. Identify relevant AAA opportunities and the user needs behind them.
+3. Identify existing enhanced accessibility that must be preserved.
+4. Decide whether the improvement is safe within scope, and whether the
+   responsible fix belongs locally, in a shared component, or upstream.
+
+**During implementation:**
+
+1. Prefer native HTML, CSS, and established browser capabilities.
+2. Implement practical enhanced defaults; do not design to the lowest
+   acceptable threshold.
+3. Respect existing design, content, security, and functional requirements.
+4. Escalate significant decisions instead of assuming.
+
+**During assessment:**
+
+1. Evaluate required accessibility, then relevant AAA opportunities.
+2. Identify regressions from previously achieved enhanced accessibility.
+3. Consider broader needs beyond WCAG: cognitive access, personalization,
+   resilience.
+4. Distinguish verified evidence, automated indicators, and untested behavior.
+
+When reporting, identify confirmed required findings, aspirational improvements,
+broader advisory recommendations, uncertainty and testing limits, and the
+material trade-offs that need human review.
 
 See `skills/beyond-aa/SKILL.md` for the optional decision aid, and the
 canonical
@@ -126,7 +174,18 @@ Never convey information by color alone. Always pair color with icon, label, or 
 
 ### No accessibility regressions
 
-Never propose a change that introduces a WCAG 2.2 AA violation, even if the change is otherwise an improvement.
+Never introduce a new WCAG 2.2 AA violation. Also evaluate meaningful regressions
+from previously achieved enhanced accessibility, even when AA still passes:
+
+* lower text contrast, for example 8:1 reduced to 4.6:1;
+* smaller pointer targets, for example 48px reduced to 24px;
+* focus that becomes partially obscured or harder to see;
+* loss of reduced-motion, re-authentication, or help behavior.
+
+Record the before-and-after evidence, the affected user task, and whether the
+change is a required failure or an aspirational regression. Recommend restoring
+the prior behavior where practical, and escalate significant trade-offs. Not
+every numerical change is a meaningful regression; judge it against the task.
 
 ### Decide the responsible source before implementing
 
@@ -299,7 +358,7 @@ Monitor: <https://www.w3.org/TR/wcag-3.0/>
 1. Create `skills/your-topic/SKILL.md` — distill the example into agent-actionable rules; label every requirement with its severity level (Critical / Serious / Moderate / Minor)
 2. Create `skills/your-topic/SYNC.md` — set `canonical_source` to the example path in `mgifford/ACCESSIBILITY.md` and `last_synced_commit` to the canonical commit you distilled
 3. Optionally add `skills/your-topic/README.md` with install and usage notes
-4. Build the ZIP: `cd skills && zip -r your-topic.skill your-topic/`
+4. Optionally package locally: `cd skills && zip -r your-topic.skill your-topic/` (archives are not committed or published)
 5. Register the skill in the table in `README.md`
 6. Run `npm run sync:validate` and fix any metadata or mapping errors
 7. Record the initial review with `npm run sync:review -- --skill your-topic --decision update --note "..."`
@@ -316,7 +375,7 @@ When you see that issue:
 3. Update `skills/your-topic/SKILL.md` only where the requirements or removed patterns changed.
 4. Record the decision with `npm run sync:review -- --skill your-topic --decision <update|no-update|divergence|defer> --note "..."`. Do not hand-edit `SYNC.md`.
 5. Run `npm run sync:validate`.
-6. Rebuild the `.skill` ZIP if the skill content changed.
+6. Rebuild any local `.skill` package if you use one; prebuilt archives are not published from this repository.
 
 ### Disclosing AI usage
 

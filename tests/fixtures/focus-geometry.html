@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Focus geometry fixture</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; }
+
+  .sticky-header {
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline: 0;
+    block-size: 80px;
+    background: #1b1f23;
+    color: #ffffff;
+    z-index: 10;
+    padding: 1rem;
+    box-sizing: border-box;
+  }
+
+  main { padding-block-start: 0; }
+
+  .obscured-fully {
+    position: absolute;
+    inset-block-start: 32px;
+    inset-inline-start: 1rem;
+    display: inline-block;
+    padding: 2px 4px;
+    background: #ffffff;
+  }
+
+  .obscured-partly {
+    position: absolute;
+    inset-block-start: 70px;
+    inset-inline-start: 1rem;
+    display: inline-block;
+    padding: 2px 4px;
+    background: #ffffff;
+  }
+
+  .clear-link {
+    position: absolute;
+    inset-block-start: 240px;
+    inset-inline-start: 1rem;
+  }
+
+  :focus-visible { outline: 3px solid #005fcc; outline-offset: 3px; }
+</style>
+</head>
+<body>
+  <header class="sticky-header">Sticky header</header>
+  <main>
+    <a class="obscured-fully" id="fully-hidden" href="#target">Fully hidden link</a>
+    <a class="obscured-partly" id="partly-hidden" href="#target">Partly hidden link</a>
+    <a class="clear-link" id="clear" href="#target">Clear link</a>
+    <p id="target" style="margin-block-start: 360px;">Target content</p>
+  </main>
+</body>
+</html>

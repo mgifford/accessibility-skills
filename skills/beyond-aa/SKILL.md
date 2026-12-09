@@ -30,29 +30,34 @@ For each new or modified feature:
 4. Escalate significant trade-offs to a human.
 5. Report verified improvements, remaining opportunities, and untested criteria.
 
+Consideration is proportional to the feature, the affected user tasks, and the
+risk. A new native button can use an enhanced target without approval. A new
+authentication flow cannot change security architecture without one.
+
 ## Category 1: preferred defaults
 
 Implement these during ordinary work unless there is a concrete reason not to.
+The limits are part of the requirement, not optional caveats.
 
-| Criterion | Default |
-| --- | --- |
-| 1.3.6 Identify Purpose | Native landmarks, named repeated regions, `autocomplete` tokens, named icons. |
-| 1.4.6 Contrast (Enhanced) | 7:1 normal text; 4.5:1 large text, in every theme and state. |
-| 1.4.9 Images of Text (No Exception) | Real text; reserve images of text for decoration or essential presentation. |
-| 2.1.3 Keyboard (No Exception) | Every function keyboard operable, including drag, media, and canvas. |
-| 2.2.3 No Timing | Remove non-essential limits; explain essential ones. |
-| 2.3.2 Three Flashes | No content flashing more than three times per second. |
-| 2.3.3 Animation from Interactions | Non-essential interaction motion can be disabled. |
-| 2.4.8 Location | Breadcrumbs, step state, `aria-current`. |
-| 2.4.9 Link Purpose (Link Only) | Link text makes sense on its own where practical. |
-| 2.4.10 Section Headings | Descriptive real headings organise content. |
-| 2.4.12 Focus Not Obscured (Enhanced) | No part of the focused component is hidden by author content. |
-| 2.4.13 Focus Appearance | Indicator area and a 3:1 focused/unfocused pixel change. |
-| 2.5.5 Target Size (Enhanced) | 44 by 44 CSS pixels, respecting the defined exceptions. |
-| 2.5.6 Concurrent Input Mechanisms | Keyboard, touch, pointer, and speech available together. |
-| 3.1.3 Unusual Words | Define jargon and restricted terms. |
-| 3.1.4 Abbreviations | Expand on first use; keep a glossary. |
-| 3.2.5 Change on Request | No unexpected context change; allow automatic changes to be turned off. |
+| Criterion | Preferred default | Limit to respect |
+| --- | --- | --- |
+| 1.3.6 Identify Purpose | Native landmarks, named repeated regions, correct `autocomplete` tokens, named icon controls. | Covers programmatic purpose, not visual clarity. Decorative icons do not need names. Naming a few regions does not establish conformance for every control in scope. |
+| 1.4.6 Contrast (Enhanced) | 7:1 normal text; 4.5:1 large text, in every theme and state. | Measure actual rendered foreground/background pairs. 1.4.11 non-text contrast still applies separately. |
+| 1.4.9 Images of Text (No Exception) | Real text; reserve images of text for decoration or essential presentation. | Logotypes are excepted. |
+| 2.1.3 Keyboard (No Exception) | Every function keyboard operable, including drag, media, canvas, and shortcuts. | The essential-activity exception from 2.1.1 does not carry over to AAA. |
+| 2.2.3 No Timing | No time limit, unless timing is essential to the activity, or the content is non-interactive synchronized media or a real-time event. | Remaining time limits still need 2.2.1 and 2.2.6 treatment. |
+| 2.3.2 Three Flashes | Nothing flashes more than three times in any one second. | Flashes below the general and red flash thresholds are excepted. |
+| 2.3.3 Animation from Interactions | Non-essential interaction-triggered motion can be disabled; keep state changes understandable without motion. | Essential motion may remain. A reduced-motion rule on one component does not cover other applicable animation. |
+| 2.4.8 Location | Breadcrumbs, step state, `aria-current`, clear page and section identity. | Requires location information; a highlighted menu item alone may not convey position in a process. |
+| 2.4.9 Link Purpose (Link Only) | Link text alone identifies the link's purpose. | Surrounding context cannot substitute at this level; each link must make sense from its text. |
+| 2.4.10 Section Headings | Descriptive real headings organise the content. | Headings organise sections; not every fragment needs one. |
+| 2.4.12 Focus Not Obscured (Enhanced) | No part of the focused component is hidden by author-created content. | 2.4.11 still requires partial visibility. Sticky headers, footers, overlays, and scroll padding are the usual causes. |
+| 2.4.13 Focus Appearance | Indicator area at least equal to a 2 CSS pixel thick perimeter of the unfocused component, and a 3:1 contrast change between focused and unfocused pixels. | Applies to author-controlled indicators; user-agent indicators, and cases where the author modifies neither indicator nor background, are excepted. A 3px ring is a starting point, not proof. |
+| 2.5.5 Target Size (Enhanced) | 44 by 44 CSS pixels. | Equivalent, inline, user-agent, and essential exceptions apply. Do not force inline prose links into boxes. |
+| 2.5.6 Concurrent Input Mechanisms | Keyboard, touch, pointer, and speech remain available together. | Restriction is allowed where essential, required for security, or required to respect user settings. |
+| 3.1.3 Unusual Words | Define jargon, idioms, and restricted terms. | Applies where a word or phrase is used in an unusual or restricted way. |
+| 3.1.4 Abbreviations | Expand on first use or provide a glossary mechanism. | Applies where the expanded form is needed to understand the content. |
+| 3.2.5 Change on Request | Context changes only on user request, or a mechanism turns automatic changes off. | Predictable automatic changes still need the off mechanism. |
 
 ## Category 2: contextual decisions
 
@@ -60,29 +65,58 @@ Raise these when the relevant feature is designed or changed.
 
 | Criterion | Decision to raise |
 | --- | --- |
-| 1.4.8 Visual Presentation | A mechanism for colours, width, spacing, alignment, and 200% resize. |
+| 1.4.8 Visual Presentation | A mechanism for foreground/background choice and line width, plus non-justified text, line spacing of at least 1.5, and 200% resizing without assistive technology. |
 | 2.2.4 Interruptions | Postpone or suppress non-emergency interruptions. |
-| 2.2.5 Re-authenticating | Preserve safely storable work across session expiry. |
-| 2.2.6 Timeouts | Warn about data-loss inactivity, or preserve data for more than 20 hours. |
-| 3.1.5 Reading Level | Supplemental or simpler content above lower secondary education. |
+| 2.2.5 Re-authenticating | Continue the activity without data loss after re-authenticating. |
+| 2.2.6 Timeouts | Warn of the duration of inactivity that could cause data loss, unless data is preserved for more than 20 hours. |
+| 3.1.5 Reading Level | Supplementary content, or a version that does not require reading ability beyond lower secondary education. |
 | 3.1.6 Pronunciation | A mechanism where meaning depends on pronunciation. |
 | 3.3.5 Help | Context-sensitive help at the point of need. |
-| 3.3.6 Error Prevention (All) | Reversible, checked with correction, or reviewable and confirmable. |
-| 3.3.9 Accessible Authentication (Enhanced) | No cognitive function test unless an alternative or assistance mechanism exists. |
+| 3.3.6 Error Prevention (All) | Every submission is reversible, checked with correction, or reviewable and confirmable. |
+| 3.3.9 Accessible Authentication (Enhanced) | No cognitive function test unless an alternative or assistance mechanism is provided. |
+
+3.3.9 is stricter than 3.3.8. The object-recognition and user-provided-content
+allowances in 3.3.8 do not carry over, so those tests need a permitted
+alternative or mechanism here. Supporting password managers and paste is
+necessary but not sufficient on its own.
 
 ## Category 3: specialist investments
 
 Identify during planning; these need production resources or specialist review.
 
-| Criterion | Requirement |
-| --- | --- |
-| 1.2.6 Sign Language (Prerecorded) | Sign-language interpretation for applicable prerecorded audio. |
-| 1.2.7 Extended Audio Description (Prerecorded) | Extended description where pauses are insufficient. |
-| 1.2.8 Media Alternative (Prerecorded) | A complete alternative for applicable prerecorded media. |
-| 1.2.9 Audio-only (Live) | An equivalent alternative for live audio-only content. |
-| 1.4.7 Low or No Background Audio | No background, a turn-off control, or 20 dB below speech. |
+| Criterion | Requirement | Applicability and exception |
+| --- | --- | --- |
+| 1.2.6 Sign Language (Prerecorded) | Sign-language interpretation for all prerecorded audio in synchronized media. | No exception. Deciding not to produce it is a known gap, not a permitted exception. |
+| 1.2.7 Extended Audio Description (Prerecorded) | Extended description that pauses video where pauses in foreground audio are insufficient. | Applies only where standard audio description cannot convey the visual information within existing pauses. |
+| 1.2.8 Media Alternative (Prerecorded) | A complete text alternative for prerecorded synchronized media and prerecorded video-only media. | Must present equivalent information, not a summary. Captions alone are not a media alternative. |
+| 1.2.9 Audio-only (Live) | An equivalent alternative for live audio-only content. | No exception. Requires operational capability and staffing. |
+| 1.4.7 Low or No Background Audio | No background sound, a turn-off control, or background at least 20 dB below speech. | Applies to prerecorded audio-only speech. Audio CAPTCHAs, audio logos, and primarily musical vocalization are excepted, as are occasional sounds of one or two seconds. |
 
-These criteria have no "we chose not to produce it" exception.
+Only 1.2.6 and 1.2.9 define no exceptions. Apply the applicability limits and
+exceptions of 1.2.7, 1.2.8, and 1.4.7 precisely — do not broaden or ignore them.
+
+## What does not establish conformance
+
+- Named regions and `autocomplete` tokens alone do not establish 1.3.6.
+- A prominent focus ring alone does not establish 2.4.13; measure indicator area
+  and pixel contrast, and check for clipping.
+- A reduced-motion media query alone does not establish 2.3.3 if other
+  applicable interaction animation remains.
+- A plain-language summary alone does not necessarily establish 3.1.5.
+- Supporting password managers alone does not establish 3.3.9.
+- Specialist media requirements have specific applicability conditions; a
+  transcript is not automatically a sign-language interpretation, extended
+  description, or media alternative.
+
+## Beyond WCAG
+
+WCAG AAA is not the endpoint of inclusive design. Also consider W3C cognitive
+accessibility guidance, plain language, adjustable information density,
+user-controlled presentation, accessible print styles, progressive enhancement,
+low-bandwidth access, resilient forms, flexible input methods, accessible
+authoring tools, and research with disabled people. Treat these as advisory
+unless a local policy makes them required, and do not invent a normative AAA
+mapping for them.
 
 ## Act without asking
 
@@ -137,6 +171,7 @@ Serious→High, Moderate→Medium, and Minor→Low when recording canonical find
 | Dropping an aspirational finding because it is not a blocker | Keep it visible with its evidence status. |
 | Blocking every merge on every enhanced result | Gate required criteria, local elevations, or reviewed regressions. |
 | Treating beyond-WCAG practice as a normative AAA criterion | Keep the distinction explicit. |
+| Using a single enhancement as proof of a whole criterion | Verify the criterion's full scope, including exceptions. |
 
 ## Topic skills
 

@@ -3,10 +3,9 @@ name: image-alt-text
 description: >
   Load this skill whenever the project contains <img> elements, inline SVGs
   used as content images, CSS background images that convey meaning, or icon
-  fonts. Under no circumstances omit alt text on meaningful images. Absolutely
-  always provide a meaningful alt attribute or empty alt="" for decorative
-  images. Apply WCAG 2.2 SC 1.1.1 — every non-text element requires a text
-  alternative.
+  fonts. Provide a meaningful alt attribute for meaningful images and
+  alt="" for decorative images. Apply WCAG 2.2 SC 1.1.1: every non-text
+  element needs a text alternative or a documented exemption.
 ---
 
 # Image Alt Text Accessibility Skill
@@ -394,6 +393,17 @@ results, and route confirmed issues through `skills/bug-reporting/SKILL.md`.
 * [ ] Descriptions do not invent identity, emotion, or sensitive attributes
 * [ ] AI-generated suggestions received contextual human review
 * [ ] Tested with a screen reader (NVDA + Firefox or VoiceOver + Safari)
+
+---
+
+## Beyond AA (enhanced accessibility)
+
+1.4.9 Images of Text (No Exception) removes the AA exception for incidental
+images of text. Prefer real text for screenshots, tables, and quotations; keep
+images of text for logotypes, decoration, or essential presentation. Accurate
+alt text describes an image of text but does not convert it into accessible
+text. For image links, 2.4.9 (AAA) asks the link text to identify purpose
+without relying on surrounding context.
 
 ---
 

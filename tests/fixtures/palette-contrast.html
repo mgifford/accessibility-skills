@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palette contrast fixture</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 2rem; }
+
+  [data-theme-name="light"] { background: #ffffff; color: #1b1f23; }
+  [data-theme-name="dark"] { background: #121212; color: #f5f5f5; }
+
+  .panel { padding: 1rem; margin-block-end: 1rem; }
+
+  .normal { font-size: 16px; }
+  .large { font-size: 24px; }
+
+  .light-normal { color: #1b1f23; background: #ffffff; }
+  .light-large { color: #595959; background: #ffffff; }
+  .dark-normal { color: #f5f5f5; background: #121212; }
+  .dark-large { color: #a6a6a6; background: #121212; }
+  .aa-only { color: #767676; background: #ffffff; }
+</style>
+</head>
+<body>
+  <main>
+    <section class="panel" data-theme-name="light">
+      <p class="normal light-normal" data-contrast="normal" data-theme="light">
+        Light theme normal text targets 7:1.
+      </p>
+      <p class="large light-large" data-contrast="large" data-theme="light">
+        Light theme large text targets 4.5:1.
+      </p>
+    </section>
+
+    <section class="panel" data-theme-name="dark">
+      <p class="normal dark-normal" data-contrast="normal" data-theme="dark">
+        Dark theme normal text targets 7:1.
+      </p>
+      <p class="large dark-large" data-contrast="large" data-theme="dark">
+        Dark theme large text targets 4.5:1.
+      </p>
+    </section>
+
+    <section class="panel" data-theme-name="light">
+      <p class="normal aa-only" data-contrast="normal" data-expect="aa-only">
+        This pair is deliberately AA only, at about 4.6:1.
+      </p>
+    </section>
+  </main>
+</body>
+</html>

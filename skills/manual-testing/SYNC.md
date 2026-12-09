@@ -3,7 +3,7 @@
 ```yaml
 canonical_source: examples/MANUAL_ACCESSIBILITY_TESTING_GUIDE.md
 last_synced_commit: "c73109664569b19ba46a108197bbeecea9a5106f"
-last_synced_date: "2026-12-08"
+last_synced_date: "2026-12-09"
 last_reviewed_commit: "c73109664569b19ba46a108197bbeecea9a5106f"
 review_decision: updated
 skill_maintainer: ""
@@ -33,6 +33,7 @@ notes: >
 - 2026-11-11 review (c8f7f47 -> a5967b3): canonical added the precise SC 1.4.10 exception wording, the 320 CSS-pixel/400%-zoom equivalence, single-column clarification, and the reusable Playwright Reflow module reference. The skill already contained that guidance; no SKILL.md content change was needed. Metadata advanced after review.
 - 2026-12-08 reviewed c73109664569b19ba46a108197bbeecea9a5106f: updated - Added a concise pointer to the canonical Beyond AA guidance; AA requirements are unchanged.
 - 2026-12-08 reviewed c73109664569b19ba46a108197bbeecea9a5106f: updated - Expanded the concise Beyond AA pointer into criteria-specific defaults, decisions and limits; AA requirements unchanged.
+- 2026-12-09 reviewed c73109664569b19ba46a108197bbeecea9a5106f: updated - Reviewed canonical testing guide. Corrected the focus criterion list: 2.4.11 is Focus Not Obscured (Minimum, AA); 2.4.12 and 2.4.13 are AAA. No requirement level was changed.
 
 ## How to Update This Skill
 

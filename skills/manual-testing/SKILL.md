@@ -459,7 +459,9 @@ Each row is a prompt for evaluation, not proof that the criterion is satisfied.
 * 2.1.2 No Keyboard Trap (A)
 * 2.4.3 Focus Order (A)
 * 2.4.7 Focus Visible (AA)
-* 2.4.11 Focus Appearance (AA — WCAG 2.2)
+* 2.4.11 Focus Not Obscured (Minimum) (AA — WCAG 2.2)
+* 2.4.12 Focus Not Obscured (Enhanced) (AAA — WCAG 2.2)
+* 2.4.13 Focus Appearance (AAA — WCAG 2.2)
 * 4.1.2 Name, Role, Value (A)
 * 4.1.3 Status Messages (AA)
 

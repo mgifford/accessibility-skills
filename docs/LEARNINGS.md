@@ -161,6 +161,47 @@ to another agent.
 canonical revisions. They do not prove the guidance is correct, complete, or
 tested with assistive technology. Keep that distinction in the archive notice.
 
+## Synchronization is not evidence of behaviour
+
+`30 synced, 0 review required` proves that the records agree with the recorded
+canonical revisions. It does not prove that an agent follows the guidance, and it
+must not be used as an archive or effectiveness argument.
+
+The earlier retirement review treated a green sync result as sufficient evidence.
+It was withdrawn: the repository had no agent comparison, no assertion
+self-tests, and no rendered component test, and its documented `.skill` download
+channel did not exist. Add behaviour evaluation before making any claim about
+effectiveness. See [Evaluating Agent Accessibility](./EVALUATING_AGENT_ACCESSIBILITY.md).
+
+## Upstream corrections and data-quality findings
+
+These were found while validating the skills. None was silently copied into a
+requirement.
+
+- **ARRM level labels.** `NAV-032` labels SC 3.2.6 Consistent Help as AAA, but
+  WCAG 2.2 makes 3.2.6 Level A. Treat an ARRM level as a hint, then verify the
+  criterion against WCAG 2.2.
+- **Removed criterion.** ARRM still contains SC 4.1.1 tasks such as `SEM-026`.
+  WCAG 2.2 removed 4.1.1, so do not cite it as a current requirement. A duplicate
+  `id` is still a defect when it breaks ARIA references or fragment targets.
+- **Real versus invented task IDs.** The critic workflow called `IMG-001` a
+  placeholder; it is a real ARRM task. The corrected example uses `MY-TASK-001`
+  and names `NAV-099` as the invented ID. Verify every ID in
+  `data/arrm/arrm-all-tasks.csv`.
+- **Canonical contribution guide mislabels focus criteria.**
+  `contributions/keyboard-accessibility.instructions.md` calls 2.4.11 "Focus
+  Appearance (Minimum)" and gives the 2 CSS pixel / 3:1 formula. That formula
+  belongs to 2.4.13 Focus Appearance (AAA); 2.4.11 is Focus Not Obscured
+  (Minimum) (AA). The derivative skills were corrected and their sync decisions
+  recorded. The canonical file needs an upstream correction; do not copy the
+  label into a finding or a skill.
+- **Axe version drift.** The canonical inventory recorded axe-core 4.11.1 for the
+  three AAA rules; this checkout installs 4.14.1. The rule IDs and `wcag2aaa`
+  tags are unchanged. Do not hard-code rule counts in skills.
+- **Archives were never committed.** The README advertised
+  `skills/<name>.skill` downloads, but no archive exists on the default branch or
+  in history. Installation now documents `npx skills` and local packaging.
+
 ## What to preserve if this work is retired
 
 - `skills/*/SYNC.md` as the source-to-skill record.

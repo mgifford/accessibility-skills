@@ -377,7 +377,7 @@ for (const theme of ["light", "dark"]) {
     await page.goto("/");
     await page.locator("html").evaluate((el, value) => { el.dataset.theme = value; }, theme);
     const results = await new AxeBuilder({ page })
-      .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
       .analyze();
     expect(results.violations).toEqual([]);
   });
@@ -416,6 +416,21 @@ minimum.
 Check secondary text, navigation, links, labels, help text, errors, and hover,
 focus, active, and disabled states. Keep the WCAG 2.x relative-luminance method;
 do not substitute APCA for a WCAG 2.2 decision.
+
+When generating a palette, design tokens, or a component:
+
+1. Start from 7:1 normal text and 4.5:1 large text, not from the AA minimum.
+2. Measure the actual rendered foreground/background pair, including alpha,
+   overlays, gradients, images, and theme changes.
+3. Preserve 1.4.11 non-text contrast at 3:1 for controls, boundaries, icons,
+   and focus indicators.
+4. Verify every applicable theme and interaction state.
+5. If the brand palette cannot reach the enhanced ratio, report the constraint
+   and the closest safe pair; do not silently reduce contrast or claim the
+   result is enhanced.
+
+A token name, a documented pairing, or a passing `color-contrast` rule is not a
+measured contrast ratio.
 
 ---
 

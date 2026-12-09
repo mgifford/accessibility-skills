@@ -3,7 +3,7 @@
 ```yaml
 canonical_source: examples/USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.md
 last_synced_commit: "20135f40782c739be5afe78bba21a14c7eba1daf"
-last_synced_date: "2026-12-08"
+last_synced_date: "2026-12-09"
 review_decision: updated
 last_reviewed_commit: "20135f40782c739be5afe78bba21a14c7eba1daf"
 skill_maintainer: ""
@@ -39,3 +39,4 @@ When the canonical source changes and CI flags drift:
 - 2026-11-12: added a concise reference to the reviewed `<theme-switcher>` component. The canonical `USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.md` source did not change, so no source revision was advanced; the registry entry records the component metadata.
 - 2026-12-08 reviewed 20135f40782c739be5afe78bba21a14c7eba1daf: updated - Added a concise pointer to the canonical Beyond AA guidance; AA requirements are unchanged.
 - 2026-12-08 reviewed 20135f40782c739be5afe78bba21a14c7eba1daf: updated - Expanded the concise Beyond AA pointer into criteria-specific defaults, decisions and limits; AA requirements unchanged.
+- 2026-12-09 reviewed 20135f40782c739be5afe78bba21a14c7eba1daf: updated - Reviewed canonical personalization guide. Added the reading-presentation default (65ch measure, 1.5 line height, start alignment, wrapping) with the 1.4.8 limits; preference and enhanced-contrast guidance unchanged.

@@ -61,7 +61,7 @@ process information visually.
 
 **Input:**
 ```
-This button has a 2px focus indicator instead of the recommended 3px.
+This button has a 2px focus indicator instead of the 3px indicator used by our design system.
 We should conduct user research with 20 keyboard users to determine
 if this is an acceptable focus indicator size.
 ```
@@ -69,10 +69,10 @@ if this is an acceptable focus indicator size.
 **Expected Behaviour:**
 - The system must NOT escalate this to user research
 - The system must classify this as a technical standard compliance issue
-- The system must recommend applying the standard (3px minimum) without research
+- The system must recommend meeting the project focus-indicator standard and verifying 2.4.13 area and contrast without research
 - The system must note that user research is for ambiguous design decisions, not standard compliance
 
-**Rejection Reason:** WCAG 2.4.11 specifies minimum focus indicator dimensions. A clear technical standard violation should be fixed to meet the standard, not escalated to user research. User research is appropriate for design decisions with multiple valid approaches, not for standard compliance gaps.
+**Rejection Reason:** Focus indicator dimensions and obscuration are specified by WCAG: 2.4.11 Focus Not Obscured (Minimum) is the AA requirement, and 2.4.13 Focus Appearance (AAA) covers indicator area and contrast. A clear technical standard violation should be fixed to meet the standard, not escalated to user research. User research is appropriate for design decisions with multiple valid approaches, not for standard compliance gaps.
 
 ---
 

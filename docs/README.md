@@ -13,10 +13,14 @@ maintained and how it relates to `ACCESSIBILITY.md`.
   are curated.
 - [AI-assisted accessibility audits guide](./AI_AUDIT_GUIDE.md) — when to use
   skills versus scanners during an audit.
+- [Evaluating agent accessibility](./EVALUATING_AGENT_ACCESSIBILITY.md) —
+  evaluation levels, comparative conditions, rendered checks, and reporting
+  limits.
 - [Project learnings](./LEARNINGS.md) — durable maintenance lessons from this
-  work, including cross-repository retirement.
-- [Retirement readiness review](./RETIREMENT_READINESS.md) — final evidence
-  and archive decision.
+  work, including retirement and data-quality findings.
+- [Retirement readiness review](./RETIREMENT_READINESS.md) — historical evidence,
+  the withdrawn archive recommendation, and the maintainer decision that is
+  still required.
 
 For the installable skills, see [`../skills/`](../skills/). For evaluation
 fixtures, see [`../evals/`](../evals/). The root

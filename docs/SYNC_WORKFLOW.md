@@ -149,7 +149,10 @@ Supported decisions:
 | `defer` | Record `review_decision: deferred`, `deferred_source_commit`, and `deferred_date`; append a review-history note; do **not** advance `last_synced_commit` or `last_reviewed_commit` |
 
 Recording a decision is an acknowledgement of review. It is not evidence that
-the skill was regenerated, tested, or certified.
+the skill was regenerated, tested, or certified. It is also not evidence of agent
+behaviour: see [Evaluating Agent Accessibility](./EVALUATING_AGENT_ACCESSIBILITY.md).
+A green synchronization report says the records agree with the reviewed
+canonical revisions; it says nothing about whether an agent follows them.
 
 `sync:review` never edits `SKILL.md`. Edit the skill first when the decision is
 `update`, then record the decision.
@@ -215,6 +218,14 @@ provides a bounded drafting task. AI may propose a minimal edit; it may not
 certify accessibility, invent requirements, change canonical guidance, or
 advance synchronization metadata. The maintainer records the decision and runs
 the deterministic checks.
+
+## Packaging
+
+Some `SYNC.md` files still carry a boilerplate "How to Update" step that builds a
+`.skill` ZIP. That is optional local packaging, not a release. This repository
+does not publish prebuilt archives; do not add or restore download links to
+`skills/*.skill` unless the maintainer authorizes a release process and the
+archives are actually built and verified.
 
 ## Limits
 

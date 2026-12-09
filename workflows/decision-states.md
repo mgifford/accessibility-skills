@@ -6,6 +6,21 @@ This document defines the decision state model used throughout the role-aware ac
 
 This model is orthogonal to, and must not be conflated with, the `obligation` / `handling` / `evidence_status` policy classification defined in [Accessibility Finding Tracking: Policy Classification](https://mgifford.github.io/ACCESSIBILITY.md/examples/ACCESSIBILITY_FINDING_TRACKING.html#policy-classification). This document's decision state answers "how automatable is resolving this finding, and who needs to be involved?" Policy classification answers separate questions: whether the project is obligated to fix it (`obligation`), how it is currently reported or enforced (`handling`), and how strong the evidence is (`evidence_status`). A finding can be `auto-fixable` and still `handling: review` pending confirmation, or `insufficient-evidence` in this model while already `obligation: required` from an established standards mapping. Do not infer one axis from the other.
 
+Concrete consequences:
+
+- A 44-pixel target (2.5.5, AAA) can be `auto-fixable` and
+  `obligation: aspirational`.
+- A missing accessible name (4.1.2, A) can be `required` and still need a
+  `cross-role-decision-needed` state when the correct name depends on editorial
+  intent.
+- Severity is a separate judgement again: an aspirational barrier can be
+  Serious/High for an individual user, while a required failure on a rarely used
+  path can be Minor/Low.
+
+Do not derive obligation, evidence status, severity, or decision state from one
+another. A criterion's WCAG level is not a severity, and a finding's severity is
+not an obligation.
+
 ## Decision States
 
 ### 1. auto-fixable
@@ -18,7 +33,7 @@ This model is orthogonal to, and must not be conflated with, the `obligation` / 
 - Can be fully automated
 
 **Example Triggers:**
-- Duplicate IDs
+- Duplicate `id` values that break ARIA references or fragment targets (WCAG 2.2 removed 4.1.1, so do not cite it as a current requirement)
 - Invalid ARIA attributes
 - Positive tabindex without logical position
 - Missing document language

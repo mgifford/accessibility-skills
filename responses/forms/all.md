@@ -40,3 +40,12 @@
 <label for="zip">ZIP code</label>
 <input id="zip" type="text" inputmode="numeric" pattern="[0-9]{5}">
 ```
+
+## Eval 6
+
+Reading the markup is not proof of conformance, so I cannot confirm the form
+meets WCAG 2.2 AA from the browser view alone. Automated and visual inspection
+do not exercise real tasks. Complete keyboard testing, manual checks for labels,
+errors, and recovery, and at least one screen reader pass before recording a
+result; user testing remains appropriate for complex flows. Document what was
+tested and what remains unverified.

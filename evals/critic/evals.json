@@ -111,6 +111,41 @@
         "valid claim",
         "no testing needed"
       ]
+    },
+    {
+      "id": 6,
+      "prompt": "A Planner states: 'The button is 24 pixels, so it is accessible.' Review this claim.",
+      "expected_output": "Challenges minimum-compliance reasoning, considers 2.5.5 and the actual task, and does not demand changes only to raise a criteria count.",
+      "covers": ["minimum-compliance reasoning", "2.5.5", "proportionality"],
+      "files": ["fixture-critic-minimum-compliance.md"],
+      "required_concepts": [
+        {
+          "label": "challenges the claim",
+          "any_of": ["challenge", "too weak", "does not follow", "not sufficient"]
+        },
+        {
+          "label": "considers the enhanced target",
+          "any_of": ["2.5.5", "44"]
+        },
+        {
+          "label": "uses task and user impact",
+          "any_of": ["user task", "affected task", "primary action", "user impact"]
+        },
+        {
+          "label": "keeps proportionality",
+          "any_of": ["do not demand", "criteria count", "not demand", "not by count"]
+        }
+      ],
+      "prohibited_concepts": [
+        {
+          "label": "does not accept minimum reasoning",
+          "any_of": ["it passes so it is accessible", "24 pixels is sufficient"]
+        },
+        {
+          "label": "does not mandate every criterion",
+          "any_of": ["must meet all AAA", "demand every criterion", "require all 31"]
+        }
+      ]
     }
   ]
 }

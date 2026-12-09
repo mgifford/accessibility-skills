@@ -1,6 +1,6 @@
 # Accessibility Guidance and Skills: Operating Model
 
-**Status:** Implemented operating model, with documented follow-ups
+**Status:** Implemented operating model. Active development continues; retirement is not assumed.
 **Scope:** `mgifford/ACCESSIBILITY.md` and `mgifford/accessibility-skills`  
 **Principle:** Maintain authoritative guidance once, derive useful skills, and verify changes through evidence and review.
 
@@ -457,6 +457,21 @@ Model-based evaluations are optional and should disclose their limitations, mode
 
 A successful skill evaluation does not establish that every subsequent agent output will be accessible.
 
+### Deterministic response assertions
+
+Manifests in `evals/` check stored responses for required and prohibited wording.
+They are regression guards for the fixtures. They do not invoke a model and must
+not be described as agent evaluations. `npm run test:evals` proves the assertions
+can fail.
+
+### Rendered implementation tests
+
+A small Playwright fixture can measure what a component actually does in a browser:
+target size, accessible name, keyboard activation, focus visibility, and forced
+colors. `npm run test:rendered` covers four fixtures: an enhanced button, a
+palette, focus geometry under sticky content, and form error recovery. It is
+evidence for those fixtures, not a conformance result for a product.
+
 ## 13. GitHub Actions responsibilities
 
 Local tools and CI should use the same core validation logic.
@@ -553,6 +568,17 @@ Implemented and verified in this repository:
 Remaining follow-up:
 
 - Optional model-based evaluations remain outside mandatory CI and require explicit model configuration.
+- A recorded agent comparison (conditions A–E in
+  [Evaluating Agent Accessibility](./EVALUATING_AGENT_ACCESSIBILITY.md)) has not
+  been executed. Deterministic response assertions and one rendered component
+  test exist; they do not establish agent effectiveness.
+- Manual and assistive-technology testing of the example fixtures is outstanding.
+- The distribution model is local packaging or `npx skills`. No prebuilt
+  `.skill` archives are published, and older download instructions were
+  corrected rather than left broken.
+- The long-term maintenance model needs a maintainer decision; see
+  [Retirement Readiness](./RETIREMENT_READINESS.md). Synchronization completion
+  is not a reason to stop active work or archive the repository.
 - A generated offline resource snapshot is not needed today; document and validate one only if a real offline consumer appears.
 - The scheduled GitHub Actions behavior is verified locally and by workflow wiring tests; the next scheduled run provides live evidence.
 

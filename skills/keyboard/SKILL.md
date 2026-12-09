@@ -241,9 +241,14 @@ Distinguish the applicable requirements:
 * **2.4.13 Focus Appearance (AAA):** an enhanced minimum indicator area and 3:1 change between focused/unfocused pixels — do not describe this AAA formula as an AA requirement
 
 A 3px solid outline with adequate contrast is a useful project default, not
-the complete Focus Appearance formula. Test focus in light, dark,
-increased-contrast, and forced-colours modes, and on every background a
-control appears against.
+the complete Focus Appearance formula. Before treating any indicator as
+sufficient, check:
+
+* clipping by `overflow: hidden`, `scroll`, or `clip-path` containers;
+* sticky headers, footers, banners, chat widgets, and dialogs that overlap it;
+* every background the control can appear against, including images and gradients;
+* focus that is scrolled into view, and focus restored programmatically;
+* light, dark, increased-contrast, and forced-colors modes, plus browser zoom.
 
 ---
 
@@ -266,8 +271,8 @@ html {
 
 CSS scroll spacing helps but does not prove conformance — test every
 breakpoint, zoom level, text-spacing configuration, and persistent overlay.
-WCAG 2.4.11 (AA) requires the focused element is not *entirely* hidden;
-partial obscuring is Moderate, complete hiding is Serious. Prefer designs
+WCAG 2.4.11 (AA) requires that the focused element is not *entirely* hidden;
+partial obscuring can still pass AA while failing 2.4.12 (AAA). Prefer designs
 where the complete focused component and its indicator remain visible — that
 exceeds the AA minimum and aligns with 2.4.12 Focus Not Obscured Enhanced (AAA).
 

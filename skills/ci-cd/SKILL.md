@@ -154,7 +154,7 @@ for (const colorScheme of colorSchemes) {
     await expect(page.getByRole('main')).toBeVisible();
 
     const results = await new AxeBuilder({ page })
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
       .analyze();
     expect(results.violations).toEqual([]);
   });
@@ -538,6 +538,33 @@ AA is the baseline. Keep required and enhanced results separate.
 
 Preserve `incomplete` results, record tool and rule versions, tested scope,
 theme, and viewport. A clean scan is not AA or AAA conformance.
+
+Run the two assessments separately so an enhanced result never masks or
+inflates the required one:
+
+```javascript
+const baseline = await new AxeBuilder({ page })
+  .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+  .analyze();
+
+const enhanced = await new AxeBuilder({ page })
+  .withRules([
+    'color-contrast-enhanced',
+    'identical-links-same-purpose',
+    'meta-refresh-no-exceptions',
+  ])
+  .analyze();
+
+report({
+  baseline: { violations: baseline.violations, incomplete: baseline.incomplete },
+  enhanced: { violations: enhanced.violations, incomplete: enhanced.incomplete },
+});
+```
+
+Gate baseline violations and locally elevated criteria. Publish enhanced
+violations and incomplete results as review evidence instead of deleting them,
+and do not infer conformance from either result. The three rules cover a small
+part of AAA; they are not a complete enhanced assessment.
 
 ---
 

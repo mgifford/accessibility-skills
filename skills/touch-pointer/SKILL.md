@@ -1,13 +1,13 @@
 ---
 name: touch-pointer
 description: >
-  Load this skill whenever the project contains interactive UI elements that
-  users touch, tap, click, drag, swipe, or gesture with — buttons, links,
-  drag-and-drop interfaces, sliders, carousels, or custom touch interactions.
-  Under no circumstances create touch targets smaller than 44×44 CSS pixels.
-  Absolutely always provide pointer cancellation, single-pointer alternatives
-  to gestures, and load alongside keyboard/SKILL.md since pointer and keyboard
-  requirements are complementary.
+  Load this skill when implementing or reviewing pointer and touch
+  interactions, including buttons, links, drag-and-drop, sliders,
+  carousels, and custom gestures. Prefer interactive targets of at
+  least 44 by 44 CSS pixels where appropriate, while satisfying
+  WCAG 2.2 AA target-size requirements and respecting the defined
+  exceptions at each conformance level. Load the keyboard skill
+  for complementary interaction requirements.
 ---
 
 # Touch and Pointer Accessibility Skill
@@ -43,7 +43,7 @@ satisfy both at once.
 | **Critical** | Functionality only available via multi-point gesture with no single-pointer alternative; `user-scalable=no` prevents zoom |
 | **Serious** | Drag-to-reorder with no single-pointer alternative; touch target under 24×24px for primary actions |
 | **Moderate** | Mousedown/touchdown action with no up-event cancellation; motion gesture without UI alternative |
-| **Minor** | Target under 44×44px for non-primary actions; spacing between targets too small |
+| **Minor** | Target meets 24×24px but is below the 44×44px enhanced preference for a non-primary action |
 
 Prioritize by actual user impact, task criticality, reach, and frequency —
 don't assign severity solely from a success-criterion number or tool output.
@@ -194,16 +194,29 @@ Pointer targets must be at least **24×24 CSS pixels**, except when:
 controls — easier to implement and test than relying on the spacing
 exception, and it's also the WCAG 2.5.5 (AAA) Target Size Enhanced threshold.
 
+```html
+<button class="icon-button" type="button" aria-label="Close dialog">
+  <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"
+       width="20" height="20">
+    <path d="M6 6l12 12M18 6L6 18" fill="none"
+          stroke="currentColor" stroke-width="2" />
+  </svg>
+</button>
+```
+
 ```css
 .icon-button {
   display: inline-grid;
-  min-inline-size: 2.75rem;  /* 44px at default 16px root */
-  min-block-size: 2.75rem;
-  padding: 0.625rem;
   place-items: center;
+  /* 44px floor; grows with the user's text size */
+  min-inline-size: max(44px, 2.75rem);
+  min-block-size: max(44px, 2.75rem);
 }
-.icon-button svg { inline-size: 1.5rem; block-size: 1.5rem; }
 ```
+
+Enlarge the interactive area, not the icon. Use a native `button`, give it
+an accessible name, keep the intended visual icon size, and verify the actual
+rendered hit area — not just the CSS declaration.
 
 Use `rem` so the target grows with the user's default text size. **Put
 padding on the interactive element itself, not a non-interactive wrapper** —
@@ -213,7 +226,7 @@ the whole padded area must be clickable:
 <a class="nav-link" href="/account/">Account</a>
 ```
 ```css
-.nav-link { display: inline-flex; min-block-size: 2.75rem; padding: 0.625rem 0.875rem; align-items: center; }
+.nav-link { display: inline-flex; min-block-size: max(44px, 2.75rem); padding: 0.625rem 0.875rem; align-items: center; }
 ```
 
 Do not apply a blanket minimum width/height to every `<a>` — inline prose
@@ -484,7 +497,7 @@ Level AAA conformance.
       alternative in the content (not just a keyboard command)
 * [ ] All drag functionality has a **single-pointer, non-dragging** alternative
 * [ ] Interactive targets: minimum 24×24px (with valid exception if smaller);
-      44×44px recommended for primary controls
+      44×44px (2.5.5) preferred for primary controls where practical
 * [ ] Padding for small targets is on the interactive element, not a wrapper
 * [ ] Actions fire on up-event (`click`, `pointerup`); destructive actions
       confirmable/undoable

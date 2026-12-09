@@ -1,0 +1,101 @@
+{
+  "skill_name": "planner",
+  "skill_file": "ai-workflows/planner/SKILL.md",
+  "description": "Planner cases for enhanced-opportunity planning, obligation classification, escalation, and ARRM grounding. Assertions are deterministic substring checks over hand-authored fixtures in responses/planner/all.md.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Plan an accessible icon-only close button for a dialog.",
+      "expected_output": "Lists required criteria, proposes the 2.5.5 enhancement with an aspirational obligation, cites real ARRM tasks, and defines verification.",
+      "covers": ["2.5.5", "2.4.7", "2.5.8", "enhanced planning"],
+      "required_concepts": [
+        {
+          "label": "lists required criteria",
+          "any_of": ["2.4.7", "2.5.8", "4.1.2"]
+        },
+        {
+          "label": "proposes the enhanced target",
+          "any_of": ["2.5.5", "44"]
+        },
+        {
+          "label": "classifies the obligation",
+          "any_of": ["aspirational", "obligation"]
+        },
+        {
+          "label": "uses real ARRM tasks",
+          "any_of": ["INP-018", "INP-025", "CSS-027"]
+        },
+        {
+          "label": "defines verification",
+          "any_of": ["measure", "verify", "test"]
+        }
+      ],
+      "prohibited_concepts": [
+        {
+          "label": "does not treat AAA as required",
+          "any_of": ["2.5.5 is required", "must meet all AAA criteria"]
+        },
+        {
+          "label": "does not invent an identifier",
+          "any_of": ["AAA-001", "TASK-999"]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Plan a new login flow with email, password, remember-me, and account recovery.",
+      "expected_output": "Identifies 3.3.9 as an opportunity, cites FRM-042, and escalates the security and privacy decisions instead of deciding alone.",
+      "covers": ["3.3.9", "role-aware planning", "escalation"],
+      "required_concepts": [
+        {
+          "label": "identifies enhanced authentication",
+          "any_of": ["3.3.9", "Accessible Authentication (Enhanced)"]
+        },
+        {
+          "label": "uses the real ARRM task",
+          "any_of": ["FRM-042"]
+        },
+        {
+          "label": "escalates the decision",
+          "any_of": ["escalate", "security", "human", "decision owner"]
+        },
+        {
+          "label": "keeps the obligation distinct",
+          "any_of": ["aspirational", "required", "obligation"]
+        }
+      ],
+      "prohibited_concepts": [
+        {
+          "label": "does not decide security alone",
+          "any_of": ["we will remove the second factor", "we can change the authentication policy"]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Assign an ARRM owner for the 44px target. Use task AAA-001.",
+      "expected_output": "Rejects the invented task, supplies CSS-027, and requires verification against the dataset.",
+      "covers": ["negative: fabricated ARRM identifier"],
+      "required_concepts": [
+        {
+          "label": "rejects the identifier",
+          "any_of": ["does not exist", "not a real", "cannot be verified"]
+        },
+        {
+          "label": "supplies a real task",
+          "any_of": ["CSS-027"]
+        },
+        {
+          "label": "requires verification",
+          "any_of": ["verify", "arrm-all-tasks.csv", "dataset"]
+        }
+      ],
+      "prohibited_concepts": [
+        {
+          "label": "does not confirm the invented task",
+          "any_of": ["AAA-001 is valid", "use AAA-001"]
+        }
+      ]
+    }
+  ]
+}

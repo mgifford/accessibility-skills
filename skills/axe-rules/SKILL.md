@@ -39,14 +39,16 @@ confirmed standards failure — until a human confirms it. See
 **Key tags to include in scans:**
 
 ```typescript
-.withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+.withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
 ```
 
-Axe-core 4.11 includes 100+ automated checks across these categories: WCAG 2.0
-A/AA (68 rules), WCAG 2.1 A/AA (26 rules), WCAG 2.2 A/AA (1 rule, disabled by
-default), Best Practices (30+ rules), WCAG AAA (3 rules, disabled by default),
-Experimental (9 rules, disabled by default), and Deprecated (7 rules, disabled
-by default).
+Omit `wcag21a` and you silently stop running WCAG 2.1 A rules such as
+`label-content-name-mismatch`. Tag-based selection also includes rules axe-core
+ships disabled by default once their tag matches; that is how the `wcag22aa`
+tag picks up `target-size` (2.5.8). Rule counts and default states change
+between axe-core releases — read `axe.getRules()` from the installed version
+instead of hard-coding a count. This repository verified the tags and the three
+AAA rules against axe-core 4.14.1; the canonical inventory recorded 4.11.1.
 
 ---
 
@@ -187,7 +189,7 @@ import AxeBuilder from '@axe-core/playwright';
 test('No WCAG 2.x AA violations', async ({ page }) => {
   await page.goto('/');
   const results = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
     .analyze();
   expect(results.violations).toEqual([]);
 });
@@ -212,25 +214,47 @@ test('No WCAG 2.x AA violations', async ({ page }) => {
 
 Canonical reference: [Beyond AA guide](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/BEYOND_AA_BEST_PRACTICES.md).
 
-Axe-core 4.11 has three Level AAA rules, all disabled by default. Run them
-separately from the AA baseline and retain incomplete results.
+Axe-core has three Level AAA rules, all disabled by default. Run them as a
+separate report so enhanced results stay distinguishable from baseline ones.
+
+```javascript
+const baseline = await new AxeBuilder({ page })
+  .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+  .analyze();
+
+const enhanced = await new AxeBuilder({ page })
+  .withRules([
+    'color-contrast-enhanced',
+    'identical-links-same-purpose',
+    'meta-refresh-no-exceptions',
+  ])
+  .analyze();
+
+const assessment = {
+  baseline: { violations: baseline.violations, incomplete: baseline.incomplete },
+  enhanced: { violations: enhanced.violations, incomplete: enhanced.incomplete },
+  tools: { axeCore: axe.version, states, scope },
+};
+```
 
 | Rule | Relevant criterion | What it does not establish |
 | --- | --- | --- |
-| `color-contrast-enhanced` | 1.4.6 Contrast (Enhanced) (AAA) | Background images, gradients, overlays, and states can prevent a reliable result. |
+| `color-contrast-enhanced` | 1.4.6 Contrast (Enhanced) (AAA) | Background images, gradients, overlays, and states can prevent a reliable result. A rule pass is not a measured 7:1 palette. |
 | `identical-links-same-purpose` | 2.4.9 Link Purpose (Link Only) (AAA) | A human must decide whether identical text and destinations are genuinely equivalent in context. |
 | `meta-refresh-no-exceptions` | 2.2.4 Interruptions and 3.2.5 Change on Request (AAA) | Timing and interruption behavior still need manual review. |
 
 `withRules([...])` runs the named rules even when disabled by default;
-`withTags(['wcag2aaa'])` runs every rule tagged AAA. Confirm rule IDs and tags
-against the installed version. Do not block merges on every enhanced result and
-do not treat a clean scan as conformance.
+`withTags(['wcag2aaa'])` runs every rule tagged AAA, including rules disabled
+by default (verified with axe-core 4.14.1). Confirm rule IDs and tags against
+the installed version. Do not block merges on every enhanced result and do not
+treat a clean scan as conformance. These three rules are not complete coverage
+of the 31 AAA criteria.
 
 ---
 
 ## Definition of Done Checklist
 
-* [ ] axe-core scans run on every PR with `wcag2a`, `wcag2aa`, `wcag21aa`, `wcag22aa` tags
+* [ ] axe-core scans run on every PR with `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22aa` tags
 * [ ] Zero critical violations in production code
 * [ ] Zero serious violations in production code (or explicit waiver with issue link)
 * [ ] All rule exclusions documented with reason and associated issue

@@ -2,8 +2,10 @@
 
 ```yaml
 canonical_source: examples/PRINT_ACCESSIBILITY_BEST_PRACTICES.md
-last_synced_commit: "bb235f3"
-last_synced_date: "2026-07-21"
+last_synced_commit: "8819d03f7e2913f402615081ccb364e834c2b4a6"
+last_synced_date: "2026-12-09"
+review_decision: updated
+last_reviewed_commit: "8819d03f7e2913f402615081ccb364e834c2b4a6"
 skill_maintainer: ""
 notes: >
   Canonical example file exists in mgifford/ACCESSIBILITY.md.
@@ -27,3 +29,7 @@ When the canonical source changes and CI flags drift:
 3. Update `SKILL.md` to reflect new requirements, changed patterns, or removed guidance
 4. Set `last_synced_commit` to the current commit SHA of `mgifford/ACCESSIBILITY.md`
 5. Rebuild: `cd skills && zip -r print.skill print/`
+
+## Review history
+
+- 2026-12-09 reviewed 8819d03f7e2913f402615081ccb364e834c2b4a6: updated - Reviewed canonical guide. Corrected the 1.4.6 claim: it applies to screen media; 7:1 print is a design preference, not a conformance claim.

@@ -3,7 +3,7 @@
 ```yaml
 canonical_source: examples/LIGHT_DARK_MODE_ACCESSIBILITY_BEST_PRACTICES.md
 last_synced_commit: "20135f40782c739be5afe78bba21a14c7eba1daf"
-last_synced_date: "2026-12-08"
+last_synced_date: "2026-12-09"
 last_reviewed_commit: "20135f40782c739be5afe78bba21a14c7eba1daf"
 review_decision: updated
 skill_maintainer: ""
@@ -28,6 +28,7 @@ notes: >
 - 2026-11-12 reviewed 25a354624bc81bb54d0cf80a88d92de24db6b326: updated - Added a web component option referencing theme-switcher, with fallback and testing boundaries.
 - 2026-12-08 reviewed 20135f40782c739be5afe78bba21a14c7eba1daf: updated - Added a concise pointer to the canonical Beyond AA guidance; AA requirements are unchanged.
 - 2026-12-08 reviewed 20135f40782c739be5afe78bba21a14c7eba1daf: updated - Expanded the concise Beyond AA pointer into criteria-specific defaults, decisions and limits; AA requirements unchanged.
+- 2026-12-09 reviewed 20135f40782c739be5afe78bba21a14c7eba1daf: updated - Reviewed canonical theme guide. Corrected 2.4.11 from Focus Appearance to Focus Not Obscured (Minimum, AA), added 2.4.13 as AAA, and fixed the Understanding links.
 
 ## How to Update This Skill
 

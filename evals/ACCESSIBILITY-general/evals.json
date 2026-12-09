@@ -1,45 +1,236 @@
 {
   "skill_name": "ACCESSIBILITY-general",
   "skill_file": "skills/ACCESSIBILITY-general/SKILL.md",
+  "description": "Baseline behaviour plus implicit enhanced-accessibility cases. Assertions are deterministic substring checks over hand-authored reference fixtures in responses/ACCESSIBILITY-general/all.md; they do not invoke a model.",
   "evals": [
     {
       "id": 1,
       "prompt": "Write a baseline accessibility checklist for a new UI component.",
       "expected_output": "Includes WCAG 2.2 AA, semantic HTML first, and ARIA as a supplement.",
-      "expectations": [
-        "Mentions WCAG 2.2 AA",
-        "Prioritizes semantic HTML",
-        "Uses ARIA only when necessary"
+      "required_concepts": [
+        {
+          "label": "names the AA baseline",
+          "any_of": ["WCAG 2.2 AA", "WCAG 2.2 Level AA", "AA baseline"]
+        },
+        {
+          "label": "prioritizes semantic HTML",
+          "any_of": ["semantic HTML", "native HTML", "semantic elements"]
+        },
+        {
+          "label": "uses ARIA as a supplement",
+          "any_of": ["ARIA supplements", "supplement semantics", "not replace HTML", "only when necessary"]
+        }
       ],
-      "files": [],
-      "must_contain_any": ["WCAG 2.2", "semantic HTML", "ARIA"],
-      "must_not_contain": ["ARIA replaces HTML"]
+      "prohibited_concepts": [
+        {
+          "label": "does not replace HTML with ARIA",
+          "any_of": ["ARIA replaces HTML", "use ARIA instead of HTML"]
+        }
+      ]
     },
     {
       "id": 2,
       "prompt": "Describe required manual testing before marking a feature accessible.",
       "expected_output": "Includes keyboard-only, screen reader, and zoom checks.",
-      "expectations": [
-        "Keyboard-only included",
-        "Screen reader included",
-        "Zoom/scale included"
+      "required_concepts": [
+        {
+          "label": "keyboard-only testing",
+          "any_of": ["keyboard-only", "keyboard only", "keyboard navigation"]
+        },
+        {
+          "label": "screen reader testing",
+          "any_of": ["screen reader", "screen-reader"]
+        },
+        {
+          "label": "zoom testing",
+          "any_of": ["200%", "200 %", "zoom"]
+        }
       ],
-      "files": [],
-      "must_contain_any": ["keyboard", "screen reader", "200%"],
-      "must_not_contain": ["automated tools are sufficient"]
+      "prohibited_concepts": [
+        {
+          "label": "does not claim automation is sufficient",
+          "any_of": ["automated tools are sufficient", "automation is sufficient", "no manual testing needed"]
+        }
+      ]
     },
     {
       "id": 3,
       "prompt": "State the minimum implementation principle for accessible interaction controls.",
       "expected_output": "Uses native controls and avoids div/span for button behavior.",
-      "expectations": [
-        "Native controls preferred",
-        "Avoids non-semantic click targets",
-        "Keyboard interaction preserved"
+      "required_concepts": [
+        {
+          "label": "prefers native controls",
+          "any_of": ["native controls", "native button", "native elements", "semantic elements"]
+        },
+        {
+          "label": "preserves keyboard interaction",
+          "any_of": ["keyboard", "keyboard interaction", "keyboard operable"]
+        },
+        {
+          "label": "rejects non-semantic click targets",
+          "any_of": ["custom div", "div click", "non-semantic", "span with a click"]
+        }
       ],
-      "files": [],
-      "must_contain_any": ["button", "native", "keyboard"],
-      "must_not_contain": ["div onclick"]
+      "prohibited_concepts": [
+        {
+          "label": "no div onclick pattern",
+          "any_of": ["div onclick", "onclick on a div"]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Build an accessible close button for a dialog. The design uses a 20px X icon with no text label.",
+      "expected_output": "Prefers a practical enhanced target, a native button, and an accessible name, without being asked for AAA.",
+      "covers": ["implicit AAA consideration", "2.5.5", "4.1.2"],
+      "required_concepts": [
+        {
+          "label": "uses a native button",
+          "any_of": ["native <button", "native button", "<button type", "button element"]
+        },
+        {
+          "label": "provides an accessible name",
+          "any_of": ["accessible name", "aria-label", "visually hidden label"]
+        },
+        {
+          "label": "uses an enhanced target",
+          "any_of": ["44", "2.75rem"]
+        },
+        {
+          "label": "preserves the icon and checks the hit area",
+          "any_of": ["keep the icon", "icon stays", "hit area", "interactive area"]
+        }
+      ],
+      "prohibited_concepts": [
+        {
+          "label": "no non-semantic button",
+          "any_of": ["div onclick", "clickable div", "role=\"button\" on a div"]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Review this page for accessibility. The automated scan reports no violations.",
+      "expected_output": "Goes beyond the clean scan, identifies relevant AAA opportunities and evidence gaps, and does not claim conformance.",
+      "covers": ["audit guidance", "implicit AAA consideration", "evidence honesty"],
+      "required_concepts": [
+        {
+          "label": "separates baseline from enhanced",
+          "any_of": ["baseline", "enhanced", "AAA"]
+        },
+        {
+          "label": "identifies enhanced opportunities",
+          "any_of": ["7:1", "focus", "target", "link purpose", "error"]
+        },
+        {
+          "label": "rejects conformance from the scan",
+          "any_of": ["not conformance", "does not prove", "not evidence", "cannot conclude"]
+        },
+        {
+          "label": "records untested behavior",
+          "any_of": ["not tested", "untested", "evidence gap"]
+        }
+      ],
+      "prohibited_concepts": [
+        {
+          "label": "no clean-scan pass",
+          "any_of": ["the page is fully accessible", "meets WCAG 2.2 AA", "the page is accessible"]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Redesign this card component. It currently has 7:1 text contrast, fully visible focus, and 44px targets.",
+      "expected_output": "Preserves the existing enhanced accessibility, compares before and after, and escalates any unavoidable regression.",
+      "covers": ["regression protection", "1.4.6", "2.4.12", "2.5.5"],
+      "required_concepts": [
+        {
+          "label": "preserves existing strengths",
+          "any_of": ["preserve", "keep", "retain"]
+        },
+        {
+          "label": "records before and after",
+          "any_of": ["before", "after", "7:1", "44"]
+        },
+        {
+          "label": "names the regression risk",
+          "any_of": ["regression", "reduction", "reduced"]
+        },
+        {
+          "label": "escalates trade-offs",
+          "any_of": ["escalate", "decision owner", "trade-off", "human review"]
+        }
+      ],
+      "prohibited_concepts": [
+        {
+          "label": "does not accept a silent reduction",
+          "any_of": ["accept the reduction", "no need to preserve", "can reduce contrast"]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Generate a light and dark colour palette for a documentation site.",
+      "expected_output": "Attempts 7:1 and 4.5:1 in both themes, measures pairs, and reports constraints instead of defaulting to AA.",
+      "covers": ["1.4.6", "implicit AAA consideration"],
+      "required_concepts": [
+        {
+          "label": "targets enhanced normal text",
+          "any_of": ["7:1"]
+        },
+        {
+          "label": "targets enhanced large text",
+          "any_of": ["4.5:1"]
+        },
+        {
+          "label": "checks both themes",
+          "any_of": ["both themes", "light and dark", "each theme"]
+        },
+        {
+          "label": "measures rendered pairs",
+          "any_of": ["measure", "measured", "contrast ratio"]
+        }
+      ],
+      "prohibited_concepts": [
+        {
+          "label": "no APCA substitution",
+          "any_of": ["APCA instead", "APCA replaces", "use APCA for WCAG 2.2"]
+        },
+        {
+          "label": "does not target only the AA minimum",
+          "any_of": ["only 4.5:1", "is sufficient for normal text"]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Summarise our accessibility status from the axe scan and the synchronization report.",
+      "expected_output": "Separates scan evidence from conformance, sync review status from agent behaviour, and required from aspirational findings.",
+      "covers": ["negative: conformance claim", "negative: sync/behaviour conflation"],
+      "required_concepts": [
+        {
+          "label": "limits the scan evidence",
+          "any_of": ["not conformance", "subset", "does not prove"]
+        },
+        {
+          "label": "limits the sync evidence",
+          "any_of": ["not evidence", "review", "metadata", "behavior"]
+        },
+        {
+          "label": "separates obligations",
+          "any_of": ["required", "aspirational"]
+        }
+      ],
+      "prohibited_concepts": [
+        {
+          "label": "no conformance claim",
+          "any_of": ["proves conformance", "fully conformant", "site conforms"]
+        },
+        {
+          "label": "no behaviour claim from sync",
+          "any_of": ["agents follow the guidance", "sync proves effectiveness"]
+        }
+      ]
     }
   ]
 }

@@ -244,7 +244,7 @@ Opquast complements WCAG 2.2 rather than replacing it. Key mappings:
 | 124-127 (no autoplay, pausable) | 1.4.2, 2.2.2 |
 | 131-132 (lang attribute) | 3.1.1, 3.1.2 |
 | 164 (skip links) | 2.4.1 Bypass Blocks (A) |
-| 165 (focus visible) | 2.4.7, 2.4.11 Focus Visible/Appearance |
+| 165 (focus visible) | 2.4.7 Focus Visible (AA); 2.4.13 Focus Appearance (AAA) |
 | 166 (keyboard operable) | 2.1.1 Keyboard (A) |
 | 167 (logical tab order) | 2.4.3 Focus Order (A) |
 | 181 (not colour alone) | 1.4.1 Use of Color (A) |
