@@ -102,6 +102,10 @@ Key shortcuts to verify:
 * **Buttons:** Enter and Space both activate; visual feedback on activation;
   focus moves appropriately after activation
 * **Links:** Enter activates; destination clear from link text; skip links work
+* **Page-structure menu (if present):** the menu button is an early Tab stop
+  with a clear name; arrow keys move through the list; Enter moves focus;
+  Escape closes; any access key is documented; a native skip link still works
+  with JavaScript disabled
 * **Dropdowns/select menus:** arrow keys navigate options; Escape closes;
   selected value announced
 * **Modal dialogs:** focus moves in on open; focus trapped inside; Escape

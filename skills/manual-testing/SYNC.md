@@ -2,9 +2,9 @@
 
 ```yaml
 canonical_source: examples/MANUAL_ACCESSIBILITY_TESTING_GUIDE.md
-last_synced_commit: "c73109664569b19ba46a108197bbeecea9a5106f"
+last_synced_commit: "a9a83eebd943d7bbfd5e7e75598ee5b5318138d5"
 last_synced_date: "2026-12-09"
-last_reviewed_commit: "c73109664569b19ba46a108197bbeecea9a5106f"
+last_reviewed_commit: "a9a83eebd943d7bbfd5e7e75598ee5b5318138d5"
 review_decision: updated
 skill_maintainer: ""
 notes: >
@@ -36,6 +36,7 @@ notes: >
 - 2026-12-09 reviewed c73109664569b19ba46a108197bbeecea9a5106f: updated - Reviewed canonical testing guide. Corrected the focus criterion list: 2.4.11 is Focus Not Obscured (Minimum, AA); 2.4.12 and 2.4.13 are AAA. No requirement level was changed.
 - 2026-12-09 reviewed c73109664569b19ba46a108197bbeecea9a5106f: updated - Added a repair-verification note requiring the original condition to be rerun with before/after evidence. Manual procedures unchanged; catalogue remains unmerged.
 - 2026-12-09 reviewed c73109664569b19ba46a108197bbeecea9a5106f: updated - Second review after adding the tool-availability reporting subsection. Manual procedures unchanged; catalogue remains unmerged.
+- 2026-12-09 reviewed a9a83eebd943d7bbfd5e7e75598ee5b5318138d5: updated - Added a conditional page-structure menu keyboard check (early Tab stop, clear name, arrows, Enter, Escape, documented access key, no-JS skip link).
 
 ## How to Update This Skill
 

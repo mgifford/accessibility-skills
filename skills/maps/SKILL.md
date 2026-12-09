@@ -101,6 +101,13 @@ one string, losing navigable structure. `alt=""` is appropriate only when
 purely decorative or the same info is already fully available nearby — never
 call a meaningful or interactive map decorative to hide accessibility problems.
 
+A useful drafting formula is **map topic + geographic scope + key pattern +
+pointer to details** — a drafting aid, not a required sentence structure:
+
+* Weak: “A map showing locations in Minneapolis.”
+* Better: “Map of 14 emergency cooling centers in Hennepin County, concentrated
+  along the downtown corridor. Full address list follows.”
+
 ---
 
 ## Critical: Structured Alternatives Matching the Task
@@ -185,6 +192,15 @@ results is useful to screen reader, keyboard, switch, speech-input, mobile,
 low-bandwidth, and cognitively disabled users — don't reveal it only on
 keyboard focus.
 
+### Status messages and batching
+
+A continuous feed must not become continuous speech. Coalesce updates and
+announce a completed summary (“3 new alerts; 2 routes changed”); for
+high-frequency data, prefer a user-triggered “Announce changes” action. Any
+polling or batching interval is illustrative, not a WCAG requirement — test the
+resulting announcement rate with a screen reader and keep important results in
+persistent headings, lists, or tables.
+
 ---
 
 ## Serious: Third-Party Map Embeds
@@ -208,7 +224,12 @@ claim without testing the current rendered experience.
 testing supports a change (e.g., Leaflet's container/markers are keyboard
 operable by default — plugins can degrade that). Pin the version, review
 release notes, retest after updates — do not recommend a plugin as
-universally accessible or use unpinned `@latest` in production.
+universally accessible or use unpinned `@latest` in production. Check current
+upstream guidance instead of copying version-specific recipes:
+[OpenLayers Map API](https://openlayers.org/en/latest/apidoc/module-ol_Map-Map.html)
+(the target element needs a configured `tabindex`) and
+[Esri keyboard accessibility](https://www.esri.com/arcgis-blog/products/js-api-arcgis/developers/navigate-maps-your-way-new-keyboard-accessibility-features)
+(documents the 5.2 focus-region behaviour).
 
 ---
 
@@ -304,6 +325,15 @@ to identify controls/states/graphical objects ≥3:1 (WCAG 1.4.11); focus
 indicators need enough contrast against whatever they touch. Do not claim
 every pixel, aerial photo, or incidental label must meet one universal ratio
 — evaluate the authored information actually needed to understand/operate the map.
+
+**Basemap and marker visibility:** a marker over imagery has no single
+background colour, so never claim one ratio for a marker against a basemap
+tile. Give markers a halo, outline, or opaque backing, measure against that
+backing, and test it over representative light, dark, satellite, terrain, and
+high-contrast tiles. Offer a muted or desaturated basemap as an optional aid
+where it helps, but don't impose it — suppression can remove context. Review
+clutter at representative extents; don't turn an arbitrary label count into a
+universal rule.
 
 ---
 
@@ -505,6 +535,8 @@ testing are required.
 * [ ] Large marker sets use a tested navigation model, not hundreds of Tab stops
 * [ ] Marker popups are non-modal unless genuinely modal; focus returns to trigger on close
 * [ ] Colour not used as sole differentiator; legend provided; tested in forced-colours mode
+* [ ] Markers stay distinguishable over every basemap via halo/backing; any ratio measured against the backing
+* [ ] High-frequency updates batched; announcement rate tested with a screen reader
 * [ ] Targets meet 24×24px minimum; 44×44px used for primary controls where practical
 * [ ] Pinch/drag/path gestures have single-pointer button alternatives
 * [ ] Map controls/alternatives usable at 200%/400% zoom and narrow viewports

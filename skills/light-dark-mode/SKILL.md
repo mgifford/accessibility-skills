@@ -24,17 +24,21 @@ HTML, CSS, or JavaScript.
 
 ---
 
-## Critical Rule: Focus Is Navigation, Not Selection
+## Critical Rule: No Preview on Hover or Focus
 
-**A theme must not change until the user explicitly activates an option.**
+**A theme must not change merely because the pointer hovers an option or focus
+enters the group.**
 
-Moving keyboard focus or pointer hover across theme choices MUST NOT preview,
-select, or apply a theme. Tabbing across System, Light, and Dark MUST leave the
-page colours unchanged until the user presses Enter or Space.
+With native radios, the checked radio changes only through a deliberate
+selection — arrow keys, Space, or a pointer click — and the theme applies once
+at that point. That is committed selection, not a preview.
 
-This is a **Critical** requirement. Violations cause colour flashing during
-keyboard navigation and disorient users with vestibular disorders, cognitive
-disabilities, and low vision.
+Do not add focus or hover handlers that apply a theme, and do not build a
+"hover to preview" variant. The user must always be able to choose another
+option and land on a theme they selected.
+
+This is a **Critical** requirement. Preview flashing disorients users with
+vestibular disorders, cognitive disabilities, and low vision.
 
 ---
 
@@ -44,9 +48,9 @@ All colour themes **must** meet WCAG 2.2 Level AA contrast in **both** light and
 dark modes, including forced-colours / high contrast modes. Test all three —
 not just the default.
 
-## Required: Three-Option Theme Selector Pattern
+## Required: Three-Option Theme Selector
 
-Use a visible three-option selector that shows all three options at the same time:
+Use a single-choice selector that shows all three preferences at the same time:
 
 * System
 * Light
@@ -54,47 +58,61 @@ Use a visible three-option selector that shows all three options at the same tim
 
 ### Interaction pattern requirements
 
-* MUST use a labelled group containing three native `<button type="button">` elements
-* MUST use `aria-pressed="true"` for the selected option and `aria-pressed="false"` for others
-* MUST NOT use a single cycling button
-* MUST NOT use a two-state light/dark toggle
-* MUST NOT use a menu that hides the available options
-* MUST NOT use custom `role="radio"` elements
-* MUST NOT use a radiogroup that changes theme when arrow-key focus moves
+* MUST use a native single-choice control: a `<fieldset>` with a `<legend>` and
+  three native radios sharing one `name` (preferred), or a native `<select>`
+* MUST keep all three preferences present and reachable; a persistent radio
+  group shows them simultaneously, and a constrained header may open the group
+  from a labelled button
+* MUST expose the stored preference through the checked radio (or the select's
+  selected option) — exactly one choice active
+* MUST NOT implement the selector as three independent toggle buttons with
+  `aria-pressed`; `aria-pressed` is a two-state per-button property and does
+  not express mutual exclusion
+* MUST NOT use custom `role="radio"` elements or re-implement arrow behaviour
+* MUST NOT use a single cycling button or a two-state light/dark toggle
+* MUST NOT hide the options behind a menu of unrelated actions
 * MUST NOT use hover or focus previews
-* MUST NOT automatically select when a user merely tabs to an option
+* MUST NOT change the theme merely because focus enters the group
+
+An "available-action buttons" model (showing only the changes currently
+available) is also acceptable when it follows the canonical constraints: no
+`aria-pressed` or radio roles, persistent text naming the preference and the
+resolved appearance, and defined focus placement when an activated button
+disappears.
 
 ### Keyboard requirements
 
-The selector MUST work with standard native button behaviour. Users MUST be able to:
+A radio group MUST rely on native radio behaviour. Users MUST be able to:
 
-* Tab to each option
-* Use Shift+Tab to move backwards
-* Activate an option with Enter
-* Activate an option with Space
-* Activate an option with mouse, touch, switch device, voice control, or other pointer
+* Tab to the group — the checked radio is one Tab stop
+* Tab and Shift+Tab to leave the group
+* Use arrow keys to move between choices and select
+* Press Space to select the focused choice
+* Use mouse, touch, switch device, voice control, or other pointer
 
-Moving focus between the options MUST NOT change the theme. The theme MUST
-change only after deliberate activation.
+Native radios select as arrow keys move between them. That immediate
+application is expected single-choice behaviour; do not intercept the arrow
+keys to make selection require a second activation. Do NOT add custom keyboard
+handlers or `role="radio"` markup. For a native `<select>`, Tab to it and use
+the platform's native open and choose keys; do not replace it with a custom
+listbox.
 
-Do NOT add unnecessary custom keyboard handlers where native button behaviour
-already provides the required functionality.
+### Prevent colour flashing during interaction
 
-### Prevent colour flashing during keyboard navigation
+Apply the theme only from the control's `change` event, never from `focus`,
+`mouseenter`, or a polling loop. Hovering or tabbing into the group must leave
+the page colours unchanged; moving the checked radio with the arrow keys
+applies the newly selected preference once.
 
-Theme changes MUST occur only after explicit activation. Moving keyboard focus
-or pointer hover across theme choices MUST NOT preview, select, or apply a theme.
-
-Tabbing across System, Light, and Dark MUST leave the page colours unchanged
-until the user presses Enter or Space.
+Do not animate the change by default; see Reduced Motion.
 
 ### Web component option
 
 A custom element may generate or enhance the selector, but it must still render
-native radios or buttons with the same semantics, keyboard behaviour, and clear
-selected state. Preserve System/Light/Dark, storage failure handling, and a
-usable no-JavaScript fallback where the control is essential. A custom element
-name is not an accessible role or name.
+native radios (or a native `select`) with the same semantics, keyboard
+behaviour, and clear selected state. Preserve System/Light/Dark, storage failure
+handling, and a usable no-JavaScript fallback where the control is essential. A
+custom element name is not an accessible role or name.
 
 [`<theme-switcher>`](https://github.com/aarongustafson/theme-switcher) is one
 reviewed reference. It writes `data-theme` and leaves colours to CSS; its
@@ -106,44 +124,42 @@ Check the [component registry](https://github.com/mgifford/ACCESSIBILITY.md/blob
 
 ## Required: HTML Structure
 
-Use a group with an accessible label containing three native buttons:
+Use a fieldset with a legend and three native radios. Each `value` is a stored
+preference; the checked radio exposes the active one.
 
 ```html
-<div role="group" aria-label="Colour theme">
-  <button
-    type="button"
-    class="theme-mode-btn"
-    aria-pressed="false"
-    data-theme-value="system">
+<fieldset class="theme-selector">
+  <legend class="visually-hidden">Colour theme</legend>
+
+  <label class="theme-option">
+    <input type="radio" name="theme-mode" value="system" checked>
     <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20">
       <path fill="none" stroke="currentColor" stroke-width="2" d="M3 4h18v12H3zM8 20h8"/>
     </svg>
     <span>System</span>
-  </button>
+  </label>
 
-  <button
-    type="button"
-    class="theme-mode-btn"
-    aria-pressed="false"
-    data-theme-value="light">
+  <label class="theme-option">
+    <input type="radio" name="theme-mode" value="light">
     <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20">
       <circle cx="12" cy="12" r="5" fill="currentColor"/>
     </svg>
     <span>Light</span>
-  </button>
+  </label>
 
-  <button
-    type="button"
-    class="theme-mode-btn"
-    aria-pressed="true"
-    data-theme-value="dark">
+  <label class="theme-option">
+    <input type="radio" name="theme-mode" value="dark">
     <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20">
       <path fill="currentColor" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
     </svg>
     <span>Dark</span>
-  </button>
-</div>
+  </label>
+</fieldset>
 ```
+
+Keep the radios in the accessibility tree — do not use `display:none` on them.
+A server-rendered page can mark the stored preference `checked` in the markup;
+otherwise the main script sets it on load.
 
 ---
 
@@ -304,7 +320,7 @@ Component styles MUST read from the tokens above rather than hardcode colour val
 The selected state MUST NOT be communicated through colour alone. Use multiple
 cues such as:
 
-* `aria-pressed`
+* The native checked state of the radio
 * A visible checkmark or icon
 * A thicker or otherwise distinct border
 * Font-weight
@@ -314,7 +330,16 @@ Focus and selected state MUST be visually distinguishable from one another. A
 focused but unselected option MUST NOT look identical to the selected option.
 
 ```css
-.theme-mode-btn {
+.theme-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.theme-option {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -327,19 +352,23 @@ focused but unselected option MUST NOT look identical to the selected option.
   cursor: pointer;
 }
 
-/* Focus indicator — visible outline, not box-shadow */
-.theme-mode-btn:focus-visible {
+/* Focus indicator on the whole option, not only the small radio */
+.theme-option:has(input:focus-visible) {
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
 }
 
 /* Selected state — distinct from focus */
-.theme-mode-btn[aria-pressed="true"] {
+.theme-option:has(input:checked) {
   border-color: var(--color-link);
   font-weight: 600;
   background: var(--color-background);
 }
 ```
+
+`:has()` is widely supported. Where it is unavailable, the native checked radio
+still communicates selection — do not hide the radio and rely only on the
+label's colour.
 
 Use `:focus-visible` with a real outline. Do NOT remove the outline unless it
 is replaced by an equal or stronger visible focus indicator.
@@ -362,7 +391,7 @@ Use system colours where appropriate within `@media (forced-colors: active)`.
 
 Ensure that:
 
-* Button boundaries remain visible
+* Option boundaries remain visible
 * The selected option remains identifiable
 * The focused option remains identifiable
 * Selected and focused states remain distinct
@@ -373,18 +402,18 @@ reason and the resulting colours are tested.
 
 ```css
 @media (forced-colors: active) {
-  .theme-mode-btn {
+  .theme-option {
     border: 2px solid ButtonText;
     color: ButtonText;
     background: ButtonFace;
   }
 
-  .theme-mode-btn:focus-visible {
+  .theme-option:has(input:focus-visible) {
     outline: 2px solid Highlight;
     outline-offset: 2px;
   }
 
-  .theme-mode-btn[aria-pressed="true"] {
+  .theme-option:has(input:checked) {
     border-color: Highlight;
     outline: 2px solid Highlight;
     outline-offset: 2px;
@@ -499,8 +528,8 @@ rather than thresholds.
 
 ## Required: Accessible Naming and Status
 
-Use visible text labels: System, Light, Dark. Icons MAY supplement the labels
-but MUST NOT replace them.
+The fieldset legend names the group; use visible text labels System, Light,
+Dark. Icons MAY supplement the labels but MUST NOT replace them.
 
 Decorative icons MUST use:
 
@@ -508,23 +537,27 @@ Decorative icons MUST use:
 <svg aria-hidden="true" focusable="false">...</svg>
 ```
 
-Do NOT dynamically replace stable button labels with phrases such as:
+Do NOT dynamically replace stable option labels with phrases such as:
 
 * Switch to dark
 * Current dark mode
 * Use system dark
 
-The button label SHOULD describe the preference the button selects. The
-selected state is communicated through `aria-pressed`.
+Each label SHOULD describe the preference the option selects. The checked radio
+communicates which preference is active — do not fake selection with
+`aria-pressed` or colour alone.
 
 It is acceptable to include a separate status message explaining the resolved
 system theme, for example:
 
 ```html
 <p class="visually-hidden" aria-live="polite" id="theme-status">
-  System preference currently uses dark mode.
+  Theme preference: System. Current appearance: Dark.
 </p>
 ```
+
+When System is active, communicate both the stored preference and the resolved
+appearance; do not collapse them into one value.
 
 Do NOT make this announcement excessively verbose. Avoid announcing the same
 state repeatedly when nothing has changed.
@@ -639,28 +672,33 @@ all code samples. Do NOT provide fragments that contradict one another.
       <a href="/about">About</a>
     </nav>
 
-    <div role="group" aria-label="Colour theme" id="theme-selector">
-      <button type="button" class="theme-mode-btn" aria-pressed="false" data-theme-value="system">
+    <fieldset class="theme-selector" id="theme-selector">
+      <legend class="visually-hidden">Colour theme</legend>
+
+      <label class="theme-option">
+        <input type="radio" name="theme-mode" value="system" checked>
         <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20">
           <path fill="none" stroke="currentColor" stroke-width="2" d="M3 4h18v12H3zM8 20h8"/>
         </svg>
         <span>System</span>
-      </button>
+      </label>
 
-      <button type="button" class="theme-mode-btn" aria-pressed="false" data-theme-value="light">
+      <label class="theme-option">
+        <input type="radio" name="theme-mode" value="light">
         <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20">
           <circle cx="12" cy="12" r="5" fill="currentColor"/>
         </svg>
         <span>Light</span>
-      </button>
+      </label>
 
-      <button type="button" class="theme-mode-btn" aria-pressed="true" data-theme-value="dark">
+      <label class="theme-option">
+        <input type="radio" name="theme-mode" value="dark">
         <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20">
           <path fill="currentColor" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
         </svg>
         <span>Dark</span>
-      </button>
-    </div>
+      </label>
+    </fieldset>
   </header>
 
   <main>
@@ -675,7 +713,7 @@ all code samples. Do NOT provide fragments that contradict one another.
     (function() {
       var STORAGE_KEY = 'theme-mode';
       var VALID_MODES = ['system', 'light', 'dark'];
-      var buttons = document.querySelectorAll('.theme-mode-btn');
+      var radios = document.querySelectorAll('input[name="theme-mode"]');
       var prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
       var statusEl = document.getElementById('theme-status');
       var currentMode = 'system';
@@ -704,12 +742,16 @@ all code samples. Do NOT provide fragments that contradict one another.
         return mode;
       }
 
-      function updateButtons(activeMode) {
-        for (var i = 0; i < buttons.length; i++) {
-          var btn = buttons[i];
-          var isActive = btn.getAttribute('data-theme-value') === activeMode;
-          btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      function syncRadios(activeMode) {
+        for (var i = 0; i < radios.length; i++) {
+          radios[i].checked = radios[i].value === activeMode;
         }
+      }
+
+      function announce(mode) {
+        if (!statusEl) return;
+        statusEl.textContent = 'Theme preference: ' + mode +
+          '. Current appearance: ' + resolveTheme(mode) + '.';
       }
 
       function applyMode(mode) {
@@ -717,19 +759,19 @@ all code samples. Do NOT provide fragments that contradict one another.
         var resolved = resolveTheme(mode);
         document.documentElement.setAttribute('data-theme-mode', mode);
         document.documentElement.setAttribute('data-theme', resolved);
-        updateButtons(mode);
+        syncRadios(mode);
       }
 
-      function handleActivation(event) {
-        var btn = event.currentTarget;
-        var mode = btn.getAttribute('data-theme-value');
+      function handleSelection(event) {
+        var mode = event.target.value;
         setStoredMode(mode);
         applyMode(mode);
+        announce(mode);
       }
 
-      /* Attach click handlers — no keyboard handlers needed */
-      for (var i = 0; i < buttons.length; i++) {
-        buttons[i].addEventListener('click', handleActivation);
+      /* Native radios handle arrow-key selection; no key handlers needed */
+      for (var i = 0; i < radios.length; i++) {
+        radios[i].addEventListener('change', handleSelection);
       }
 
       /* Listen for OS preference changes */
@@ -760,12 +802,25 @@ to return to System.
 
 ### Focus-triggered preview
 
-JavaScript that changes the theme in a focus or arrow-key handler.
+JavaScript that applies a theme from focus, hover, or pointer handlers, or that
+previews a theme before the user commits a choice.
 
-### Incorrect radio implementation
+### Three toggle buttons with aria-pressed
 
-A radiogroup where arrow keys both move focus and immediately change the entire
-page theme.
+Three independent buttons, each with `aria-pressed`, presented as one
+single-choice selector. Pressed is not mutually exclusive, so assistive
+technology cannot tell that the options are alternatives to one another.
+
+### Intercepted radio keys
+
+A native radio group whose arrow keys are overridden to move focus without
+selecting, or a custom `role="radio"` widget that re-implements native
+behaviour incorrectly.
+
+### Hidden radio
+
+Hiding the native radios (`display:none`) while a styled label pretends to be
+the control, leaving no accessible native radio to focus, check, or announce.
 
 ### Incorrect persistence
 
@@ -787,8 +842,8 @@ avoidable flash of the wrong theme.
 
 ### Dynamic label confusion
 
-Changing the selected option's accessible name instead of keeping its label
-stable and exposing selection with `aria-pressed`.
+Changing labels instead of keeping them stable and exposing selection with the
+checked radio.
 
 ---
 
@@ -810,15 +865,17 @@ Before shipping, verify all of the following:
 ### Keyboard
 
 1. Load the page.
-2. Tab to the theme selector.
-3. Continue tabbing through System, Light, and Dark.
-4. Confirm that the page theme does NOT change as focus moves.
-5. Press Enter on an unselected option.
-6. Confirm that the theme changes once.
-7. Press Space on another option.
-8. Confirm that the theme changes once.
-9. Confirm that focus remains visible.
-10. Confirm that the selected state and focus state are distinguishable.
+2. Tab to the theme selector — focus lands on the checked radio and the group is
+   one Tab stop.
+3. Press Tab again: focus leaves the group and the theme did not change.
+4. Shift+Tab back into the group.
+5. Use Down/Right and Up/Left arrows: focus moves, the newly checked preference
+   applies once.
+6. Press Space on the focused radio.
+7. Confirm that the theme changes once per selection.
+8. Confirm that focus remains visible.
+9. Confirm that the selected and focused states are distinguishable.
+10. Confirm that hovering or tabbing into the group does not change the theme.
 
 ### System mode
 
@@ -861,26 +918,27 @@ Test with at least:
 
 Confirm that assistive technology announces:
 
-* The group label
-* Each button label
-* Pressed or not pressed state
+* The group label (legend)
+* Each radio's label
+* Radio role, checked state, and position in the group
 
 ### Visual stability
 
-Record or observe keyboard traversal through the selector. Confirm that no
-colour scheme is previewed while tabbing.
+Record or observe hover and tab traversal into the selector. Confirm that no
+colour scheme is previewed; changing the checked radio with the arrow keys
+applies once.
 
 ### Automated tests
 
 Inspect the repository's existing testing conventions and add tests where the
 project supports them. Tests SHOULD verify, where practical:
 
-* All three options exist
-* All options are native buttons
-* Only one option has `aria-pressed="true"`
+* All three options exist as `input[type="radio"]` sharing one `name`
+* The group is a `fieldset` with a `legend`
+* Exactly one radio is checked and it matches `data-theme-mode`
+* No `aria-pressed` or custom `role="radio"` is used
 * Focus alone does not change the theme
-* Click activation changes the theme
-* Keyboard activation changes the theme
+* Selecting a radio changes the theme
 * System tracks `prefers-color-scheme`
 * An explicit Light or Dark selection ignores later system changes
 * Invalid stored values fall back to System
@@ -923,9 +981,10 @@ Satisfying individual criteria does not establish Level AAA conformance.
 * [ ] Focus rings use `outline`, not `box-shadow` alone
 * [ ] Information not conveyed by colour alone — icon + text + colour
 * [ ] Focus indicators visible and meeting 3:1 in all modes
-* [ ] Three-option selector with System, Light, and Dark visible simultaneously
-* [ ] Selector uses native `<button type="button">` with `aria-pressed`
-* [ ] Theme changes only on explicit activation (Enter, Space, click)
+* [ ] Three-option selector with System, Light, and Dark visible simultaneously, or a labelled disclosure that opens the same radio group
+* [ ] Selector uses native `<input type="radio">` in a `fieldset` with a `legend`, exactly one checked
+* [ ] No `aria-pressed` or custom `role="radio"`; selection exposed by the checked radio
+* [ ] Theme changes once on selection; hover and focus alone do NOT change it
 * [ ] Focus alone does NOT change the theme
 * [ ] In `system` mode, theme resolves from `prefers-color-scheme` and auto-updates
 * [ ] `localStorage` access wrapped in `try/catch`
@@ -935,7 +994,7 @@ Satisfying individual criteria does not establish Level AAA conformance.
 * [ ] SVGs use `currentColor`
 * [ ] `color-mix()` and `contrast-color()` gated behind `@supports` with explicit fallback values
 * [ ] Browser support, forced colours, light/dark, contrast preferences, and manual WCAG contrast are verified, or gaps are recorded
-* [ ] Keyboard user can tab across all options without changing page colours
+* [ ] Keyboard user can Tab into the group and use arrow keys without a preview
 
 ---
 

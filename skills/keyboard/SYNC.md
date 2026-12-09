@@ -2,10 +2,10 @@
 
 ```yaml
 canonical_source: examples/KEYBOARD_ACCESSIBILITY_BEST_PRACTICES.md
-last_synced_commit: "20135f40782c739be5afe78bba21a14c7eba1daf"
+last_synced_commit: "a9a83eebd943d7bbfd5e7e75598ee5b5318138d5"
 last_synced_date: "2026-12-09"
 review_decision: updated
-last_reviewed_commit: "20135f40782c739be5afe78bba21a14c7eba1daf"
+last_reviewed_commit: "a9a83eebd943d7bbfd5e7e75598ee5b5318138d5"
 skill_maintainer: ""
 notes: >
   Canonical example file exists in mgifford/ACCESSIBILITY.md.
@@ -39,3 +39,4 @@ When the canonical source changes and CI flags drift:
 - 2026-12-08 reviewed 20135f40782c739be5afe78bba21a14c7eba1daf: updated - Expanded the concise Beyond AA pointer into criteria-specific defaults, decisions and limits; AA requirements unchanged.
 - 2026-12-09 reviewed 20135f40782c739be5afe78bba21a14c7eba1daf: updated - Reviewed canonical enhanced-focus guidance. Added clipping, sticky, overlay, scroll, and zoom verification and clarified the 2.4.11 AA and 2.4.12 AAA distinction.
 - 2026-12-09 reviewed 20135f40782c739be5afe78bba21a14c7eba1daf: updated - Added a conditional canonical-repair retrieval note. Keyboard implementation and verification guidance unchanged; no catalogue dependency recorded because the catalogue is unmerged.
+- 2026-12-09 reviewed a9a83eebd943d7bbfd5e7e75598ee5b5318138d5: updated - Added a pointer that a page-structure menu such as SkipTo can supplement the skip link; native skip link and landmarks remain required.

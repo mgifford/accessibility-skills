@@ -144,6 +144,11 @@ use `tabindex="-1"` on `<main>` for reliable programmatic focus; ensure sticky
 headers don't obscure the destination. WCAG also permits other conforming
 bypass mechanisms (headings, landmarks) depending on the conformance approach.
 
+When a page has many landmarks and headings, a page-structure menu such as
+[SkipTo](https://github.com/paypal/skipto) can supplement the skip link; see the
+`anchor-links` skill for the requirements and caveats. It never replaces the
+native skip link.
+
 ---
 
 ## Serious: Current Location (`aria-current`)

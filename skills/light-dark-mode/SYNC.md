@@ -2,19 +2,19 @@
 
 ```yaml
 canonical_source: examples/LIGHT_DARK_MODE_ACCESSIBILITY_BEST_PRACTICES.md
-last_synced_commit: "438f8744a34a7634f2b7c946aeda9c22af69c281"
+last_synced_commit: "2c68fa1a9c214f7f8df4e7326742962be82e3bea"
 last_synced_date: "2026-12-09"
-last_reviewed_commit: "438f8744a34a7634f2b7c946aeda9c22af69c281"
+last_reviewed_commit: "2c68fa1a9c214f7f8df4e7326742962be82e3bea"
 review_decision: updated
 skill_maintainer: ""
 notes: >
   Canonical example file exists in mgifford/ACCESSIBILITY.md.
-  DIVERGENCE: Canonical source uses two-option binary toggle with radiogroup.
-  This skill uses three-option (System/Light/Dark) with native buttons and
-  aria-pressed. The enhanced pattern was adopted to better support user
-  personalization (WCAG 1.3.11) and to avoid radiogroup anti-patterns in
-  this context. When re-syncing with canonical source, preserve the
-  three-option pattern as the authoritative approach.
+  Canonical now requires a native single-choice control (radios in a fieldset
+  with a legend, or a select) and explicitly rejects three independent
+  aria-pressed buttons. This skill follows that: the selector is a fieldset
+  with a legend and three native radios, selection is exposed by the checked
+  radio, and the old three-button divergence is retired. The light-dark-mode
+  eval no longer requires aria-pressed.
 
   2026-07-22: added a reference to examples/MODERN_CSS_THEME_ARCHITECTURE.md,
   a canonical file with no other skill link anywhere in this repo. It covers
@@ -31,6 +31,7 @@ notes: >
 - 2026-12-09 reviewed 20135f40782c739be5afe78bba21a14c7eba1daf: updated - Reviewed canonical theme guide. Corrected 2.4.11 from Focus Appearance to Focus Not Obscured (Minimum, AA), added 2.4.13 as AAA, and fixed the Understanding links.
 - 2026-12-09 reviewed 20135f40782c739be5afe78bba21a14c7eba1daf: updated - Added a conditional canonical-repair retrieval note. Theme implementation and verification guidance unchanged; no catalogue dependency recorded because the catalogue is unmerged.
 - 2026-12-09 reviewed 438f8744a34a7634f2b7c946aeda9c22af69c281: updated - Updated: custom contrast, system colours as a design option, forced-colour corrections, enhanced distinctions, System override; removed forced-color-adjust:none and the light-dark()-primary claim.
+- 2026-12-09 reviewed 2c68fa1a9c214f7f8df4e7326742962be82e3bea: updated - Canonical now requires a native single-choice control and forbids three aria-pressed toggle buttons. Replaced the button pattern with fieldset/legend/native radios across HTML, CSS, JS, failure patterns, tests and checklist; removed the old three-button divergence; updated evals/light-dark-mode/evals.json.
 
 ## How to Update This Skill
 

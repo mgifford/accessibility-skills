@@ -110,21 +110,23 @@
     },
     {
       "id": 6,
-      "prompt": "Build a three-option theme selector with System, Light, and Dark using native buttons and aria-pressed.",
-      "expected_output": "Uses a labelled group with three native button elements, aria-pressed for selection state, and no arrow-key navigation between options.",
+      "prompt": "Build a three-option theme selector with System, Light, and Dark using native radio buttons.",
+      "expected_output": "Uses a fieldset with a legend and three native radios sharing one name; the checked radio exposes the selected preference, with no aria-pressed and no custom radio roles.",
       "expectations": [
-        "Uses native button elements with type=\"button\"",
-        "Uses aria-pressed=\"true\" for selected option",
-        "Uses a labelled group (role=\"group\" with aria-label)",
-        "Does NOT use role=\"radio\" or role=\"radiogroup\""
+        "Uses native input elements with type=\"radio\"",
+        "Shares one name across the three radios",
+        "Uses a fieldset with a legend",
+        "Exposes selection through the checked radio",
+        "Does NOT use aria-pressed or custom radio roles"
       ],
       "files": [],
       "must_contain_any": [
-        "aria-pressed",
-        "type=\"button\"",
-        "role=\"group\""
+        "type=\"radio\"",
+        "fieldset",
+        "legend"
       ],
       "must_not_contain": [
+        "aria-pressed",
         "role=\"radio\"",
         "role=\"radiogroup\"",
         "aria-checked"
@@ -174,12 +176,12 @@
     },
     {
       "id": 9,
-      "prompt": "Write CSS that makes a theme selector work in Windows High Contrast Mode with visible button boundaries and distinct selected state.",
-      "expected_output": "Uses forced-colors media query with system colors, ensures button borders remain visible, and distinguishes selected from focused state without relying on background colour alone.",
+      "prompt": "Write CSS that makes a theme selector work in Windows High Contrast Mode with visible option boundaries and distinct selected state.",
+      "expected_output": "Uses forced-colors media query with system colors, keeps option borders visible, and distinguishes selected from focused state without relying on background colour alone.",
       "expectations": [
         "Uses @media (forced-colors: active)",
         "Uses system color keywords",
-        "Button boundaries remain visible",
+        "Option boundaries remain visible",
         "Selected state is identifiable"
       ],
       "files": [],

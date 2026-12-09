@@ -73,11 +73,19 @@ Before changing a skill that mirrors `ACCESSIBILITY.md`:
 
 Do not edit `SYNC.md` metadata by hand to make a check pass. Do not edit the
 canonical guide merely to match the skill. Do not commit, push, or merge
-without authorization. See [SYNC_WORKFLOW.md](./docs/SYNC_WORKFLOW.md).
+without authorization. All changes land through a pull request; see
+[Pull Requests](#pull-requests). See [SYNC_WORKFLOW.md](./docs/SYNC_WORKFLOW.md).
 
 Optional AI assistance is bounded by
 [prompts/UPDATE_SKILL_FROM_CANONICAL.md](./prompts/UPDATE_SKILL_FROM_CANONICAL.md);
 the maintainer records the review decision.
+
+## Pull Requests
+
+All changes go to GitHub through a pull request. Do not commit directly to
+`main` and do not push to `main`; create a feature branch, push the branch, and
+open a pull request. The maintainer reviews and merges the pull request. Keep
+one topic per pull request so unrelated work is not mixed in.
 
 ## Contributing
 
