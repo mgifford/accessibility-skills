@@ -88,6 +88,22 @@ const [pattern] = findRepairPatterns(catalogue, {
 
 Do not reimplement this ranking or copy the catalogue into this repository.
 
+For a local canonical checkout, the repository provides a thin offline CLI:
+
+```bash
+node scripts/repair-lookup.mjs \
+  --canonical ../ACCESSIBILITY.md \
+  --component dialog \
+  --rule aria-dialog-name \
+  --context /path/to/technology-context.json \
+  --profile summary
+```
+
+It imports the canonical `retrieve.mjs` and generated catalogue; it does not
+contain a second implementation. It fails clearly when the catalogue is absent
+and never attempts a network fallback.
+
+
 Applicability states are `confirmed`, `potential`, `unknown`, and
 `incompatible`. Incompatible options are returned with reasons; they are not
 silently removed. A consumer must not install a dependency or change an external
