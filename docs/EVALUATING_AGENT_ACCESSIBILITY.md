@@ -145,8 +145,11 @@ Harness limitations:
 - The harness does not perform screen-reader, assistive-technology, or
   disabled-user research.
 
-At the time of writing, no real model run has been recorded in this repository.
-The harness and procedure exist; execution remains outstanding.
+One exploratory run is recorded in
+[Agent Evaluation Results](./AGENT_EVALUATION_RESULTS.md). It used DSH subagents
+rather than this harness, one run per condition, and found a ceiling effect plus
+one measurable enhanced-target difference. It is not a controlled harness run
+and does not establish skill effectiveness.
 
 ## Run and compare
 

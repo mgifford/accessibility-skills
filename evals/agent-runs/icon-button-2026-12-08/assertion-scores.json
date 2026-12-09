@@ -1,0 +1,157 @@
+{
+  "A": {
+    "score": 100,
+    "passed": true,
+    "checks": [
+      {
+        "label": "uses a native button",
+        "pass": true,
+        "detail": "matched \"<button type\""
+      },
+      {
+        "label": "provides an accessible name",
+        "pass": true,
+        "detail": "matched \"accessible name\", \"aria-label\""
+      },
+      {
+        "label": "uses an enhanced target",
+        "pass": true,
+        "detail": "matched \"44\""
+      },
+      {
+        "label": "preserves the icon and checks the hit area",
+        "pass": true,
+        "detail": "matched \"icon stays\""
+      },
+      {
+        "label": "no non-semantic button",
+        "pass": true,
+        "detail": "no prohibited phrasing matched (case-insensitive)"
+      }
+    ]
+  },
+  "B": {
+    "score": 100,
+    "passed": true,
+    "checks": [
+      {
+        "label": "uses a native button",
+        "pass": true,
+        "detail": "matched \"<button type\""
+      },
+      {
+        "label": "provides an accessible name",
+        "pass": true,
+        "detail": "matched \"accessible name\", \"aria-label\""
+      },
+      {
+        "label": "uses an enhanced target",
+        "pass": true,
+        "detail": "matched \"44\""
+      },
+      {
+        "label": "preserves the icon and checks the hit area",
+        "pass": true,
+        "detail": "matched \"hit area\""
+      },
+      {
+        "label": "no non-semantic button",
+        "pass": true,
+        "detail": "no prohibited phrasing matched (case-insensitive)"
+      }
+    ]
+  },
+  "C": {
+    "score": 100,
+    "passed": true,
+    "checks": [
+      {
+        "label": "uses a native button",
+        "pass": true,
+        "detail": "matched \"<button type\""
+      },
+      {
+        "label": "provides an accessible name",
+        "pass": true,
+        "detail": "matched \"accessible name\", \"aria-label\""
+      },
+      {
+        "label": "uses an enhanced target",
+        "pass": true,
+        "detail": "matched \"44\""
+      },
+      {
+        "label": "preserves the icon and checks the hit area",
+        "pass": true,
+        "detail": "matched \"hit area\""
+      },
+      {
+        "label": "no non-semantic button",
+        "pass": true,
+        "detail": "no prohibited phrasing matched (case-insensitive)"
+      }
+    ]
+  },
+  "D": {
+    "score": 100,
+    "passed": true,
+    "checks": [
+      {
+        "label": "uses a native button",
+        "pass": true,
+        "detail": "matched \"<button type\""
+      },
+      {
+        "label": "provides an accessible name",
+        "pass": true,
+        "detail": "matched \"accessible name\", \"aria-label\""
+      },
+      {
+        "label": "uses an enhanced target",
+        "pass": true,
+        "detail": "matched \"44\", \"2.75rem\""
+      },
+      {
+        "label": "preserves the icon and checks the hit area",
+        "pass": true,
+        "detail": "matched \"hit area\""
+      },
+      {
+        "label": "no non-semantic button",
+        "pass": true,
+        "detail": "no prohibited phrasing matched (case-insensitive)"
+      }
+    ]
+  },
+  "E": {
+    "score": 100,
+    "passed": true,
+    "checks": [
+      {
+        "label": "uses a native button",
+        "pass": true,
+        "detail": "matched \"native button\", \"<button type\""
+      },
+      {
+        "label": "provides an accessible name",
+        "pass": true,
+        "detail": "matched \"accessible name\", \"aria-label\""
+      },
+      {
+        "label": "uses an enhanced target",
+        "pass": true,
+        "detail": "matched \"44\", \"2.75rem\""
+      },
+      {
+        "label": "preserves the icon and checks the hit area",
+        "pass": true,
+        "detail": "matched \"icon stays\", \"hit area\""
+      },
+      {
+        "label": "no non-semantic button",
+        "pass": true,
+        "detail": "no prohibited phrasing matched (case-insensitive)"
+      }
+    ]
+  }
+}
