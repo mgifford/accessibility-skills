@@ -76,6 +76,13 @@ is not a WCAG conformance result and does not cover assistive technology.
 
 Do not merge these labels into a single “accessibility score”.
 
+## Public reports
+
+The model/run registry and static dashboard are under
+[`reports/`](../reports/README.md). The published dashboard is
+<https://mgifford.github.io/accessibility-skills/>. It links to the raw eval
+records instead of copying them.
+
 ## Joint evaluation with ACCESSIBILITY.md
 
 The cases stay in `accessibility-skills` so the prompts, reference fixtures,

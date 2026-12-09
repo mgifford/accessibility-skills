@@ -15,9 +15,8 @@ The static, no-JavaScript dashboard is
 - the external Microsoft A11y LLM Eval as a benchmark not run here.
 
 GitHub Pages deploys it through
-[`.github/workflows/pages.yml`](../.github/workflows/pages.yml). Once Pages is
-enabled for the repository with **GitHub Actions** as the source, it will be at
-<https://mgifford.github.io/accessibility-skills/>.
+[`.github/workflows/pages.yml`](../.github/workflows/pages.yml). It is published at <https://mgifford.github.io/accessibility-skills/> with
+**GitHub Actions** as the Pages source.
 
 Build locally:
 
