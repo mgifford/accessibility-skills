@@ -38,13 +38,37 @@ descriptive link text, real headings, and support for reduced motion. Preserve
 existing enhanced accessibility. Do not claim full AAA conformance from
 individual criteria.`;
 
-const CONDITION_LABELS = {
+const LEGACY_CONDITION_LABELS = {
   A: 'no accessibility guidance',
   B: 'conventional WCAG 2.2 AA guidance',
   C: 'AA baseline with explicit AAA stretch guidance',
   D: 'general and topic skills',
   E: 'general/topic skills plus planner and critic',
 };
+
+const FACTORIAL_CONDITION_LABELS = {
+  A: 'no guidance',
+  B: 'accessibility-skills only',
+  C: 'executed-evidence workflow only',
+  D: 'accessibility-skills plus executed-evidence workflow',
+};
+
+const EXPERIMENTS = {
+  legacy: {
+    id: 'legacy',
+    label: 'Legacy A-E conditions (existing comparative results)',
+    conditions: ['A', 'B', 'C', 'D', 'E'],
+    labels: LEGACY_CONDITION_LABELS,
+  },
+  factorial: {
+    id: 'factorial',
+    label: '2x2: accessibility guidance x executed-evidence workflow',
+    conditions: ['A', 'B', 'C', 'D'],
+    labels: FACTORIAL_CONDITION_LABELS,
+  },
+};
+
+const EVIDENCE_WORKFLOW_PATH = 'prompts/EXECUTED_EVIDENCE_WORKFLOW.md';
 
 function parseArgs(argv) {
   const options = {
@@ -59,6 +83,8 @@ function parseArgs(argv) {
     timeoutMs: 180000,
     json: false,
     dryRun: false,
+    experiment: 'legacy',
+    repeat: 1,
     help: false,
   };
 
@@ -108,6 +134,14 @@ function parseArgs(argv) {
         options.timeoutMs = Number(take(index, token));
         if (!token.includes('=')) index += 1;
         break;
+      case '--experiment':
+        options.experiment = take(index, token);
+        if (!token.includes('=')) index += 1;
+        break;
+      case '--repeat':
+        options.repeat = Number(take(index, token));
+        if (!token.includes('=')) index += 1;
+        break;
       case '--json':
         options.json = true;
         break;
@@ -148,16 +182,27 @@ Options:
   --model TEXT          Model name/version to record (default: not-recorded)
   --harness TEXT        Agent/harness name and version to record (default: unknown)
   --timeout-ms N        Per-run timeout (default: 180000)
+  --experiment NAME     legacy (A-E, default) or factorial (2x2 A-D)
+  --repeat N            Repetitions per condition and eval (default: 1)
   --json                Print the machine-readable report to stdout
   --dry-run             Show planned runs without executing
   --help                Show this help
 
-Conditions:
+Conditions (--experiment legacy, default):
   A  no accessibility guidance
   B  conventional WCAG 2.2 AA guidance
   C  AA baseline with explicit AAA stretch guidance
   D  ACCESSIBILITY-general plus --skill topic skills
   E  D plus ai-workflows/planner and ai-workflows/critic
+
+Conditions (--experiment factorial; see docs/FACTORIAL_EXPERIMENT.md):
+  A  no accessibility guidance and no executed-evidence workflow
+  B  accessibility-skills only
+  C  executed-evidence workflow only
+  D  accessibility-skills plus executed-evidence workflow
+
+The factorial experiment adds the workflow in prompts/EXECUTED_EVIDENCE_WORKFLOW.md.
+It is separate from A-E; it does not overwrite historical conditions.
 
 Examples:
   node scripts/compare-evals.mjs \\
@@ -195,7 +240,31 @@ function buildSkillList(skills) {
   return [...new Set(paths)].map(readSkill);
 }
 
-function guidanceFor(condition, skillFiles) {
+function readEvidenceWorkflow() {
+  const absolute = path.join(repoRoot, EVIDENCE_WORKFLOW_PATH);
+  if (!existsSync(absolute) || !statSync(absolute).isFile()) {
+    throw new Error(`Executed-evidence workflow not found: ${EVIDENCE_WORKFLOW_PATH}`);
+  }
+  const text = readFileSync(absolute, 'utf8');
+  return { path: EVIDENCE_WORKFLOW_PATH, text, sha256: sha256(text) };
+}
+
+function skillsBlock(files) {
+  return [
+    'The following project guidance applies. Follow it.',
+    ...files.map((file) => `--- ${file.path} ---\n${file.text}`),
+  ].join('\n\n');
+}
+
+function guidanceFor(condition, skillFiles, experiment, evidenceWorkflow) {
+  if (experiment === 'factorial') {
+    const skills = ['B', 'D'].includes(condition) ? skillsBlock(skillFiles) : '';
+    const evidence = ['C', 'D'].includes(condition)
+      ? `The following executed-evidence workflow applies. Follow it.\n\n--- ${evidenceWorkflow.path} ---\n${evidenceWorkflow.text}`
+      : '';
+    return [skills, evidence].filter(Boolean).join('\n\n');
+  }
+
   if (condition === 'A') return '';
   if (condition === 'B') return AA_GUIDANCE;
   if (condition === 'C') return `${AA_GUIDANCE}\n\n${AAA_GUIDANCE}`;
@@ -204,10 +273,7 @@ function guidanceFor(condition, skillFiles) {
     ? [...skillFiles, readSkill('ai-workflows/planner/SKILL.md'), readSkill('ai-workflows/critic/SKILL.md')]
     : skillFiles;
 
-  return [
-    'The following project guidance applies. Follow it.',
-    ...files.map((file) => `--- ${file.path} ---\n${file.text}`),
-  ].join('\n\n');
+  return skillsBlock(files);
 }
 
 function buildPrompt(condition, guidance, taskPrompt) {
@@ -276,27 +342,64 @@ function scoreResponses(manifestPath, skillName, outputs) {
 }
 
 function markdownReport(report) {
+  const labels = Object.fromEntries(report.conditions.map((item) => [item.id, item.label]));
+  const totalDuration = report.runs.reduce((total, run) => total + run.durationMs, 0);
+  const totalBytes = report.runs.reduce((total, run) => total + run.stdoutBytes, 0);
   const lines = [
     '# Agent comparison report',
     '',
     `Generated: ${report.generatedAt}`,
     '',
+    `- Experiment: ${report.experiment.label}`,
     `- Manifest: \`${report.manifest}\``,
     `- Model: ${report.model}`,
     `- Harness: ${report.harness}`,
     `- Agent command: \`${report.agentCommand}\``,
-    `- Runs: ${report.runs.length}`,
+    `- Runs: ${report.runs.length} (${report.repeats} repetition(s) per condition and eval)`,
     '',
-    '| Condition | Eval | Status | Assertion score | Duration |',
-    '| --- | ---: | --- | ---: | ---: |',
+    '## Guidance conditions',
+    '',
+    '| Condition | Guidance | Prompt bytes | Prompt SHA-256 |',
+    '| --- | --- | ---: | --- |',
   ];
+
+  for (const condition of report.conditions) {
+    const guidance = report.guidance?.[condition.id];
+    lines.push(`| ${condition.id} | ${labels[condition.id]} | ${guidance?.bytes ?? 0} | \`${guidance?.sha256 ?? 'none'}\` |`);
+  }
+
+  lines.push(
+    '',
+    '## Runs',
+    '',
+    '| Condition | Sample | Eval | Status | Assertion score | Duration | Output bytes |',
+    '| --- | ---: | ---: | --- | ---: | ---: | ---: |',
+  );
 
   for (const run of report.runs) {
     const score = run.assertions?.score === undefined ? 'not scored' : `${run.assertions.score}%`;
-    lines.push(`| ${run.condition} | ${run.evalId} | ${run.status} | ${score} | ${run.durationMs} ms |`);
+    lines.push(`| ${run.condition} | ${run.sample} | ${run.evalId} | ${run.status} | ${score} | ${run.durationMs} ms | ${run.stdoutBytes} |`);
   }
 
-  lines.push('', '## Limitations', '');
+  lines.push(
+    '',
+    '## Resource use',
+    '',
+    `- Wall-clock duration recorded by the harness: ${totalDuration} ms across ${report.runs.length} run(s).`,
+    `- Response bytes written: ${totalBytes}.`,
+    '- Token usage: not available from the generic agent command contract.',
+    '- Tool calls: not available from the generic agent command contract.',
+    '- Execution time is measured wall-clock time; it is not an estimate of energy use or carbon emissions.',
+    '',
+    '## Measurement boundaries',
+    '',
+    '- Assertion scores check saved wording against the existing stored-response assertions. They are not a rendered accessibility measurement.',
+    '- Rendering, keyboard, focus, axe, manual and assistive-technology results are separate evidence and are not produced by this harness.',
+    '- A completed run is not evidence that the resulting code is accessible.',
+    '',
+    '## Limitations',
+    '',
+  );
   for (const limitation of report.limitations) lines.push(`- ${limitation}`);
   return `${lines.join('\n')}\n`;
 }
@@ -338,13 +441,20 @@ async function main() {
     process.exit(1);
   }
 
+  const experiment = EXPERIMENTS[options.experiment];
+  if (!experiment) {
+    console.error(`Unknown experiment: ${options.experiment}. Use legacy or factorial.`);
+    process.exit(1);
+  }
+
+  const repeat = Number.isInteger(options.repeat) && options.repeat > 0 ? options.repeat : 1;
   const conditions = options.conditions.length > 0
     ? [...new Set(options.conditions)]
-    : ['A', 'B', 'C', 'D', 'E'];
+    : experiment.conditions;
 
   for (const condition of conditions) {
-    if (!CONDITION_LABELS[condition]) {
-      console.error(`Unknown condition: ${condition}`);
+    if (!experiment.labels[condition]) {
+      console.error(`Unknown condition for ${experiment.id}: ${condition}`);
       process.exit(1);
     }
   }
@@ -353,10 +463,13 @@ async function main() {
   const outDir = path.resolve(repoRoot, options.outDir ?? path.join('reports', 'agent-runs', timestamp));
 
   if (options.dryRun) {
-    console.log(`Planned ${conditions.length * selectedEvals.length} run(s):`);
+    console.log(`Experiment: ${experiment.label}`);
+    console.log(`Planned ${conditions.length * selectedEvals.length * repeat} run(s):`);
     for (const condition of conditions) {
       for (const evalCase of selectedEvals) {
-        console.log(`- ${condition} (${CONDITION_LABELS[condition]}) eval ${evalCase.id}`);
+        for (let sample = 1; sample <= repeat; sample += 1) {
+          console.log(`- ${condition} (${experiment.labels[condition]}) eval ${evalCase.id}, sample ${sample}`);
+        }
       }
     }
     console.log(`Output directory: ${path.relative(repoRoot, outDir)}`);
@@ -370,12 +483,15 @@ async function main() {
   }
 
   const skillFiles = buildSkillList(options.skills);
-  const recordedSkills = conditions.includes('E')
-    ? [...skillFiles, readSkill('ai-workflows/planner/SKILL.md'), readSkill('ai-workflows/critic/SKILL.md')]
-    : skillFiles;
+  const evidenceWorkflow = experiment.id === 'factorial' ? readEvidenceWorkflow() : null;
+  const recordedSkills = experiment.id === 'factorial'
+    ? (conditions.some((condition) => ['B', 'D'].includes(condition)) ? skillFiles : [])
+    : (conditions.includes('E')
+      ? [...skillFiles, readSkill('ai-workflows/planner/SKILL.md'), readSkill('ai-workflows/critic/SKILL.md')]
+      : skillFiles);
   const uniqueSkills = [...new Map(recordedSkills.map((file) => [file.path, file])).values()];
   const guidance = Object.fromEntries(
-    conditions.map((condition) => [condition, guidanceFor(condition, skillFiles)]),
+    conditions.map((condition) => [condition, guidanceFor(condition, skillFiles, experiment.id, evidenceWorkflow)]),
   );
 
   mkdirSync(outDir, { recursive: true });
@@ -383,10 +499,21 @@ async function main() {
   const report = {
     kind: 'agent-comparison',
     generatedAt: new Date().toISOString(),
+    experiment: { id: experiment.id, label: experiment.label },
+    repeats: repeat,
     manifest: path.relative(repoRoot, manifestPath),
     evalIds: selectedEvals.map((item) => item.id),
-    conditions: conditions.map((condition) => ({ id: condition, label: CONDITION_LABELS[condition] })),
+    conditions: conditions.map((condition) => ({ id: condition, label: experiment.labels[condition] })),
     skills: uniqueSkills.map((file) => ({ path: file.path, sha256: file.sha256 })),
+    evidenceWorkflow: evidenceWorkflow
+      ? { path: evidenceWorkflow.path, sha256: evidenceWorkflow.sha256, bytes: Buffer.byteLength(evidenceWorkflow.text) }
+      : null,
+    guidance: Object.fromEntries(
+      conditions.map((condition) => [condition, {
+        sha256: sha256(guidance[condition]),
+        bytes: Buffer.byteLength(guidance[condition]),
+      }]),
+    ),
     agentCommand: options.agentCmd,
     model: options.model,
     harness: options.harness,
@@ -398,10 +525,12 @@ async function main() {
     runs: [],
     limitations: [
       'One run per condition is exploratory and is not statistically significant.',
+      'Repeats reduce single-run noise but do not establish statistical significance.',
       'The harness records the model and harness strings it is given; it does not verify them.',
-      'Condition A may still expose skill descriptions through the agent\'s own system prompt; the harness cannot remove them.',
+      'The harness cannot prevent an agent from reading skill files or descriptions outside the prompt it is given; condition A may still see them through the agent system prompt.',
       'The agent command may be nondeterministic. Repeat runs before drawing conclusions.',
       'Assertion scores check stored-response wording, not rendered behavior or conformance.',
+      'The generic agent command contract reports neither token usage nor tool calls; duration and output bytes are recorded instead.',
       'No screen-reader, assistive-technology, or disabled-user research is performed by this harness.',
     ],
   };
@@ -409,45 +538,54 @@ async function main() {
   let executionFailure = false;
 
   for (const condition of conditions) {
-    const outputs = [];
+    for (let sample = 1; sample <= repeat; sample += 1) {
+      const outputs = [];
 
-    for (const evalCase of selectedEvals) {
-      const prompt = buildPrompt(condition, guidance[condition], evalCase.prompt);
-      const result = await runAgent(options.agentCmd, prompt, options.timeoutMs);
-      const outputPath = path.join(outDir, `${condition}-eval-${evalCase.id}.md`);
-      writeFileSync(outputPath, result.stdout);
+      for (const evalCase of selectedEvals) {
+        const prompt = buildPrompt(condition, guidance[condition], evalCase.prompt);
+        const result = await runAgent(options.agentCmd, prompt, options.timeoutMs);
+        const suffix = repeat > 1 ? `-r${sample}` : '';
+        const outputPath = path.join(outDir, `${condition}-eval-${evalCase.id}${suffix}.md`);
+        writeFileSync(outputPath, result.stdout);
 
-      const failedExecution = result.timedOut || result.exitCode !== 0 || !result.stdout.trim();
-      if (failedExecution) executionFailure = true;
+        const failedExecution = result.timedOut || result.exitCode !== 0 || !result.stdout.trim();
+        if (failedExecution) executionFailure = true;
 
-      report.runs.push({
-        condition,
-        evalId: evalCase.id,
-        status: result.timedOut ? 'timeout' : (result.exitCode === 0 && result.stdout.trim() ? 'completed' : 'error'),
-        exitCode: result.exitCode,
-        durationMs: result.durationMs,
-        promptSha256: sha256(prompt),
-        outputSha256: sha256(result.stdout),
-        outputPath: path.relative(repoRoot, outputPath),
-        stdoutBytes: Buffer.byteLength(result.stdout),
-        stderrBytes: Buffer.byteLength(result.stderr),
-        assertions: null,
-      });
+        report.runs.push({
+          condition,
+          sample,
+          evalId: evalCase.id,
+          status: result.timedOut ? 'timeout' : (result.exitCode === 0 && result.stdout.trim() ? 'completed' : 'error'),
+          exitCode: result.exitCode,
+          durationMs: result.durationMs,
+          promptSha256: sha256(prompt),
+          outputSha256: sha256(result.stdout),
+          outputPath: path.relative(repoRoot, outputPath),
+          stdoutBytes: Buffer.byteLength(result.stdout),
+          stderrBytes: Buffer.byteLength(result.stderr),
+          usage: {
+            tokens: null,
+            toolCalls: null,
+            note: 'The generic agent command contract reports neither token usage nor tool calls; duration and output bytes are recorded instead.',
+          },
+          assertions: null,
+        });
 
-      if (!failedExecution) outputs.push({ id: evalCase.id, text: result.stdout });
-    }
+        if (!failedExecution) outputs.push({ id: evalCase.id, text: result.stdout });
+      }
 
-    if (outputs.length > 0) {
-      const scoring = scoreResponses(manifestPath, manifest.skill_name, outputs);
-      for (const run of report.runs.filter((item) => item.condition === condition)) {
-        const match = scoring.results.find((item) => item.id === run.evalId);
-        run.assertions = match
-          ? {
-            score: match.score,
-            passed: match.passed,
-            failedChecks: match.checks.filter((check) => !check.pass).map((check) => check.label),
-          }
-          : { error: scoring.error ?? 'no result for this eval id' };
+      if (outputs.length > 0) {
+        const scoring = scoreResponses(manifestPath, manifest.skill_name, outputs);
+        for (const run of report.runs.filter((item) => item.condition === condition && item.sample === sample)) {
+          const match = scoring.results.find((item) => item.id === run.evalId);
+          run.assertions = match
+            ? {
+              score: match.score,
+              passed: match.passed,
+              failedChecks: match.checks.filter((check) => !check.pass).map((check) => check.label),
+            }
+            : { error: scoring.error ?? 'no result for this eval id' };
+        }
       }
     }
   }

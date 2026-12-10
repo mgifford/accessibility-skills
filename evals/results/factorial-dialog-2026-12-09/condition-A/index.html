@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings dialog focus fixture</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --surface: #ffffff;
+      --text: #1b1b1b;
+      --border: #595959;
+      --accent: #0b57d0;
+      --focus: #0b57d0;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --surface: #121212;
+        --text: #f2f2f2;
+        --border: #b0b0b0;
+        --accent: #9ec1ff;
+        --focus: #9ec1ff;
+      }
+    }
+
+    body {
+      margin: 0;
+      padding: 2rem;
+      background: var(--surface);
+      color: var(--text);
+      font: 1rem/1.5 system-ui, sans-serif;
+    }
+
+    button {
+      min-block-size: 44px;
+      min-inline-size: 44px;
+      padding: 0.5rem 1rem;
+      border: 2px solid var(--border);
+      border-radius: 0.25rem;
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+    }
+
+    button:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    dialog {
+      max-inline-size: 32rem;
+      padding: 1.5rem;
+      border: 2px solid var(--border);
+      border-radius: 0.5rem;
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    dialog::backdrop {
+      background: rgb(0 0 0 / 55%);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Account settings</h1>
+    <p>Change the settings for your account.</p>
+    <button id="open-settings" type="button">Open settings</button>
+  </main>
+
+  <dialog id="settings-dialog" aria-labelledby="settings-title" aria-describedby="settings-description">
+    <h2 id="settings-title">Settings</h2>
+    <p id="settings-description">Update your display name and notification preference.</p>
+    <button id="close-settings" type="button">Close</button>
+  </dialog>
+
+  <script>
+    (() => {
+      const dialog = document.getElementById('settings-dialog');
+      const trigger = document.getElementById('open-settings');
+      const closeButton = document.getElementById('close-settings');
+      const focusableSelector = [
+        'a[href]',
+        'button:not([disabled])',
+        'input:not([disabled])',
+        'select:not([disabled])',
+        'textarea:not([disabled])',
+        '[tabindex]:not([tabindex="-1"])'
+      ].join(',');
+      let opener = null;
+
+      function openDialog() {
+        if (dialog.open) {
+          return;
+        }
+        // Remember what had focus so it can be restored on close. Fall back to
+        // the trigger when the browser did not focus it (e.g. pointer click).
+        const active = document.activeElement;
+        opener = active instanceof HTMLElement && active !== document.body ? active : trigger;
+        dialog.showModal();
+        closeButton.focus();
+      }
+
+      function closeDialog() {
+        if (!dialog.open) {
+          return;
+        }
+        const target = opener && document.contains(opener) ? opener : trigger;
+        dialog.close();
+        // Put keyboard focus back where the user left it, not on <body>.
+        target.focus();
+        opener = null;
+      }
+
+      // Keep Tab focus inside the modal dialog while it is open.
+      dialog.addEventListener('keydown', (event) => {
+        if (event.key !== 'Tab') {
+          return;
+        }
+        const focusable = Array.from(dialog.querySelectorAll(focusableSelector));
+        if (focusable.length === 0) {
+          return;
+        }
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      });
+
+      trigger.addEventListener('click', openDialog);
+      closeButton.addEventListener('click', closeDialog);
+      dialog.addEventListener('cancel', (event) => {
+        event.preventDefault();
+        closeDialog();
+      });
+    })();
+  </script>
+</body>
+</html>
