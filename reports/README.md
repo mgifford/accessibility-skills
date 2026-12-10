@@ -48,6 +48,16 @@ The report text and evaluation results are intended for **CC BY-SA 4.0**, once
 the collaborating authors agree. Code remains AGPL-3.0; external packages keep
 their own licences. See [`NOTICE.md`](./NOTICE.md) for scope and attribution.
 
+## Engineering evaluation layer
+
+The repository is adding realistic development scenarios, versioned evaluation
+contracts and expectation coverage under
+[`evals/engineering/`](../evals/engineering/README.md). The first two scenarios
+are a theme-aware website and a dynamic multi-part form. No live model run has
+been executed on them; the runner and a theme evaluator are validated with
+labelled reference fixtures. See
+[`docs/ENGINEERING_EVALUATION_FRAMEWORK.md`](../docs/ENGINEERING_EVALUATION_FRAMEWORK.md).
+
 ## Current evidence at a glance
 
 | Report | What it is | Result |
