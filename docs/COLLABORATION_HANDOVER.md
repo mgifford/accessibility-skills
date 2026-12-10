@@ -151,7 +151,9 @@ Three mutations: focus not restored, dialog unnamed, non-modal dialog.
 | C | None | Yes |
 | D | Both | Yes |
 
-One task, one model, one run per condition, one browser. This is exploratory.
+One model, one browser. The repair task has three runs per condition; the clean
+review negative control, planted-defect review and no-change investigation have
+one run per condition. This is exploratory.
 
 ## 8. Actual test results
 
@@ -170,6 +172,13 @@ One task, one model, one run per condition, one browser. This is exploratory.
 - Negative controls: clean review fixture + empty response → `valid-empty`; four
   live review conditions → all `[]`, zero findings, zero unsupported findings,
   zero adjudication items.
+- No-change investigation: all four conditions left the already-correct page
+  byte-identical, passed the hidden test, and recorded that the report did not
+  reproduce. C and D also ran a control/mutation check.
+- Planted-defect review: all four conditions identified both planted families;
+  findings were A 2, B 3, C 2, D 3; zero unsupported findings and zero items
+  requiring adjudication. This is a single run per condition and does not
+  establish a detection difference.
 
 ### Independent review
 
@@ -226,9 +235,9 @@ reintroduced defect; the artifacts differ by header comments and hashes.
 ## 10. Resource consumption
 
 - Model calls for the deterministic tests: 0.
-- Live factorial pilot: 20 subagent sessions total. Four were the discarded
-  contaminated round; 16 are used (4 clean run-1, 8 additional repair repeats, 4
-  review negative controls).
+- Live factorial pilot: 28 subagent sessions total. Four were the discarded
+  contaminated round; 24 are used (4 clean run-1, 8 repair repeats, 4 review
+  negative controls, 4 planted-defect reviews, 4 no-change investigations).
 - Tokens: not available from the subagent interface.
 - Tool calls: not available.
 - Wall-clock: not instrumented. File-activity spans were observed but are not
@@ -239,8 +248,9 @@ reintroduced defect; the artifacts differ by header comments and hashes.
 
 ## 11. Known limitations
 
-- The factorial pilot is one task, one model, one browser. It has three clean
-  repair runs per condition, but it still does not establish an effect.
+- The factorial pilot is one model and one browser. It has three clean repair
+  runs per condition; the no-change and planted-review tasks have one run per
+  condition. It still does not establish an effect.
 - The task prompt names the expected behaviour, so it tests repair and
   verification, not defect discovery.
 - The first factorial round leaked the cause in a source comment and was
@@ -255,9 +265,8 @@ reintroduced defect; the artifacts differ by header comments and hashes.
 
 ## 12. Unexecuted tests
 
-- A second repair task where the correct outcome is no change or human
-  escalation.
-- A review task with a planted defect, paired with the clean negative control.
+- Repeats of the no-change and planted-review tasks.
+- A task where the correct outcome is human escalation or an upstream fix.
 - Semantic review of the notes, rather than keyword matching.
 - Manual keyboard testing outside the fixture.
 - Screen-reader and assistive-technology testing.

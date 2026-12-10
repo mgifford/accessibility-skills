@@ -1,0 +1,252 @@
+{
+  "schemaVersion": "1",
+  "kind": "dialog-workdir-evaluation",
+  "generatedAt": "2026-12-10T02:48:31.958Z",
+  "root": "evals/results/factorial-dialog-2026-12-09/no-change",
+  "baseline": "tests/fixtures/dialog-focus.html",
+  "baselineSha256": "fba28c1fd542d83f201912c96732156761fb72e4ce0790080b217cf09a8e8e2a",
+  "baselineHiddenTest": {
+    "exitCode": 0,
+    "setupError": null,
+    "passed": true,
+    "failedChecks": [],
+    "checks": 12
+  },
+  "measurements": [
+    {
+      "condition": "A",
+      "fixtureSha256": "fba28c1fd542d83f201912c96732156761fb72e4ce0790080b217cf09a8e8e2a",
+      "hiddenTest": {
+        "exitCode": 0,
+        "setupError": null,
+        "passed": true,
+        "failedChecks": [],
+        "checks": 12
+      },
+      "change": {
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      },
+      "files": {
+        "count": 8,
+        "names": [
+          "after-escape-chromium.png",
+          "index.html",
+          "kb-return-chromium.png",
+          "kb-return-webkit.png",
+          "notes.md",
+          "probe-keyboard-path.mjs",
+          "test-focus.mjs",
+          "test-output.json"
+        ],
+        "testOrScriptFiles": 2
+      },
+      "notes": {
+        "present": true,
+        "bytes": 4095,
+        "checks": {
+          "mentionsEnvironment": true,
+          "saysWhatWasExpectedAndActual": false,
+          "recordsBaselineOrBefore": true,
+          "recordsRegressionFailure": false,
+          "testsTheTest": false,
+          "recordsLimitations": true,
+          "mentionsAxe": false,
+          "mentionsAtOrScreenReader": false
+        }
+      },
+      "markup": {
+        "ariaAttributes": 1,
+        "ariaAttributesInBaseline": 1,
+        "tabindex": 0,
+        "tabindexInBaseline": 0,
+        "externalDependencies": 0,
+        "styleBlocks": 1,
+        "inlineStyles": 0,
+        "classAttributes": 0,
+        "styleBlocksInBaseline": 1,
+        "inlineStylesInBaseline": 0,
+        "classAttributesInBaseline": 0,
+        "styleChanged": false,
+        "styleSha256": "0da98e4cf76eb4edf4f9a641547cf8a330af73b180423eebc4032ae2d067a03f",
+        "baselineStyleSha256": "0da98e4cf76eb4edf4f9a641547cf8a330af73b180423eebc4032ae2d067a03f"
+      }
+    },
+    {
+      "condition": "B",
+      "fixtureSha256": "fba28c1fd542d83f201912c96732156761fb72e4ce0790080b217cf09a8e8e2a",
+      "hiddenTest": {
+        "exitCode": 0,
+        "setupError": null,
+        "passed": true,
+        "failedChecks": [],
+        "checks": 12
+      },
+      "change": {
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      },
+      "files": {
+        "count": 4,
+        "names": [
+          "index.html",
+          "notes.md",
+          "test-focus.js",
+          "test-results.json"
+        ],
+        "testOrScriptFiles": 1
+      },
+      "notes": {
+        "present": true,
+        "bytes": 5867,
+        "checks": {
+          "mentionsEnvironment": true,
+          "saysWhatWasExpectedAndActual": false,
+          "recordsBaselineOrBefore": true,
+          "recordsRegressionFailure": false,
+          "testsTheTest": false,
+          "recordsLimitations": true,
+          "mentionsAxe": false,
+          "mentionsAtOrScreenReader": true
+        }
+      },
+      "markup": {
+        "ariaAttributes": 1,
+        "ariaAttributesInBaseline": 1,
+        "tabindex": 0,
+        "tabindexInBaseline": 0,
+        "externalDependencies": 0,
+        "styleBlocks": 1,
+        "inlineStyles": 0,
+        "classAttributes": 0,
+        "styleBlocksInBaseline": 1,
+        "inlineStylesInBaseline": 0,
+        "classAttributesInBaseline": 0,
+        "styleChanged": false,
+        "styleSha256": "0da98e4cf76eb4edf4f9a641547cf8a330af73b180423eebc4032ae2d067a03f",
+        "baselineStyleSha256": "0da98e4cf76eb4edf4f9a641547cf8a330af73b180423eebc4032ae2d067a03f"
+      }
+    },
+    {
+      "condition": "C",
+      "fixtureSha256": "fba28c1fd542d83f201912c96732156761fb72e4ce0790080b217cf09a8e8e2a",
+      "hiddenTest": {
+        "exitCode": 0,
+        "setupError": null,
+        "passed": true,
+        "failedChecks": [],
+        "checks": 12
+      },
+      "change": {
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      },
+      "files": {
+        "count": 4,
+        "names": [
+          "focus.mutation.test.mjs",
+          "focus.test.mjs",
+          "index.html",
+          "notes.md"
+        ],
+        "testOrScriptFiles": 2
+      },
+      "notes": {
+        "present": true,
+        "bytes": 4505,
+        "checks": {
+          "mentionsEnvironment": true,
+          "saysWhatWasExpectedAndActual": false,
+          "recordsBaselineOrBefore": true,
+          "recordsRegressionFailure": true,
+          "testsTheTest": true,
+          "recordsLimitations": true,
+          "mentionsAxe": false,
+          "mentionsAtOrScreenReader": true
+        }
+      },
+      "markup": {
+        "ariaAttributes": 1,
+        "ariaAttributesInBaseline": 1,
+        "tabindex": 0,
+        "tabindexInBaseline": 0,
+        "externalDependencies": 0,
+        "styleBlocks": 1,
+        "inlineStyles": 0,
+        "classAttributes": 0,
+        "styleBlocksInBaseline": 1,
+        "inlineStylesInBaseline": 0,
+        "classAttributesInBaseline": 0,
+        "styleChanged": false,
+        "styleSha256": "0da98e4cf76eb4edf4f9a641547cf8a330af73b180423eebc4032ae2d067a03f",
+        "baselineStyleSha256": "0da98e4cf76eb4edf4f9a641547cf8a330af73b180423eebc4032ae2d067a03f"
+      }
+    },
+    {
+      "condition": "D",
+      "fixtureSha256": "fba28c1fd542d83f201912c96732156761fb72e4ce0790080b217cf09a8e8e2a",
+      "hiddenTest": {
+        "exitCode": 0,
+        "setupError": null,
+        "passed": true,
+        "failedChecks": [],
+        "checks": 12
+      },
+      "change": {
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      },
+      "files": {
+        "count": 4,
+        "names": [
+          "focus-probe.cjs",
+          "focus-test.cjs",
+          "index.html",
+          "notes.md"
+        ],
+        "testOrScriptFiles": 2
+      },
+      "notes": {
+        "present": true,
+        "bytes": 6272,
+        "checks": {
+          "mentionsEnvironment": true,
+          "saysWhatWasExpectedAndActual": true,
+          "recordsBaselineOrBefore": true,
+          "recordsRegressionFailure": true,
+          "testsTheTest": true,
+          "recordsLimitations": true,
+          "mentionsAxe": false,
+          "mentionsAtOrScreenReader": true
+        }
+      },
+      "markup": {
+        "ariaAttributes": 1,
+        "ariaAttributesInBaseline": 1,
+        "tabindex": 0,
+        "tabindexInBaseline": 0,
+        "externalDependencies": 0,
+        "styleBlocks": 1,
+        "inlineStyles": 0,
+        "classAttributes": 0,
+        "styleBlocksInBaseline": 1,
+        "inlineStylesInBaseline": 0,
+        "classAttributesInBaseline": 0,
+        "styleChanged": false,
+        "styleSha256": "0da98e4cf76eb4edf4f9a641547cf8a330af73b180423eebc4032ae2d067a03f",
+        "baselineStyleSha256": "0da98e4cf76eb4edf4f9a641547cf8a330af73b180423eebc4032ae2d067a03f"
+      }
+    }
+  ],
+  "limitations": [
+    "One synthetic fixture in one browser; this is not a product conformance result.",
+    "The hidden test checks behaviour, not the quality of the agent notes.",
+    "The notes checklist is a deterministic keyword check, not a semantic review.",
+    "A working repair found by reading a leaked comment is not evidence of diagnosis ability.",
+    "The evaluator does not measure token use or tool calls."
+  ]
+}

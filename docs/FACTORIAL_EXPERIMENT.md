@@ -158,6 +158,8 @@ Report the stop reason. Do not add conditions merely to find a difference.
 | Live factorial pilot | **Run** on one dialog fixture: three clean repair runs per condition and one review negative control per condition. Contaminated first round discarded. See [Pilot Results](./FACTORIAL_PILOT_RESULTS.md). |
 | Independent review of the live pilot | **Run as AI evidence review** of the first evidence set; it returned corrections that were applied. Not human review, and the repeat runs were not separately reviewed. |
 | Negative-control review case | **Run**: all four conditions returned a valid empty findings array for the clean fixture. |
+| Planted-defect review | **Run** once per condition: all four identified both planted families; no unsupported findings. Ceiling result. |
+| No-change investigation | **Run** once per condition: all four left the already-correct page unchanged. |
 
 The deterministic tests prove that the harness supplies the intended guidance
 and records the intended fields. They do not provide evidence about model

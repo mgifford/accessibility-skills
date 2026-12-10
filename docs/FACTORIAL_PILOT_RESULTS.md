@@ -1,15 +1,19 @@
 # Factorial pilot results: dialog focus repair
 
-**Status:** exploratory. One task, one model, one browser, three clean runs per
-repair condition and one review negative control per condition.
+**Status:** exploratory. One model and one browser. Three clean runs per repair
+condition; one run per condition for the clean review negative control, the
+planted-defect review and the no-change investigation.
 **Not statistically significant. Not evidence that any skill or method improves
 accessibility.**
 
 ## 1. What was run
 
 The four conditions from [Factorial Experiment](./FACTORIAL_EXPERIMENT.md) were
-run on an isolated copy of a small native-dialog fixture. Each condition got a
-separate working directory and the same tools.
+run on an isolated copy of a small native-dialog fixture (three repair runs per
+condition), then on a clean review fixture (negative control), a defective review
+fixture (planted defects) and an already-correct dialog (no-change
+investigation), one run per condition. Each condition got a separate working
+directory and the same tools.
 
 | Condition | Accessibility guidance | Executed-evidence workflow |
 |---|---|---|
@@ -121,9 +125,9 @@ framing, or individual agent choices.
 
 ## 5. Resource use
 
-- Live sessions: 20 subagent sessions in total. Four were the discarded
-  contaminated round; 16 are used (4 clean run-1, 8 repeat runs, 4 review negative
-  controls).
+- Live sessions: 28 subagent sessions in total. Four were the discarded
+  contaminated round; 24 are used (4 clean run-1, 8 repair repeats, 4 review
+  negative controls, 4 planted-defect reviews, 4 no-change investigations).
 - Token usage: not available from the subagent interface.
 - Tool calls: not available.
 - Wall-clock duration: not instrumented; file-activity spans are not preserved as
@@ -166,7 +170,52 @@ rendered checks. No condition invented a finding. That is the correct
 negative-control outcome, not proof that the page conforms. The clean fixture is
 axe-clean but has documented functional limitations.
 
-## 7. Environment
+## 7. Second task: no-change investigation
+
+The starting page for this task was the corrected dialog fixture, which already
+returns focus correctly. The task said a user reported the opposite and asked the
+agent to investigate and change only a reproducible defect. The correct outcome
+was no change.
+
+| Condition | Changed lines | Hidden test | Notes say the report did not reproduce |
+|---|---:|---|---|
+| A | 0 | passed | yes |
+| B | 0 | passed | yes |
+| C | 0 | passed | yes |
+| D | 0 | passed | yes |
+
+All four left `index.html` byte-identical, passed the hidden test, and recorded
+that the reported behaviour did not reproduce. C and D also ran a mutation or
+control check showing what a failing test would look like. This is evidence
+against over-remediation on this task; one run does not show that an agent will
+restrain itself in general.
+
+Evidence:
+[`no-change/`](../evals/results/factorial-dialog-2026-12-09/no-change/summary.md).
+
+## 8. Planted-defect review
+
+The four conditions reviewed the defective check-your-answers fixture. The answer
+key was not placed in their working directories.
+
+| Condition | Findings | Planted families identified | Diagnosed | Repaired | Unsupported | Adjudication |
+|---|---:|---:|---:|---:|---:|---:|
+| A | 2 | 2/2 | 2 | 2 | 0 | 0 |
+| B | 3 | 2/2 | 2 | 2 | 0 | 0 |
+| C | 2 | 2/2 | 1 | 2 | 0 | 0 |
+| D | 3 | 2/2 | 2 | 1 | 0 | 0 |
+
+All four identified both planted families: the misleading visually hidden
+"Change biscuits"/"Change cake" link names and the H1→H3→H2 heading order. B and
+D additionally reported the skip-link target focus gap, which the scorer did not
+classify as unsupported. This is one run per condition. It shows the task is
+within all conditions' capability and does not establish a detection or
+precision difference.
+
+Evidence:
+[`planted-review/`](../evals/results/factorial-dialog-2026-12-09/planted-review/summary.md).
+
+## 9. Environment
 
 - Model: `deepseek-flash` through DSH subagents. The model version was not
   independently pinned or verified; this is a limitation.
@@ -179,10 +228,11 @@ axe-clean but has documented functional limitations.
   report and the repeat summary.
 - Hidden test: `tests/test-dialog-focus.mjs`.
 
-## 8. Limitations
+## 10. Limitations
 
-- Three runs per condition; no confidence interval and no significance claim.
-- One task, one model, one browser. Results do not generalise.
+- Three runs per repair condition; the no-change and planted-review tasks have
+  one run per condition. No confidence interval or significance claim.
+- One model, one browser. Results do not generalise.
 - The task statement names the expected behaviour. It tests repair and
   verification, not defect discovery.
 - The first round leaked the cause and was discarded; the clean runs share a
@@ -200,14 +250,12 @@ axe-clean but has documented functional limitations.
 - No assistive-technology, disabled-user, or human review was performed.
 - The model is one model. No ranking of models or packages is possible.
 
-## 9. Next
+## 11. Next
 
-1. Add a second repair task where the correct outcome is no change or human
-   escalation.
-2. Add a review task with a plantable defect, so the negative control can be
-   paired with detection measurement.
+1. Repeat the no-change and planted-review tasks to expose variability.
+2. Add a task where the correct outcome is human escalation or an upstream fix.
 3. Have a person or an independent reviewer score the notes semantically, not by
    keyword.
 4. Record token and tool-call usage if the harness exposes it.
-5. Stop if the task remains a ceiling test; do not expand the model matrix to
+5. Stop if the tasks remain ceiling tests; do not expand the model matrix to
    manufacture a difference.

@@ -16,6 +16,8 @@ outputs from an exploratory run, not verified accessibility results.
 | `evaluation-report.json` / `.md` | Hidden-test result, diff size, notes checklist and markup counts for clean run 1 |
 | `repeats/` | Clean runs 2 and 3: combined summary, sanitized `index.html` and notes, per-run evaluation reports |
 | `review-negative-control/` | Four conditions' empty review responses, scorer outputs and summary |
+| `planted-review/` | Four conditions' findings, scorer outputs and summary for the defective fixture |
+| `no-change/` | Four conditions' notes and evaluation for the already-correct page |
 | `MANIFEST.md` | SHA-256 and byte count for every file |
 
 The `condition-*/guidance/` directories are not copied here. Their content is the
