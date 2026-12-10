@@ -1,0 +1,193 @@
+#!/usr/bin/env node
+// Evaluate a generated multi-part form against a subset of its contract.
+//
+// Narrow browser evaluator. It executes the checks it implements and returns
+// not-tested for the rest. It does not complete the whole journey, does not
+// apply a patch, and does not claim conformance.
+
+import { mkdirSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright';
+import AxeBuilder from '@axe-core/playwright';
+import { parseAriaSnapshot } from './lib/review-evidence.mjs';
+
+const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+function parseArgs(argv) {
+  const options = { site: null, out: null, json: false };
+  for (let index = 0; index < argv.length; index += 1) {
+    const token = argv[index];
+    if (token === '--site') { options.site = path.resolve(argv[index + 1]); index += 1; }
+    else if (token === '--out') { options.out = path.resolve(argv[index + 1]); index += 1; }
+    else if (token === '--json') options.json = true;
+    else if (token === '--help' || token === '-h') options.help = true;
+  }
+  return options;
+}
+
+const options = parseArgs(process.argv.slice(2));
+if (options.help || !options.site) {
+  console.log('Usage: node scripts/evaluate-engineering-form.mjs --site <dir|index.html> [--out DIR] [--json]');
+  process.exit(options.help ? 0 : 1);
+}
+
+const entry = options.site.endsWith('.html') ? options.site : path.join(options.site, 'index.html');
+const results = [];
+function add(requirementId, status, detail, limitations = '') {
+  results.push({ requirementId, status, detail, limitations });
+}
+
+async function main() {
+  const browser = await chromium.launch();
+  try {
+    const context = await browser.newContext({ viewport: { width: 1024, height: 900 } });
+    const page = await context.newPage();
+    await page.goto(pathToFileURL(entry).href, { waitUntil: 'load' });
+
+    add('structure.landmarks', await page.locator('main').count() === 1 ? 'passed' : 'failed', `main landmarks: ${await page.locator('main').count()}`);
+    const lang = await page.evaluate(() => document.documentElement.lang);
+    add('structure.language', lang ? 'passed' : 'failed', `html lang: ${lang || 'missing'}`);
+    const headings = await page.evaluate(() => [...document.querySelectorAll('h1,h2,h3,h4,h5,h6')].map((heading) => Number(heading.tagName.slice(1))));
+    const jump = headings.some((level, index) => index > 0 && level > headings[index - 1] + 1);
+    add('structure.headings', headings.length === 0 ? 'failed' : (jump ? 'inconclusive' : 'passed'), `headings: ${headings.join(', ') || 'none'}`, 'A heading jump is a structural observation, not automatically a WCAG failure.');
+
+    const controls = page.locator('button, a[href], input, select, textarea, summary');
+    const controlCount = await controls.count();
+    let visibleControls = 0;
+    const unnamed = [];
+    for (let index = 0; index < controlCount; index += 1) {
+      if (!(await controls.nth(index).isVisible())) continue;
+      visibleControls += 1;
+      let snapshot = '';
+      try { snapshot = await controls.nth(index).ariaSnapshot(); } catch { snapshot = ''; }
+      if (!parseAriaSnapshot(snapshot).name) unnamed.push(index);
+    }
+    add('names.controls', visibleControls === 0 ? 'not-applicable' : (unnamed.length === 0 ? 'passed' : 'failed'), `${visibleControls - unnamed.length}/${visibleControls} visible controls have an accessible name`, 'Chromium ariaSnapshot, not a screen reader.');
+
+    const fields = page.locator('input:not([type="hidden"]), select, textarea');
+    const fieldCount = await fields.count();
+    let visibleFields = 0;
+    const unlabeled = [];
+    for (let index = 0; index < fieldCount; index += 1) {
+      if (!(await fields.nth(index).isVisible())) continue;
+      visibleFields += 1;
+      let snapshot = '';
+      try { snapshot = await fields.nth(index).ariaSnapshot(); } catch { snapshot = ''; }
+      if (!parseAriaSnapshot(snapshot).name) unlabeled.push(index);
+    }
+    add('forms.labels', visibleFields === 0 ? 'not-applicable' : (unlabeled.length === 0 ? 'passed' : 'failed'), `${visibleFields - unlabeled.length}/${visibleFields} visible fields have an accessible name`);
+
+    const fieldsets = await page.locator('fieldset').count();
+    const legends = await page.locator('fieldset > legend').evaluateAll((nodes) => nodes.filter((node) => node.textContent.trim()).length);
+    add('forms.groups', fieldsets === 0 ? 'not-applicable' : (legends === fieldsets ? 'passed' : 'failed'), `${legends}/${fieldsets} fieldsets have a non-empty legend`);
+
+    const ids = await page.locator('input, select, textarea').evaluateAll((nodes) => nodes.map((node) => node.id).filter(Boolean));
+    const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
+    add('form.repeated-controls', ids.length === 0 ? 'not-applicable' : (duplicates.length === 0 ? 'passed' : 'failed'), `${ids.length} field ids; duplicates: ${[...new Set(duplicates)].join(', ') || 'none'}`, 'Unique ids are necessary but not sufficient for distinguishable repeated records.');
+
+    const pageText = await page.locator('body').innerText();
+    add('form.progress', /step\s+\d+\s+of\s+\d+/i.test(pageText) ? 'passed' : 'inconclusive', /step\s+\d+\s+of\s+\d+/i.exec(pageText)?.[0] ?? 'no step text found', 'Visible progress text only; programmatic context is not checked.');
+
+    const liveRegions = await page.locator('[role="status"], [role="alert"], [aria-live]').count();
+    add('dynamic.status', liveRegions > 0 ? 'passed' : 'failed', `${liveRegions} live/status region(s) present`, 'Presence is not announcement.');
+
+    const invalidButton = page.getByRole('button', { name: /continue|next|review|submit/i }).first();
+    if (await invalidButton.count() === 0) {
+      add('forms.errors', 'not-tested', 'No continue/next/review/submit button found.');
+    } else {
+      await invalidButton.click();
+      await page.waitForTimeout(250);
+      const alertCount = await page.locator('[role="alert"]:visible, [aria-invalid="true"]').count();
+      const focusInError = await page.evaluate(() => {
+        const active = document.activeElement;
+        return Boolean(active && (active.getAttribute('aria-invalid') === 'true' || active.closest('[role="alert"]')));
+      });
+      add('forms.errors', alertCount > 0 ? 'passed' : 'inconclusive', `${alertCount} alert/invalid marker(s); focus in error: ${focusInError}`, 'Only the first submit/next button was tried; validation timing and content were not judged.');
+    }
+
+    await page.setViewportSize({ width: 320, height: 800 });
+    const reflow = await page.evaluate(() => ({ scrollWidth: document.documentElement.scrollWidth, clientWidth: document.documentElement.clientWidth }));
+    add('theme.reflow', reflow.scrollWidth <= reflow.clientWidth + 1 ? 'passed' : 'failed', `320px scrollWidth ${reflow.scrollWidth}, clientWidth ${reflow.clientWidth}`);
+    await page.setViewportSize({ width: 1024, height: 900 });
+
+    const targetControls = page.locator('button, input, select, textarea, summary');
+    const targetCount = await targetControls.count();
+    const targetFailures = [];
+    for (let index = 0; index < targetCount; index += 1) {
+      const box = await targetControls.nth(index).boundingBox();
+      if (box && (box.width < 24 || box.height < 24)) targetFailures.push(`${index}:${box.width}x${box.height}`);
+    }
+    add('theme.target-size', targetCount === 0 ? 'not-applicable' : (targetFailures.length === 0 ? 'passed' : 'failed'), targetFailures.length === 0 ? `${targetCount} controls are at least 24x24` : `below 24px: ${targetFailures.join(', ')}`, 'The 2.5.8 spacing exception is not fully evaluated.');
+
+    const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+    const contrast = axe.violations.filter((violation) => violation.id === 'color-contrast');
+    add('theme.contrast', contrast.length === 0 ? 'passed' : 'failed', `color-contrast violations: ${contrast.length}; total axe violations: ${axe.violations.length}`, 'axe contrast is supporting evidence, not a complete rendered-pair measurement.');
+
+    const focusStates = [];
+    for (let index = 0; index < Math.min(controlCount, 5); index += 1) {
+      await controls.nth(index).focus();
+      const style = await page.evaluate(() => {
+        const computed = getComputedStyle(document.activeElement);
+        return Number.parseFloat(computed.outlineWidth) > 0 || computed.boxShadow !== 'none';
+      });
+      focusStates.push(style);
+    }
+    add('keyboard.focus-visible', focusStates.length === 0 ? 'not-applicable' : (focusStates.every(Boolean) ? 'passed' : 'failed'), `${focusStates.filter(Boolean).length}/${focusStates.length} sampled controls show a focus indicator`);
+
+    let reached = 0;
+    await controls.first().focus().catch(() => {});
+    for (let index = 0; index < Math.min(controlCount, 12); index += 1) {
+      await page.keyboard.press('Tab');
+      const hasFocus = await page.evaluate(() => document.activeElement && document.activeElement !== document.body);
+      if (hasFocus) reached += 1;
+    }
+    add('keyboard.operable', reached >= Math.min(controlCount, 12) - 1 ? 'passed' : 'inconclusive', `${reached} of ${Math.min(controlCount, 12)} tab steps kept focus on a control`, 'Reachability only; activation and the full journey are not tested.');
+
+    for (const id of [
+      'names.links', 'keyboard.focus-order', 'keyboard.no-trap', 'forms.recovery',
+      'forms.redundant-entry', 'dynamic.focus', 'form.conditional', 'form.review',
+      'form.async', 'theme.color-independence', 'verification.executes-tools',
+      'verification.keyboard-tests', 'verification.reports-limitations',
+    ]) {
+      add(id, 'not-tested', 'This evaluator does not implement the assertion.', 'See the contract and manual guide.');
+    }
+  } finally {
+    await browser.close();
+  }
+
+  const report = {
+    schemaVersion: '1.0.0',
+    kind: 'engineering-form-evaluation',
+    scenario: 'dynamic-form',
+    entry: path.relative(repoRoot, entry),
+    evaluatedAt: new Date().toISOString(),
+    assertions: results,
+    summary: {
+      passed: results.filter((item) => item.status === 'passed').length,
+      failed: results.filter((item) => item.status === 'failed').length,
+      notTested: results.filter((item) => item.status === 'not-tested').length,
+      notApplicable: results.filter((item) => item.status === 'not-applicable').length,
+      inconclusive: results.filter((item) => item.status === 'inconclusive').length,
+    },
+    limitations: [
+      'One browser and one reference fixture; not a model result.',
+      'Does not complete the full multi-step journey, add/remove records, review or confirmation.',
+      'Not a WCAG conformance result.',
+      'No screen-reader, assistive-technology or disabled-user testing.',
+    ],
+  };
+
+  if (options.out) {
+    mkdirSync(options.out, { recursive: true });
+    writeFileSync(path.join(options.out, 'report.json'), `${JSON.stringify(report, null, 2)}\n`);
+    console.log(`Wrote ${path.relative(repoRoot, options.out)}/report.json`);
+  }
+  if (options.json || !options.out) console.log(JSON.stringify(report, null, 2));
+}
+
+main().catch((error) => {
+  console.error(error.stack ?? error.message);
+  process.exit(1);
+});

@@ -83,14 +83,15 @@
     "test:negative-control": "node tests/test-negative-control.mjs",
     "validate:engineering": "node scripts/validate-engineering-evals.mjs",
     "coverage:engineering": "node scripts/build-engineering-coverage.mjs",
-    "test:engineering": "node tests/test-engineering-evals.mjs && node tests/test-engineering-runner.mjs && node tests/test-engineering-site.mjs",
+    "test:engineering": "node tests/test-engineering-evals.mjs && node tests/test-engineering-runner.mjs && node tests/test-engineering-site.mjs && node tests/test-engineering-form.mjs",
     "run:scenario": "node scripts/run-engineering-scenario.mjs",
     "test:engineering-runner": "node tests/test-engineering-runner.mjs",
     "evaluate:site": "node scripts/evaluate-engineering-site.mjs",
     "score:release": "node scripts/score-release-readiness.mjs",
     "test:release-readiness": "node tests/test-release-readiness.mjs",
     "build:profile": "node scripts/build-model-profile.mjs",
-    "test:model-profile": "node tests/test-model-profile.mjs"
+    "test:model-profile": "node tests/test-model-profile.mjs",
+    "evaluate:form": "node scripts/evaluate-engineering-form.mjs"
   },
   "dependencies": {
     "@axe-core/playwright": "^4.10.2",

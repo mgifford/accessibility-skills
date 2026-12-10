@@ -38,6 +38,7 @@ function parseArgs(argv) {
     harness: 'unknown',
     timeoutMs: 240000,
     dryRun: false,
+    evaluate: false,
     json: false,
   };
   const take = (index, token) => (
@@ -55,6 +56,7 @@ function parseArgs(argv) {
       case '--harness': options.harness = take(index, token); if (!token.includes('=')) index += 1; break;
       case '--timeout-ms': options.timeoutMs = Number(take(index, token)); if (!token.includes('=')) index += 1; break;
       case '--dry-run': options.dryRun = true; break;
+      case '--evaluate': options.evaluate = true; break;
       case '--json': options.json = true; break;
       case '--help':
       case '-h': options.help = true; break;
@@ -76,6 +78,7 @@ Options:
   --harness TEXT       harness identifier to record
   --timeout-ms N       per-run timeout (default: 240000)
   --dry-run            show the plan; no command is executed
+  --evaluate           run the scenario's implemented assertion subset on the extracted site
   --json               print the machine-readable run record
 
 The runner does not evaluate accessibility. It writes the response, the extracted
@@ -158,6 +161,7 @@ async function main() {
     console.log(`Condition: ${options.condition}`);
     console.log(`Prompt: ${contract.prompt.path} (${contract.prompt.sha256})`);
     console.log(`Requirements: ${contract.requirements.length}`);
+    console.log(`Evaluation: ${options.evaluate ? 'implemented subset after extraction' : 'not run'}`);
     console.log(`Manual requirements: ${contract.manualRequirements.length}`);
     console.log('Isolation: contract, assertions and answer keys are withheld from the working directory.');
     console.log(`Output directory: ${path.relative(repoRoot, outDir)}`);
@@ -197,6 +201,27 @@ async function main() {
     }
   }
 
+  let evaluation = { status: 'not-run', report: null, summary: null };
+  if (options.evaluate && extraction.status === 'extracted') {
+    const evaluatorName = contract.id === 'theme-aware-website'
+      ? 'evaluate-engineering-site.mjs'
+      : (contract.id === 'dynamic-form' ? 'evaluate-engineering-form.mjs' : null);
+    if (evaluatorName) {
+      const evaluationDir = path.join(outDir, 'evaluation');
+      const evaluated = spawnSync(process.execPath, [
+        path.join(repoRoot, 'scripts', evaluatorName),
+        '--site', path.join(siteDir, 'index.html'),
+        '--out', evaluationDir,
+      ], { cwd: repoRoot, encoding: 'utf8' });
+      if (evaluated.status === 0 && existsSync(path.join(evaluationDir, 'report.json'))) {
+        const report = JSON.parse(readFileSync(path.join(evaluationDir, 'report.json'), 'utf8'));
+        evaluation = { status: 'executed-subset', report: 'evaluation/report.json', summary: report.summary };
+      } else {
+        evaluation = { status: 'execution-error', report: null, summary: null, error: evaluated.stderr.trim() };
+      }
+    }
+  }
+
   const failedExecution = result.timedOut || result.exitCode !== 0 || !result.stdout.trim();
   const record = {
     schemaVersion: '1.0.0',
@@ -229,9 +254,12 @@ async function main() {
       used: 'not recorded by this runner',
     },
     assertions: {
-      status: 'not-run',
-      note: 'This runner does not execute accessibility assertions. A completed run is not an accessibility result.',
+      status: evaluation.status === 'executed-subset' ? 'executed-subset' : 'not-run',
+      note: evaluation.status === 'executed-subset'
+        ? 'Only the implementation subset ran. Requirements not implemented by the evaluator remain not-tested; a completed run is not an accessibility result.'
+        : 'This runner does not execute accessibility assertions. A completed run is not an accessibility result.',
     },
+    evaluation,
     manualRequirements: contract.manualRequirements,
     limitations: [
       'One run, one prompt; no accessibility assertion was executed.',
@@ -246,7 +274,7 @@ async function main() {
   if (options.json) console.log(JSON.stringify(record, null, 2));
   else {
     console.log(`Wrote ${path.relative(repoRoot, outDir)}/run.json`);
-    console.log(`Status: ${record.status}; extraction: ${record.extraction.status}; assertions: not-run`);
+    console.log(`Status: ${record.status}; extraction: ${record.extraction.status}; assertions: ${record.assertions.status}`);
   }
   process.exitCode = failedExecution ? 1 : 0;
 }

@@ -57,6 +57,26 @@ test('the stub run records provenance, extracts HTML, and leaves assertions unru
   }
 });
 
+test('the evaluate flag runs the implemented subset and records it', () => {
+  const dir = mkdtempSync(path.join(os.tmpdir(), 'engineering-eval-'));
+  try {
+    const result = run([
+      '--scenario', 'dynamic-form',
+      '--agent-cmd', `${process.execPath} ${path.join(repoRoot, 'tests', 'fixtures', 'stub-scenario-agent.mjs')}`,
+      '--out-dir', dir,
+      '--evaluate',
+    ]);
+    assert.equal(result.status, 0, result.stderr);
+    const record = JSON.parse(readFileSync(path.join(dir, 'run.json'), 'utf8'));
+    assert.equal(record.evaluation.status, 'executed-subset');
+    assert.equal(record.assertions.status, 'executed-subset');
+    assert.ok(record.evaluation.summary.passed >= 1);
+    assert.ok(record.evaluation.summary.notTested >= 1);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test('an unknown scenario fails clearly', () => {
   const result = run(['--scenario', 'not-a-scenario', '--dry-run']);
   assert.equal(result.status, 1);

@@ -28,6 +28,7 @@ npm run test:engineering       # deterministic tests for this layer
 npm run run:scenario -- --scenario theme-aware-website --dry-run
 npm run run:scenario -- --scenario theme-aware-website --agent-cmd "<command>"
 npm run evaluate:site -- --site <dir-or-index.html> --out <dir>
+npm run evaluate:form -- --site <dir-or-index.html> --out <dir>
 npm run score:release -- --response <saved-response.md> --json
 npm run build:profile -- --input runs.json --out profile.json
 ```
@@ -46,7 +47,9 @@ npm run build:profile -- --input runs.json --out profile.json
 ## Current status
 
 The two scenarios, contracts, expectation registry, coverage map, behaviour
-assertions, profile schema, manual guides and pilot designs exist. No model run
-has been executed against the new scenarios. The three uncovered expectations are
+assertions, profile schema, manual guides, scenario runner and two subset
+evaluators exist. Reference fixtures evaluate at 9 passed/15 not tested (theme)
+and 15 passed/13 not tested (form). No model run has been executed against the
+new scenarios. The three uncovered expectations are
 release claims, manual gaps and regression preservation; their pilots are
 designed but not executable yet.
