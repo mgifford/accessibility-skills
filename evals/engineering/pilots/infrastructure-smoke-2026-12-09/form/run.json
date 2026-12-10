@@ -3,7 +3,7 @@
   "kind": "engineering-scenario-run",
   "methodologyVersion": "1.0.0",
   "runId": "form",
-  "evaluatedAt": "2026-12-10T05:04:50.960Z",
+  "evaluatedAt": "2026-12-10T22:53:37.797Z",
   "scenario": {
     "id": "dynamic-form",
     "version": "1.0.0",
@@ -17,7 +17,7 @@
     "name": "stub-harness"
   },
   "status": "completed",
-  "durationMs": 37,
+  "durationMs": 50,
   "responseSha256": "de8d87d2fbc89fe4192145d1b68d8ebe10cfd503faa41df2bfed25b9ddfa6fc8",
   "artifacts": {
     "prompt": "prompt.txt",
@@ -47,10 +47,10 @@
     "status": "executed-subset",
     "report": "evaluation/report.json",
     "summary": {
-      "passed": 20,
+      "passed": 22,
       "failed": 0,
-      "notTested": 8,
-      "notApplicable": 0,
+      "notTested": 5,
+      "notApplicable": 1,
       "inconclusive": 0
     }
   },

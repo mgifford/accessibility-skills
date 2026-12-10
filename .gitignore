@@ -22,3 +22,4 @@ evals/review/adjudications/*/evidence/
 
 # Private collaboration material (never publish)
 .private/
+reports/engineering-runs/

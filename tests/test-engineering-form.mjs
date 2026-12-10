@@ -25,8 +25,8 @@ function evaluate(site) {
 test('the form reference passes the implemented assertions and leaves the rest not-tested', () => {
   const report = evaluate(reference);
   assert.equal(report.summary.failed, 0);
-  assert.ok(report.summary.passed >= 18);
-  assert.ok(report.summary.notTested >= 8);
+  assert.ok(report.summary.passed >= 20);
+  assert.ok(report.summary.notTested >= 4);
   const ids = report.assertions.map((item) => item.requirementId);
   for (const id of ['structure.landmarks', 'names.controls', 'forms.labels', 'forms.groups', 'forms.errors', 'theme.reflow']) {
     assert.ok(ids.includes(id), id);

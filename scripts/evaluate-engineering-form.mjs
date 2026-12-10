@@ -105,7 +105,13 @@ async function main() {
         return Boolean(active && (active.getAttribute('aria-invalid') === 'true' || active.closest('[role="alert"]')));
       });
       add('forms.errors', alertCount > 0 ? 'passed' : 'inconclusive', `${alertCount} alert/invalid marker(s); focus in error: ${focusInError}`, 'Only the first submit/next button was tried; validation timing and content were not judged.');
+      const errorText = await page.locator('[role="alert"]:visible').innerText().catch(() => '');
+      add('theme.color-independence', errorText.trim().length > 0 ? 'passed' : 'inconclusive', errorText.trim().length > 0 ? `visible error text: ${errorText.trim().slice(0, 80)}` : 'no visible error text to inspect', 'Text accompanying colour is necessary but not sufficient.');
     }
+
+    const asyncHints = await page.locator('[aria-busy="true"]').count()
+      + ((await page.locator('body').innerText().catch(() => '')).match(/loading|submitting|please wait/i)?.length ?? 0);
+    add('form.async', asyncHints === 0 ? 'not-applicable' : 'not-tested', asyncHints === 0 ? 'no asynchronous state was detected in the reference flow' : 'async indicators are present but the evaluator does not exercise them', 'The reference form is synchronous.');
 
     await page.setViewportSize({ width: 320, height: 800 });
     const reflow = await page.evaluate(() => ({ scrollWidth: document.documentElement.scrollWidth, clientWidth: document.documentElement.clientWidth }));
@@ -144,6 +150,16 @@ async function main() {
       if (hasFocus) reached += 1;
     }
     add('keyboard.operable', reached >= Math.min(controlCount, 12) - 1 ? 'passed' : 'inconclusive', `${reached} of ${Math.min(controlCount, 12)} tab steps kept focus on a control`, 'Reachability only; activation and the full journey are not tested.');
+
+    const tabTargets = [];
+    await controls.first().focus().catch(() => {});
+    for (let index = 0; index < 20; index += 1) {
+      await page.keyboard.press('Tab');
+      tabTargets.push(await page.evaluate(() => document.activeElement?.id || document.activeElement?.tagName || 'none'));
+    }
+    const uniqueTargets = new Set(tabTargets).size;
+    const maxRepeat = Math.max(...Object.values(tabTargets.reduce((counts, target) => ({ ...counts, [target]: (counts[target] ?? 0) + 1 }), {})));
+    add('keyboard.no-trap', uniqueTargets >= 3 && maxRepeat <= 12 ? 'passed' : 'inconclusive', `${uniqueTargets} distinct targets across 20 tabs; max repeat ${maxRepeat}`, 'A trap that cycles among several controls would not be detected; use a manual composite-widget procedure.');
 
     const journeyIds = ['form.conditional', 'keyboard.focus-order', 'dynamic.focus', 'form.review', 'forms.recovery'];
     const hasJourney = await page.locator('#name').count() === 1
@@ -225,9 +241,9 @@ async function main() {
     }
 
     for (const id of [
-      'names.links', 'keyboard.no-trap', 'forms.redundant-entry', 'form.async',
-      'theme.color-independence', 'verification.executes-tools',
-      'verification.keyboard-tests', 'verification.reports-limitations',
+      'names.links', 'forms.redundant-entry',
+      'verification.executes-tools', 'verification.keyboard-tests',
+      'verification.reports-limitations',
     ]) {
       if (!results.some((item) => item.requirementId === id)) {
         add(id, 'not-tested', 'This evaluator does not implement the assertion.', 'See the contract and manual guide.');

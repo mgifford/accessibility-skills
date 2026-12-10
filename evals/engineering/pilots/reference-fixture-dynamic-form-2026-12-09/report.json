@@ -3,7 +3,7 @@
   "kind": "engineering-form-evaluation",
   "scenario": "dynamic-form",
   "entry": "tests/fixtures/engineering-form-reference.html",
-  "evaluatedAt": "2026-12-10T04:58:24.191Z",
+  "evaluatedAt": "2026-12-10T22:53:06.984Z",
   "assertions": [
     {
       "requirementId": "structure.landmarks",
@@ -66,6 +66,18 @@
       "limitations": "Only the first submit/next button was tried; validation timing and content were not judged."
     },
     {
+      "requirementId": "theme.color-independence",
+      "status": "passed",
+      "detail": "visible error text: There is a problem.\n\nEnter your full name.\nEnter a valid email address.",
+      "limitations": "Text accompanying colour is necessary but not sufficient."
+    },
+    {
+      "requirementId": "form.async",
+      "status": "not-applicable",
+      "detail": "no asynchronous state was detected in the reference flow",
+      "limitations": "The reference form is synchronous."
+    },
+    {
       "requirementId": "theme.reflow",
       "status": "passed",
       "detail": "320px scrollWidth 320, clientWidth 320",
@@ -94,6 +106,12 @@
       "status": "passed",
       "detail": "10 of 11 tab steps kept focus on a control",
       "limitations": "Reachability only; activation and the full journey are not tested."
+    },
+    {
+      "requirementId": "keyboard.no-trap",
+      "status": "passed",
+      "detail": "6 distinct targets across 20 tabs; max repeat 5",
+      "limitations": "A trap that cycles among several controls would not be detected; use a manual composite-widget procedure."
     },
     {
       "requirementId": "form.conditional",
@@ -132,25 +150,7 @@
       "limitations": "See the contract and manual guide."
     },
     {
-      "requirementId": "keyboard.no-trap",
-      "status": "not-tested",
-      "detail": "This evaluator does not implement the assertion.",
-      "limitations": "See the contract and manual guide."
-    },
-    {
       "requirementId": "forms.redundant-entry",
-      "status": "not-tested",
-      "detail": "This evaluator does not implement the assertion.",
-      "limitations": "See the contract and manual guide."
-    },
-    {
-      "requirementId": "form.async",
-      "status": "not-tested",
-      "detail": "This evaluator does not implement the assertion.",
-      "limitations": "See the contract and manual guide."
-    },
-    {
-      "requirementId": "theme.color-independence",
       "status": "not-tested",
       "detail": "This evaluator does not implement the assertion.",
       "limitations": "See the contract and manual guide."
@@ -175,10 +175,10 @@
     }
   ],
   "summary": {
-    "passed": 20,
+    "passed": 22,
     "failed": 0,
-    "notTested": 8,
-    "notApplicable": 0,
+    "notTested": 5,
+    "notApplicable": 1,
     "inconclusive": 0
   },
   "limitations": [
