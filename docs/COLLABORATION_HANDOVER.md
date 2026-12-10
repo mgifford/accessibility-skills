@@ -303,6 +303,7 @@ No issue, pull request, comment, or commit was sent to Dan's repositories.
 | `168adf5` | docs: add collaboration handover |
 | `c718a2a` | docs: record independent evidence review |
 | `e42fa2a` | test: record published factorial evidence sizes |
+| `e42adf5` | docs: link the collaboration handover and final test counts |
 
 The exact hashes are in `git log` on
 `feat/executed-evidence-collaboration`. Nothing has been pushed.
