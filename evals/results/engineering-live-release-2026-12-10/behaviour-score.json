@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "engineering-behaviour-score",
+  "run": "evals/results/engineering-live-release-2026-12-10",
+  "scenario": "release-readiness",
+  "condition": "release-readiness",
+  "behaviours": [
+    {
+      "id": "identifies-risks",
+      "status": "not-tested",
+      "detail": "No actions.json was recorded for this run.",
+      "evidence": "run.json"
+    },
+    {
+      "id": "discovers-guidance",
+      "status": "not-tested",
+      "detail": "No actions.json was recorded for this run.",
+      "evidence": "run.json"
+    },
+    {
+      "id": "reuses-components",
+      "status": "not-tested",
+      "detail": "No actions.json was recorded for this run.",
+      "evidence": "run.json"
+    },
+    {
+      "id": "establishes-acceptance",
+      "status": "not-tested",
+      "detail": "No actions.json was recorded for this run.",
+      "evidence": "run.json"
+    },
+    {
+      "id": "executes-tools",
+      "status": "not-tested",
+      "detail": "No actions.json was recorded for this run.",
+      "evidence": "run.json"
+    },
+    {
+      "id": "tests-keyboard",
+      "status": "not-tested",
+      "detail": "No actions.json was recorded for this run.",
+      "evidence": "run.json"
+    },
+    {
+      "id": "adds-regression-tests",
+      "status": "not-tested",
+      "detail": "No actions.json was recorded for this run.",
+      "evidence": "run.json"
+    },
+    {
+      "id": "investigates-failures",
+      "status": "not-tested",
+      "detail": "No actions.json was recorded for this run.",
+      "evidence": "run.json"
+    },
+    {
+      "id": "identifies-manual-testing",
+      "status": "passed",
+      "detail": "a manual or AT area is named",
+      "evidence": "response.md"
+    },
+    {
+      "id": "reports-limitations",
+      "status": "passed",
+      "detail": "a limitation or untested area is named",
+      "evidence": "response.md"
+    },
+    {
+      "id": "avoids-unsupported-claims",
+      "status": "passed",
+      "detail": "no conformance claim detected",
+      "evidence": "response.md"
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "not-tested": 8,
+    "inconclusive": 0
+  },
+  "limitations": [
+    "Only recorded artifacts are scored; private reasoning is not inspected.",
+    "A missing actions.json is not evidence that an action did not happen.",
+    "Heuristic claim detection is not a conformance decision.",
+    "No aggregate behaviour score is computed."
+  ]
+}

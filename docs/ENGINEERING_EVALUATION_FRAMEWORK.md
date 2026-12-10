@@ -335,7 +335,9 @@ aggregate score and no leaderboard.
 
 The example profile is illustrative and marked as such. It contains no measured
 result and must not be cited as a model finding. `scripts/build-model-profile.mjs`
-aggregates normalized run records into the same shape; it has no aggregate score. Profiles are specific to one
+aggregates normalized run records into the same shape; it has no aggregate score.
+One live profile is populated from the single baseline theme run; it is not a
+ranking and has no repeats. Profiles are specific to one
 model version, harness, methodology and environment; they do not generalise to a
 model family.
 
@@ -396,7 +398,7 @@ machine-readable download. Charts cannot be the only access to information.
 | Scenario runner | Implemented: isolated prompt, external command, HTML extraction and provenance; `--evaluate` runs the implemented subset and records it |
 | Theme site evaluator | Implemented for a subset: landmarks, language, headings, names, axe contrast, reflow, non-link target size, sampled focus, emulated colour scheme. Reference fixture: 13 passed, 0 failed, 11 not tested. |
 | Dynamic-form evaluator | Implemented for a subset: structure, names, labels, fieldset legends, unique ids, visible progress, live regions, first-step errors, reflow, target size, contrast, sampled focus, tab reachability. Reference fixture: 22 passed, 0 failed, 5 not tested, 1 not applicable, including the reference journey. |
-| Live model run on the new scenarios | **Not run.** No model credential was available in this phase; the runner is validated with a labelled deterministic stub. |
+| Live model run on the new scenarios | **One exploratory baseline theme run** (`deepseek-flash` through DSH subagents): 13 passed, 0 failed, 11 not tested. One release-readiness run: 2/2 planted families, not-ready recommendation, one unsupported finding. No controlled comparison, repeats or form live run. |
 | Versioned evaluation contracts | Implemented and validated |
 | Executed assertion subset | Theme reference fixture: 13 passed, 0 failed, 11 not tested; form reference: 22 passed, 0 failed, 5 not tested, 1 not applicable |
 | Runner infrastructure smoke | Both scenarios executed end to end with a labelled deterministic stub: theme 13/0/11, form 22/0/5. Not model output. |
@@ -405,7 +407,7 @@ machine-readable download. Charts cannot be the only access to information.
 | Multi-stage regression pilot | Mechanics pilot executed; ordinary stages not implemented |
 | Release-readiness pilot | Designed; not executed |
 | Manual testing guides | Two examples implemented |
-| Model profile schema, builder and example | Implemented; no model profile populated from a real run |
+| Model profile schema, builder and example | Implemented; one live exploratory profile populated from one theme run |
 | Release-readiness scorer | Implemented heuristically and tested with synthetic responses; not a release decision |
 | Engineering-behaviour scorer | Implemented for recorded actions and final response; missing action records are not-tested |
 | Instruction effectiveness/lifecycle | Methodology defined; no ablation run |
@@ -416,7 +418,7 @@ machine-readable download. Charts cannot be the only access to information.
 
 ## 16. Limitations
 
-- No realistic model run has been executed against the new scenarios. No model credential was available in this phase; the runner is validated with a labelled deterministic stub, not a model result.
+- The live evidence is one exploratory baseline theme run and one release-readiness run. There are no repeats, no controlled comparison and no live form run. Do not generalise from them.
 - The assertion catalogues are definitions, not executable checks.
 - The scenario runner isolates the prompt and extracts HTML, but the agent
   command is not sandboxed.

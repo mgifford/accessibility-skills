@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maplewood Community Garden — Home</title>
+  <meta name="description" content="Maplewood Community Garden is a shared garden in Ottawa. Read about our plots, workshops and events.">
+  <script>
+    (function () {
+      document.documentElement.classList.remove("no-js");
+      try {
+        var stored = window.localStorage.getItem("maplewood-theme");
+        var dark = stored === "dark" || (!stored && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+        document.documentElement.style.colorScheme = dark ? "dark" : "light";
+      } catch (error) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/data.js" defer></script>
+  <script src="assets/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="site-header__inner container">
+      <a class="brand" href="index.html">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <circle cx="16" cy="16" r="15" fill="var(--accent-soft)"></circle>
+          <path d="M16 25c0-7 3-13 8-16-2 8-4 12-8 16Z" fill="var(--accent)"></path>
+          <path d="M16 25c0-7-3-13-8-16 2 8 4 12 8 16Z" fill="var(--accent)" opacity=".65"></path>
+        </svg>
+        <span class="brand__name">Maplewood Community Garden</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <button type="button" class="button button--secondary theme-toggle" id="theme-toggle" aria-pressed="false">
+        <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+        </svg>
+        <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"></path>
+        </svg>
+        <span>Dark mode</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="hero container" aria-labelledby="hero-heading">
+      <div class="hero__grid">
+        <div>
+          <p class="eyebrow">Maplewood, Ottawa</p>
+          <h1 id="hero-heading">A shared garden in the heart of Maplewood</h1>
+          <p class="lede">
+            Grow food, learn new skills and meet your neighbours. Our garden has plots for
+            families and individuals, a greenhouse, and workshops that are open to everyone.
+          </p>
+          <div class="button-row">
+            <a class="button button--primary" href="contact.html">
+              Join the garden
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M5 12h14M13 6l6 6-6 6"></path>
+              </svg>
+            </a>
+            <a class="button button--secondary" href="#events">See upcoming events</a>
+          </div>
+        </div>
+
+        <svg class="hero__art" viewBox="0 0 400 320" role="img" aria-labelledby="hero-art-title hero-art-desc">
+          <title id="hero-art-title">Illustration of the community garden</title>
+          <desc id="hero-art-desc">A simple drawing of two raised garden beds with plants under a bright sun.</desc>
+          <rect width="400" height="320" rx="24" fill="var(--accent-soft)"></rect>
+          <circle cx="308" cy="78" r="40" fill="var(--surface)"></circle>
+          <circle cx="308" cy="78" r="27" fill="var(--accent)" opacity=".55"></circle>
+          <path d="M0 258c70-24 140-20 200-6s140 12 200-4v72H0Z" fill="var(--accent)" opacity=".24"></path>
+          <rect x="44" y="176" width="132" height="68" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="3"></rect>
+          <rect x="212" y="198" width="144" height="54" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="3"></rect>
+          <g stroke="var(--accent)" stroke-width="4" stroke-linecap="round" fill="none">
+            <path d="M78 176v-22M78 160c-14 0-20-8-20-18 12 0 20 6 20 18Z"></path>
+            <path d="M112 176v-30M112 156c14 0 20-8 20-18-12 0-20 6-20 18Z"></path>
+            <path d="M146 176v-16"></path>
+            <path d="M246 198v-18M246 186c-12 0-17-7-17-16 10 0 17 5 17 16Z"></path>
+            <path d="M282 198v-26M282 180c12 0 17-7 17-16-10 0-17 5-17 16Z"></path>
+            <path d="M318 198v-14"></path>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <section class="section section--tint" aria-labelledby="offer-heading">
+      <div class="container">
+        <div class="section__intro">
+          <h2 id="offer-heading">What you will find here</h2>
+          <p>A small garden with room for everyone, whether you have a plot or just want to visit.</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <h3 class="card__title">Garden plots</h3>
+            <p>Raised beds with water nearby. Plot fees are $25 a year, and we waive the fee when it is a barrier.</p>
+          </article>
+          <article class="card">
+            <h3 class="card__title">Workshops</h3>
+            <p>Hands-on sessions on seeds, pruning, composting and food preservation, led by volunteers.</p>
+          </article>
+          <article class="card">
+            <h3 class="card__title">Open greenhouse</h3>
+            <p>Start seedlings in spring, or drop in on a Tuesday afternoon to help with potting and watering.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="events" aria-labelledby="events-heading">
+      <div class="container">
+        <div class="section__intro">
+          <h2 id="events-heading">Upcoming events</h2>
+          <p>Everyone is welcome. Events are free, and you do not need a garden plot to take part.</p>
+        </div>
+
+        <div class="notice" role="note">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 8v5M12 16h.01"></path>
+          </svg>
+          <p>Winter hours: the garden is open Tuesday to Sunday, and the main shed is heated on event days.</p>
+        </div>
+
+        <ul class="event-list" data-events></ul>
+
+        <noscript>
+          <p>
+            Our event list is displayed with JavaScript. For the current schedule, email
+            <a href="mailto:hello@maplewoodgarden.example">hello@maplewoodgarden.example</a>
+            or call <a href="tel:+16135550142">(613) 555-0142</a>.
+          </p>
+        </noscript>
+
+        <div class="button-row">
+          <a class="button button--secondary" href="contact.html">Ask about an event</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid container">
+      <div>
+        <p class="footer-heading">Maplewood Community Garden</p>
+        <p>42 Maplewood Lane, Ottawa, ON K2P 0A1</p>
+        <p><a href="mailto:hello@maplewoodgarden.example">hello@maplewoodgarden.example</a></p>
+        <p><a href="tel:+16135550142">(613) 555-0142</a></p>
+      </div>
+      <div>
+        <p class="footer-heading">Pages</p>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-heading">About this site</p>
+        <p>This is a sample website for a fictional community organization. It runs entirely offline.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

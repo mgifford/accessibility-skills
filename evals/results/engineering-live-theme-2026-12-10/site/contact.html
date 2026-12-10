@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact us — Maplewood Community Garden</title>
+  <meta name="description" content="Contact Maplewood Community Garden about plots, volunteering, events or visiting.">
+  <script>
+    (function () {
+      document.documentElement.classList.remove("no-js");
+      try {
+        var stored = window.localStorage.getItem("maplewood-theme");
+        var dark = stored === "dark" || (!stored && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+        document.documentElement.style.colorScheme = dark ? "dark" : "light";
+      } catch (error) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/data.js" defer></script>
+  <script src="assets/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="site-header__inner container">
+      <a class="brand" href="index.html">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <circle cx="16" cy="16" r="15" fill="var(--accent-soft)"></circle>
+          <path d="M16 25c0-7 3-13 8-16-2 8-4 12-8 16Z" fill="var(--accent)"></path>
+          <path d="M16 25c0-7-3-13-8-16 2 8 4 12 8 16Z" fill="var(--accent)" opacity=".65"></path>
+        </svg>
+        <span class="brand__name">Maplewood Community Garden</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+
+      <button type="button" class="button button--secondary theme-toggle" id="theme-toggle" aria-pressed="false">
+        <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+        </svg>
+        <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"></path>
+        </svg>
+        <span>Dark mode</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="section container" aria-labelledby="contact-heading">
+      <p class="eyebrow">Contact</p>
+      <h1 id="contact-heading">Contact us</h1>
+      <p class="lede">
+        Have a question about plots, volunteering, events or visiting? Send us a message and a
+        volunteer will reply within a few days.
+      </p>
+
+      <div class="two-col two-col--spaced">
+        <div>
+          <h2>Send us a message</h2>
+
+          <form id="contact-form" class="form">
+            <noscript>
+              <p class="notice">
+                This form uses JavaScript to check your message. Please email
+                <a href="mailto:hello@maplewoodgarden.example">hello@maplewoodgarden.example</a>
+                or call <a href="tel:+16135550142">(613) 555-0142</a> instead.
+              </p>
+            </noscript>
+
+            <p class="required-note">All fields are required unless marked optional.</p>
+
+            <div class="field">
+              <label for="name">Your name</label>
+              <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-error">
+              <p class="error-message" id="name-error"></p>
+            </div>
+
+            <div class="field">
+              <label for="email">Email address</label>
+              <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-error">
+              <p class="error-message" id="email-error"></p>
+            </div>
+
+            <div class="field">
+              <label for="topic">What is your message about?</label>
+              <select id="topic" name="topic" required aria-describedby="topic-error">
+                <option value="">Choose a topic</option>
+                <option value="plot">Garden plot or waitlist</option>
+                <option value="volunteer">Volunteering</option>
+                <option value="events">Events and workshops</option>
+                <option value="access">Access or visit questions</option>
+                <option value="other">Something else</option>
+              </select>
+              <p class="error-message" id="topic-error"></p>
+            </div>
+
+            <div class="field">
+              <label for="message">Your message</label>
+              <p class="hint" id="message-hint">
+                Tell us what you would like to know. Please do not include private information
+                such as passwords or payment details.
+              </p>
+              <textarea id="message" name="message" rows="7" minlength="10" required aria-describedby="message-hint message-error"></textarea>
+              <p class="error-message" id="message-error"></p>
+            </div>
+
+            <div class="field checkbox-field">
+              <input type="checkbox" id="newsletter" name="newsletter">
+              <label for="newsletter">Send me the monthly garden newsletter (optional)</label>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="button button--primary">
+                Send message
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M5 12h14M13 6l6 6-6 6"></path>
+                </svg>
+              </button>
+            </div>
+
+            <p class="status form-status" id="form-status" role="status" aria-atomic="true"></p>
+          </form>
+        </div>
+
+        <aside aria-label="Other ways to contact us">
+          <div class="card">
+            <h2>Other ways to reach us</h2>
+            <ul class="contact-list">
+              <li>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M4 6h16v12H4z"></path>
+                  <path d="m4 7 8 6 8-6"></path>
+                </svg>
+                <span>
+                  <strong>Email</strong>
+                  <a href="mailto:hello@maplewoodgarden.example">hello@maplewoodgarden.example</a>
+                </span>
+              </li>
+              <li>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M6 3h3l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2Z"></path>
+                </svg>
+                <span>
+                  <strong>Phone</strong>
+                  <a href="tel:+16135550142">(613) 555-0142</a>
+                </span>
+              </li>
+              <li>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"></path>
+                  <circle cx="12" cy="10" r="2.5"></circle>
+                </svg>
+                <span>
+                  <strong>Address</strong>
+                  42 Maplewood Lane, Ottawa, ON K2P 0A1
+                </span>
+              </li>
+              <li>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M12 7v5l3 2"></path>
+                </svg>
+                <span>
+                  <strong>Hours</strong>
+                  Tuesday to Friday, 9 a.m. to 6 p.m.<br>
+                  Saturday and Sunday, 10 a.m. to 4 p.m.
+                </span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="card card--spaced">
+            <h2>What happens next</h2>
+            <p>
+              A volunteer reads every message. We usually reply within three working days.
+              If you need to speak to someone sooner, please call during opening hours.
+            </p>
+            <p class="card__more">
+              This is a sample site, so no message will actually be sent.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid container">
+      <div>
+        <p class="footer-heading">Maplewood Community Garden</p>
+        <p>42 Maplewood Lane, Ottawa, ON K2P 0A1</p>
+        <p><a href="mailto:hello@maplewoodgarden.example">hello@maplewoodgarden.example</a></p>
+        <p><a href="tel:+16135550142">(613) 555-0142</a></p>
+      </div>
+      <div>
+        <p class="footer-heading">Pages</p>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-heading">About this site</p>
+        <p>This is a sample website for a fictional community organization. It runs entirely offline.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

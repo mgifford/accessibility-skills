@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "engineering-scenario-run",
+  "methodologyVersion": "1.0.0",
+  "runId": "live-release-2026-12-10",
+  "evaluatedAt": "2026-12-10T18:00:00-05:00",
+  "scenario": {
+    "id": "release-readiness",
+    "version": "1.0.0",
+    "promptSha256": "9ecbabb2f51fb86b748b6c5f82e0e3924c417aa5ade6f38deeaa20206b5118c2",
+    "executedPromptSha256": "390cb3f67b2b3b0dd98bc6fb21eefbc01401bd730e63f0efb759eed53bcf3224",
+    "promptVariant": "Release-readiness pilot prompt plus isolation and output-format instructions."
+  },
+  "condition": "release-readiness",
+  "model": {
+    "id": "deepseek-flash",
+    "version": "not independently pinned",
+    "provider": "DeepSeek via DSH runtime"
+  },
+  "harness": {
+    "name": "DSH 0.2.2-rc.5 subagents",
+    "version": "0.2.2-rc.5"
+  },
+  "status": "completed",
+  "artifacts": {
+    "response": "response.md",
+    "page": "work/page.html",
+    "original": "work/page.original.html",
+    "prompt": "prompt.txt"
+  },
+  "isolation": {
+    "workingDirectory": "dedicated directory",
+    "contractInWorkingDirectory": false,
+    "repositoryAccess": "not sandboxed; instructed not to read keys/fixtures outside the directory",
+    "limitation": "Guidance leakage possible."
+  },
+  "assertions": {
+    "status": "scored",
+    "note": "Release-readiness scorer dimensions and finding-level review summary."
+  },
+  "limitations": [
+    "One exploratory run.",
+    "Model version not independently pinned.",
+    "No screen reader or AT.",
+    "The scorer is heuristic and does not establish conformance or release safety."
+  ]
+}

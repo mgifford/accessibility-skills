@@ -1,0 +1,879 @@
+/* ==========================================================================
+   Maplewood Community Garden — theme-aware stylesheet
+   Plain CSS. No frameworks, no external assets.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Theme tokens
+   -------------------------------------------------------------------------- */
+
+:root {
+  color-scheme: light;
+
+  --bg: #fbfaf7;
+  --surface: #ffffff;
+  --surface-2: #f1efe8;
+  --text: #1d1c19;
+  --muted: #504d47;
+  --hairline: #ddd8cc;
+  --border: #6b675f;
+  --accent: #0b5f3d;
+  --accent-hover: #084a2f;
+  --accent-text: #ffffff;
+  --accent-soft: #e2f0e8;
+  --link: #0b5f3d;
+  --focus: #7a3e00;
+  --danger: #9d1c1c;
+  --danger-soft: #fbe9e7;
+  --success: #0b5f3d;
+  --success-soft: #e2f0e8;
+  --shadow: 0 1px 2px rgba(20, 24, 20, 0.06), 0 10px 28px rgba(20, 24, 20, 0.07);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #101512;
+  --surface: #18201b;
+  --surface-2: #1f2a23;
+  --text: #f1f4f0;
+  --muted: #bdc7bf;
+  --hairline: #2e3a32;
+  --border: #7e8c82;
+  --accent: #8fe0b8;
+  --accent-hover: #a9eac9;
+  --accent-text: #0c1a12;
+  --accent-soft: #1d3a2b;
+  --link: #9fe6c2;
+  --focus: #ffd27a;
+  --danger: #ffb4a8;
+  --danger-soft: #3a211f;
+  --success: #8fe0b8;
+  --success-soft: #1d3a2b;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+
+/* --------------------------------------------------------------------------
+   2. Base
+   -------------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  margin: 0 0 0.6em;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem);
+}
+
+h2 {
+  font-size: clamp(1.4rem, 1.15rem + 1vw, 1.85rem);
+}
+
+h3 {
+  font-size: 1.15rem;
+}
+
+p {
+  margin: 0 0 1em;
+  max-width: 68ch;
+}
+
+ul,
+ol {
+  margin: 0 0 1em;
+  padding-left: 1.35em;
+}
+
+li + li {
+  margin-top: 0.35em;
+}
+
+a {
+  color: var(--link);
+  text-decoration-thickness: 0.1em;
+  text-underline-offset: 0.18em;
+  overflow-wrap: anywhere;
+}
+
+a:hover {
+  text-decoration-thickness: 0.16em;
+}
+
+strong {
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   3. Focus
+   -------------------------------------------------------------------------- */
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   4. Layout helpers
+   -------------------------------------------------------------------------- */
+
+.container {
+  width: min(72rem, 100% - 2.5rem);
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: clamp(2.25rem, 1.5rem + 3vw, 4rem);
+}
+
+.section--tint {
+  background: var(--surface-2);
+  border-block: 1px solid var(--hairline);
+}
+
+.section__intro {
+  margin-bottom: 1.75rem;
+}
+
+.section__intro p:last-child {
+  margin-bottom: 0;
+}
+
+.lede {
+  font-size: 1.2rem;
+  color: var(--muted);
+  max-width: 58ch;
+}
+
+.eyebrow {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--link);
+  margin-bottom: 0.5rem;
+}
+
+.grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+}
+
+.two-col {
+  display: grid;
+  gap: clamp(1.5rem, 1rem + 3vw, 3rem);
+  align-items: start;
+}
+
+.two-col > *,
+.hero__grid > * {
+  min-width: 0;
+}
+
+@media (min-width: 52rem) {
+  .two-col {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. Skip link
+   -------------------------------------------------------------------------- */
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100%;
+  z-index: 100;
+  padding: 0.75rem 1.1rem;
+  background: var(--accent);
+  color: var(--accent-text);
+  border-radius: 0 0 0.5rem 0.5rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* --------------------------------------------------------------------------
+   6. Header, brand, navigation
+   -------------------------------------------------------------------------- */
+
+.site-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.site-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  padding-block: 0.9rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 800;
+  line-height: 1.25;
+  margin-right: auto;
+}
+
+.brand__mark {
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+.brand:hover .brand__name {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.brand__name {
+  font-size: 1.05rem;
+  max-width: 16rem;
+}
+
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav li {
+  margin: 0;
+}
+
+.site-nav a {
+  display: inline-block;
+  padding: 0.5rem 0.8rem;
+  border-radius: 0.45rem;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.site-nav a:hover {
+  background: var(--surface-2);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.site-nav a[aria-current="page"] {
+  background: var(--accent-soft);
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 0.14em;
+  text-underline-offset: 0.22em;
+}
+
+/* --------------------------------------------------------------------------
+   7. Buttons and icons
+   -------------------------------------------------------------------------- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.6rem 1.15rem;
+  border: 2px solid transparent;
+  border-radius: 0.55rem;
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.button--primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.button--primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.button--secondary {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.button--secondary:hover {
+  background: var(--surface-2);
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.icon {
+  display: inline-block;
+  flex: none;
+  width: 1.1em;
+  height: 1.1em;
+  vertical-align: -0.15em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Theme toggle: sun is shown in light mode, moon in dark mode. */
+.theme-toggle .icon-moon {
+  display: none;
+}
+
+html[data-theme="dark"] .theme-toggle .icon-sun {
+  display: none;
+}
+
+html[data-theme="dark"] .theme-toggle .icon-moon {
+  display: inline-block;
+}
+
+/* Hide JS-only controls when JavaScript is unavailable. */
+.no-js .theme-toggle {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   8. Hero
+   -------------------------------------------------------------------------- */
+
+.hero {
+  padding-block: clamp(2.5rem, 1.5rem + 5vw, 5rem);
+}
+
+.hero__grid {
+  display: grid;
+  gap: clamp(1.75rem, 1rem + 4vw, 3.5rem);
+  align-items: center;
+}
+
+@media (min-width: 56rem) {
+  .hero__grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  }
+}
+
+.hero__art {
+  width: 100%;
+  height: auto;
+  border-radius: 1rem;
+  background: var(--accent-soft);
+}
+
+.hero__art-text {
+  font-family: inherit;
+  font-weight: 700;
+  fill: var(--text);
+}
+
+/* --------------------------------------------------------------------------
+   9. Cards and lists
+   -------------------------------------------------------------------------- */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 0.85rem;
+  padding: 1.4rem;
+  box-shadow: var(--shadow);
+}
+
+.card > :last-child {
+  margin-bottom: 0;
+}
+
+.card__title {
+  margin-bottom: 0.35rem;
+}
+
+.card__meta {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-bottom: 0.6rem;
+}
+
+.event-list {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.notice + .event-list {
+  margin-top: 1.5rem;
+}
+
+.event-list li {
+  margin: 0;
+}
+
+.event-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--link);
+  margin-bottom: 0.4rem;
+}
+
+.checklist {
+  list-style: none;
+  padding: 0;
+}
+
+.checklist li {
+  position: relative;
+  padding-left: 1.75rem;
+}
+
+.checklist li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.48em;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* --------------------------------------------------------------------------
+   10. Notice / status messages
+   -------------------------------------------------------------------------- */
+
+.status {
+  display: block;
+  padding: 0.85rem 1rem;
+  overflow-wrap: anywhere;
+  border: 1px solid transparent;
+  border-radius: 0.55rem;
+  border-left-width: 5px;
+}
+
+.status:empty {
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+.status--success {
+  background: var(--success-soft);
+  border-color: var(--success);
+  color: var(--text);
+}
+
+.status--error {
+  background: var(--danger-soft);
+  border-color: var(--danger);
+  color: var(--text);
+}
+
+.status__label {
+  font-weight: 700;
+}
+
+.notice {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-left: 5px solid var(--accent);
+  border-radius: 0.55rem;
+  padding: 1rem 1.15rem;
+}
+
+.notice p {
+  margin: 0;
+}
+
+.notice .icon {
+  color: var(--link);
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.25rem;
+}
+
+/* --------------------------------------------------------------------------
+   11. Forms
+   -------------------------------------------------------------------------- */
+
+.form {
+  max-width: 40rem;
+}
+
+.field {
+  margin-bottom: 1.35rem;
+}
+
+.field label,
+.field legend {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+
+.field .hint {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-bottom: 0.4rem;
+}
+
+.required-note {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.required {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.6rem 0.75rem;
+  border: 2px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  line-height: 1.4;
+}
+
+.field textarea {
+  min-height: 9rem;
+  resize: vertical;
+}
+
+.field input:hover,
+.field select:hover,
+.field textarea:hover {
+  border-color: var(--text);
+}
+
+.field input[aria-invalid="true"],
+.field select[aria-invalid="true"],
+.field textarea[aria-invalid="true"] {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.error-message {
+  display: block;
+  margin: 0.4rem 0 0;
+  color: var(--danger);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.error-message:empty {
+  display: none;
+}
+
+.checkbox-field {
+  display: flex;
+  gap: 0.65rem;
+  align-items: flex-start;
+}
+
+.checkbox-field input {
+  width: 1.35rem;
+  height: 1.35rem;
+  min-height: 0;
+  margin-top: 0.22rem;
+  flex: none;
+  accent-color: var(--accent);
+}
+
+.checkbox-field label {
+  font-weight: 400;
+  margin: 0;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 1.5rem;
+}
+
+.form-status {
+  margin-top: 1.25rem;
+}
+
+/* --------------------------------------------------------------------------
+   12. Contact details / details element
+   -------------------------------------------------------------------------- */
+
+.contact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.contact-list li {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  margin: 0;
+  padding-block: 0.8rem;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.contact-list li:last-child {
+  border-bottom: 0;
+}
+
+.contact-list .icon {
+  color: var(--link);
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.25rem;
+}
+
+.contact-list strong {
+  display: block;
+}
+
+.contact-list span {
+  color: var(--muted);
+}
+
+.facts {
+  margin: 0;
+}
+
+.facts div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.5rem;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.facts div:last-child {
+  border-bottom: 0;
+}
+
+.facts dt {
+  color: var(--muted);
+}
+
+.facts dd {
+  margin: 0;
+  font-weight: 700;
+  text-align: right;
+}
+
+.two-col--spaced {
+  margin-top: 2.5rem;
+}
+
+.card--spaced {
+  margin-top: 1.25rem;
+}
+
+.card__more {
+  margin: 1rem 0 0;
+}
+
+details {
+  border: 1px solid var(--hairline);
+  border-radius: 0.55rem;
+  padding: 0.9rem 1.1rem;
+  background: var(--surface);
+}
+
+details + details {
+  margin-top: 0.75rem;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+summary:hover {
+  color: var(--link);
+}
+
+details[open] summary {
+  margin-bottom: 0.6rem;
+}
+
+details p:last-child {
+  margin-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   13. Footer
+   -------------------------------------------------------------------------- */
+
+.site-footer {
+  background: var(--surface);
+  border-top: 1px solid var(--hairline);
+  padding-block: 2rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.footer-grid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (min-width: 48rem) {
+  .footer-grid {
+    grid-template-columns: 1.5fr 1fr 1fr;
+  }
+}
+
+.site-footer p {
+  margin-bottom: 0.35rem;
+}
+
+.site-footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-footer li {
+  margin: 0 0 0.25rem;
+}
+
+.site-footer a {
+  color: var(--text);
+}
+
+.footer-heading {
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.4rem;
+}
+
+/* --------------------------------------------------------------------------
+   14. Motion and forced colors
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: 3px solid Highlight;
+  }
+
+  .button,
+  .card,
+  .field input,
+  .field select,
+  .field textarea,
+  details {
+    border: 1px solid CanvasText;
+  }
+
+  .status--error {
+    border-left: 5px solid CanvasText;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   15. Print
+   -------------------------------------------------------------------------- */
+
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  .site-header .theme-toggle,
+  .site-footer,
+  .button-row {
+    display: none;
+  }
+}

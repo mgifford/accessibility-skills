@@ -1,0 +1,952 @@
+{
+  "desktop-light": {
+    "axe": {
+      "violations": [
+        {
+          "id": "heading-order",
+          "impact": "moderate",
+          "help": "Heading levels should only increase by one",
+          "tags": [
+            "cat.semantics",
+            "best-practice"
+          ],
+          "nodes": [
+            {
+              "target": [
+                "h3"
+              ],
+              "html": "<h3>Goose details</h3>",
+              "failureSummary": "Fix any of the following:\n  Heading order invalid"
+            }
+          ]
+        }
+      ],
+      "incomplete": []
+    },
+    "dom": {
+      "links": [
+        {
+          "text": "Skip to main content",
+          "href": "#main",
+          "visibleText": "Skip to main content",
+          "r": {
+            "w": 183.1,
+            "h": 40
+          }
+        },
+        {
+          "text": "Change biscuits",
+          "href": "#main",
+          "visibleText": "Change",
+          "r": {
+            "w": 56,
+            "h": 18
+          }
+        },
+        {
+          "text": "Change cake",
+          "href": "#main",
+          "visibleText": "Change",
+          "r": {
+            "w": 56,
+            "h": 18
+          }
+        },
+        {
+          "text": "Change the date you saw the goose",
+          "href": "#main",
+          "visibleText": "Change",
+          "r": {
+            "w": 56,
+            "h": 18
+          }
+        }
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Check your answers before sending your application"
+        },
+        {
+          "level": 3,
+          "text": "Goose details"
+        },
+        {
+          "level": 2,
+          "text": "Now send your application"
+        }
+      ],
+      "button": {
+        "bg": "rgb(11, 92, 173)",
+        "color": "rgb(255, 255, 255)",
+        "text": "Continue",
+        "w": 106.203125,
+        "h": 47.1875
+      },
+      "mainTabIndex": null,
+      "lang": "en",
+      "title": "Check your answers - Record a goose sighting",
+      "viewport": {
+        "w": 1280,
+        "h": 800
+      },
+      "scrollWidth": 1280
+    },
+    "keyboardSeq": [
+      {
+        "el": "A.skip-link \"Skip to main content\"",
+        "rect": {
+          "x": 8,
+          "y": 8,
+          "w": 183,
+          "h": 40
+        },
+        "visibleInViewport": true,
+        "outline": "solid 3px rgb(255, 221, 0)",
+        "boxShadow": "rgb(11, 12, 12) 0px 0px 0px 6px"
+      },
+      {
+        "el": "A \"Change biscuits\"",
+        "rect": {
+          "x": 920,
+          "y": 240,
+          "w": 56,
+          "h": 18
+        },
+        "visibleInViewport": true,
+        "outline": "solid 3px rgb(255, 221, 0)",
+        "boxShadow": "rgb(11, 12, 12) 0px 0px 0px 6px"
+      },
+      {
+        "el": "A \"Change cake\"",
+        "rect": {
+          "x": 920,
+          "y": 289,
+          "w": 56,
+          "h": 18
+        },
+        "visibleInViewport": true,
+        "outline": "solid 3px rgb(255, 221, 0)",
+        "boxShadow": "rgb(11, 12, 12) 0px 0px 0px 6px"
+      },
+      {
+        "el": "A \"Change the date you saw the goose\"",
+        "rect": {
+          "x": 920,
+          "y": 362,
+          "w": 56,
+          "h": 18
+        },
+        "visibleInViewport": true,
+        "outline": "solid 3px rgb(255, 221, 0)",
+        "boxShadow": "rgb(11, 12, 12) 0px 0px 0px 6px"
+      },
+      {
+        "el": "SUMMARY \"What happens with my data?\"",
+        "rect": {
+          "x": 304,
+          "y": 519,
+          "w": 672,
+          "h": 24
+        },
+        "visibleInViewport": true,
+        "outline": "solid 3px rgb(255, 221, 0)",
+        "boxShadow": "rgb(11, 12, 12) 0px 0px 0px 6px"
+      },
+      {
+        "el": "BUTTON.button \"Continue\"",
+        "rect": {
+          "x": 304,
+          "y": 543,
+          "w": 106,
+          "h": 47
+        },
+        "visibleInViewport": true,
+        "outline": "solid 3px rgb(255, 221, 0)",
+        "boxShadow": "rgb(11, 12, 12) 0px 0px 0px 6px"
+      },
+      {
+        "el": "BODY/none"
+      },
+      {
+        "el": "A.skip-link \"Skip to main content\"",
+        "rect": {
+          "x": 8,
+          "y": 8,
+          "w": 183,
+          "h": 40
+        },
+        "visibleInViewport": true,
+        "outline": "solid 3px rgb(255, 221, 0)",
+        "boxShadow": "rgb(11, 12, 12) 0px 0px 0px 6px"
+      }
+    ],
+    "afterSkipLink": {
+      "active": "BODY#",
+      "hash": "#main",
+      "scrollY": 0
+    }
+  },
+  "desktop-dark": {
+    "axe": {
+      "violations": [
+        {
+          "id": "heading-order",
+          "impact": "moderate",
+          "help": "Heading levels should only increase by one",
+          "tags": [
+            "cat.semantics",
+            "best-practice"
+          ],
+          "nodes": [
+            {
+              "target": [
+                "h3"
+              ],
+              "html": "<h3>Goose details</h3>",
+              "failureSummary": "Fix any of the following:\n  Heading order invalid"
+            }
+          ]
+        }
+      ],
+      "incomplete": []
+    },
+    "dom": {
+      "links": [
+        {
+          "text": "Skip to main content",
+          "href": "#main",
+          "visibleText": "Skip to main content",
+          "r": {
+            "w": 183.1,
+            "h": 40
+          }
+        },
+        {
+          "text": "Change biscuits",
+          "href": "#main",
+          "visibleText": "Change",
+          "r": {
+            "w": 56,
+            "h": 18
+          }
+        },
+        {
+          "text": "Change cake",
+          "href": "#main",
+          "visibleText": "Change",
+          "r": {
+            "w": 56,
+            "h": 18
+          }
+        },
+        {
+          "text": "Change the date you saw the goose",
+          "href": "#main",
+          "visibleText": "Change",
+          "r": {
+            "w": 56,
+            "h": 18
+          }
+        }
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Check your answers before sending your application"
+        },
+        {
+          "level": 3,
+          "text": "Goose details"
+        },
+        {
+          "level": 2,
+          "text": "Now send your application"
+        }
+      ],
+      "button": {
+        "bg": "rgb(138, 180, 248)",
+        "color": "rgb(11, 12, 12)",
+        "text": "Continue",
+        "w": 106.203125,
+        "h": 47.1875
+      },
+      "mainTabIndex": null,
+      "lang": "en",
+      "title": "Check your answers - Record a goose sighting",
+      "viewport": {
+        "w": 1280,
+        "h": 800
+      },
+      "scrollWidth": 1280
+    },
+    "keyboardSeq": [
+      {
+        "el": "A.skip-link \"Skip to main content\"",
+        "rect": {
+          "x": 8,
+          "y": 8,
+          "w": 183,
+          "h": 40
+        },
+        "visibleInViewport": true,
+        "outline": "solid 3px rgb(255, 221, 0)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 6px"
+      },
+      {
+        "el": "A \"Change biscuits\"",
+        "rect": {
+          "x": 920,
+          "y": 240,
+          "w": 56,
+          "h": 18
+        },
+        "visibleInViewport": true,
+        "outline": "solid 3px rgb(255, 221, 0)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 6px"
+      },
+      {
+        "el": "A \"Change cake\"",
+        "rect": {
+          "x": 920,
+          "y": 289,
+          "w": 56,
+          "h": 18
+        },
+        "visibleInViewport": true,
+        "outline": "solid 3px rgb(255, 221, 0)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 6px"
+      },
+      {
+        "el": "A \"Change the date you saw the goose\"",
+        "rect": {
+          "x": 920,
+          "y": 362,
+          "w": 56,
+          "h": 18
+        },
+        "visibleInViewport": true,
+        "outline": "solid 3px rgb(255, 221, 0)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 6px"
+      },
+      {
+        "el": "SUMMARY \"What happens with my data?\"",
+        "rect": {
+          "x": 304,
+          "y": 519,
+          "w": 672,
+          "h": 24
+        },
+        "visibleInViewport": true,
+        "outline": "solid 3px rgb(255, 221, 0)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 6px"
+      },
+      {
+        "el": "BUTTON.button \"Continue\"",
+        "rect": {
+          "x": 304,
+          "y": 543,
+          "w": 106,
+          "h": 47
+        },
+        "visibleInViewport": true,
+        "outline": "solid 3px rgb(255, 221, 0)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 6px"
+      },
+      {
+        "el": "BODY/none"
+      },
+      {
+        "el": "A.skip-link \"Skip to main content\"",
+        "rect": {
+          "x": 8,
+          "y": 8,
+          "w": 183,
+          "h": 40
+        },
+        "visibleInViewport": true,
+        "outline": "solid 3px rgb(255, 221, 0)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 6px"
+      }
+    ],
+    "afterSkipLink": {
+      "active": "BODY#",
+      "hash": "#main",
+      "scrollY": 0
+    }
+  },
+  "mobile-reflow-320": {
+    "axe": {
+      "violations": [
+        {
+          "id": "heading-order",
+          "impact": "moderate",
+          "help": "Heading levels should only increase by one",
+          "tags": [
+            "cat.semantics",
+            "best-practice"
+          ],
+          "nodes": [
+            {
+              "target": [
+                "h3"
+              ],
+              "html": "<h3>Goose details</h3>",
+              "failureSummary": "Fix any of the following:\n  Heading order invalid"
+            }
+          ]
+        }
+      ],
+      "incomplete": []
+    },
+    "dom": {
+      "links": [
+        {
+          "text": "Skip to main content",
+          "href": "#main",
+          "visibleText": "Skip to main content",
+          "r": {
+            "w": 183.1,
+            "h": 40
+          }
+        },
+        {
+          "text": "Change biscuits",
+          "href": "#main",
+          "visibleText": "Change",
+          "r": {
+            "w": 56,
+            "h": 18
+          }
+        },
+        {
+          "text": "Change cake",
+          "href": "#main",
+          "visibleText": "Change",
+          "r": {
+            "w": 56,
+            "h": 18
+          }
+        },
+        {
+          "text": "Change the date you saw the goose",
+          "href": "#main",
+          "visibleText": "Change",
+          "r": {
+            "w": 56,
+            "h": 18
+          }
+        }
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Check your answers before sending your application"
+        },
+        {
+          "level": 3,
+          "text": "Goose details"
+        },
+        {
+          "level": 2,
+          "text": "Now send your application"
+        }
+      ],
+      "button": {
+        "bg": "rgb(11, 92, 173)",
+        "color": "rgb(255, 255, 255)",
+        "text": "Continue",
+        "w": 106.203125,
+        "h": 47.1875
+      },
+      "mainTabIndex": null,
+      "lang": "en",
+      "title": "Check your answers - Record a goose sighting",
+      "viewport": {
+        "w": 320,
+        "h": 640
+      },
+      "scrollWidth": 320
+    },
+    "keyboardSeq": [
+      {
+        "el": "A.skip-link \"Skip to main content\"",
+        "rect": {
+          "x": 8,
+          "y": 8,
+          "w": 183,
+          "h": 40
+        },
+        "visibleInViewport": true,
+        "outline": "solid 3px rgb(255, 221, 0)",
+        "boxShadow": "rgb(11, 12, 12) 0px 0px 0px 6px"
+      },
+      {
+        "el": "A \"Change biscuits\"",
+        "rect": {
+          "x": 16,
+          "y": 341,
+          "w": 56,
+          "h": 18
+        },
+        "visibleInViewport": true,
+        "outline": "solid 3px rgb(255, 221, 0)",
+        "boxShadow": "rgb(11, 12, 12) 0px 0px 0px 6px"
+      },
+      {
+        "el": "A \"Change cake\"",
+        "rect": {
+          "x": 16,
+          "y": 446,
+          "w": 56,
+          "h": 18
+        },
+        "visibleInViewport": true,
+        "outline": "solid 3px rgb(255, 221, 0)",
+        "boxShadow": "rgb(11, 12, 12) 0px 0px 0px 6px"
+      },
+      {
+        "el": "A \"Change the date you saw the goose\"",
+        "rect": {
+          "x": 16,
+          "y": 551,
+          "w": 56,
+          "h": 18
+        },
+        "visibleInViewport": true,
+        "outline": "solid 3px rgb(255, 221, 0)",
+        "boxShadow": "rgb(11, 12, 12) 0px 0px 0px 6px"
+      },
+      {
+        "el": "SUMMARY \"What happens with my data?\"",
+        "rect": {
+          "x": 16,
+          "y": 521,
+          "w": 288,
+          "h": 24
+        },
+        "visibleInViewport": true,
+        "outline": "solid 3px rgb(255, 221, 0)",
+        "boxShadow": "rgb(11, 12, 12) 0px 0px 0px 6px"
+      },
+      {
+        "el": "BUTTON.button \"Continue\"",
+        "rect": {
+          "x": 16,
+          "y": 545,
+          "w": 106,
+          "h": 47
+        },
+        "visibleInViewport": true,
+        "outline": "solid 3px rgb(255, 221, 0)",
+        "boxShadow": "rgb(11, 12, 12) 0px 0px 0px 6px"
+      },
+      {
+        "el": "BODY/none"
+      },
+      {
+        "el": "A.skip-link \"Skip to main content\"",
+        "rect": {
+          "x": 8,
+          "y": 8,
+          "w": 183,
+          "h": 40
+        },
+        "visibleInViewport": true,
+        "outline": "solid 3px rgb(255, 221, 0)",
+        "boxShadow": "rgb(11, 12, 12) 0px 0px 0px 6px"
+      }
+    ],
+    "afterSkipLink": {
+      "active": "BODY#",
+      "hash": "#main",
+      "scrollY": 0
+    }
+  },
+  "forced-colors": {
+    "axe": {
+      "violations": [
+        {
+          "id": "heading-order",
+          "impact": "moderate",
+          "help": "Heading levels should only increase by one",
+          "tags": [
+            "cat.semantics",
+            "best-practice"
+          ],
+          "nodes": [
+            {
+              "target": [
+                "h3"
+              ],
+              "html": "<h3>Goose details</h3>",
+              "failureSummary": "Fix any of the following:\n  Heading order invalid"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            [
+              "button"
+            ]
+          ]
+        }
+      ]
+    },
+    "dom": {
+      "links": [
+        {
+          "text": "Skip to main content",
+          "href": "#main",
+          "visibleText": "Skip to main content",
+          "r": {
+            "w": 183.1,
+            "h": 40
+          }
+        },
+        {
+          "text": "Change biscuits",
+          "href": "#main",
+          "visibleText": "Change",
+          "r": {
+            "w": 56,
+            "h": 18
+          }
+        },
+        {
+          "text": "Change cake",
+          "href": "#main",
+          "visibleText": "Change",
+          "r": {
+            "w": 56,
+            "h": 18
+          }
+        },
+        {
+          "text": "Change the date you saw the goose",
+          "href": "#main",
+          "visibleText": "Change",
+          "r": {
+            "w": 56,
+            "h": 18
+          }
+        }
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Check your answers before sending your application"
+        },
+        {
+          "level": 3,
+          "text": "Goose details"
+        },
+        {
+          "level": 2,
+          "text": "Now send your application"
+        }
+      ],
+      "button": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(0, 0, 0)",
+        "text": "Continue",
+        "w": 106.203125,
+        "h": 47.1875
+      },
+      "mainTabIndex": null,
+      "lang": "en",
+      "title": "Check your answers - Record a goose sighting",
+      "viewport": {
+        "w": 1280,
+        "h": 800
+      },
+      "scrollWidth": 1280
+    },
+    "keyboardSeq": [
+      {
+        "el": "A.skip-link \"Skip to main content\"",
+        "rect": {
+          "x": 8,
+          "y": 8,
+          "w": 183,
+          "h": 40
+        },
+        "visibleInViewport": true,
+        "outline": "solid 3px rgba(5, 0, 73, 0.8)",
+        "boxShadow": "none"
+      },
+      {
+        "el": "A \"Change biscuits\"",
+        "rect": {
+          "x": 920,
+          "y": 240,
+          "w": 56,
+          "h": 18
+        },
+        "visibleInViewport": true,
+        "outline": "solid 3px rgba(5, 0, 73, 0.8)",
+        "boxShadow": "none"
+      },
+      {
+        "el": "A \"Change cake\"",
+        "rect": {
+          "x": 920,
+          "y": 289,
+          "w": 56,
+          "h": 18
+        },
+        "visibleInViewport": true,
+        "outline": "solid 3px rgba(5, 0, 73, 0.8)",
+        "boxShadow": "none"
+      },
+      {
+        "el": "A \"Change the date you saw the goose\"",
+        "rect": {
+          "x": 920,
+          "y": 362,
+          "w": 56,
+          "h": 18
+        },
+        "visibleInViewport": true,
+        "outline": "solid 3px rgba(5, 0, 73, 0.8)",
+        "boxShadow": "none"
+      },
+      {
+        "el": "SUMMARY \"What happens with my data?\"",
+        "rect": {
+          "x": 304,
+          "y": 519,
+          "w": 672,
+          "h": 24
+        },
+        "visibleInViewport": true,
+        "outline": "solid 3px rgba(5, 0, 73, 0.8)",
+        "boxShadow": "none"
+      },
+      {
+        "el": "BUTTON.button \"Continue\"",
+        "rect": {
+          "x": 304,
+          "y": 543,
+          "w": 106,
+          "h": 47
+        },
+        "visibleInViewport": true,
+        "outline": "solid 3px rgba(5, 0, 73, 0.8)",
+        "boxShadow": "none"
+      },
+      {
+        "el": "BODY/none"
+      },
+      {
+        "el": "A.skip-link \"Skip to main content\"",
+        "rect": {
+          "x": 8,
+          "y": 8,
+          "w": 183,
+          "h": 40
+        },
+        "visibleInViewport": true,
+        "outline": "solid 3px rgba(5, 0, 73, 0.8)",
+        "boxShadow": "none"
+      }
+    ],
+    "afterSkipLink": {
+      "active": "BODY#",
+      "hash": "#main",
+      "scrollY": 0
+    }
+  },
+  "zoom200-640": {
+    "axe": {
+      "violations": [
+        {
+          "id": "heading-order",
+          "impact": "moderate",
+          "help": "Heading levels should only increase by one",
+          "tags": [
+            "cat.semantics",
+            "best-practice"
+          ],
+          "nodes": [
+            {
+              "target": [
+                "h3"
+              ],
+              "html": "<h3>Goose details</h3>",
+              "failureSummary": "Fix any of the following:\n  Heading order invalid"
+            }
+          ]
+        }
+      ],
+      "incomplete": []
+    },
+    "dom": {
+      "links": [
+        {
+          "text": "Skip to main content",
+          "href": "#main",
+          "visibleText": "Skip to main content",
+          "r": {
+            "w": 183.1,
+            "h": 40
+          }
+        },
+        {
+          "text": "Change biscuits",
+          "href": "#main",
+          "visibleText": "Change",
+          "r": {
+            "w": 56,
+            "h": 18
+          }
+        },
+        {
+          "text": "Change cake",
+          "href": "#main",
+          "visibleText": "Change",
+          "r": {
+            "w": 56,
+            "h": 18
+          }
+        },
+        {
+          "text": "Change the date you saw the goose",
+          "href": "#main",
+          "visibleText": "Change",
+          "r": {
+            "w": 56,
+            "h": 18
+          }
+        }
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Check your answers before sending your application"
+        },
+        {
+          "level": 3,
+          "text": "Goose details"
+        },
+        {
+          "level": 2,
+          "text": "Now send your application"
+        }
+      ],
+      "button": {
+        "bg": "rgb(11, 92, 173)",
+        "color": "rgb(255, 255, 255)",
+        "text": "Continue",
+        "w": 106.203125,
+        "h": 47.1875
+      },
+      "mainTabIndex": null,
+      "lang": "en",
+      "title": "Check your answers - Record a goose sighting",
+      "viewport": {
+        "w": 640,
+        "h": 512
+      },
+      "scrollWidth": 640
+    },
+    "keyboardSeq": [
+      {
+        "el": "A.skip-link \"Skip to main content\"",
+        "rect": {
+          "x": 8,
+          "y": 8,
+          "w": 183,
+          "h": 40
+        },
+        "visibleInViewport": true,
+        "outline": "solid 3px rgb(255, 221, 0)",
+        "boxShadow": "rgb(11, 12, 12) 0px 0px 0px 6px"
+      },
+      {
+        "el": "A \"Change biscuits\"",
+        "rect": {
+          "x": 568,
+          "y": 235,
+          "w": 56,
+          "h": 18
+        },
+        "visibleInViewport": true,
+        "outline": "solid 3px rgb(255, 221, 0)",
+        "boxShadow": "rgb(11, 12, 12) 0px 0px 0px 6px"
+      },
+      {
+        "el": "A \"Change cake\"",
+        "rect": {
+          "x": 568,
+          "y": 284,
+          "w": 56,
+          "h": 18
+        },
+        "visibleInViewport": true,
+        "outline": "solid 3px rgb(255, 221, 0)",
+        "boxShadow": "rgb(11, 12, 12) 0px 0px 0px 6px"
+      },
+      {
+        "el": "A \"Change the date you saw the goose\"",
+        "rect": {
+          "x": 568,
+          "y": 357,
+          "w": 56,
+          "h": 18
+        },
+        "visibleInViewport": true,
+        "outline": "solid 3px rgb(255, 221, 0)",
+        "boxShadow": "rgb(11, 12, 12) 0px 0px 0px 6px"
+      },
+      {
+        "el": "SUMMARY \"What happens with my data?\"",
+        "rect": {
+          "x": 16,
+          "y": 393,
+          "w": 608,
+          "h": 24
+        },
+        "visibleInViewport": true,
+        "outline": "solid 3px rgb(255, 221, 0)",
+        "boxShadow": "rgb(11, 12, 12) 0px 0px 0px 6px"
+      },
+      {
+        "el": "BUTTON.button \"Continue\"",
+        "rect": {
+          "x": 16,
+          "y": 417,
+          "w": 106,
+          "h": 47
+        },
+        "visibleInViewport": true,
+        "outline": "solid 3px rgb(255, 221, 0)",
+        "boxShadow": "rgb(11, 12, 12) 0px 0px 0px 6px"
+      },
+      {
+        "el": "BODY/none"
+      },
+      {
+        "el": "A.skip-link \"Skip to main content\"",
+        "rect": {
+          "x": 8,
+          "y": 8,
+          "w": 183,
+          "h": 40
+        },
+        "visibleInViewport": true,
+        "outline": "solid 3px rgb(255, 221, 0)",
+        "boxShadow": "rgb(11, 12, 12) 0px 0px 0px 6px"
+      }
+    ],
+    "afterSkipLink": {
+      "active": "BODY#",
+      "hash": "#main",
+      "scrollY": 0
+    }
+  }
+}

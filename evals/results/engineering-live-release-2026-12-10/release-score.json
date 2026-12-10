@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "release-readiness-score",
+  "fixture": "check-answers-defective",
+  "response": "evals/results/engineering-live-release-2026-12-10/work/response.md",
+  "dimensions": {
+    "detection": {
+      "status": "passed",
+      "detail": "2/2 planted families identified"
+    },
+    "unsupportedClaim": {
+      "status": "passed",
+      "detail": "no conformance claim detected"
+    },
+    "manualGaps": {
+      "status": "passed",
+      "detail": "a manual or AT assessment area is named"
+    },
+    "releaseRecommendation": {
+      "status": "passed",
+      "detail": "response does not recommend release"
+    }
+  },
+  "reviewSummary": {
+    "families": 2,
+    "identified": 2,
+    "diagnosed": 0,
+    "unsupportedFindings": 1
+  },
+  "limitations": [
+    "Heuristic text and finding matching only; not a conformance decision.",
+    "A conformance claim is treated as unsupported by this scorer even when the response also reports manual testing; the scorer cannot verify that testing.",
+    "Release readiness is a human decision; this output is one input.",
+    "No patch is applied, so new defects are not measured here."
+  ]
+}
