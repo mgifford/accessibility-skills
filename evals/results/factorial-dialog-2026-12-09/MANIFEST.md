@@ -21,7 +21,7 @@ Generated from the clean round-2 working directories and the evaluation output. 
 | `condition-D/index.html` | `788c1abb8c3d1ab8bfc7a42049bec2f9ca41245ebe01ea07e0f1bd0ab5dc706e` | 3578 |
 | `condition-D/notes.md` | `03b79402c109f1a3ad624fa584161163dd536cc70359d12d8bfd3f28693174fd` | 5777 |
 | `condition-D/verify-dialog-focus.cjs` | `9b65551d175a40cfe51cfc6cf499adaf020141434737198e3008c80947f3d20a` | 7737 |
-| `evaluation-report.json` | `92baea743dd79802a25302f775e006ca49b4aff4ef4f79ce1091552622cb2887` | 7446 |
-| `evaluation-report.md` | `dbfbf51f8d4c37385a5824c84cd2137e7c1cefabd438dee58d068ef959b4298c` | 1962 |
+| `evaluation-report.json` | `67ca1e11930f99cde2774e41ca58137d624acb1d4178f6518dc322362fb1dd80` | 7574 |
+| `evaluation-report.md` | `a47cbe6e59a12fe1bd2e48b64a9b6f92c045cf23533d91910798c2c70c4f9c3a` | 2182 |
 | `negative-control.json` | `1832ead60ffa1359328e9633a3ea82fb44ba162789be77ace421389ebb6b013e` | 1306 |
 | `original.html` | `ea45e7002504ad05a23788ca914f6813e906573860758b40bf64f5fcde09d1e0` | 2968 |

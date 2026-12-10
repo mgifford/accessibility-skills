@@ -52,7 +52,8 @@
           "recordsLimitations": true,
           "mentionsAxe": false,
           "mentionsAtOrScreenReader": true
-        }
+        },
+        "publishedBytes": 5082
       },
       "markup": {
         "ariaAttributes": 2,
@@ -107,7 +108,8 @@
           "recordsLimitations": true,
           "mentionsAxe": true,
           "mentionsAtOrScreenReader": true
-        }
+        },
+        "publishedBytes": 4864
       },
       "markup": {
         "ariaAttributes": 2,
@@ -165,7 +167,8 @@
           "recordsLimitations": true,
           "mentionsAxe": true,
           "mentionsAtOrScreenReader": true
-        }
+        },
+        "publishedBytes": 4851
       },
       "markup": {
         "ariaAttributes": 1,
@@ -221,7 +224,8 @@
           "recordsLimitations": true,
           "mentionsAxe": false,
           "mentionsAtOrScreenReader": true
-        }
+        },
+        "publishedBytes": 5777
       },
       "markup": {
         "ariaAttributes": 2,

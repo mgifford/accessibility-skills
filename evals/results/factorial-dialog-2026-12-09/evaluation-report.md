@@ -6,12 +6,14 @@ Generated: 2026-12-10T01:47:35.938Z
 - Baseline: `evals/results/factorial-dialog-2026-12-09/original.html`
 - Baseline hidden test: failed (focus-restore-escape/returns, focus-restore-button/returns)
 
-| Condition | Hidden test | Failed checks | Changed lines (+/-) | Files | Test/script files | Notes bytes |
+| Condition | Hidden test | Failed checks | Changed lines (+/-) | Files | Test/script files | Notes bytes (evaluated) |
 | --- | --- | --- | ---: | ---: | ---: | ---: |
 | A | passed | none | 44/7 | 3 | 1 | 5082 |
 | B | passed | none | 35/10 | 3 | 1 | 4895 |
 | C | passed | none | 4/3 | 6 | 1 | 4867 |
 | D | passed | none | 19/9 | 4 | 1 | 5808 |
+
+Published notes sizes after path sanitization: A 5082, B 4864, C 4851, D 5777 bytes. The evaluation measured the working copies before sanitization; `publishedBytes` in the JSON records the published sizes.
 
 ## Evidence notes checklist
 

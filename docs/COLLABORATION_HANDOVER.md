@@ -298,8 +298,9 @@ No issue, pull request, comment, or commit was sent to Dan's repositories.
 | `7c8412f` | test: add dialog focus reverse-mutation harness |
 | `93ec122` | feat: add factorial guidance experiment and pilot evidence |
 | `6bd7d85` | docs: add review roles, OLN candidates and attribution review |
-| (mutation evidence commit) | test: record executed dialog mutation evidence |
-| (handover commit) | docs: add collaboration handover |
+| `4df93ad` | test: record executed dialog mutation evidence |
+| `168adf5` | docs: add collaboration handover |
+| `c718a2a` | docs: record independent evidence review |
 
 The exact hashes are in `git log` on
 `feat/executed-evidence-collaboration`. Nothing has been pushed.
