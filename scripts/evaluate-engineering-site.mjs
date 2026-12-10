@@ -109,11 +109,13 @@ async function main() {
 
     const lightBackground = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
     await page.emulateMedia({ colorScheme: 'dark' });
+    await page.reload({ waitUntil: 'load' });
     const darkBackground = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-    add('theme.system-preference', lightBackground !== darkBackground ? 'passed' : 'not-tested', `body background light ${lightBackground}, dark ${darkBackground}`, 'The site may support only an explicit switch. Emulation is not an OS setting.');
-
+    add('theme.system-preference', lightBackground !== darkBackground ? 'passed' : 'not-tested', `body background light ${lightBackground}, dark ${darkBackground}`, 'Emulation is not an OS-level setting; the page is reloaded so an initial preference can apply.');
     await page.emulateMedia({ colorScheme: 'light' });
-    const themeButton = page.getByRole('button', { name: /theme/i }).first();
+    await page.reload({ waitUntil: 'load' });
+
+    const themeButton = page.getByRole('button', { name: /theme|dark|light|appearance/i }).first();
     if (await themeButton.count() === 0) {
       add('theme.user-override', 'not-tested', 'No theme control found.');
       add('theme.persistence', 'not-tested', 'No theme control found.');
@@ -127,7 +129,7 @@ async function main() {
         pressed: document.querySelector('[aria-pressed]')?.getAttribute('aria-pressed') ?? null,
         status: document.querySelector('[role="status"]')?.textContent ?? '',
       }));
-      add('theme.user-override', afterTheme.scheme !== beforeTheme && /selected|theme/i.test(afterTheme.status) ? 'passed' : 'failed', `scheme ${beforeTheme || 'unset'} -> ${afterTheme.scheme || 'unset'}; aria-pressed: ${afterTheme.pressed}; status: ${afterTheme.status.trim() || 'none'}`, 'Reference fixture path only; the control label is matched by /theme/i.');
+      add('theme.user-override', afterTheme.scheme !== beforeTheme ? 'passed' : 'failed', `scheme ${beforeTheme || 'unset'} -> ${afterTheme.scheme || 'unset'}; aria-pressed: ${afterTheme.pressed}; status: ${afterTheme.status.trim() || 'none'}`, 'The control label is matched by theme/dark/light/appearance; a theme status message is not required.');
       try {
         await page.reload({ waitUntil: 'load' });
         const persisted = await page.evaluate(() => document.documentElement.style.colorScheme);

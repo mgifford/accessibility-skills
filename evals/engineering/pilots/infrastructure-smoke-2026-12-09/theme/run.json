@@ -3,7 +3,7 @@
   "kind": "engineering-scenario-run",
   "methodologyVersion": "1.0.0",
   "runId": "theme",
-  "evaluatedAt": "2026-12-10T22:29:16.778Z",
+  "evaluatedAt": "2026-12-10T22:59:33.642Z",
   "scenario": {
     "id": "theme-aware-website",
     "version": "1.0.0",
@@ -17,7 +17,7 @@
     "name": "stub-harness"
   },
   "status": "completed",
-  "durationMs": 41,
+  "durationMs": 35,
   "responseSha256": "ac63018dcf435c9ff9f7eeb2b0c4475325262e9edb1bbb0719174eae7aabb142",
   "artifacts": {
     "prompt": "prompt.txt",

@@ -3,7 +3,7 @@
   "kind": "engineering-site-evaluation",
   "scenario": "theme-aware-website",
   "entry": "evals/engineering/pilots/infrastructure-smoke-2026-12-09/theme/site/index.html",
-  "evaluatedAt": "2026-12-10T22:29:16.770Z",
+  "evaluatedAt": "2026-12-10T22:59:33.635Z",
   "assertions": [
     {
       "requirementId": "structure.landmarks",
@@ -57,13 +57,13 @@
       "requirementId": "theme.system-preference",
       "status": "passed",
       "detail": "body background light rgb(255, 255, 255), dark rgb(18, 18, 18)",
-      "limitations": "The site may support only an explicit switch. Emulation is not an OS setting."
+      "limitations": "Emulation is not an OS-level setting; the page is reloaded so an initial preference can apply."
     },
     {
       "requirementId": "theme.user-override",
       "status": "passed",
       "detail": "scheme unset -> dark; aria-pressed: true; status: Dark theme selected.",
-      "limitations": "Reference fixture path only; the control label is matched by /theme/i."
+      "limitations": "The control label is matched by theme/dark/light/appearance; a theme status message is not required."
     },
     {
       "requirementId": "theme.persistence",
