@@ -324,6 +324,7 @@ No issue, pull request, comment, or commit was sent to Dan's repositories.
 | `e42fa2a` | test: record published factorial evidence sizes |
 | `e42adf5` | docs: link the collaboration handover and final test counts |
 | `dd0b4f7` | docs: finalize collaboration commit list |
+| `ac2b562` | test: add factorial repeats and review negative controls |
 
 The exact hashes are in `git log` on
 `feat/executed-evidence-collaboration`. Nothing has been pushed.
