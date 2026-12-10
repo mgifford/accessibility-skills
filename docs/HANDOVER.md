@@ -7,14 +7,16 @@ record, not a timeless description.
 
 | Item | State |
 |---|---|
-| `main` before this phase | `eeccd12` — merge commit for PR #60 |
+| `main` before this phase | `37e2475` — merge commit for PR #62 |
 | PR #55 | **Merged** 2026-12-09T13:29:29Z. The previous handover said it was unmerged; that was outdated. |
 | PR #56 | **Merged** 2026-12-09T14:52:45Z. Corrected scorer, versioned reassessment, dashboard labels. |
 | PR #57 | **Merged** 2026-12-09T15:59:31Z. Human adjudication queue, validator, status and dashboard labels. |
 | PR #58 | **Merged** 2026-12-09T16:38:36Z. `--next` and `--decide` commands. |
 | PR #59 | **Merged** 2026-12-09T18:09:53Z. First human decision (`defective-ours-2#3`), state-aware tests, dashboard update. |
 | PR #60 | **Merged** 2026-12-09T18:10:10Z. Review evidence packs and author/date defaults. |
-| Current change | Branch `feat/planted-defect-fingerprints`; [PR #61](https://github.com/mgifford/accessibility-skills/pull/61) |
+| PR #61 | **Merged** 2026-12-09T23:30:32Z. Canonical planted-defect fingerprints and engine-coverage evaluator. |
+| PR #62 | **Merged** 2026-12-10T02:16:18Z. Clear planted-defect CLI paths and automatic revision handling. |
+| Current change | Branch `docs/wrap-up-2026-12-09`; [PR #63](https://github.com/mgifford/accessibility-skills/pull/63) |
 | Report site | <https://mgifford.github.io/accessibility-skills/> |
 | Code licence | AGPL-3.0 |
 | Results licence | Intended CC BY-SA 4.0, still pending author agreement; see `reports/NOTICE.md` |
@@ -26,9 +28,11 @@ pilot, the original per-sample scores, and the original handover. PR #56 correct
 the scorer and published a versioned reassessment. PR #57 added the human
 adjudication queue, validator and generated status. PR #58 added `--next` and
 `--decide`. PR #59 recorded the first human decision. PR #60 added review evidence
-packs and author/date defaults. This phase connects the fixtures to the upstream
+packs and author/date defaults. PR #61 connected the fixtures to the upstream
 Record a Goose Sighting planted-defect manifest and the canonical fingerprint
-profiles.
+profiles. PR #62 made the fingerprint and evaluator CLIs fail clearly on
+placeholder paths and auto-detect the issues revision. This final phase records
+the lessons, cleans up merged branches, and leaves the remaining work explicit.
 
 ## What this phase implemented
 
@@ -123,8 +127,9 @@ Chromium evidence separately.
   format, priority tiers, and the rule that AI labels cannot be authors.
 - `evals/review/adjudications/2026-12-09-v2/` contains the queue, empty
   decisions file, and generated status.
-- Current status: **0 of 70 reviewed; `humanReviewed: false`; precision not
-  computed.** No human decisions were invented.
+- Current status: **1 of 70 reviewed** (`defective-ours-2#3`); 5 critical,
+  9 blocking, 54 high and 1 normal finding remain. `humanReviewed: false`;
+  `fullyResolved: false`; precision `null`. No AI-authored decision is counted.
 - `npm run adjudicate:check` fails if the queue or status is stale or the
   decisions are invalid. CI runs it.
 
@@ -149,6 +154,13 @@ Chromium evidence separately.
   `document-title`, `color-contrast`, `heading-order` and `image-alt`.
 - The hidden-text issue is manual-only in the upstream manifest. The review
   fixture's two hidden-text occurrences map to its two fingerprints.
+- PR #62 makes the generator auto-detect the issues revision, rejects
+  `/path/to` and `<...>` placeholders with a clear message, and makes `--check`
+  compare fingerprints and the issues hash rather than volatile provenance
+  metadata. The evaluator also reports missing files without a stack trace.
+- The sidecar records the upstream issues SHA-256 and the canonical profile
+  revision. A changed upstream manifest fails the evaluation until the sidecar
+  is regenerated.
 
 ## Original versus reassessed pilot results
 
@@ -195,8 +207,9 @@ What this still does **not** establish:
 
 1. Record human decisions for the 70-item queue in
    [`evals/review/adjudications/2026-12-09-v2/decisions.json`](../evals/review/adjudications/2026-12-09-v2/decisions.json).
-   Start with the six `critical` and nine `blocking` findings; the 54 `high`
-   clean-fixture claims must be resolved before precision is published.
+   The first decision is recorded. Start with the five remaining `critical` and
+   nine `blocking` findings; the 54 `high` clean-fixture claims must be resolved
+   before precision is published.
 2. Decide the conditional heading requirement: the structure is verified, but
    whether it is a WCAG 1.3.1 failure needs professional judgment.
 3. Confirm that the clean fixture's functional limitations are not counted as
@@ -212,12 +225,12 @@ No other repository was modified. Revisions were read on 2026-12-09.
 
 | Repository | Revision | Interface used or examined |
 |---|---|---|
-| `mgifford/accessibility-skills` | `e778589` at start | This repository |
-| `mgifford/ACCESSIBILITY.md` | `02bf32a` | Canonical repair catalogue path and `findRepairPatterns`; already consumed by `scripts/repair-lookup.mjs` |
+| `mgifford/accessibility-skills` | `37e2475` at snapshot | This repository |
+| `mgifford/ACCESSIBILITY.md` | `02bf32a` (catalogue); `c02b2f3` (fingerprints) | Repair catalogue and `findRepairPatterns`; canonical `a11y/pattern/v1` and `a11y/occurrence/v1` implementation imported by `scripts/fingerprint-planted-defects.mjs` |
 | `mgifford/wcag-spine` | `c3d771d` | `data/manifest.json`, `data/master_spine.json`, `data/sources/verification-methods.json`; barrier and verification-method identifiers |
 | `mgifford/open-scans` | `bda662d` | `a11y-observation/1`, assessment-document, and review-decisions schemas |
 | `mgifford/open-accessibility-workbench` | `245c444` | Repository identified; interface not yet integrated |
-| `mgifford/record-a-goose-sighting` | `93cc511`; existing test pin `fef5019` | Existing goose repair case |
+| `mgifford/record-a-goose-sighting` | `bbf543c` local checkout; manifest documented at `3f23c97`; existing test pin `fef5019` | `docs/original-goose-issues.json` (19 issues, SHA-256 `d161c9d46e2f74fa9cc469638eeee46a785cf5b73a83b5c696128d81af54f001`), existing goose repair case |
 | `mgifford/zivtech/accessibility-skills` | `f3493f7` in `reports/packages.json` | Single-shot critic lane only |
 
 The local `evals/review/wcag22-criteria.json` is a temporary identifier
@@ -274,7 +287,8 @@ catalogue copy.
 
 | Deferred | Reason |
 |---|---|
-| Independent human decisions | The queue and validator exist, but the 70 decisions require a person. No AI-authored decision may satisfy this. |
+| Independent human decisions | The queue and validator exist, and one decision is recorded; the remaining 69 require a person. No AI-authored decision may satisfy this. |
+| Selector-based planted-defect matching | The upstream issue manifest has no selectors; matching is route + engine rule. Two issues on the same route and rule are ambiguous. |
 | Held-out and repository-aware evaluation | Needs workspace isolation and contamination controls. |
 | Native zivtech workflow | Requires Claude Code and its toolchain, not a concatenated prompt. |
 | Mistral Small four-condition experiment | Needs credentials/budget and a reproducible corrected scorer; not run here. |
@@ -307,6 +321,25 @@ Live model calls remain opt-in and budgeted. Regular CI does not require paid AI
 credentials. See `docs/REAL_MODEL_EXECUTION.md` and
 `docs/CLOUDFLARE_MODEL_EXECUTION.md`.
 
+## Cleanup performed at wrap-up
+
+- Deleted merged local branches: `eval/review-pilot-results`,
+  `feat/review-decide-cli`, `feat/review-evidence-pack`,
+  `review/adjudications-batch-1`, `feat/review-adjudication-workflow` and
+  `fix/planted-defect-cli-paths`.
+- Pruned deleted remote-tracking refs with `git fetch --prune`.
+- Left the active `feat/executed-evidence-collaboration` branch and its
+  uncommitted factorial work untouched.
+- Prepared this documentation change in a separate worktree from `main`; the
+  worktree was removed after the push.
+- No temporary PR body files, tokens or credentials remain in the repository.
+
+## Lessons
+
+See [`LESSONS_LEARNED.md`](./LESSONS_LEARNED.md) for the durable lessons from
+this sequence, including the fingerprint identity rules, the human-review
+boundary, the CLI path hazards and the concurrent-branch hazard.
+
 ## Decisions worth preserving
 
 - A finding is not a defect declaration. Location, diagnosis, root cause,
@@ -335,16 +368,17 @@ credentials. See `docs/REAL_MODEL_EXECUTION.md` and
 
 ## Next owner checklist
 
-1. Review and merge the adjudication-workflow PR after checking the queue,
-   validator and generated status.
-2. Complete the 70-item human adjudication queue above.
-3. Regenerate the planted-defect fingerprint sidecar when the upstream
+1. Review and merge the wrap-up docs PR.
+2. Complete the remaining 69 human adjudication decisions above.
+3. Run `scripts/evaluate-planted-defects.mjs` against a real Open Scans
+   `a11y-observation/1` artifact.
+4. Regenerate the planted-defect fingerprint sidecar when the upstream
    `docs/original-goose-issues.json` changes, and add selectors/signals for the
    manual issues when the richer manifest is available.
-3. Agree the results licence with contributors.
-4. Get zivtech author review on the single-shot framing.
-5. Decide whether Phase 2 starts with the dialog-naming repair family.
-6. Run the small Mistral experiment only after the scorer and fixtures are
+5. Agree the results licence with contributors.
+6. Get zivtech author review on the single-shot framing.
+7. Decide whether Phase 2 starts with the dialog-naming repair family.
+8. Run the small Mistral experiment only after the scorer and fixtures are
    accepted.
-7. Add browser, axe-core, and adapter versions to the reassessment metadata
+9. Add browser, axe-core, and adapter versions to the reassessment metadata
    before treating a rerun as an exact replication.

@@ -227,3 +227,57 @@ v2 reassessment under
   identified both planted families in all three samples, although only one fully
   diagnosed both. The original statement that no condition found both is not
   supported. This is an evaluation-method finding, not a package ranking.
+
+## 2026-12-09: planted-defect fingerprints, evidence packs and adjudication
+
+**Scope:** canonical fingerprinting of the 19 upstream Record a Goose Sighting
+issues, the review adjudication queue, review evidence packs, and the CLI path
+fixes.
+
+- **Reuse the canonical fingerprint profiles.** Planted-defect identity uses
+  `a11y/pattern/v1` and `a11y/occurrence/v1` from `ACCESSIBILITY.md`, not a new
+  project hash. Import the canonical `fingerprint-core.mjs`; do not hand-type or
+  shorten the authoritative 64-character values.
+- **Fingerprint identity is not provenance.** The pattern excludes revision,
+  date, theme, browser, severity and WCAG mapping. The sidecar records the
+  upstream issues hash and profile revision separately. A changed manifest must
+  fail closed until the sidecar is regenerated.
+- **A planted defect is not an engine finding.** The evaluator matches engine
+  observations by route and rule signal, then reports the planted occurrence.
+  `not-automatable` is neither a pass nor a miss. `unplanned` findings are
+  highlighted, not counted as false positives.
+- **The upstream manifest is the source of truth.** The sidecar stores only
+  identity and occurrence metadata. Do not copy the 19 issue descriptions into
+  this repository. Local overrides add selectors or signals without replacing
+  the upstream inventory.
+- **The review fixture is a reduced copy.** Its two defects map to the upstream
+  `check-heading-order` and `check-hidden-change-text` issues. The hidden-text
+  issue has two occurrences, so it has two pattern and occurrence fingerprints.
+- **Evidence packs must show evidence, not a decision.** The pack shows the
+  current markup, matching CSS, accessibility tree, focus measurements,
+  light/dark/forced screenshots and the proposed repair. The proposed repair is
+  not applied; free-text fixes are not executable patches.
+- **Human review status must be computed.** `humanReviewed` requires a human
+  author, a rationale, a date and evidence references for every finding. AI
+  labels are rejected as authors. `fullyResolved` is separate from
+  `humanReviewed`; open questions keep precision `null`.
+- **Tests must not assume the initial state.** The first decision broke tests
+  that expected an empty `decisions.json` and a `PENDING` status. Compare the
+  committed status with the generated status instead of asserting `0/70` or
+  `PENDING`.
+- **Placeholders are shell hazards.** `/path/to` values fail at runtime, and
+  `<sha>` is input redirection to zsh, not an argument. Prefer automatic
+  revision detection; reject placeholders and missing files with a clear
+  message instead of a stack trace.
+- **Merged branches disappear.** After a PR merge, the remote feature branch may
+  be deleted; `git pull` on that branch fails. Switch to `main`, pull, then
+  delete the local merged branch.
+- **Verify the current branch before committing.** A concurrent branch switch
+  caused a commit to land on `feat/executed-evidence-collaboration`. The commit
+  was moved to the intended branch and the user's branch was restored. Check
+  `git branch --show-current` before staging; use a separate worktree when
+  preparing docs while another branch has uncommitted work.
+- **Leave unrelated work alone.** Uncommitted factorial results and a modified
+  `docs/FACTORIAL_PILOT_RESULTS.md` were not part of the wrap-up. Cleanup should
+  delete only verified-merged branches and prune refs, not someone else's
+  working tree.
