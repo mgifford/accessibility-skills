@@ -16,7 +16,7 @@ record, not a timeless description.
 | PR #60 | **Merged** 2026-12-09T18:10:10Z. Review evidence packs and author/date defaults. |
 | PR #61 | **Merged** 2026-12-09T23:30:32Z. Canonical planted-defect fingerprints and engine-coverage evaluator. |
 | PR #62 | **Merged** 2026-12-10T02:16:18Z. Clear planted-defect CLI paths and automatic revision handling. |
-| Current change | Branch `docs/wrap-up-2026-12-09`; PR link added when opened |
+| Current change | Branch `docs/wrap-up-2026-12-09`; [PR #63](https://github.com/mgifford/accessibility-skills/pull/63) |
 | Report site | <https://mgifford.github.io/accessibility-skills/> |
 | Code licence | AGPL-3.0 |
 | Results licence | Intended CC BY-SA 4.0, still pending author agreement; see `reports/NOTICE.md` |
