@@ -1,0 +1,194 @@
+{
+  "schemaVersion": "1",
+  "id": "dialog-focus-mutation-2026-12-09",
+  "scenario": "dialog focus restoration and modal behaviour",
+  "revisions": {
+    "start": "c718a2a603c453cb7d7bb02bd11914068db9730b",
+    "dirty": false
+  },
+  "provenance": {
+    "producer": "accessibility-skills reverse-mutation evaluation",
+    "generatedAt": "2026-12-10T01:54:41.467Z",
+    "sources": [
+      {
+        "repository": "mgifford/accessibility-skills",
+        "revision": "c718a2a603c453cb7d7bb02bd11914068db9730b",
+        "note": "fixture, test and mutation definitions"
+      }
+    ]
+  },
+  "conditions": [
+    "original-defective",
+    "corrected",
+    "reverse-mutated"
+  ],
+  "claims": [
+    {
+      "id": "focus-not-restored",
+      "statement": "Closing the dialog leaves focus on the document body instead of the trigger.",
+      "level": "reproduced",
+      "evidence": {
+        "startState": "dialog open, close button focused",
+        "interaction": "press Escape, then reopen and activate Close",
+        "expected": "focus returns to the Open settings button",
+        "actual": "the active element was the document body after close",
+        "environment": {
+          "browser": "Chromium",
+          "version": "Playwright 1.65.2",
+          "platform": "darwin 27.2.0"
+        },
+        "requirement": "WCAG 2.2 SC 2.4.3 Focus Order",
+        "userImpact": "A keyboard user loses their place and restarts navigation from the top of the page.",
+        "limitations": [
+          "Synthetic fixture in one browser; no screen reader or assistive technology.",
+          "The same text change defines the original defect and the reverse mutation."
+        ]
+      }
+    },
+    {
+      "id": "dialog-unnamed",
+      "statement": "The dialog has no accessible name.",
+      "level": "reproduced",
+      "evidence": {
+        "startState": "dialog open",
+        "interaction": "open the dialog and read its role and accessible name",
+        "expected": "a dialog named \"Settings\"",
+        "actual": "no dialog with the accessible name \"Settings\" was found",
+        "environment": {
+          "browser": "Chromium",
+          "version": "Playwright 1.65.2",
+          "platform": "darwin 27.2.0"
+        },
+        "requirement": "WCAG 2.2 SC 4.1.2 Name, Role, Value",
+        "userImpact": "A screen-reader user hears a dialog without knowing what it contains.",
+        "limitations": [
+          "Synthetic fixture in one browser; no screen reader or assistive technology.",
+          "The same text change defines the original defect and the reverse mutation."
+        ]
+      }
+    },
+    {
+      "id": "non-modal-dialog",
+      "statement": "The dialog opens non-modally, leaving the background focusable and Escape unable to close it.",
+      "level": "reproduced",
+      "evidence": {
+        "startState": "page loaded, trigger focused",
+        "interaction": "activate the trigger, attempt to focus the background, press Escape",
+        "expected": "the dialog is modal, the background is inert, and Escape closes it",
+        "actual": "the dialog was not modal, the background trigger accepted focus, and Escape did not close it",
+        "environment": {
+          "browser": "Chromium",
+          "version": "Playwright 1.65.2",
+          "platform": "darwin 27.2.0"
+        },
+        "requirement": "WCAG 2.2 SC 2.4.3 Focus Order; modality is a platform behaviour, not a success criterion on its own",
+        "userImpact": "A keyboard user can move into hidden background content and cannot dismiss the dialog as expected.",
+        "limitations": [
+          "Synthetic fixture in one browser; no screen reader or assistive technology.",
+          "The same text change defines the original defect and the reverse mutation."
+        ]
+      }
+    }
+  ],
+  "tests": [
+    {
+      "id": "dialog-focus-focus-not-restored",
+      "type": "browser",
+      "status": "passed",
+      "command": "node tests/test-dialog-focus.mjs --fixture <focus-not-restored corrected fixture> --json",
+      "environment": {
+        "browser": "Chromium",
+        "version": "Playwright 1.65.2"
+      },
+      "mutation": {
+        "intendedDefect": "Closing the dialog leaves focus on the document body instead of the trigger",
+        "run": true,
+        "detected": true
+      }
+    },
+    {
+      "id": "dialog-focus-dialog-unnamed",
+      "type": "browser",
+      "status": "passed",
+      "command": "node tests/test-dialog-focus.mjs --fixture <dialog-unnamed corrected fixture> --json",
+      "environment": {
+        "browser": "Chromium",
+        "version": "Playwright 1.65.2"
+      },
+      "mutation": {
+        "intendedDefect": "The dialog has no accessible name",
+        "run": true,
+        "detected": true
+      }
+    },
+    {
+      "id": "dialog-focus-non-modal-dialog",
+      "type": "browser",
+      "status": "passed",
+      "command": "node tests/test-dialog-focus.mjs --fixture <non-modal-dialog corrected fixture> --json",
+      "environment": {
+        "browser": "Chromium",
+        "version": "Playwright 1.65.2"
+      },
+      "mutation": {
+        "intendedDefect": "The dialog opens non-modally, so the background is not inert and Escape does not close it",
+        "run": true,
+        "detected": true
+      }
+    }
+  ],
+  "remediations": [
+    {
+      "id": "corrected-focus-not-restored",
+      "status": "tested",
+      "decision": "repair",
+      "description": "The corrected fixture restores the behaviour affected by focus-not-restored.",
+      "testId": "dialog-focus-focus-not-restored",
+      "environment": {
+        "browser": "Chromium",
+        "version": "Playwright 1.65.2"
+      },
+      "result": "passed",
+      "limitations": [
+        "Tested against the fixture, not a product or a screen reader."
+      ]
+    },
+    {
+      "id": "corrected-dialog-unnamed",
+      "status": "tested",
+      "decision": "repair",
+      "description": "The corrected fixture restores the behaviour affected by dialog-unnamed.",
+      "testId": "dialog-focus-dialog-unnamed",
+      "environment": {
+        "browser": "Chromium",
+        "version": "Playwright 1.65.2"
+      },
+      "result": "passed",
+      "limitations": [
+        "Tested against the fixture, not a product or a screen reader."
+      ]
+    },
+    {
+      "id": "corrected-non-modal-dialog",
+      "status": "tested",
+      "decision": "repair",
+      "description": "The corrected fixture restores the behaviour affected by non-modal-dialog.",
+      "testId": "dialog-focus-non-modal-dialog",
+      "environment": {
+        "browser": "Chromium",
+        "version": "Playwright 1.65.2"
+      },
+      "result": "passed",
+      "limitations": [
+        "Tested against the fixture, not a product or a screen reader."
+      ]
+    }
+  ],
+  "limitations": [
+    "One fixture in one browser; this is not a conformance result for a product.",
+    "The defect and the reverse mutation are the same text change applied to the same corrected base. They are separate artifacts and runs, not independent discoveries.",
+    "The test uses Chromium through Playwright; it is not a screen-reader test.",
+    "The mutations are deliberately narrow text changes; they do not exhaust the failure modes of a real dialog.",
+    "A test failure counts as detection only when the expected check ids failed and no setup error was recorded."
+  ]
+}
