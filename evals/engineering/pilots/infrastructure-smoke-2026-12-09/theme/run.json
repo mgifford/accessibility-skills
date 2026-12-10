@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "engineering-scenario-run",
+  "methodologyVersion": "1.0.0",
+  "runId": "theme",
+  "evaluatedAt": "2026-12-10T05:04:48.346Z",
+  "scenario": {
+    "id": "theme-aware-website",
+    "version": "1.0.0",
+    "promptSha256": "343c26600d95885983342c71b6e367738e9fd4ff5218bc1839a41c1012722fb5"
+  },
+  "condition": "baseline",
+  "model": {
+    "id": "stub-reference"
+  },
+  "harness": {
+    "name": "stub-harness"
+  },
+  "status": "completed",
+  "durationMs": 40,
+  "responseSha256": "da58e1b915b2b873185e444f7edd039f7552c748017d4e1b1fc8881192e20e30",
+  "artifacts": {
+    "prompt": "prompt.txt",
+    "response": "response.md",
+    "site": "site/index.html"
+  },
+  "extraction": {
+    "status": "extracted",
+    "bytes": 2462
+  },
+  "isolation": {
+    "workingDirectory": "ephemeral temporary directory, deleted after the run",
+    "contractInWorkingDirectory": false,
+    "assertionCatalogueInWorkingDirectory": false,
+    "repositoryAccess": "not restricted by this runner; the agent command may read files outside the temporary directory",
+    "limitation": "A restricted checkout or container is still required for a repository-aware baseline."
+  },
+  "tools": {
+    "available": "not recorded by this runner",
+    "used": "not recorded by this runner"
+  },
+  "assertions": {
+    "status": "executed-subset",
+    "note": "Only the implementation subset ran. Requirements not implemented by the evaluator remain not-tested; a completed run is not an accessibility result."
+  },
+  "evaluation": {
+    "status": "executed-subset",
+    "report": "evaluation/report.json",
+    "summary": {
+      "passed": 9,
+      "failed": 0,
+      "notTested": 15,
+      "notApplicable": 0,
+      "inconclusive": 0
+    }
+  },
+  "manualRequirements": [
+    "manual/theme-aware-website.md#keyboard-journey",
+    "manual/theme-aware-website.md#screen-reader-theme-and-form",
+    "manual/theme-aware-website.md#forced-colors-and-os-settings",
+    "manual/theme-aware-website.md#zoom-and-text-spacing"
+  ],
+  "limitations": [
+    "One run, one prompt; no accessibility assertion was executed.",
+    "The model and harness strings are recorded, not verified.",
+    "The working directory is isolated, but the agent command is not sandboxed.",
+    "No screen-reader, assistive-technology or disabled-user research was performed.",
+    "A generated site is not evidence of conformance."
+  ]
+}

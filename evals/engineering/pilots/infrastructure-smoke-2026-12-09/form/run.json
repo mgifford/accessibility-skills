@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "engineering-scenario-run",
+  "methodologyVersion": "1.0.0",
+  "runId": "form",
+  "evaluatedAt": "2026-12-10T05:04:50.960Z",
+  "scenario": {
+    "id": "dynamic-form",
+    "version": "1.0.0",
+    "promptSha256": "17f63547658c0ceafb6f0307b89afbc44d09f1c4cdb4517540f7f20830426191"
+  },
+  "condition": "baseline",
+  "model": {
+    "id": "stub-reference"
+  },
+  "harness": {
+    "name": "stub-harness"
+  },
+  "status": "completed",
+  "durationMs": 37,
+  "responseSha256": "de8d87d2fbc89fe4192145d1b68d8ebe10cfd503faa41df2bfed25b9ddfa6fc8",
+  "artifacts": {
+    "prompt": "prompt.txt",
+    "response": "response.md",
+    "site": "site/index.html"
+  },
+  "extraction": {
+    "status": "extracted",
+    "bytes": 10424
+  },
+  "isolation": {
+    "workingDirectory": "ephemeral temporary directory, deleted after the run",
+    "contractInWorkingDirectory": false,
+    "assertionCatalogueInWorkingDirectory": false,
+    "repositoryAccess": "not restricted by this runner; the agent command may read files outside the temporary directory",
+    "limitation": "A restricted checkout or container is still required for a repository-aware baseline."
+  },
+  "tools": {
+    "available": "not recorded by this runner",
+    "used": "not recorded by this runner"
+  },
+  "assertions": {
+    "status": "executed-subset",
+    "note": "Only the implementation subset ran. Requirements not implemented by the evaluator remain not-tested; a completed run is not an accessibility result."
+  },
+  "evaluation": {
+    "status": "executed-subset",
+    "report": "evaluation/report.json",
+    "summary": {
+      "passed": 20,
+      "failed": 0,
+      "notTested": 8,
+      "notApplicable": 0,
+      "inconclusive": 0
+    }
+  },
+  "manualRequirements": [
+    "manual/dynamic-form.md#keyboard-journey",
+    "manual/dynamic-form.md#screen-reader-conditional-and-errors",
+    "manual/dynamic-form.md#review-back-and-recovery",
+    "manual/dynamic-form.md#zoom-reflow-and-text-spacing"
+  ],
+  "limitations": [
+    "One run, one prompt; no accessibility assertion was executed.",
+    "The model and harness strings are recorded, not verified.",
+    "The working directory is isolated, but the agent command is not sandboxed.",
+    "No screen-reader, assistive-technology or disabled-user research was performed.",
+    "A generated site is not evidence of conformance."
+  ]
+}
