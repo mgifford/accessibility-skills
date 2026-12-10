@@ -4,6 +4,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -204,6 +205,24 @@ check('report includes the limits', markdown.includes('not a WCAG conformance cl
   }));
   check('review key hidden text links two occurrences', plantedRefs.filter((ref) => ref.issueId === 'check-hidden-change-text').length === 2);
   check('review key heading links one occurrence', plantedRefs.filter((ref) => ref.issueId === 'check-heading-order').length === 1);
+}
+
+// Clear CLI errors for placeholders and missing files.
+{
+  const evaluator = path.join(repoRoot, 'scripts/evaluate-planted-defects.mjs');
+  const placeholder = spawnSync(process.execPath, [
+    evaluator,
+    '--issues', '/path/to/record-a-goose-sighting/docs/original-goose-issues.json',
+    '--observations', 'path/to/open-scans-observations.json',
+  ], { cwd: repoRoot, encoding: 'utf8' });
+  check('placeholder paths fail clearly', placeholder.status === 2 && /placeholder/i.test(placeholder.stderr), placeholder.stderr);
+
+  const missing = spawnSync(process.execPath, [
+    evaluator,
+    '--issues', 'evals/labs/record-a-goose-sighting/fingerprints.json',
+    '--observations', 'does-not-exist.json',
+  ], { cwd: repoRoot, encoding: 'utf8' });
+  check('missing observations fail clearly', missing.status === 2 && /not found/i.test(missing.stderr), missing.stderr);
 }
 
 const failures = checks.filter((item) => !item.pass);
