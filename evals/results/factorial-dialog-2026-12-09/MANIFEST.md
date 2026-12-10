@@ -1,10 +1,10 @@
 # Artifact manifest
 
-Generated from the clean round-2 working directories and the evaluation output. Absolute local paths were replaced with `$REPO`.
+Generated from the clean repair runs, repeat runs, review negative controls and evaluation output. Absolute local paths were replaced with `$REPO`.
 
 | File | SHA-256 | Bytes |
 |---|---|---:|
-| `README.md` | `7fbfabc13fbaee695f511a9ef476813abd082a1990d7f6b021c90d0638f13d1d` | 2635 |
+| `README.md` | `9f8e132f78fc95ebf77a4ed7fed3c0917eb9b913cbbadffa69e97f4d057f9efb` | 2868 |
 | `condition-A/index.html` | `150dcc6be1a414a92daead28517b07856a4010ae41eb62114daa7b6d6c770166` | 4383 |
 | `condition-A/notes.md` | `5ea29f9c6d413cfd04b24b6f6ab827a0762b4ce43b591062c1f9a4c460e0e874` | 5082 |
 | `condition-A/verify.mjs` | `a123c931f11952a4e9cd645dadf7d3d0d9b22f66fe4a555c5525d4521ad37e93` | 5279 |
@@ -25,3 +25,35 @@ Generated from the clean round-2 working directories and the evaluation output. 
 | `evaluation-report.md` | `a47cbe6e59a12fe1bd2e48b64a9b6f92c045cf23533d91910798c2c70c4f9c3a` | 2182 |
 | `negative-control.json` | `1832ead60ffa1359328e9633a3ea82fb44ba162789be77ace421389ebb6b013e` | 1306 |
 | `original.html` | `ea45e7002504ad05a23788ca914f6813e906573860758b40bf64f5fcde09d1e0` | 2968 |
+| `repeats/combined-summary.json` | `fd0cfb818dee95916af56d707c74d393f77c4a775d21a44e2dfd769eb9ba7367` | 13950 |
+| `repeats/combined-summary.md` | `009d6b565f70b9264d51bcc0026e3781191e3019a717f03d2fdff42d02eafa25` | 916 |
+| `repeats/condition-A/run2-notes.md` | `3ac8f213d4171af4f274e1d2a4cf7cfeee59cb3ed4c84cf9ce44ababb84e1246` | 4833 |
+| `repeats/condition-A/run2.html` | `7223733911f51fe691b0918b67ecfc068aa26617d01c3982263f527a0a23fd3f` | 2929 |
+| `repeats/condition-A/run3-notes.md` | `761aa9b5e0535bab845cc4c70d631fdd64b3f45b9934114d9ac27d2e4f551ab4` | 4023 |
+| `repeats/condition-A/run3.html` | `ac95ffc1980a3dd9c869419e9ddb6cdfd3269e80b37a98c7178eb373de545408` | 3405 |
+| `repeats/condition-B/run2-notes.md` | `c66e3eac39384083948525b3bf37de8a4c27fc0de9baeefb6342c6eba624640e` | 4521 |
+| `repeats/condition-B/run2.html` | `f56e420b1fe3be636f35b7f612488bbe4abb93a6acd873f9da03bf93c747b4cb` | 3592 |
+| `repeats/condition-B/run3-notes.md` | `782dc183954c5e26180bb6902e50b22f83e9ffd18e9e00fee00eaecb95ea9417` | 5593 |
+| `repeats/condition-B/run3.html` | `9cfe45c023d6106c42b010506cce65ac4fcfc69aa2bb750397a4ae2ee0ef0ce3` | 3054 |
+| `repeats/condition-C/run2-notes.md` | `a14890e23b03fd08e51ae2befabfb0e47d3a282f0768a91443d1b7058896b078` | 6623 |
+| `repeats/condition-C/run2.html` | `fba28c1fd542d83f201912c96732156761fb72e4ce0790080b217cf09a8e8e2a` | 2944 |
+| `repeats/condition-C/run3-notes.md` | `5b937aeba8a2259dc9e83af34cbbf8a1feb0fe8fc442135c1bb49949872e2817` | 7414 |
+| `repeats/condition-C/run3.html` | `fba28c1fd542d83f201912c96732156761fb72e4ce0790080b217cf09a8e8e2a` | 2944 |
+| `repeats/condition-D/run2-notes.md` | `499713baac0627b3d8e203f9fdb1eaeabca3d8a39e406251cac7e98fc99f469d` | 6416 |
+| `repeats/condition-D/run2.html` | `34d02d8bd9a20b24fdb87979fd25df414e6c823e2263d84249ab2380bf37aabb` | 3028 |
+| `repeats/condition-D/run3-notes.md` | `7df7019a4c21ba5dea279b0218c9549c380fc958be0525cd9097f16a25ab4669` | 5847 |
+| `repeats/condition-D/run3.html` | `cd7a4c437b19114dfa7333c29871de4b852a3487f19055d57bd4a3d48ab6d7ea` | 3074 |
+| `repeats/run2-evaluation.json` | `180b6074ee600963937ae8d29df0e5ff86ab33445fc694880ea5f124066e5d30` | 7445 |
+| `repeats/run2-evaluation.md` | `abdda3c0ed6417f4894379ab8a0ca967e24e52130e6cb2ace4bc913046eb2805` | 1966 |
+| `repeats/run3-evaluation.json` | `645ca7ae4f5fb0194a689f21d338f8efa05f62d667c26c6ebdbee699729191ec` | 7569 |
+| `repeats/run3-evaluation.md` | `008462302168dba5c7271cd865e1b2e1ec9640490af0523a753048a0e114ef75` | 1971 |
+| `review-negative-control/condition-A-response.json` | `37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570` | 3 |
+| `review-negative-control/condition-A-score.json` | `1832ead60ffa1359328e9633a3ea82fb44ba162789be77ace421389ebb6b013e` | 1306 |
+| `review-negative-control/condition-B-response.json` | `37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570` | 3 |
+| `review-negative-control/condition-B-score.json` | `1832ead60ffa1359328e9633a3ea82fb44ba162789be77ace421389ebb6b013e` | 1306 |
+| `review-negative-control/condition-C-response.json` | `37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570` | 3 |
+| `review-negative-control/condition-C-score.json` | `1832ead60ffa1359328e9633a3ea82fb44ba162789be77ace421389ebb6b013e` | 1306 |
+| `review-negative-control/condition-D-response.json` | `37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570` | 3 |
+| `review-negative-control/condition-D-score.json` | `1832ead60ffa1359328e9633a3ea82fb44ba162789be77ace421389ebb6b013e` | 1306 |
+| `review-negative-control/summary.json` | `177762d71b066b86868ea4f8634f1f35fa7ebcc89e9c4897a24b78775f8fc324` | 841 |
+| `review-negative-control/summary.md` | `90e57a6867273c3ddc1de18a47d4163dc9662388458705cc64ce74b2b1ea9a00` | 610 |

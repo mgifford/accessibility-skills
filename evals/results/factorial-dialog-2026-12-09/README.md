@@ -13,7 +13,9 @@ outputs from an exploratory run, not verified accessibility results.
 | `condition-B/` | Accessibility-skills only: repaired page, notes, test |
 | `condition-C/` | Executed-evidence workflow only: repaired page, notes, baseline copy, reports, test |
 | `condition-D/` | Both: repaired page, notes, pinned baseline copy, test |
-| `evaluation-report.json` / `.md` | Hidden-test result, diff size, notes checklist and markup counts |
+| `evaluation-report.json` / `.md` | Hidden-test result, diff size, notes checklist and markup counts for clean run 1 |
+| `repeats/` | Clean runs 2 and 3: combined summary, sanitized `index.html` and notes, per-run evaluation reports |
+| `review-negative-control/` | Four conditions' empty review responses, scorer outputs and summary |
 | `MANIFEST.md` | SHA-256 and byte count for every file |
 
 The `condition-*/guidance/` directories are not copied here. Their content is the

@@ -155,9 +155,9 @@ Report the stop reason. Do not add conditions merely to find a difference.
 | Deterministic prompt-content tests | Passing |
 | Dry-run matrix | Verified |
 | Stub-agent runs | Verified |
-| Live factorial pilot | **Run** on one dialog fixture; exploratory, one run per condition, contaminated first round discarded. See [Pilot Results](./FACTORIAL_PILOT_RESULTS.md). |
-| Independent review of the live pilot | **Not run** |
-| Negative-control review case | Existing clean fixture; not yet run in this experiment |
+| Live factorial pilot | **Run** on one dialog fixture: three clean repair runs per condition and one review negative control per condition. Contaminated first round discarded. See [Pilot Results](./FACTORIAL_PILOT_RESULTS.md). |
+| Independent review of the live pilot | **Run as AI evidence review** of the first evidence set; it returned corrections that were applied. Not human review, and the repeat runs were not separately reviewed. |
+| Negative-control review case | **Run**: all four conditions returned a valid empty findings array for the clean fixture. |
 
 The deterministic tests prove that the harness supplies the intended guidance
 and records the intended fields. They do not provide evidence about model

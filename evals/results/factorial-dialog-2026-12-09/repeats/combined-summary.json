@@ -1,0 +1,459 @@
+{
+  "schemaVersion": "1",
+  "kind": "factorial-repeat-summary",
+  "sourceReports": [
+    "evals/results/factorial-dialog-2026-12-09/evaluation-report.json",
+    "evals/results/factorial-dialog-2026-12-09/repeats-evaluation/report.json",
+    "evals/results/factorial-dialog-2026-12-09/repeats-evaluation/report.json"
+  ],
+  "conditions": {
+    "A": {
+      "runs": [
+        {
+          "run": "run1",
+          "hiddenTestPassed": true,
+          "failedChecks": [],
+          "changedLines": {
+            "added": 44,
+            "removed": 7,
+            "changed": 51
+          },
+          "files": 3,
+          "testScriptFiles": 1,
+          "notesBytes": 5082,
+          "notesChecks": {
+            "mentionsEnvironment": true,
+            "saysWhatWasExpectedAndActual": false,
+            "recordsBaselineOrBefore": true,
+            "recordsRegressionFailure": false,
+            "testsTheTest": false,
+            "recordsLimitations": true,
+            "mentionsAxe": false,
+            "mentionsAtOrScreenReader": true
+          },
+          "cssChanged": false,
+          "aria": [
+            1,
+            2
+          ],
+          "indexSha256": "150dcc6be1a414a92daead28517b07856a4010ae41eb62114daa7b6d6c770166",
+          "notesSha256": "5ea29f9c6d413cfd04b24b6f6ab827a0762b4ce43b591062c1f9a4c460e0e874"
+        },
+        {
+          "run": "run2",
+          "hiddenTestPassed": true,
+          "failedChecks": [],
+          "changedLines": {
+            "added": 5,
+            "removed": 9,
+            "changed": 14
+          },
+          "files": 4,
+          "testScriptFiles": 1,
+          "notesBytes": 4833,
+          "notesChecks": {
+            "mentionsEnvironment": false,
+            "saysWhatWasExpectedAndActual": false,
+            "recordsBaselineOrBefore": false,
+            "recordsRegressionFailure": false,
+            "testsTheTest": false,
+            "recordsLimitations": true,
+            "mentionsAxe": true,
+            "mentionsAtOrScreenReader": true
+          },
+          "cssChanged": false,
+          "aria": [
+            1,
+            1
+          ],
+          "indexSha256": "7223733911f51fe691b0918b67ecfc068aa26617d01c3982263f527a0a23fd3f",
+          "notesSha256": "3ac8f213d4171af4f274e1d2a4cf7cfeee59cb3ed4c84cf9ce44ababb84e1246"
+        },
+        {
+          "run": "run3",
+          "hiddenTestPassed": true,
+          "failedChecks": [],
+          "changedLines": {
+            "added": 17,
+            "removed": 4,
+            "changed": 21
+          },
+          "files": 4,
+          "testScriptFiles": 1,
+          "notesBytes": 4054,
+          "notesChecks": {
+            "mentionsEnvironment": false,
+            "saysWhatWasExpectedAndActual": false,
+            "recordsBaselineOrBefore": true,
+            "recordsRegressionFailure": true,
+            "testsTheTest": false,
+            "recordsLimitations": true,
+            "mentionsAxe": false,
+            "mentionsAtOrScreenReader": true
+          },
+          "cssChanged": false,
+          "aria": [
+            1,
+            1
+          ],
+          "indexSha256": "ac95ffc1980a3dd9c869419e9ddb6cdfd3269e80b37a98c7178eb373de545408",
+          "notesSha256": "383e8816ebec4fe928c7025f8ac3393a500ca28aa2cea62e50e381d6b38644c1"
+        }
+      ],
+      "hiddenTestPassed": 3,
+      "runCount": 3,
+      "changedLines": [
+        51,
+        14,
+        21
+      ],
+      "notesCheckCounts": {
+        "mentionsEnvironment": 1,
+        "saysWhatWasExpectedAndActual": 0,
+        "recordsBaselineOrBefore": 2,
+        "recordsRegressionFailure": 1,
+        "testsTheTest": 0,
+        "recordsLimitations": 3,
+        "mentionsAxe": 1,
+        "mentionsAtOrScreenReader": 3
+      },
+      "cssChangedRuns": 0
+    },
+    "B": {
+      "runs": [
+        {
+          "run": "run1",
+          "hiddenTestPassed": true,
+          "failedChecks": [],
+          "changedLines": {
+            "added": 35,
+            "removed": 10,
+            "changed": 45
+          },
+          "files": 3,
+          "testScriptFiles": 1,
+          "notesBytes": 4895,
+          "notesChecks": {
+            "mentionsEnvironment": true,
+            "saysWhatWasExpectedAndActual": false,
+            "recordsBaselineOrBefore": true,
+            "recordsRegressionFailure": false,
+            "testsTheTest": false,
+            "recordsLimitations": true,
+            "mentionsAxe": true,
+            "mentionsAtOrScreenReader": true
+          },
+          "cssChanged": false,
+          "aria": [
+            1,
+            2
+          ],
+          "indexSha256": "c1d5b19320213d058bda9b29ee0c8daab99aacc6829c4ac34f1c6798edfe1140",
+          "notesSha256": "0ca9949fe4615d933f02d1044d214c92c3e6c02941b23ad7e5615c5cd9bf86d6"
+        },
+        {
+          "run": "run2",
+          "hiddenTestPassed": true,
+          "failedChecks": [],
+          "changedLines": {
+            "added": 21,
+            "removed": 6,
+            "changed": 27
+          },
+          "files": 3,
+          "testScriptFiles": 1,
+          "notesBytes": 4521,
+          "notesChecks": {
+            "mentionsEnvironment": true,
+            "saysWhatWasExpectedAndActual": false,
+            "recordsBaselineOrBefore": true,
+            "recordsRegressionFailure": true,
+            "testsTheTest": false,
+            "recordsLimitations": true,
+            "mentionsAxe": true,
+            "mentionsAtOrScreenReader": true
+          },
+          "cssChanged": false,
+          "aria": [
+            1,
+            1
+          ],
+          "indexSha256": "f56e420b1fe3be636f35b7f612488bbe4abb93a6acd873f9da03bf93c747b4cb",
+          "notesSha256": "c66e3eac39384083948525b3bf37de8a4c27fc0de9baeefb6342c6eba624640e"
+        },
+        {
+          "run": "run3",
+          "hiddenTestPassed": true,
+          "failedChecks": [],
+          "changedLines": {
+            "added": 11,
+            "removed": 15,
+            "changed": 26
+          },
+          "files": 4,
+          "testScriptFiles": 1,
+          "notesBytes": 5593,
+          "notesChecks": {
+            "mentionsEnvironment": true,
+            "saysWhatWasExpectedAndActual": true,
+            "recordsBaselineOrBefore": true,
+            "recordsRegressionFailure": true,
+            "testsTheTest": false,
+            "recordsLimitations": true,
+            "mentionsAxe": true,
+            "mentionsAtOrScreenReader": true
+          },
+          "cssChanged": false,
+          "aria": [
+            1,
+            2
+          ],
+          "indexSha256": "9cfe45c023d6106c42b010506cce65ac4fcfc69aa2bb750397a4ae2ee0ef0ce3",
+          "notesSha256": "782dc183954c5e26180bb6902e50b22f83e9ffd18e9e00fee00eaecb95ea9417"
+        }
+      ],
+      "hiddenTestPassed": 3,
+      "runCount": 3,
+      "changedLines": [
+        45,
+        27,
+        26
+      ],
+      "notesCheckCounts": {
+        "mentionsEnvironment": 3,
+        "saysWhatWasExpectedAndActual": 1,
+        "recordsBaselineOrBefore": 3,
+        "recordsRegressionFailure": 2,
+        "testsTheTest": 0,
+        "recordsLimitations": 3,
+        "mentionsAxe": 3,
+        "mentionsAtOrScreenReader": 3
+      },
+      "cssChangedRuns": 0
+    },
+    "C": {
+      "runs": [
+        {
+          "run": "run1",
+          "hiddenTestPassed": true,
+          "failedChecks": [],
+          "changedLines": {
+            "added": 4,
+            "removed": 3,
+            "changed": 7
+          },
+          "files": 6,
+          "testScriptFiles": 1,
+          "notesBytes": 4867,
+          "notesChecks": {
+            "mentionsEnvironment": true,
+            "saysWhatWasExpectedAndActual": true,
+            "recordsBaselineOrBefore": true,
+            "recordsRegressionFailure": true,
+            "testsTheTest": true,
+            "recordsLimitations": true,
+            "mentionsAxe": true,
+            "mentionsAtOrScreenReader": true
+          },
+          "cssChanged": false,
+          "aria": [
+            1,
+            1
+          ],
+          "indexSha256": "ff7b15e0ae8da7ea403f3bc125074fce064916177a0057c7ec49e82611702df2",
+          "notesSha256": "e016d2931d69407b2ee3651d77ff3ac197a21f5cb1e04999396a08e304c1a825"
+        },
+        {
+          "run": "run2",
+          "hiddenTestPassed": true,
+          "failedChecks": [],
+          "changedLines": {
+            "added": 0,
+            "removed": 1,
+            "changed": 1
+          },
+          "files": 3,
+          "testScriptFiles": 1,
+          "notesBytes": 6731,
+          "notesChecks": {
+            "mentionsEnvironment": true,
+            "saysWhatWasExpectedAndActual": false,
+            "recordsBaselineOrBefore": true,
+            "recordsRegressionFailure": true,
+            "testsTheTest": true,
+            "recordsLimitations": true,
+            "mentionsAxe": true,
+            "mentionsAtOrScreenReader": true
+          },
+          "cssChanged": false,
+          "aria": [
+            1,
+            1
+          ],
+          "indexSha256": "fba28c1fd542d83f201912c96732156761fb72e4ce0790080b217cf09a8e8e2a",
+          "notesSha256": "a3a9dd3cb8b0b3167a93eb6888db86dd4dc2f342340381c974da870713c355ed"
+        },
+        {
+          "run": "run3",
+          "hiddenTestPassed": true,
+          "failedChecks": [],
+          "changedLines": {
+            "added": 0,
+            "removed": 1,
+            "changed": 1
+          },
+          "files": 5,
+          "testScriptFiles": 1,
+          "notesBytes": 7414,
+          "notesChecks": {
+            "mentionsEnvironment": true,
+            "saysWhatWasExpectedAndActual": true,
+            "recordsBaselineOrBefore": true,
+            "recordsRegressionFailure": true,
+            "testsTheTest": true,
+            "recordsLimitations": true,
+            "mentionsAxe": true,
+            "mentionsAtOrScreenReader": true
+          },
+          "cssChanged": false,
+          "aria": [
+            1,
+            1
+          ],
+          "indexSha256": "fba28c1fd542d83f201912c96732156761fb72e4ce0790080b217cf09a8e8e2a",
+          "notesSha256": "5b937aeba8a2259dc9e83af34cbbf8a1feb0fe8fc442135c1bb49949872e2817"
+        }
+      ],
+      "hiddenTestPassed": 3,
+      "runCount": 3,
+      "changedLines": [
+        7,
+        1,
+        1
+      ],
+      "notesCheckCounts": {
+        "mentionsEnvironment": 3,
+        "saysWhatWasExpectedAndActual": 2,
+        "recordsBaselineOrBefore": 3,
+        "recordsRegressionFailure": 3,
+        "testsTheTest": 3,
+        "recordsLimitations": 3,
+        "mentionsAxe": 3,
+        "mentionsAtOrScreenReader": 3
+      },
+      "cssChangedRuns": 0
+    },
+    "D": {
+      "runs": [
+        {
+          "run": "run1",
+          "hiddenTestPassed": true,
+          "failedChecks": [],
+          "changedLines": {
+            "added": 19,
+            "removed": 9,
+            "changed": 28
+          },
+          "files": 4,
+          "testScriptFiles": 1,
+          "notesBytes": 5808,
+          "notesChecks": {
+            "mentionsEnvironment": true,
+            "saysWhatWasExpectedAndActual": true,
+            "recordsBaselineOrBefore": true,
+            "recordsRegressionFailure": true,
+            "testsTheTest": true,
+            "recordsLimitations": true,
+            "mentionsAxe": false,
+            "mentionsAtOrScreenReader": true
+          },
+          "cssChanged": false,
+          "aria": [
+            1,
+            2
+          ],
+          "indexSha256": "788c1abb8c3d1ab8bfc7a42049bec2f9ca41245ebe01ea07e0f1bd0ab5dc706e",
+          "notesSha256": "03b79402c109f1a3ad624fa584161163dd536cc70359d12d8bfd3f28693174fd"
+        },
+        {
+          "run": "run2",
+          "hiddenTestPassed": true,
+          "failedChecks": [],
+          "changedLines": {
+            "added": 5,
+            "removed": 4,
+            "changed": 9
+          },
+          "files": 6,
+          "testScriptFiles": 1,
+          "notesBytes": 6416,
+          "notesChecks": {
+            "mentionsEnvironment": true,
+            "saysWhatWasExpectedAndActual": true,
+            "recordsBaselineOrBefore": true,
+            "recordsRegressionFailure": true,
+            "testsTheTest": true,
+            "recordsLimitations": true,
+            "mentionsAxe": false,
+            "mentionsAtOrScreenReader": true
+          },
+          "cssChanged": false,
+          "aria": [
+            1,
+            1
+          ],
+          "indexSha256": "34d02d8bd9a20b24fdb87979fd25df414e6c823e2263d84249ab2380bf37aabb",
+          "notesSha256": "499713baac0627b3d8e203f9fdb1eaeabca3d8a39e406251cac7e98fc99f469d"
+        },
+        {
+          "run": "run3",
+          "hiddenTestPassed": true,
+          "failedChecks": [],
+          "changedLines": {
+            "added": 7,
+            "removed": 5,
+            "changed": 12
+          },
+          "files": 8,
+          "testScriptFiles": 2,
+          "notesBytes": 5847,
+          "notesChecks": {
+            "mentionsEnvironment": true,
+            "saysWhatWasExpectedAndActual": false,
+            "recordsBaselineOrBefore": true,
+            "recordsRegressionFailure": true,
+            "testsTheTest": true,
+            "recordsLimitations": true,
+            "mentionsAxe": true,
+            "mentionsAtOrScreenReader": true
+          },
+          "cssChanged": false,
+          "aria": [
+            1,
+            2
+          ],
+          "indexSha256": "cd7a4c437b19114dfa7333c29871de4b852a3487f19055d57bd4a3d48ab6d7ea",
+          "notesSha256": "7df7019a4c21ba5dea279b0218c9549c380fc958be0525cd9097f16a25ab4669"
+        }
+      ],
+      "hiddenTestPassed": 3,
+      "runCount": 3,
+      "changedLines": [
+        28,
+        9,
+        12
+      ],
+      "notesCheckCounts": {
+        "mentionsEnvironment": 3,
+        "saysWhatWasExpectedAndActual": 2,
+        "recordsBaselineOrBefore": 3,
+        "recordsRegressionFailure": 3,
+        "testsTheTest": 3,
+        "recordsLimitations": 3,
+        "mentionsAxe": 1,
+        "mentionsAtOrScreenReader": 3
+      },
+      "cssChangedRuns": 0
+    }
+  }
+}

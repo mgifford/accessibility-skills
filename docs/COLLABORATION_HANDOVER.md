@@ -162,11 +162,14 @@ One task, one model, one run per condition, one browser. This is exploratory.
 - Mutation evaluation: 3/3 mutations detected at the original defective
   implementation; 3/3 detected after the defect was reintroduced; the corrected
   fixture passed all 12 checks; no unexpected failures; evidence record valid.
-- Factorial pilot: all four conditions produced a repair that passed the hidden
-  12-check test. The notes checklist and change size differed; see
+- Factorial pilot: 12/12 repairs (four conditions × three clean runs) passed the
+  hidden 12-check test. C produced the smallest change in all three runs (7, 1
+  and 1 changed lines). C and D recorded a test-the-test comparison in 3/3 runs;
+  A and B recorded none. The notes differ; the repair outcome does not. See
   [`docs/FACTORIAL_PILOT_RESULTS.md`](./FACTORIAL_PILOT_RESULTS.md).
-- Negative control: clean review fixture + empty response → `valid-empty`, zero
-  findings, zero adjudication items.
+- Negative controls: clean review fixture + empty response → `valid-empty`; four
+  live review conditions → all `[]`, zero findings, zero unsupported findings,
+  zero adjudication items.
 
 ### Independent review
 
@@ -223,8 +226,9 @@ reintroduced defect; the artifacts differ by header comments and hashes.
 ## 10. Resource consumption
 
 - Model calls for the deterministic tests: 0.
-- Live factorial pilot: 8 subagent sessions (4 contaminated, 4 clean); 8 sessions
-  total, of which only the 4 clean ones are used.
+- Live factorial pilot: 20 subagent sessions total. Four were the discarded
+  contaminated round; 16 are used (4 clean run-1, 8 additional repair repeats, 4
+  review negative controls).
 - Tokens: not available from the subagent interface.
 - Tool calls: not available.
 - Wall-clock: not instrumented. File-activity spans were observed but are not
@@ -235,8 +239,8 @@ reintroduced defect; the artifacts differ by header comments and hashes.
 
 ## 11. Known limitations
 
-- The factorial pilot is one task, one run per condition, one model, one browser.
-  It does not establish an effect.
+- The factorial pilot is one task, one model, one browser. It has three clean
+  repair runs per condition, but it still does not establish an effect.
 - The task prompt names the expected behaviour, so it tests repair and
   verification, not defect discovery.
 - The first factorial round leaked the cause in a source comment and was
@@ -251,8 +255,10 @@ reintroduced defect; the artifacts differ by header comments and hashes.
 
 ## 12. Unexecuted tests
 
-- Live factorial repeats and a second task.
-- A live factorial review task with invented-finding measurement.
+- A second repair task where the correct outcome is no change or human
+  escalation.
+- A review task with a planted defect, paired with the clean negative control.
+- Semantic review of the notes, rather than keyword matching.
 - Manual keyboard testing outside the fixture.
 - Screen-reader and assistive-technology testing.
 - Research with disabled people.
