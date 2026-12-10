@@ -392,10 +392,10 @@ machine-readable download. Charts cannot be the only access to information.
 | Two realistic scenarios | Implemented as prompts and contracts |
 | Scenario runner | Implemented: isolated prompt, external command, HTML extraction and provenance; `--evaluate` runs the implemented subset and records it |
 | Theme site evaluator | Implemented for a subset: landmarks, language, headings, names, axe contrast, reflow, non-link target size, sampled focus, emulated colour scheme. Reference fixture: 9 passed, 0 failed, 15 not tested. |
-| Dynamic-form evaluator | Implemented for a subset: structure, names, labels, fieldset legends, unique ids, visible progress, live regions, first-step errors, reflow, target size, contrast, sampled focus, tab reachability. Reference fixture: 15 passed, 0 failed, 13 not tested. |
+| Dynamic-form evaluator | Implemented for a subset: structure, names, labels, fieldset legends, unique ids, visible progress, live regions, first-step errors, reflow, target size, contrast, sampled focus, tab reachability. Reference fixture: 20 passed, 0 failed, 8 not tested, including the reference journey. |
 | Live model run on the new scenarios | **Not run.** No model credential was available in this phase; the runner is validated with a labelled deterministic stub. |
 | Versioned evaluation contracts | Implemented and validated |
-| Executed assertion subset | Theme reference fixture: 9 passed, 0 failed, 15 not tested; form reference: 15 passed, 0 failed, 13 not tested |
+| Executed assertion subset | Theme reference fixture: 9 passed, 0 failed, 15 not tested; form reference: 20 passed, 0 failed, 8 not tested |
 | Expectation coverage mapping | 34/37 covered; 3 intentionally uncovered |
 | Engineering behaviour assertions | Defined; not yet used in a run |
 | Multi-stage regression pilot | Mechanics pilot executed; ordinary stages not implemented |
@@ -416,11 +416,11 @@ machine-readable download. Charts cannot be the only access to information.
 - The scenario runner isolates the prompt and extracts HTML, but the agent
   command is not sandboxed.
 - The theme and form evaluators implement subsets only. On the hand-authored
-  reference fixtures they pass 9/15 checks respectively and leave 15/13 not
-  tested. That is reference-fixture evidence, not a model result or a
+  reference fixtures they pass 9 and 20 checks respectively and leave 15 and 8
+  not tested. That is reference-fixture evidence, not a model result or a
   conformance claim.
-- The form evaluator does not complete the full journey, add/remove records,
-  review, recovery, async states or confirmation.
+- The form evaluator exercises the reference journey, but not async states,
+  browser back, screen-reader announcement, or arbitrary generated implementations.
 - The 3 uncovered expectations are release/regression areas.
 - Coverage is not implementation evidence.
 - No manual, assistive-technology or disabled-user testing has been performed.

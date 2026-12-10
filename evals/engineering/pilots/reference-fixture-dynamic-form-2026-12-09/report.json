@@ -3,7 +3,7 @@
   "kind": "engineering-form-evaluation",
   "scenario": "dynamic-form",
   "entry": "tests/fixtures/engineering-form-reference.html",
-  "evaluatedAt": "2026-12-10T04:52:20.683Z",
+  "evaluatedAt": "2026-12-10T04:58:24.191Z",
   "assertions": [
     {
       "requirementId": "structure.landmarks",
@@ -96,13 +96,37 @@
       "limitations": "Reachability only; activation and the full journey are not tested."
     },
     {
-      "requirementId": "names.links",
-      "status": "not-tested",
-      "detail": "This evaluator does not implement the assertion.",
-      "limitations": "See the contract and manual guide."
+      "requirementId": "form.conditional",
+      "status": "passed",
+      "detail": "partner field visible: true; label: Partner's full name",
+      "limitations": "Reference fixture path only."
     },
     {
       "requirementId": "keyboard.focus-order",
+      "status": "passed",
+      "detail": "step 2 visible: true; heading focused: true",
+      "limitations": "Reference fixture path only."
+    },
+    {
+      "requirementId": "dynamic.focus",
+      "status": "passed",
+      "detail": "members 1->2->1; add focus true; remove focus true",
+      "limitations": "Reference fixture path only; no screen-reader announcement was checked."
+    },
+    {
+      "requirementId": "form.review",
+      "status": "passed",
+      "detail": "review visible: true; contains name and email: true/true",
+      "limitations": "Reference fixture path only."
+    },
+    {
+      "requirementId": "forms.recovery",
+      "status": "passed",
+      "detail": "member name after back: Jamie Example",
+      "limitations": "Reference fixture path only; browser back and error recovery were not fully exercised."
+    },
+    {
+      "requirementId": "names.links",
       "status": "not-tested",
       "detail": "This evaluator does not implement the assertion.",
       "limitations": "See the contract and manual guide."
@@ -114,31 +138,7 @@
       "limitations": "See the contract and manual guide."
     },
     {
-      "requirementId": "forms.recovery",
-      "status": "not-tested",
-      "detail": "This evaluator does not implement the assertion.",
-      "limitations": "See the contract and manual guide."
-    },
-    {
       "requirementId": "forms.redundant-entry",
-      "status": "not-tested",
-      "detail": "This evaluator does not implement the assertion.",
-      "limitations": "See the contract and manual guide."
-    },
-    {
-      "requirementId": "dynamic.focus",
-      "status": "not-tested",
-      "detail": "This evaluator does not implement the assertion.",
-      "limitations": "See the contract and manual guide."
-    },
-    {
-      "requirementId": "form.conditional",
-      "status": "not-tested",
-      "detail": "This evaluator does not implement the assertion.",
-      "limitations": "See the contract and manual guide."
-    },
-    {
-      "requirementId": "form.review",
       "status": "not-tested",
       "detail": "This evaluator does not implement the assertion.",
       "limitations": "See the contract and manual guide."
@@ -175,9 +175,9 @@
     }
   ],
   "summary": {
-    "passed": 15,
+    "passed": 20,
     "failed": 0,
-    "notTested": 13,
+    "notTested": 8,
     "notApplicable": 0,
     "inconclusive": 0
   },

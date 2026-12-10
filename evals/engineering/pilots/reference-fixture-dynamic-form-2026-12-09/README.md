@@ -12,11 +12,13 @@ node scripts/evaluate-engineering-form.mjs \
   --out evals/engineering/pilots/reference-fixture-dynamic-form-2026-12-09
 ```
 
-Result: 15 passed, 0 failed, 13 not tested. Implemented checks cover landmarks,
+Result: 20 passed, 0 failed, 8 not tested. Implemented checks cover landmarks,
 language, headings, control names, field labels, fieldset legends, unique field
 ids, visible step progress, live regions, first-step error handling, 320px
 reflow, target size, axe colour contrast, sampled focus indicators and tab
-reachability. The full multi-step journey, add/remove records, review, recovery,
-async states and confirmation are **not tested** by this evaluator.
+reachability. The evaluator now exercises the reference journey: conditional question,
+step focus, add/remove records with focus checks, review values, back-navigation
+preservation and submission. It still does not test async states, browser back,
+screen-reader announcement, or arbitrary generated implementations.
 
 See `report.json` for the per-requirement status and limitations.

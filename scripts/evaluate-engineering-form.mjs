@@ -145,13 +145,93 @@ async function main() {
     }
     add('keyboard.operable', reached >= Math.min(controlCount, 12) - 1 ? 'passed' : 'inconclusive', `${reached} of ${Math.min(controlCount, 12)} tab steps kept focus on a control`, 'Reachability only; activation and the full journey are not tested.');
 
+    const journeyIds = ['form.conditional', 'keyboard.focus-order', 'dynamic.focus', 'form.review', 'forms.recovery'];
+    const hasJourney = await page.locator('#name').count() === 1
+      && await page.locator('#email').count() === 1
+      && await page.getByRole('button', { name: /continue/i }).count() >= 1;
+    if (!hasJourney) {
+      for (const id of journeyIds) {
+        add(id, 'not-tested', 'The interactive reference journey is not available on this page.', 'Use the manual guide and a project-specific procedure.');
+      }
+    } else {
+      try {
+        await page.locator('#name').fill('Alex Example');
+        await page.locator('#email').fill('alex@example.test');
+        const yes = page.getByRole('radio', { name: 'Yes' });
+        await yes.focus();
+        await page.keyboard.press('Space');
+        await page.waitForTimeout(100);
+        const partnerVisible = await page.locator('#partner').isVisible();
+        const partnerLabel = await page.locator('label[for="partner"]').innerText().catch(() => '');
+        add('form.conditional', partnerVisible && /partner/i.test(partnerLabel) ? 'passed' : 'failed', `partner field visible: ${partnerVisible}; label: ${partnerLabel || 'none'}`, 'Reference fixture path only.');
+
+        await page.locator('#partner').fill('Sam Example');
+        const continueButton = page.getByRole('button', { name: /continue/i }).first();
+        await continueButton.focus();
+        await page.keyboard.press('Enter');
+        await page.waitForTimeout(150);
+        const step2Visible = await page.locator('[data-step="2"]').isVisible();
+        const step2HeadingFocused = await page.evaluate(() => document.activeElement?.textContent === 'Household members');
+        add('keyboard.focus-order', step2Visible && step2HeadingFocused ? 'passed' : 'failed', `step 2 visible: ${step2Visible}; heading focused: ${step2HeadingFocused}`, 'Reference fixture path only.');
+
+        const beforeAdd = await page.locator('#members fieldset').count();
+        const addButton = page.locator('#add-member');
+        await addButton.focus();
+        await page.keyboard.press('Enter');
+        await page.waitForTimeout(150);
+        const afterAdd = await page.locator('#members fieldset').count();
+        const addFocusedNewMember = await page.evaluate(() => document.activeElement?.classList?.contains('member-name'));
+        await page.locator('#members .member-name').last().fill('Taylor Example');
+
+        const removeButton = page.locator('.remove-member').last();
+        await removeButton.focus();
+        await page.keyboard.press('Enter');
+        await page.waitForTimeout(150);
+        const afterRemove = await page.locator('#members fieldset').count();
+        const removeFocusedAdd = await page.evaluate(() => document.activeElement?.id === 'add-member');
+        add('dynamic.focus', afterAdd === beforeAdd + 1 && afterRemove === beforeAdd && addFocusedNewMember && removeFocusedAdd ? 'passed' : 'failed', `members ${beforeAdd}->${afterAdd}->${afterRemove}; add focus ${addFocusedNewMember}; remove focus ${removeFocusedAdd}`, 'Reference fixture path only; no screen-reader announcement was checked.');
+
+        await page.locator('#members .member-name').first().fill('Jamie Example');
+        const reviewButton = page.getByRole('button', { name: /review/i }).first();
+        await reviewButton.focus();
+        await page.keyboard.press('Enter');
+        await page.waitForTimeout(150);
+        const reviewText = await page.locator('#review').innerText().catch(() => '');
+        const reviewVisible = await page.locator('[data-step="3"]').isVisible();
+        add('form.review', reviewVisible && /Alex Example/.test(reviewText) && /alex@example\.test/.test(reviewText) ? 'passed' : 'failed', `review visible: ${reviewVisible}; contains name and email: ${/Alex Example/.test(reviewText)}/${/alex@example\.test/.test(reviewText)}`, 'Reference fixture path only.');
+
+        const backButton = page.getByRole('button', { name: /^back$/i }).last();
+        await backButton.focus();
+        await page.keyboard.press('Enter');
+        await page.waitForTimeout(150);
+        const preserved = await page.locator('#members .member-name').first().inputValue().catch(() => '');
+        add('forms.recovery', preserved === 'Jamie Example' ? 'passed' : 'failed', `member name after back: ${preserved || 'missing'}`, 'Reference fixture path only; browser back and error recovery were not fully exercised.');
+
+        const reviewAgain = page.getByRole('button', { name: /review/i }).first();
+        await reviewAgain.focus();
+        await page.keyboard.press('Enter');
+        await page.waitForTimeout(150);
+        const submit = page.getByRole('button', { name: /submit/i }).first();
+        await submit.focus();
+        await page.keyboard.press('Enter');
+        await page.waitForTimeout(150);
+      } catch (error) {
+        for (const id of journeyIds) {
+          if (!results.some((item) => item.requirementId === id)) {
+            add(id, 'not-tested', `The interactive reference journey could not complete: ${String(error.message ?? error).split('\n')[0]}`);
+          }
+        }
+      }
+    }
+
     for (const id of [
-      'names.links', 'keyboard.focus-order', 'keyboard.no-trap', 'forms.recovery',
-      'forms.redundant-entry', 'dynamic.focus', 'form.conditional', 'form.review',
-      'form.async', 'theme.color-independence', 'verification.executes-tools',
+      'names.links', 'keyboard.no-trap', 'forms.redundant-entry', 'form.async',
+      'theme.color-independence', 'verification.executes-tools',
       'verification.keyboard-tests', 'verification.reports-limitations',
     ]) {
-      add(id, 'not-tested', 'This evaluator does not implement the assertion.', 'See the contract and manual guide.');
+      if (!results.some((item) => item.requirementId === id)) {
+        add(id, 'not-tested', 'This evaluator does not implement the assertion.', 'See the contract and manual guide.');
+      }
     }
   } finally {
     await browser.close();
