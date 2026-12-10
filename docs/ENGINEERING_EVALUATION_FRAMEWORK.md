@@ -134,12 +134,15 @@ node scripts/run-engineering-scenario.mjs \
   --agent-cmd "<agent command>" \
   --model "<actual model version>" \
   --harness "<actual harness>" \
+  --evaluate \
   --out-dir reports/engineering-runs/theme-baseline-1
 ```
 
 The runner isolates the prompt in a temporary working directory, extracts an
-HTML document, and writes `run.json` with assertions set to `not-run`. It does
-not score accessibility.
+HTML document, and writes `run.json`. Without `--evaluate`, assertions are
+`not-run`. With `--evaluate`, the scenario's implemented subset runs and the
+record says `executed-subset`; requirements the evaluator does not implement
+remain `not-tested`. It does not score conformance.
 
 ## 6. Expectation registry and coverage
 
