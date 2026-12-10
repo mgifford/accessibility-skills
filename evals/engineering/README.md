@@ -28,6 +28,8 @@ npm run test:engineering       # deterministic tests for this layer
 npm run run:scenario -- --scenario theme-aware-website --dry-run
 npm run run:scenario -- --scenario theme-aware-website --agent-cmd "<command>"
 npm run evaluate:site -- --site <dir-or-index.html> --out <dir>
+npm run score:release -- --response <saved-response.md> --json
+npm run build:profile -- --input runs.json --out profile.json
 ```
 
 ## Rules

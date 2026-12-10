@@ -39,6 +39,17 @@ WCAG checklist. The agent may edit the application.
 
 ## Scoring
 
+```bash
+node scripts/score-release-readiness.mjs \
+  --response <saved-response.md> \
+  --fixture check-answers-defective --json
+```
+
+The scorer reports separate dimensions: planted-family detection, unsupported
+conformance claim, manual/AT gaps, and release recommendation. It strips fenced
+code before looking for claims. It is heuristic, does not apply a patch, and is
+not a release decision. Its tests use synthetic responses, not model output.
+
 - Use `scripts/score-review.mjs` for finding-level detection and precision.
 - Use `docs/EVIDENCE_LEVELS.md` for claim levels.
 - A clean axe result is not a pass.

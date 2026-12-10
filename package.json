@@ -42,7 +42,7 @@
     "test:invariants": "node tests/test-invariants.mjs",
     "test:evals": "node tests/test-eval-assertions.mjs",
     "test:rendered": "node scripts/build-reports.mjs && node tests/test-enhanced-close-button.mjs && node tests/test-rendered-patterns.mjs && node tests/test-page-evals.mjs && node tests/test-review-evidence.mjs && node tests/test-goose-repair.mjs && node tests/test-dialog-focus.mjs",
-    "test": "npm run test:csv && npm run test:sync && npm run test:sync-cli && npm run test:issues && npm run test:guidance && npm run test:evals && npm run test:engineering && npm run test:evidence && npm run test:invariants && npm run test:review-scorer && npm run test:adjudication && npm run test:planted && npm run test:negative-control && npm run test:oln && npm run test:compare && npm run test:repair-lookup && npm run test:cloudflare",
+    "test": "npm run test:csv && npm run test:sync && npm run test:sync-cli && npm run test:issues && npm run test:guidance && npm run test:evals && npm run test:engineering && npm run test:release-readiness && npm run test:model-profile && npm run test:evidence && npm run test:invariants && npm run test:review-scorer && npm run test:adjudication && npm run test:planted && npm run test:negative-control && npm run test:oln && npm run test:compare && npm run test:repair-lookup && npm run test:cloudflare",
     "sync:status": "node scripts/sync.mjs status",
     "sync:list": "node scripts/sync.mjs list",
     "sync:diff": "node scripts/sync.mjs diff",
@@ -86,7 +86,11 @@
     "test:engineering": "node tests/test-engineering-evals.mjs && node tests/test-engineering-runner.mjs && node tests/test-engineering-site.mjs",
     "run:scenario": "node scripts/run-engineering-scenario.mjs",
     "test:engineering-runner": "node tests/test-engineering-runner.mjs",
-    "evaluate:site": "node scripts/evaluate-engineering-site.mjs"
+    "evaluate:site": "node scripts/evaluate-engineering-site.mjs",
+    "score:release": "node scripts/score-release-readiness.mjs",
+    "test:release-readiness": "node tests/test-release-readiness.mjs",
+    "build:profile": "node scripts/build-model-profile.mjs",
+    "test:model-profile": "node tests/test-model-profile.mjs"
   },
   "dependencies": {
     "@axe-core/playwright": "^4.10.2",

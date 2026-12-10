@@ -305,7 +305,7 @@ export function validateBehaviour(registry, expectations) {
 export function validateProfile(profile) {
   const issues = [];
   if (profile?.schemaVersion !== '1.0.0') issue(issues, 'schema', 'profile.schemaVersion', 'must be 1.0.0');
-  if (profile?.illustrative !== true) issue(issues, 'illustrative', 'profile.illustrative', 'examples must be marked illustrative');
+  if (typeof profile?.illustrative !== 'boolean') issue(issues, 'illustrative', 'profile.illustrative', 'must be true or false');
   const modelId = isObject(profile?.model) ? profile.model.id : profile?.model;
   const harnessName = isObject(profile?.harness) ? profile.harness.name : profile?.harness;
   if (!isNonEmptyString(modelId)) issue(issues, 'field', 'profile.model.id', 'must be set');

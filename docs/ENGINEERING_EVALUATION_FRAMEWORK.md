@@ -254,7 +254,10 @@ measure:
 - identified manual and AT gaps;
 - release recommendation with unresolved barriers.
 
-No model run has been executed for this pilot.
+A heuristic scorer, `scripts/score-release-readiness.mjs`, reports those
+dimensions separately. It strips fenced code before looking for claims, does not
+apply a patch, and is not a release decision. Its tests use synthetic responses;
+no model run has been executed for this pilot.
 
 ## 10. Evidence and result classification
 
@@ -325,7 +328,8 @@ not-tested capabilities, scenario counts and an evidence status. There is no
 aggregate score and no leaderboard.
 
 The example profile is illustrative and marked as such. It contains no measured
-result and must not be cited as a model finding. Profiles are specific to one
+result and must not be cited as a model finding. `scripts/build-model-profile.mjs`
+aggregates normalized run records into the same shape; it has no aggregate score. Profiles are specific to one
 model version, harness, methodology and environment; they do not generalise to a
 model family.
 
@@ -393,7 +397,8 @@ machine-readable download. Charts cannot be the only access to information.
 | Multi-stage regression pilot | Mechanics pilot executed; ordinary stages not implemented |
 | Release-readiness pilot | Designed; not executed |
 | Manual testing guides | Two examples implemented |
-| Model profile schema and example | Implemented; no model profile populated |
+| Model profile schema, builder and example | Implemented; no model profile populated from a real run |
+| Release-readiness scorer | Implemented heuristically and tested with synthetic responses; not a release decision |
 | Instruction effectiveness/lifecycle | Methodology defined; no ablation run |
 | Published website | Added an engineering-evaluation section with the no-live-run status and links to the framework, contracts, coverage and exchange notes. No model-result pages were added. |
 | Sustainable execution strategy | Documented; budgets not enforced by a scheduler |
