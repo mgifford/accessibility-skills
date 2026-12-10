@@ -10,6 +10,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { isDeepStrictEqual } from 'node:util';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { buildFingerprintManifest } from './lib/planted-defects.mjs';
 
@@ -46,13 +47,39 @@ if (has('--help') || has('-h')) {
   process.exit(0);
 }
 
+function looksLikePlaceholder(value) {
+  return /(^|\/)path\/to(\/|$)|<[^>]+>/.test(String(value ?? ''));
+}
+
+function gitValue(directory, gitArgs) {
+  const result = spawnSync('git', ['-C', directory, ...gitArgs], { encoding: 'utf8' });
+  return result.status === 0 ? result.stdout.trim() : null;
+}
+
 const issuesPath = arg('--issues');
 if (!issuesPath) {
   console.error('--issues is required.');
   console.error(usage());
   process.exit(2);
 }
-const canonical = path.resolve(repoRoot, arg('--canonical', '../ACCESSIBILITY.md'));
+if (looksLikePlaceholder(issuesPath)) {
+  console.error(`--issues still contains a placeholder: ${issuesPath}`);
+  console.error('Use a real checkout path, for example ../record-a-goose-sighting/docs/original-goose-issues.json.');
+  process.exit(2);
+}
+const resolvedIssuesPath = path.resolve(repoRoot, issuesPath);
+if (!existsSync(resolvedIssuesPath)) {
+  console.error(`Issues file not found: ${resolvedIssuesPath}`);
+  console.error('Check the path or clone the upstream repository. No file was written.');
+  process.exit(2);
+}
+const canonicalArg = arg('--canonical', '../ACCESSIBILITY.md');
+if (looksLikePlaceholder(canonicalArg)) {
+  console.error(`--canonical still contains a placeholder: ${canonicalArg}`);
+  console.error('Use a real ACCESSIBILITY.md checkout, for example ../ACCESSIBILITY.md.');
+  process.exit(2);
+}
+const canonical = path.resolve(repoRoot, canonicalArg);
 const outPath = path.resolve(repoRoot, arg('--out', 'evals/labs/record-a-goose-sighting/fingerprints.json'));
 const overridesPath = path.resolve(repoRoot, arg('--overrides', 'evals/labs/record-a-goose-sighting/overrides.json'));
 const check = has('--check');
@@ -66,24 +93,30 @@ if (!existsSync(corePath)) {
   process.exit(1);
 }
 
-const issuesBuffer = readFileSync(path.resolve(repoRoot, issuesPath));
+const issuesBuffer = readFileSync(resolvedIssuesPath);
 const issuesDocument = JSON.parse(issuesBuffer.toString('utf8'));
 const overrides = existsSync(overridesPath)
   ? JSON.parse(readFileSync(overridesPath, 'utf8'))
   : {};
 
 const { computeDigest } = await import(pathToFileURL(corePath).href);
-const canonicalGit = spawnSync('git', ['-C', canonical, 'rev-parse', 'HEAD'], { encoding: 'utf8' });
-const canonicalRevision = canonicalGit.status === 0 ? canonicalGit.stdout.trim() : null;
+const canonicalRevision = gitValue(canonical, ['rev-parse', 'HEAD']);
 const issuesSha256 = createHash('sha256').update(issuesBuffer).digest('hex');
+const issuesDirectory = path.dirname(resolvedIssuesPath);
+const autoRevision = gitValue(issuesDirectory, ['rev-parse', 'HEAD']);
+const repositoryRevision = arg('--repository-revision', autoRevision ?? issuesDocument?.source?.commit ?? null);
+const documentedRaw = arg('--documented-commit', issuesDocument?.source?.commit ?? null);
+const documentedCommit = documentedRaw
+  ? (gitValue(issuesDirectory, ['rev-parse', documentedRaw]) ?? documentedRaw)
+  : null;
 
 let manifest;
 try {
   manifest = buildFingerprintManifest(issuesDocument, {
     computeDigest,
     scopeId: arg('--scope', issuesDocument?.source?.repository),
-    repositoryRevision: arg('--repository-revision', issuesDocument?.source?.commit ?? null),
-    documentedCommit: arg('--documented-commit', issuesDocument?.source?.commit ?? null),
+    repositoryRevision,
+    documentedCommit,
     issuesFile: arg('--source-file', issuesPath),
     issuesSha256,
     canonicalRepository: 'https://github.com/mgifford/ACCESSIBILITY.md',
@@ -101,10 +134,23 @@ if (check) {
     process.exit(1);
   }
   const committed = JSON.parse(readFileSync(outPath, 'utf8'));
-  const same = JSON.stringify(committed) === JSON.stringify(manifest);
-  if (json) console.log(JSON.stringify({ current: same, out: path.relative(repoRoot, outPath) }, null, 2));
-  else if (same) console.log('Planted-defect fingerprints are current.');
-  else console.error('Committed fingerprints are stale. Run without --check and review the diff.');
+  const comparable = (value) => ({
+    schemaVersion: value.schemaVersion,
+    issueCount: value.issueCount,
+    occurrenceCount: value.occurrenceCount,
+    source: {
+      issuesSha256: value.source?.issuesSha256 ?? null,
+      profiles: value.source?.profiles ?? null,
+    },
+    issues: value.issues,
+  });
+  const same = isDeepStrictEqual(comparable(committed), comparable(manifest));
+  const metadataCurrent = isDeepStrictEqual(committed.source, manifest.source);
+  if (json) console.log(JSON.stringify({ current: same, metadataCurrent, out: path.relative(repoRoot, outPath) }, null, 2));
+  else if (same) {
+    console.log('Planted-defect fingerprints are current.');
+    if (!metadataCurrent) console.log('Source metadata differs; run without --check to refresh provenance.');
+  } else console.error('Committed fingerprints are stale. Run without --check and review the diff.');
   process.exit(same ? 0 : 1);
 }
 
