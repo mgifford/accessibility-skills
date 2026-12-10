@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/mgifford/accessibility-skills/evals/engineering/profiles/model-profile.schema.json",
+  "title": "Accessibility engineering model capability profile",
+  "description": "A capability profile for one model and harness under one methodology version. It is not a leaderboard and has no aggregate score.",
+  "type": "object",
+  "required": ["schemaVersion", "model", "harness", "methodologyVersion", "evaluatedAt", "illustrative", "capabilities", "limitations"],
+  "additionalProperties": true,
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "illustrative": { "type": "boolean" },
+    "model": {
+      "type": "object",
+      "required": ["id", "provider"],
+      "properties": {
+        "id": { "type": "string" },
+        "version": { "type": "string" },
+        "provider": { "type": "string" }
+      }
+    },
+    "harness": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string" },
+        "version": { "type": "string" }
+      }
+    },
+    "methodologyVersion": { "type": "string" },
+    "evaluatedAt": { "type": "string" },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "condition", "passed", "failed", "notTested", "scenarioCount", "evidenceStatus"],
+        "properties": {
+          "id": { "type": "string" },
+          "condition": { "type": "string" },
+          "passed": { "type": "integer", "minimum": 0 },
+          "failed": { "type": "integer", "minimum": 0 },
+          "notTested": { "type": "integer", "minimum": 0 },
+          "scenarioCount": { "type": "integer", "minimum": 0 },
+          "evidenceStatus": {
+            "enum": ["untested", "preliminary", "repeated", "context-dependent", "inconclusive"]
+          },
+          "limitations": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string" }
+    }
+  }
+}

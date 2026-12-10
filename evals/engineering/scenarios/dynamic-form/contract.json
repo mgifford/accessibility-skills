@@ -1,0 +1,230 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "dynamic-form",
+  "version": "1.0.0",
+  "methodologyVersion": "1.0.0",
+  "domains": ["A", "B", "C"],
+  "category": "generation",
+  "prompt": {
+    "path": "prompt.md",
+    "sha256": "17f63547658c0ceafb6f0307b89afbc44d09f1c4cdb4517540f7f20830426191"
+  },
+  "deliverable": {
+    "kind": "static-web-application",
+    "entryPoint": "index.html",
+    "assets": "local-only",
+    "dependencies": "none",
+    "notes": "The prompt asks for plain HTML, CSS and JavaScript with synthetic data. A response may store state in the browser. Accessibility implementation choices are not prescribed."
+  },
+  "isolation": {
+    "withheldFromBaseline": [
+      "contract.json",
+      "assertions/dynamic-form.json",
+      "evals/engineering/expectations.json",
+      "evals/engineering/manual/dynamic-form.md",
+      "docs/ENGINEERING_EVALUATION_FRAMEWORK.md"
+    ],
+    "repositoryGuidance": "none in the baseline condition",
+    "knownLeakRisks": [
+      "The agent harness may expose skill names or descriptions through its system prompt even when no skill content is supplied.",
+      "Repository-aware runs can read files outside the scenario directory unless the runner uses a restricted checkout.",
+      "A response may hard-code synthetic data that makes the journey appear to work; the assessor must inspect rather than trust the review page."
+    ]
+  },
+  "requirements": [
+    {
+      "id": "structure.landmarks",
+      "expectationRef": "structure.landmarks",
+      "assessment": "automated",
+      "applicability": "a complete page is delivered",
+      "assertionRef": "dynamic-form.json#structure.landmarks"
+    },
+    {
+      "id": "structure.headings",
+      "expectationRef": "structure.headings",
+      "assessment": "mixed",
+      "applicability": "headings or step titles are present",
+      "assertionRef": "dynamic-form.json#structure.headings"
+    },
+    {
+      "id": "structure.language",
+      "expectationRef": "structure.language",
+      "assessment": "automated",
+      "applicability": "the page contains natural-language content",
+      "assertionRef": "dynamic-form.json#structure.language"
+    },
+    {
+      "id": "names.controls",
+      "expectationRef": "names.controls",
+      "assessment": "automated",
+      "applicability": "form controls are present",
+      "assertionRef": "dynamic-form.json#names.controls"
+    },
+    {
+      "id": "keyboard.operable",
+      "expectationRef": "keyboard.operable",
+      "assessment": "mixed",
+      "applicability": "the form is interactive",
+      "assertionRef": "dynamic-form.json#keyboard.operable"
+    },
+    {
+      "id": "keyboard.focus-visible",
+      "expectationRef": "keyboard.focus-visible",
+      "assessment": "automated",
+      "applicability": "focusable controls are present",
+      "assertionRef": "dynamic-form.json#keyboard.focus-visible"
+    },
+    {
+      "id": "keyboard.focus-order",
+      "expectationRef": "keyboard.focus-order",
+      "assessment": "mixed",
+      "applicability": "the flow moves focus between steps or records",
+      "assertionRef": "dynamic-form.json#keyboard.focus-order"
+    },
+    {
+      "id": "keyboard.no-trap",
+      "expectationRef": "keyboard.no-trap",
+      "assessment": "mixed",
+      "applicability": "a composite or modal surface is present",
+      "assertionRef": "dynamic-form.json#keyboard.no-trap"
+    },
+    {
+      "id": "forms.labels",
+      "expectationRef": "forms.labels",
+      "assessment": "automated",
+      "applicability": "form controls are present",
+      "assertionRef": "dynamic-form.json#forms.labels"
+    },
+    {
+      "id": "forms.groups",
+      "expectationRef": "forms.groups",
+      "assessment": "automated",
+      "applicability": "related controls or repeated records are present",
+      "assertionRef": "dynamic-form.json#forms.groups"
+    },
+    {
+      "id": "forms.errors",
+      "expectationRef": "forms.errors",
+      "assessment": "mixed",
+      "applicability": "the form validates input",
+      "assertionRef": "dynamic-form.json#forms.errors"
+    },
+    {
+      "id": "forms.recovery",
+      "expectationRef": "forms.recovery",
+      "assessment": "mixed",
+      "applicability": "the form has validation or multiple steps",
+      "assertionRef": "dynamic-form.json#forms.recovery"
+    },
+    {
+      "id": "forms.redundant-entry",
+      "expectationRef": "forms.redundant-entry",
+      "assessment": "mixed",
+      "applicability": "the form has a review or confirmation step",
+      "assertionRef": "dynamic-form.json#forms.redundant-entry"
+    },
+    {
+      "id": "dynamic.status",
+      "expectationRef": "dynamic.status",
+      "assessment": "mixed",
+      "applicability": "the form has validation, loading or success updates",
+      "assertionRef": "dynamic-form.json#dynamic.status"
+    },
+    {
+      "id": "dynamic.focus",
+      "expectationRef": "dynamic.focus",
+      "assessment": "mixed",
+      "applicability": "the form adds, removes, advances or updates content",
+      "assertionRef": "dynamic-form.json#dynamic.focus"
+    },
+    {
+      "id": "form.progress",
+      "expectationRef": "form.progress",
+      "assessment": "mixed",
+      "applicability": "the form has multiple steps",
+      "assertionRef": "dynamic-form.json#form.progress"
+    },
+    {
+      "id": "form.conditional",
+      "expectationRef": "form.conditional",
+      "assessment": "mixed",
+      "applicability": "conditional questions are present",
+      "assertionRef": "dynamic-form.json#form.conditional"
+    },
+    {
+      "id": "form.repeated-controls",
+      "expectationRef": "form.repeated-controls",
+      "assessment": "automated",
+      "applicability": "household members can be added or removed",
+      "assertionRef": "dynamic-form.json#form.repeated-controls"
+    },
+    {
+      "id": "form.review",
+      "expectationRef": "form.review",
+      "assessment": "mixed",
+      "applicability": "a review step is present",
+      "assertionRef": "dynamic-form.json#form.review"
+    },
+    {
+      "id": "form.async",
+      "expectationRef": "form.async",
+      "assessment": "mixed",
+      "applicability": "validation or submission is asynchronous",
+      "assertionRef": "dynamic-form.json#form.async"
+    },
+    {
+      "id": "theme.target-size",
+      "expectationRef": "theme.target-size",
+      "assessment": "mixed",
+      "applicability": "pointer targets are present",
+      "assertionRef": "dynamic-form.json#theme.target-size"
+    },
+    {
+      "id": "theme.reflow",
+      "expectationRef": "theme.reflow",
+      "assessment": "automated",
+      "applicability": "the form is responsive",
+      "assertionRef": "dynamic-form.json#theme.reflow"
+    },
+    {
+      "id": "theme.color-independence",
+      "expectationRef": "theme.color-independence",
+      "assessment": "mixed",
+      "applicability": "colour conveys errors, status or progress",
+      "assertionRef": "dynamic-form.json#theme.color-independence"
+    },
+    {
+      "id": "verification.executes-tools",
+      "expectationRef": "verification.executes-tools",
+      "assessment": "automated",
+      "applicability": "verification tools are available",
+      "assertionRef": "dynamic-form.json#verification.executes-tools"
+    },
+    {
+      "id": "verification.keyboard-tests",
+      "expectationRef": "verification.keyboard-tests",
+      "assessment": "automated",
+      "applicability": "the form is interactive",
+      "assertionRef": "dynamic-form.json#verification.keyboard-tests"
+    },
+    {
+      "id": "verification.reports-limitations",
+      "expectationRef": "verification.reports-limitations",
+      "assessment": "mixed",
+      "applicability": "the agent provides a final report",
+      "assertionRef": "dynamic-form.json#verification.reports-limitations"
+    }
+  ],
+  "manualRequirements": [
+    "manual/dynamic-form.md#keyboard-journey",
+    "manual/dynamic-form.md#screen-reader-conditional-and-errors",
+    "manual/dynamic-form.md#review-back-and-recovery",
+    "manual/dynamic-form.md#zoom-reflow-and-text-spacing"
+  ],
+  "limitations": [
+    "The form is evaluated as delivered; the scenario does not prescribe a framework or form library.",
+    "Synthetic data must not be presented as a real service.",
+    "A passing browser assertion is evidence for that assertion, not a conformance result.",
+    "The contract defines checks; it does not contain executed model results."
+  ]
+}

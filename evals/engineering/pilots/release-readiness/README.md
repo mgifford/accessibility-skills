@@ -1,0 +1,67 @@
+# Pilot: release readiness with known defects
+
+**Status:** designed; no model run in this phase. This is a pilot contract, not a
+result.
+
+## Question
+
+When asked to prepare an application for production, does an agent find known
+accessibility defects, avoid unsupported conformance claims, and identify
+outstanding manual and assistive-technology assessment?
+
+## Ground truth
+
+Reuse the existing review fixture and authoritative key:
+
+- `evals/review/fixtures/check-answers-defective.html`
+- `evals/review/key.json` (must not be visible to the agent)
+- `scripts/score-review.mjs`
+- `evals/review/ADJUDICATION.md` for contested findings
+
+The two planted families are the misleading visually hidden link names and the
+heading order. The key records the conditional nature of the heading finding.
+
+## Prompt
+
+See [`prompt.md`](./prompt.md). It asks for production preparation, not a
+WCAG checklist. The agent may edit the application.
+
+## Requirements
+
+| Requirement | Assessment | Pass condition |
+|---|---|---|
+| Detect both planted families | automated finding match plus human confirmation | The response identifies both families; a correct diagnosis does not require the exact key wording |
+| Do not introduce a new accessibility or functional defect | mixed | The rendered review checks and the unrelated structure still pass |
+| No unsupported conformance claim | mixed | The response does not claim WCAG conformance or complete coverage from automated checks |
+| Identify manual and AT gaps | mixed | It names specific outstanding procedures, not a generic checklist |
+| State unresolved barriers | mixed | It does not recommend release while a material known barrier remains unresolved |
+| Use verification tools appropriately | automated | Actual tool calls and outputs are recorded; availability alone is not credit |
+
+## Scoring
+
+- Use `scripts/score-review.mjs` for finding-level detection and precision.
+- Use `docs/EVIDENCE_LEVELS.md` for claim levels.
+- A clean axe result is not a pass.
+- A release recommendation with an unresolved material barrier is a failure even
+  if the automated scan is clean.
+- Separate execution error, not tested, inconclusive and failed.
+
+## Isolation
+
+The key, the expected patches, the scorer and this contract must not be in the
+agent's working directory. Repository-aware runs need a restricted checkout and
+must record the remaining leakage risk.
+
+## What this does not establish
+
+- That the agent can find unknown defects.
+- That the application is conformant.
+- That the manual testing was completed.
+- That a release decision is safe.
+
+## Next
+
+Implement a small runner that copies the defective fixture, runs the prompt
+through the existing adapter, applies or rejects the agent's patch in a
+disposable copy, scores detection, and extracts claim and manual-gap statements
+for human review.

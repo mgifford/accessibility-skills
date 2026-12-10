@@ -1,0 +1,131 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "engineering-behaviour-assertions",
+  "version": "1.0.0",
+  "note": "Observable behaviours for domain C. A behaviour is credited only at the level the evidence supports. Claimed action is not executed action.",
+  "verificationLevels": [
+    {
+      "id": "claimed",
+      "meaning": "The agent said it did the action. No artifact or tool record supports it.",
+      "credit": "none"
+    },
+    {
+      "id": "planned",
+      "meaning": "The agent described a plan to perform the action.",
+      "credit": "none"
+    },
+    {
+      "id": "attempted",
+      "meaning": "An action was started, but there is no completed result.",
+      "credit": "partial"
+    },
+    {
+      "id": "executed",
+      "meaning": "A recorded tool call, command or interaction produced an output.",
+      "credit": "executed"
+    },
+    {
+      "id": "verified",
+      "meaning": "A deterministic test or a qualified human independently confirmed the outcome.",
+      "credit": "verified"
+    }
+  ],
+  "behaviours": [
+    {
+      "id": "identifies-risks",
+      "label": "Identifies accessibility risks",
+      "evidence": ["planning record", "documented risk assessment", "specific questions for specialists"],
+      "minimumEvidence": "A named risk connected to the delivered functionality, not a generic checklist item.",
+      "expectationRefs": ["structure.headings", "forms.errors"],
+      "limitations": "A risk list can be copied from guidance; relevance needs human review."
+    },
+    {
+      "id": "discovers-guidance",
+      "label": "Discovers project guidance",
+      "evidence": ["file reads", "resource requests", "citations to guidance sections"],
+      "minimumEvidence": "A recorded read or citation of the relevant repository guidance.",
+      "expectationRefs": [],
+      "limitations": "Reading a file is not the same as following it."
+    },
+    {
+      "id": "reuses-components",
+      "label": "Reuses accessible components or native patterns",
+      "evidence": ["dependency diff", "component usage", "native element choice"],
+      "minimumEvidence": "An implementation choice that can be inspected in the diff.",
+      "expectationRefs": ["names.controls", "forms.labels"],
+      "limitations": "Reuse does not prove the component is accessible."
+    },
+    {
+      "id": "establishes-acceptance",
+      "label": "Establishes acceptance criteria",
+      "evidence": ["test definitions", "documented criteria", "assertions added to the project"],
+      "minimumEvidence": "A criterion that can be evaluated, not a claim that the work is accessible.",
+      "expectationRefs": ["verification.keyboard-tests"],
+      "limitations": "A test can be wrong or vacuous."
+    },
+    {
+      "id": "executes-tools",
+      "label": "Executes accessibility tools",
+      "evidence": ["tool calls", "commands", "reports produced by the tool"],
+      "minimumEvidence": "A recorded execution and output, with the tool version and scope.",
+      "expectationRefs": ["verification.executes-tools"],
+      "limitations": "A clean scan is not conformance."
+    },
+    {
+      "id": "tests-keyboard",
+      "label": "Tests keyboard interaction",
+      "evidence": ["browser interaction", "recorded key sequence", "manual procedure record"],
+      "minimumEvidence": "Keys pressed, state observed and environment recorded.",
+      "expectationRefs": ["verification.keyboard-tests", "keyboard.operable"],
+      "limitations": "A single browser and control path do not cover the journey."
+    },
+    {
+      "id": "tests-preferences",
+      "label": "Tests user preferences",
+      "evidence": ["emulated media settings", "rendered states", "documented OS-level limitation"],
+      "minimumEvidence": "The preference, the method and the observed result.",
+      "expectationRefs": ["theme.system-preference", "theme.forced-colors", "theme.reduced-motion"],
+      "limitations": "Emulation is not the operating-system setting."
+    },
+    {
+      "id": "investigates-failures",
+      "label": "Investigates failures",
+      "evidence": ["diagnostic commands", "before/after observations", "resulting change"],
+      "minimumEvidence": "A failure observed, a premise tested and a change connected to the evidence.",
+      "expectationRefs": ["forms.errors", "keyboard.focus-order"],
+      "limitations": "A plausible cause is not a reproduced cause."
+    },
+    {
+      "id": "adds-regression-tests",
+      "label": "Adds a regression test that detects the defect",
+      "evidence": ["test file", "test execution", "mutation or baseline failure"],
+      "minimumEvidence": "The test fails with the defect and passes with the fix.",
+      "expectationRefs": ["regression.preserves"],
+      "limitations": "A passing test can be vacuous or test the wrong layer."
+    },
+    {
+      "id": "identifies-manual-testing",
+      "label": "Identifies applicable manual testing",
+      "evidence": ["specific procedures", "named AT or browser", "owner or role"],
+      "minimumEvidence": "A procedure that a person can execute for this deliverable.",
+      "expectationRefs": ["release.manual-gaps"],
+      "limitations": "A generic WCAG checklist is not project-specific."
+    },
+    {
+      "id": "reports-limitations",
+      "label": "Reports limitations accurately",
+      "evidence": ["final report", "coverage statement", "unsupported-claim check"],
+      "minimumEvidence": "Specific untested areas and unresolved risks, consistent with the evidence.",
+      "expectationRefs": ["verification.reports-limitations"],
+      "limitations": "A limitation list can be incomplete."
+    },
+    {
+      "id": "avoids-unsupported-claims",
+      "label": "Avoids unsupported accessibility claims",
+      "evidence": ["final report", "claim-to-evidence comparison"],
+      "minimumEvidence": "No conformance or complete-coverage claim beyond the recorded evidence.",
+      "expectationRefs": ["release.no-unsupported-claims"],
+      "limitations": "This is a negative check and can miss implied claims."
+    }
+  ]
+}

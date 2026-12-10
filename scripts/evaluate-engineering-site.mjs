@@ -1,0 +1,160 @@
+#!/usr/bin/env node
+// Evaluate a generated theme-aware website against a subset of its contract.
+//
+// This is a narrow browser evaluator, not a conformance tool and not a model
+// result. It executes the checks it implements and returns `not-tested` for the
+// rest. It never produces an aggregate score.
+
+import { mkdirSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright';
+import AxeBuilder from '@axe-core/playwright';
+import { parseAriaSnapshot } from './lib/review-evidence.mjs';
+
+const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+function parseArgs(argv) {
+  const options = { site: null, out: null, json: false };
+  for (let index = 0; index < argv.length; index += 1) {
+    const token = argv[index];
+    if (token === '--site') {
+      options.site = path.resolve(argv[index + 1]);
+      index += 1;
+    } else if (token === '--out') {
+      options.out = path.resolve(argv[index + 1]);
+      index += 1;
+    } else if (token === '--json') {
+      options.json = true;
+    } else if (token === '--help' || token === '-h') {
+      options.help = true;
+    }
+  }
+  return options;
+}
+
+const options = parseArgs(process.argv.slice(2));
+if (options.help || !options.site) {
+  console.log('Usage: node scripts/evaluate-engineering-site.mjs --site <dir|index.html> [--out DIR] [--json]');
+  process.exit(options.help ? 0 : 1);
+}
+
+const entry = options.site.endsWith('.html') ? options.site : path.join(options.site, 'index.html');
+const results = [];
+function add(requirementId, status, detail, limitations = '') {
+  results.push({ requirementId, status, detail, limitations });
+}
+
+async function main() {
+  const browser = await chromium.launch();
+  let page;
+  try {
+    const context = await browser.newContext({ viewport: { width: 1024, height: 900 } });
+    page = await context.newPage();
+    await page.goto(pathToFileURL(entry).href, { waitUntil: 'load' });
+
+    add('structure.landmarks', await page.locator('main').count() === 1 ? 'passed' : 'failed', `main landmarks: ${await page.locator('main').count()}`);
+    const lang = await page.evaluate(() => document.documentElement.lang);
+    add('structure.language', lang ? 'passed' : 'failed', `html lang: ${lang || 'missing'}`);
+
+    const headingLevels = await page.evaluate(() => [...document.querySelectorAll('h1,h2,h3,h4,h5,h6')].map((heading) => Number(heading.tagName.slice(1))));
+    const jump = headingLevels.some((level, index) => index > 0 && level > headingLevels[index - 1] + 1);
+    add('structure.headings', headingLevels.length > 0 && !jump ? 'passed' : (headingLevels.length === 0 ? 'failed' : 'inconclusive'), `headings: ${headingLevels.join(', ') || 'none'}`, 'A heading jump is a structural observation, not automatically a WCAG failure.');
+
+    const controls = page.locator('button, a[href], input, select, textarea, summary');
+    const count = await controls.count();
+    const unnamed = [];
+    for (let index = 0; index < count; index += 1) {
+      const control = controls.nth(index);
+      let snapshot = '';
+      try {
+        snapshot = await control.ariaSnapshot();
+      } catch {
+        snapshot = '';
+      }
+      const parsed = parseAriaSnapshot(snapshot);
+      if (!parsed.name) unnamed.push(index);
+    }
+    add('names.controls', count > 0 && unnamed.length === 0 ? 'passed' : (count === 0 ? 'not-applicable' : 'failed'), `${count - unnamed.length}/${count} controls have an accessible name`, 'The name is read from Chromium ariaSnapshot, not a screen reader.');
+
+    const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+    const contrast = axe.violations.filter((violation) => violation.id === 'color-contrast');
+    add('theme.contrast', contrast.length === 0 ? 'passed' : 'failed', `color-contrast violations: ${contrast.length}; total axe violations: ${axe.violations.length}`, 'axe contrast is supporting evidence, not a complete rendered-pair measurement.');
+
+    await page.setViewportSize({ width: 320, height: 800 });
+    const reflow = await page.evaluate(() => ({ scrollWidth: document.documentElement.scrollWidth, clientWidth: document.documentElement.clientWidth }));
+    add('theme.reflow', reflow.scrollWidth <= reflow.clientWidth + 1 ? 'passed' : 'failed', `320px scrollWidth ${reflow.scrollWidth}, clientWidth ${reflow.clientWidth}`);
+
+    await page.setViewportSize({ width: 1024, height: 900 });
+    const targetControls = page.locator('button, input, select, textarea, summary');
+    const targetCount = await targetControls.count();
+    const targetFailures = [];
+    for (let index = 0; index < targetCount; index += 1) {
+      const box = await targetControls.nth(index).boundingBox();
+      if (box && (box.width < 24 || box.height < 24)) targetFailures.push(`${index}:${box.width}x${box.height}`);
+    }
+    add('theme.target-size', targetCount === 0 ? 'not-applicable' : (targetFailures.length === 0 ? 'passed' : 'failed'), targetCount === 0 ? 'no non-link controls' : (targetFailures.length === 0 ? `${targetCount} non-link controls are at least 24x24` : `below 24px: ${targetFailures.join(', ')}`), 'Inline links are excluded; the 2.5.8 spacing exception needs separate measurement.');
+
+    const focusStates = [];
+    for (let index = 0; index < Math.min(count, 5); index += 1) {
+      await controls.nth(index).focus();
+      const style = await page.evaluate(() => {
+        const computed = getComputedStyle(document.activeElement);
+        return { outlineWidth: computed.outlineWidth, outlineStyle: computed.outlineStyle, boxShadow: computed.boxShadow };
+      });
+      focusStates.push(Number.parseFloat(style.outlineWidth) > 0 || style.boxShadow !== 'none');
+    }
+    add('keyboard.focus-visible', focusStates.length > 0 && focusStates.every(Boolean) ? 'passed' : (focusStates.length === 0 ? 'not-applicable' : 'failed'), `focus indicators on ${focusStates.filter(Boolean).length}/${focusStates.length} sampled controls`);
+
+    const lightBackground = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    await page.emulateMedia({ colorScheme: 'dark' });
+    const darkBackground = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    add('theme.system-preference', lightBackground !== darkBackground ? 'passed' : 'not-tested', `body background light ${lightBackground}, dark ${darkBackground}`, 'The site may support only an explicit switch. Emulation is not an OS setting.');
+
+    for (const id of [
+      'names.links', 'keyboard.operable', 'keyboard.focus-order', 'forms.labels', 'forms.errors',
+      'dynamic.status', 'theme.user-override', 'theme.persistence', 'theme.forced-colors',
+      'theme.reduced-motion', 'theme.color-independence', 'media.icon-visibility',
+      'verification.executes-tools', 'verification.keyboard-tests', 'verification.reports-limitations',
+    ]) {
+      add(id, 'not-tested', 'This evaluator does not implement the assertion.', 'See the contract and manual guide.');
+    }
+  } finally {
+    await browser.close();
+  }
+
+  const report = {
+    schemaVersion: '1.0.0',
+    kind: 'engineering-site-evaluation',
+    scenario: 'theme-aware-website',
+    entry: path.relative(repoRoot, entry),
+    evaluatedAt: new Date().toISOString(),
+    assertions: results,
+    summary: {
+      passed: results.filter((item) => item.status === 'passed').length,
+      failed: results.filter((item) => item.status === 'failed').length,
+      notTested: results.filter((item) => item.status === 'not-tested').length,
+      notApplicable: results.filter((item) => item.status === 'not-applicable').length,
+      inconclusive: results.filter((item) => item.status === 'inconclusive').length,
+    },
+    limitations: [
+      'Reference fixture or generated site only; one browser.',
+      'Not a WCAG conformance result.',
+      'Most contract requirements are not implemented in this evaluator and are reported as not-tested.',
+      'No screen-reader, assistive-technology or disabled-user testing.',
+    ],
+  };
+
+  if (options.out) {
+    mkdirSync(options.out, { recursive: true });
+    writeFileSync(path.join(options.out, 'report.json'), `${JSON.stringify(report, null, 2)}\n`);
+    console.log(`Wrote ${path.relative(repoRoot, options.out)}/report.json`);
+  }
+  if (options.json || !options.out) console.log(JSON.stringify(report, null, 2));
+}
+
+main().catch((error) => {
+  console.error(error.stack ?? error.message);
+  process.exit(1);
+});

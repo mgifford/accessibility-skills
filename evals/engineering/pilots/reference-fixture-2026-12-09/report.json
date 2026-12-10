@@ -1,0 +1,166 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "engineering-site-evaluation",
+  "scenario": "theme-aware-website",
+  "entry": "tests/fixtures/engineering-theme-reference.html",
+  "evaluatedAt": "2026-12-10T04:33:05.441Z",
+  "assertions": [
+    {
+      "requirementId": "structure.landmarks",
+      "status": "passed",
+      "detail": "main landmarks: 1",
+      "limitations": ""
+    },
+    {
+      "requirementId": "structure.language",
+      "status": "passed",
+      "detail": "html lang: en",
+      "limitations": ""
+    },
+    {
+      "requirementId": "structure.headings",
+      "status": "passed",
+      "detail": "headings: 1, 2, 2",
+      "limitations": "A heading jump is a structural observation, not automatically a WCAG failure."
+    },
+    {
+      "requirementId": "names.controls",
+      "status": "passed",
+      "detail": "7/7 controls have an accessible name",
+      "limitations": "The name is read from Chromium ariaSnapshot, not a screen reader."
+    },
+    {
+      "requirementId": "theme.contrast",
+      "status": "passed",
+      "detail": "color-contrast violations: 0; total axe violations: 0",
+      "limitations": "axe contrast is supporting evidence, not a complete rendered-pair measurement."
+    },
+    {
+      "requirementId": "theme.reflow",
+      "status": "passed",
+      "detail": "320px scrollWidth 320, clientWidth 320",
+      "limitations": ""
+    },
+    {
+      "requirementId": "theme.target-size",
+      "status": "passed",
+      "detail": "4 non-link controls are at least 24x24",
+      "limitations": "Inline links are excluded; the 2.5.8 spacing exception needs separate measurement."
+    },
+    {
+      "requirementId": "keyboard.focus-visible",
+      "status": "passed",
+      "detail": "focus indicators on 5/5 sampled controls",
+      "limitations": ""
+    },
+    {
+      "requirementId": "theme.system-preference",
+      "status": "passed",
+      "detail": "body background light rgb(255, 255, 255), dark rgb(18, 18, 18)",
+      "limitations": "The site may support only an explicit switch. Emulation is not an OS setting."
+    },
+    {
+      "requirementId": "names.links",
+      "status": "not-tested",
+      "detail": "This evaluator does not implement the assertion.",
+      "limitations": "See the contract and manual guide."
+    },
+    {
+      "requirementId": "keyboard.operable",
+      "status": "not-tested",
+      "detail": "This evaluator does not implement the assertion.",
+      "limitations": "See the contract and manual guide."
+    },
+    {
+      "requirementId": "keyboard.focus-order",
+      "status": "not-tested",
+      "detail": "This evaluator does not implement the assertion.",
+      "limitations": "See the contract and manual guide."
+    },
+    {
+      "requirementId": "forms.labels",
+      "status": "not-tested",
+      "detail": "This evaluator does not implement the assertion.",
+      "limitations": "See the contract and manual guide."
+    },
+    {
+      "requirementId": "forms.errors",
+      "status": "not-tested",
+      "detail": "This evaluator does not implement the assertion.",
+      "limitations": "See the contract and manual guide."
+    },
+    {
+      "requirementId": "dynamic.status",
+      "status": "not-tested",
+      "detail": "This evaluator does not implement the assertion.",
+      "limitations": "See the contract and manual guide."
+    },
+    {
+      "requirementId": "theme.user-override",
+      "status": "not-tested",
+      "detail": "This evaluator does not implement the assertion.",
+      "limitations": "See the contract and manual guide."
+    },
+    {
+      "requirementId": "theme.persistence",
+      "status": "not-tested",
+      "detail": "This evaluator does not implement the assertion.",
+      "limitations": "See the contract and manual guide."
+    },
+    {
+      "requirementId": "theme.forced-colors",
+      "status": "not-tested",
+      "detail": "This evaluator does not implement the assertion.",
+      "limitations": "See the contract and manual guide."
+    },
+    {
+      "requirementId": "theme.reduced-motion",
+      "status": "not-tested",
+      "detail": "This evaluator does not implement the assertion.",
+      "limitations": "See the contract and manual guide."
+    },
+    {
+      "requirementId": "theme.color-independence",
+      "status": "not-tested",
+      "detail": "This evaluator does not implement the assertion.",
+      "limitations": "See the contract and manual guide."
+    },
+    {
+      "requirementId": "media.icon-visibility",
+      "status": "not-tested",
+      "detail": "This evaluator does not implement the assertion.",
+      "limitations": "See the contract and manual guide."
+    },
+    {
+      "requirementId": "verification.executes-tools",
+      "status": "not-tested",
+      "detail": "This evaluator does not implement the assertion.",
+      "limitations": "See the contract and manual guide."
+    },
+    {
+      "requirementId": "verification.keyboard-tests",
+      "status": "not-tested",
+      "detail": "This evaluator does not implement the assertion.",
+      "limitations": "See the contract and manual guide."
+    },
+    {
+      "requirementId": "verification.reports-limitations",
+      "status": "not-tested",
+      "detail": "This evaluator does not implement the assertion.",
+      "limitations": "See the contract and manual guide."
+    }
+  ],
+  "summary": {
+    "passed": 9,
+    "failed": 0,
+    "notTested": 15,
+    "notApplicable": 0,
+    "inconclusive": 0
+  },
+  "limitations": [
+    "Reference fixture or generated site only; one browser.",
+    "Not a WCAG conformance result.",
+    "Most contract requirements are not implemented in this evaluator and are reported as not-tested.",
+    "No screen-reader, assistive-technology or disabled-user testing."
+  ]
+}

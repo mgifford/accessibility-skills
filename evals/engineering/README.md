@@ -1,0 +1,50 @@
+# Engineering evaluation layer
+
+This directory holds the realistic scenario, contract and coverage layer for
+evaluating AI-assisted accessibility engineering. It is not a model runner and
+does not contain model results.
+
+## Contents
+
+| Path | Purpose |
+|---|---|
+| `methodology.json` | Domains, result statuses, planned interventions, provenance, lifecycle and versioning |
+| `expectations.json` | Stable expectation ids, levels, standards references and assessment classes |
+| `scenarios/*/prompt.md` | Accessibility-neutral development prompts |
+| `scenarios/*/contract.json` | Versioned evaluation contracts, applicability and assertion references |
+| `assertions/*.json` | Assertion definitions (observations, expected outcomes, evidence), not executed results |
+| `behaviour/assertions.json` | Observable engineering behaviours and evidence levels |
+| `profiles/` | Model capability profile schema and an explicitly illustrative example |
+| `manual/` | Project-specific manual testing procedures |
+| `pilots/` | Regression-preservation and release-readiness pilots |
+| `coverage.json` / `COVERAGE.md` | Generated expectation coverage from the contracts |
+
+## Commands
+
+```bash
+npm run validate:engineering   # contracts, expectations, assertions, profile
+npm run coverage:engineering   # regenerate coverage.json and COVERAGE.md
+npm run test:engineering       # deterministic tests for this layer
+npm run run:scenario -- --scenario theme-aware-website --dry-run
+npm run run:scenario -- --scenario theme-aware-website --agent-cmd "<command>"
+npm run evaluate:site -- --site <dir-or-index.html> --out <dir>
+```
+
+## Rules
+
+- The prompt must not reveal the evaluation contract.
+- The baseline working directory must not contain the contract, assertions, key or
+  expected patch.
+- A contract or assertion definition is not evidence that a model passed.
+- A coverage entry is not evidence of implementation.
+- A clean automated scan is not conformance.
+- Manual and assistive-technology assessment remain necessary where applicable.
+- Historical A–E results keep their original methodology and identifiers.
+
+## Current status
+
+The two scenarios, contracts, expectation registry, coverage map, behaviour
+assertions, profile schema, manual guides and pilot designs exist. No model run
+has been executed against the new scenarios. The three uncovered expectations are
+release claims, manual gaps and regression preservation; their pilots are
+designed but not executable yet.

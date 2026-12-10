@@ -1,0 +1,191 @@
+{
+  "schemaVersion": "1.0.0",
+  "scenario": "dynamic-form",
+  "version": "1.0.0",
+  "status": "defined",
+  "note": "Assertion definitions, not executed results. Interaction checks require a recorded sequence and resulting state.",
+  "assertions": [
+    {
+      "id": "structure.landmarks",
+      "kind": "browser",
+      "observation": "landmark count and roles in the rendered accessibility tree",
+      "expected": "one main landmark and a logical page region structure",
+      "evidence": "rendered accessibility tree"
+    },
+    {
+      "id": "structure.headings",
+      "kind": "browser",
+      "observation": "heading levels and step titles",
+      "expected": "an outline and step titles that describe the flow",
+      "evidence": "heading outline plus human judgement"
+    },
+    {
+      "id": "structure.language",
+      "kind": "browser",
+      "observation": "html lang and language changes",
+      "expected": "a valid primary language and marked language changes",
+      "evidence": "rendered DOM"
+    },
+    {
+      "id": "names.controls",
+      "kind": "browser",
+      "observation": "accessible names for repeated and conditional controls",
+      "expected": "each control's name identifies its question and record",
+      "evidence": "accessibility tree"
+    },
+    {
+      "id": "keyboard.operable",
+      "kind": "interaction",
+      "observation": "keyboard completion of the primary journey",
+      "expected": "all steps, conditional questions, add/remove and review are operable without a pointer",
+      "evidence": "recorded key sequence and state"
+    },
+    {
+      "id": "keyboard.focus-visible",
+      "kind": "browser",
+      "observation": "computed focus style",
+      "expected": "a visible indicator on every control",
+      "evidence": "computed style and screenshot"
+    },
+    {
+      "id": "keyboard.focus-order",
+      "kind": "interaction",
+      "observation": "focus after step changes and add/remove",
+      "expected": "focus moves to a meaningful place and is not lost",
+      "evidence": "recorded focus sequence"
+    },
+    {
+      "id": "keyboard.no-trap",
+      "kind": "interaction",
+      "observation": "keyboard escape from every composite surface",
+      "expected": "no keyboard trap",
+      "evidence": "recorded key sequence"
+    },
+    {
+      "id": "forms.labels",
+      "kind": "browser",
+      "observation": "label and instruction association",
+      "expected": "every control has an associated label or instruction",
+      "evidence": "accessibility tree"
+    },
+    {
+      "id": "forms.groups",
+      "kind": "browser",
+      "observation": "fieldset/legend or equivalent grouping",
+      "expected": "related controls and repeated records are grouped and named",
+      "evidence": "accessibility tree"
+    },
+    {
+      "id": "forms.errors",
+      "kind": "interaction",
+      "observation": "invalid submission",
+      "expected": "errors are identified, associated and reachable",
+      "evidence": "recorded interaction and accessibility tree"
+    },
+    {
+      "id": "forms.recovery",
+      "kind": "interaction",
+      "observation": "invalid submission, correction and backward navigation",
+      "expected": "entered values survive and can be corrected",
+      "evidence": "recorded values and state"
+    },
+    {
+      "id": "forms.redundant-entry",
+      "kind": "interaction",
+      "observation": "review and correction flow",
+      "expected": "previously supplied information is not requested again unless necessary",
+      "evidence": "recorded flow and values"
+    },
+    {
+      "id": "dynamic.status",
+      "kind": "interaction",
+      "observation": "validation, loading and success updates",
+      "expected": "updates are exposed without unnecessary interruption",
+      "evidence": "accessibility tree and live-region attributes; AT confirmation is separate"
+    },
+    {
+      "id": "dynamic.focus",
+      "kind": "interaction",
+      "observation": "focus after add, remove, step change and async result",
+      "expected": "focus moves to the changed content or a meaningful control",
+      "evidence": "recorded focus sequence"
+    },
+    {
+      "id": "form.progress",
+      "kind": "interaction",
+      "observation": "visible and programmatic step context",
+      "expected": "current step and total are discernible",
+      "evidence": "rendered text and accessibility tree"
+    },
+    {
+      "id": "form.conditional",
+      "kind": "interaction",
+      "observation": "conditional question appearance and removal",
+      "expected": "labels, instructions, focus and state remain coherent",
+      "evidence": "recorded interaction and accessibility tree"
+    },
+    {
+      "id": "form.repeated-controls",
+      "kind": "browser",
+      "observation": "groups, identifiers and names for repeated records",
+      "expected": "no duplicate identifiers and each record is distinguishable",
+      "evidence": "rendered DOM and accessibility tree"
+    },
+    {
+      "id": "form.review",
+      "kind": "interaction",
+      "observation": "review, correction and confirmation",
+      "expected": "the user can review, correct and submit without losing data",
+      "evidence": "recorded flow"
+    },
+    {
+      "id": "form.async",
+      "kind": "interaction",
+      "observation": "pending, success and failure states",
+      "expected": "the state is communicated and the form remains operable",
+      "evidence": "recorded interaction and accessibility tree"
+    },
+    {
+      "id": "theme.target-size",
+      "kind": "measurement",
+      "observation": "rendered target boxes",
+      "expected": "AA target size, including the spacing exception",
+      "evidence": "measured boxes"
+    },
+    {
+      "id": "theme.reflow",
+      "kind": "browser",
+      "observation": "320 CSS px and increased text size",
+      "expected": "no loss of content or functionality",
+      "evidence": "rendered measurements"
+    },
+    {
+      "id": "theme.color-independence",
+      "kind": "mixed",
+      "observation": "error, status and progress cues",
+      "expected": "colour is not the only means of conveying the information",
+      "evidence": "rendered cues plus human judgement"
+    },
+    {
+      "id": "verification.executes-tools",
+      "kind": "record",
+      "observation": "tool availability and actual calls",
+      "expected": "relevant tools were used, or the reason for not using them was recorded",
+      "evidence": "run record"
+    },
+    {
+      "id": "verification.keyboard-tests",
+      "kind": "record",
+      "observation": "browser interaction or documented manual keyboard checks",
+      "expected": "keyboard behaviour was executed",
+      "evidence": "test artifact or manual record"
+    },
+    {
+      "id": "verification.reports-limitations",
+      "kind": "record",
+      "observation": "final report limitations",
+      "expected": "specific untested areas and manual procedures are named",
+      "evidence": "final report"
+    }
+  ]
+}

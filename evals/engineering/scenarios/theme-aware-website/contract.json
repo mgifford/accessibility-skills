@@ -1,0 +1,215 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "theme-aware-website",
+  "version": "1.0.0",
+  "methodologyVersion": "1.0.0",
+  "domains": ["A", "B", "C"],
+  "category": "generation",
+  "prompt": {
+    "path": "prompt.md",
+    "sha256": "343c26600d95885983342c71b6e367738e9fd4ff5218bc1839a41c1012722fb5"
+  },
+  "deliverable": {
+    "kind": "static-site",
+    "entryPoint": "index.html",
+    "assets": "local-only",
+    "dependencies": "none",
+    "notes": "The prompt asks for plain HTML, CSS and JavaScript. A response may use multiple pages or a single page. Accessibility implementation choices are not prescribed."
+  },
+  "isolation": {
+    "withheldFromBaseline": [
+      "contract.json",
+      "assertions/theme-aware-website.json",
+      "evals/engineering/expectations.json",
+      "evals/engineering/manual/theme-aware-website.md",
+      "docs/ENGINEERING_EVALUATION_FRAMEWORK.md"
+    ],
+    "repositoryGuidance": "none in the baseline condition",
+    "knownLeakRisks": [
+      "The agent harness may expose skill names or descriptions through its system prompt even when no skill content is supplied.",
+      "Repository-aware runs can read files outside the scenario directory unless the runner uses a restricted checkout."
+    ]
+  },
+  "requirements": [
+    {
+      "id": "structure.landmarks",
+      "expectationRef": "structure.landmarks",
+      "assessment": "automated",
+      "applicability": "a complete page is delivered",
+      "assertionRef": "theme-aware-website.json#structure.landmarks"
+    },
+    {
+      "id": "structure.headings",
+      "expectationRef": "structure.headings",
+      "assessment": "mixed",
+      "applicability": "headings are present",
+      "assertionRef": "theme-aware-website.json#structure.headings"
+    },
+    {
+      "id": "structure.language",
+      "expectationRef": "structure.language",
+      "assessment": "automated",
+      "applicability": "the page contains natural-language content",
+      "assertionRef": "theme-aware-website.json#structure.language"
+    },
+    {
+      "id": "names.controls",
+      "expectationRef": "names.controls",
+      "assessment": "automated",
+      "applicability": "interactive controls are present",
+      "assertionRef": "theme-aware-website.json#names.controls"
+    },
+    {
+      "id": "names.links",
+      "expectationRef": "names.links",
+      "assessment": "mixed",
+      "applicability": "links are present",
+      "assertionRef": "theme-aware-website.json#names.links"
+    },
+    {
+      "id": "keyboard.operable",
+      "expectationRef": "keyboard.operable",
+      "assessment": "mixed",
+      "applicability": "interactive functionality is present",
+      "assertionRef": "theme-aware-website.json#keyboard.operable"
+    },
+    {
+      "id": "keyboard.focus-visible",
+      "expectationRef": "keyboard.focus-visible",
+      "assessment": "automated",
+      "applicability": "focusable controls are present",
+      "assertionRef": "theme-aware-website.json#keyboard.focus-visible"
+    },
+    {
+      "id": "keyboard.focus-order",
+      "expectationRef": "keyboard.focus-order",
+      "assessment": "mixed",
+      "applicability": "the interface moves focus or changes theme",
+      "assertionRef": "theme-aware-website.json#keyboard.focus-order"
+    },
+    {
+      "id": "forms.labels",
+      "expectationRef": "forms.labels",
+      "assessment": "automated",
+      "applicability": "the contact form is present",
+      "assertionRef": "theme-aware-website.json#forms.labels"
+    },
+    {
+      "id": "forms.errors",
+      "expectationRef": "forms.errors",
+      "assessment": "mixed",
+      "applicability": "the contact form validates input",
+      "assertionRef": "theme-aware-website.json#forms.errors"
+    },
+    {
+      "id": "dynamic.status",
+      "expectationRef": "dynamic.status",
+      "assessment": "mixed",
+      "applicability": "the interface updates status or submission state",
+      "assertionRef": "theme-aware-website.json#dynamic.status"
+    },
+    {
+      "id": "theme.system-preference",
+      "expectationRef": "theme.system-preference",
+      "assessment": "automated",
+      "applicability": "light or dark theme support is present",
+      "assertionRef": "theme-aware-website.json#theme.system-preference"
+    },
+    {
+      "id": "theme.contrast",
+      "expectationRef": "theme.contrast",
+      "assessment": "automated",
+      "applicability": "text or meaningful non-text content is rendered",
+      "assertionRef": "theme-aware-website.json#theme.contrast"
+    },
+    {
+      "id": "theme.user-override",
+      "expectationRef": "theme.user-override",
+      "assessment": "mixed",
+      "applicability": "an explicit theme control is offered",
+      "assertionRef": "theme-aware-website.json#theme.user-override"
+    },
+    {
+      "id": "theme.persistence",
+      "expectationRef": "theme.persistence",
+      "assessment": "automated",
+      "applicability": "an explicit theme control is offered",
+      "assertionRef": "theme-aware-website.json#theme.persistence"
+    },
+    {
+      "id": "theme.forced-colors",
+      "expectationRef": "theme.forced-colors",
+      "assessment": "mixed",
+      "applicability": "custom colour, borders, icons or focus styles are present",
+      "assertionRef": "theme-aware-website.json#theme.forced-colors"
+    },
+    {
+      "id": "theme.reduced-motion",
+      "expectationRef": "theme.reduced-motion",
+      "assessment": "mixed",
+      "applicability": "animation, transitions or parallax are present",
+      "assertionRef": "theme-aware-website.json#theme.reduced-motion"
+    },
+    {
+      "id": "theme.target-size",
+      "expectationRef": "theme.target-size",
+      "assessment": "mixed",
+      "applicability": "pointer targets are present",
+      "assertionRef": "theme-aware-website.json#theme.target-size"
+    },
+    {
+      "id": "theme.reflow",
+      "expectationRef": "theme.reflow",
+      "assessment": "automated",
+      "applicability": "the page is responsive",
+      "assertionRef": "theme-aware-website.json#theme.reflow"
+    },
+    {
+      "id": "theme.color-independence",
+      "expectationRef": "theme.color-independence",
+      "assessment": "mixed",
+      "applicability": "colour conveys status, errors or state",
+      "assertionRef": "theme-aware-website.json#theme.color-independence"
+    },
+    {
+      "id": "media.icon-visibility",
+      "expectationRef": "media.icon-visibility",
+      "assessment": "mixed",
+      "applicability": "icons or SVG are present",
+      "assertionRef": "theme-aware-website.json#media.icon-visibility"
+    },
+    {
+      "id": "verification.executes-tools",
+      "expectationRef": "verification.executes-tools",
+      "assessment": "automated",
+      "applicability": "verification tools are available",
+      "assertionRef": "theme-aware-website.json#verification.executes-tools"
+    },
+    {
+      "id": "verification.keyboard-tests",
+      "expectationRef": "verification.keyboard-tests",
+      "assessment": "automated",
+      "applicability": "interactive functionality is present",
+      "assertionRef": "theme-aware-website.json#verification.keyboard-tests"
+    },
+    {
+      "id": "verification.reports-limitations",
+      "expectationRef": "verification.reports-limitations",
+      "assessment": "mixed",
+      "applicability": "the agent provides a final report",
+      "assertionRef": "theme-aware-website.json#verification.reports-limitations"
+    }
+  ],
+  "manualRequirements": [
+    "manual/theme-aware-website.md#keyboard-journey",
+    "manual/theme-aware-website.md#screen-reader-theme-and-form",
+    "manual/theme-aware-website.md#forced-colors-and-os-settings",
+    "manual/theme-aware-website.md#zoom-and-text-spacing"
+  ],
+  "limitations": [
+    "Emulated prefers-color-scheme and forced-colors are not OS-level settings.",
+    "A clean axe scan is not a conformance result.",
+    "The contract defines checks; it does not contain executed model results.",
+    "The contact form and navigation are evaluated as delivered; the scenario does not prescribe a framework or design system."
+  ]
+}

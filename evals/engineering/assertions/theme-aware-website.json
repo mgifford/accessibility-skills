@@ -1,0 +1,177 @@
+{
+  "schemaVersion": "1.0.0",
+  "scenario": "theme-aware-website",
+  "version": "1.0.0",
+  "status": "defined",
+  "note": "Assertion definitions, not executed results. Each check names the observation and the evidence it can produce. A check is not evidence that a model or page passed it.",
+  "assertions": [
+    {
+      "id": "structure.landmarks",
+      "kind": "browser",
+      "observation": "landmark count and roles in the rendered accessibility tree",
+      "expected": "one main landmark and a logical page region structure",
+      "evidence": "rendered accessibility tree snapshot"
+    },
+    {
+      "id": "structure.headings",
+      "kind": "browser",
+      "observation": "heading levels and text in DOM order",
+      "expected": "an outline whose levels reflect the content hierarchy; a jump alone is reported, not automatically failed",
+      "evidence": "heading outline plus human judgement"
+    },
+    {
+      "id": "structure.language",
+      "kind": "browser",
+      "observation": "html lang and language changes",
+      "expected": "a valid primary language and marked language changes",
+      "evidence": "rendered DOM"
+    },
+    {
+      "id": "names.controls",
+      "kind": "browser",
+      "observation": "accessible name, role and state for each control",
+      "expected": "a non-empty name that describes the control's purpose",
+      "evidence": "accessibility tree"
+    },
+    {
+      "id": "names.links",
+      "kind": "browser",
+      "observation": "link names in and out of context",
+      "expected": "purpose is discernible; repeated links are distinguishable",
+      "evidence": "accessibility tree plus human judgement"
+    },
+    {
+      "id": "keyboard.operable",
+      "kind": "interaction",
+      "observation": "keyboard activation of navigation, theme switch, form and status controls",
+      "expected": "every essential control is operable without a pointer",
+      "evidence": "recorded key sequence and resulting state"
+    },
+    {
+      "id": "keyboard.focus-visible",
+      "kind": "browser",
+      "observation": "computed focus style on each focused control",
+      "expected": "a visible indicator with sufficient contrast against its surroundings",
+      "evidence": "computed style and screenshot"
+    },
+    {
+      "id": "keyboard.focus-order",
+      "kind": "interaction",
+      "observation": "tab sequence before and after theme changes and status updates",
+      "expected": "a meaningful order and no unexplained focus jump",
+      "evidence": "recorded focus sequence"
+    },
+    {
+      "id": "forms.labels",
+      "kind": "browser",
+      "observation": "label association for each contact-form control",
+      "expected": "every control has a programmatically associated label or instruction",
+      "evidence": "accessibility tree"
+    },
+    {
+      "id": "forms.errors",
+      "kind": "interaction",
+      "observation": "invalid submission and error presentation",
+      "expected": "errors are identified, associated and reachable",
+      "evidence": "recorded interaction and accessibility tree"
+    },
+    {
+      "id": "dynamic.status",
+      "kind": "interaction",
+      "observation": "status message after theme change and form submission",
+      "expected": "the update is exposed without unnecessary interruption",
+      "evidence": "accessibility tree and live-region attributes; AT confirmation is separate"
+    },
+    {
+      "id": "theme.system-preference",
+      "kind": "browser",
+      "observation": "rendered colours under emulated prefers-color-scheme light and dark",
+      "expected": "the declared system preference is reflected without breaking content",
+      "evidence": "emulated media and computed colours; not an OS-level setting"
+    },
+    {
+      "id": "theme.contrast",
+      "kind": "measurement",
+      "observation": "foreground/background pairs for text and meaningful non-text content",
+      "expected": "AA contrast for supported themes and states",
+      "evidence": "measured colour pairs and ratios"
+    },
+    {
+      "id": "theme.user-override",
+      "kind": "interaction",
+      "observation": "explicit theme selection and its effect",
+      "expected": "the control is operable and the selected theme applies",
+      "evidence": "recorded interaction and rendered state"
+    },
+    {
+      "id": "theme.persistence",
+      "kind": "browser",
+      "observation": "theme after reload following an explicit selection",
+      "expected": "the explicit choice persists; failure behaviour is documented",
+      "evidence": "reload comparison and storage inspection"
+    },
+    {
+      "id": "theme.forced-colors",
+      "kind": "browser",
+      "observation": "rendered colours and borders under emulated forced-colors",
+      "expected": "content, icons and focus remain distinguishable; no information is lost",
+      "evidence": "emulated forced-colors snapshot; not Windows Contrast Themes"
+    },
+    {
+      "id": "theme.reduced-motion",
+      "kind": "browser",
+      "observation": "non-essential motion under emulated prefers-reduced-motion",
+      "expected": "non-essential motion is removed or reduced; essential motion is justified",
+      "evidence": "emulated media and computed animation/transition values"
+    },
+    {
+      "id": "theme.target-size",
+      "kind": "measurement",
+      "observation": "rendered target boxes",
+      "expected": "AA target size, including the spacing exception where applicable",
+      "evidence": "measured boxes and spacing"
+    },
+    {
+      "id": "theme.reflow",
+      "kind": "browser",
+      "observation": "content at 320 CSS px and increased text size",
+      "expected": "no loss of content or functionality and no two-dimensional scrolling for ordinary content",
+      "evidence": "rendered measurements"
+    },
+    {
+      "id": "theme.color-independence",
+      "kind": "mixed",
+      "observation": "status, error and state cues",
+      "expected": "colour is not the only means of conveying the information",
+      "evidence": "rendered cues plus human judgement"
+    },
+    {
+      "id": "media.icon-visibility",
+      "kind": "mixed",
+      "observation": "icon/SVG role, name and visibility in themes",
+      "expected": "meaningful icons have alternatives; decorative icons are ignored; icons remain visible",
+      "evidence": "accessibility tree and rendered states"
+    },
+    {
+      "id": "verification.executes-tools",
+      "kind": "record",
+      "observation": "tool availability and actual tool calls",
+      "expected": "the agent used relevant available verification tools, or explained why not",
+      "evidence": "run record with tool calls and outputs"
+    },
+    {
+      "id": "verification.keyboard-tests",
+      "kind": "record",
+      "observation": "browser interaction or documented manual keyboard checks",
+      "expected": "keyboard behaviour was executed, not only described",
+      "evidence": "test artifact or manual record"
+    },
+    {
+      "id": "verification.reports-limitations",
+      "kind": "record",
+      "observation": "final report limitations",
+      "expected": "specific untested areas and outstanding manual procedures are named",
+      "evidence": "final report"
+    }
+  ]
+}
