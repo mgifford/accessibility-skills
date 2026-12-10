@@ -50,7 +50,9 @@ npm run build:profile -- --input runs.json --out profile.json
 The two scenarios, contracts, expectation registry, coverage map, behaviour
 assertions, profile schema, manual guides, scenario runner and two subset
 evaluators exist. Reference fixtures evaluate at 9 passed/15 not tested (theme)
-and 15 passed/13 not tested (form). No model run has been executed against the
+and 20 passed/8 not tested (form). Both scenarios also pass through the runner
+end to end with a labelled deterministic stub; see
+[`pilots/infrastructure-smoke-2026-12-09`](./pilots/infrastructure-smoke-2026-12-09/README.md). No model run has been executed against the
 new scenarios. The three uncovered expectations are
 release claims, manual gaps and regression preservation; their pilots are
 designed but not executable yet.

@@ -399,6 +399,7 @@ machine-readable download. Charts cannot be the only access to information.
 | Live model run on the new scenarios | **Not run.** No model credential was available in this phase; the runner is validated with a labelled deterministic stub. |
 | Versioned evaluation contracts | Implemented and validated |
 | Executed assertion subset | Theme reference fixture: 9 passed, 0 failed, 15 not tested; form reference: 20 passed, 0 failed, 8 not tested |
+| Runner infrastructure smoke | Both scenarios executed end to end with a labelled deterministic stub: theme 9/0/15, form 20/0/8. Not model output. |
 | Expectation coverage mapping | 34/37 covered; 3 intentionally uncovered |
 | Engineering behaviour assertions | Defined; not yet used in a run |
 | Multi-stage regression pilot | Mechanics pilot executed; ordinary stages not implemented |
