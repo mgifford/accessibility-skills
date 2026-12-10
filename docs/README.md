@@ -25,6 +25,9 @@ maintained and how it relates to `ACCESSIBILITY.md`.
 - [Evaluating agent accessibility](./EVALUATING_AGENT_ACCESSIBILITY.md) —
   evaluation levels, comparative conditions, review scoring, rendered checks,
   and reporting limits.
+- [Engineering evaluation framework](./ENGINEERING_EVALUATION_FRAMEWORK.md) — realistic scenarios, contracts, expectation coverage, behaviour and release evaluation.
+- [Engineering evidence exchange](./ENGINEERING_EVIDENCE_EXCHANGE.md) — reference-only interfaces to Open Scans, WCAG Spine, Design System Lab, Core Lab and OpenACR.
+- [ACCESSIBILITY.md recommendations](./ACCESSIBILITY_MD_RECOMMENDATIONS.md) — proposals for upstream review, not changes.
 - [Evidence levels](./EVIDENCE_LEVELS.md) — observation and remediation levels,
   required evidence, and the evaluation-record validator.
 - [Accessibility invariants](./ACCESSIBILITY_INVARIANTS.md) — illustrative
