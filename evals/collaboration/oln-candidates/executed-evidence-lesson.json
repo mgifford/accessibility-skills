@@ -1,0 +1,61 @@
+{
+  "id": "accessibility-executed-evidence-lesson",
+  "type": "lesson",
+  "title": "Executed evidence separates a reproduced accessibility defect from an inferred one",
+  "summary": "An accessibility finding can be suspected, visible in source, reported by an automated rule, reproduced in a browser, verified by a person, observed with assistive technology, or studied with disabled people. These are different evidence levels, not a single 'verified' label. In a dialog focus-restoration evaluation, one regression test was run against a defective implementation, the corrected implementation, and the corrected implementation with the defect reintroduced. The test detected three declared mutations at both defective stages and passed on the corrected fixture. The result supports test sensitivity for that fixture in Chromium; it does not establish WCAG conformance, screen-reader behaviour, or an effect on agent quality.",
+  "notes": "The evaluation used a synthetic native-dialog fixture and a Playwright test with twelve checks. The declared mutations were: focus not restored after close; the dialog losing its accessible name; and the dialog opening non-modally. A mutation counted as detected only when the test exited with an assertion failure, no setup error was recorded, and the expected check ids failed. The corrected fixture passed every check. The evidence record is validated against a small schema that requires the starting state, interaction, expected and actual behaviour, environment, requirement, user impact and limitations for a 'reproduced' claim.\n\nThe methodological influence includes publicly documented work by Dan Goodwin on executed evidence and independent review, and the Research Archive Template's separation of source verification from claim verification. No private code or text was copied. The implementation here is independently written.\n\nWhat this does not show: that the test catches every focus defect; that the result holds in another browser; that the fixture represents a real product; or that an agent using this method produces better accessibility outcomes. The original defect and the reverse mutation are the same text change applied to the same corrected base, so they are separate runs, not independent discoveries.",
+  "topics": ["accessibility", "testing", "evaluation", "ai"],
+  "next_steps": "Repeat the evaluation in a second browser, add a manual keyboard check, and run the same test against a real component with a known focus defect. Keep the fixture result separate from any claim about agent behaviour. If the method is reused, cite the public commit and the evidence record.",
+  "review_status": "pending",
+  "captured_at": "2026-12-09",
+  "updated_at": "2026-12-09",
+  "related": [],
+  "verification": "unverified",
+  "verification_note": "The mutation report and evidence record were executed on 2026-12-09 and are recorded in the accessibility-skills repository. No independent human has reviewed the record for OLN publication. The fixture is synthetic and the result is limited to Chromium via Playwright.",
+  "claims": [
+    {
+      "id": "levels-differ",
+      "text": "A suspected, statically identified, automatically detected, reproduced, human-verified, assistive-technology and disabled-user-research finding are different evidence levels."
+    },
+    {
+      "id": "mutation-sensitivity",
+      "text": "For three declared mutations, the dialog regression test failed on the defective implementation and on the corrected implementation with the defect reintroduced, and passed on the corrected implementation."
+    },
+    {
+      "id": "scope-limit",
+      "text": "The mutation result is evidence for one fixture in Chromium via Playwright, not a WCAG conformance result or a screen-reader result."
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-as-evidence-levels",
+      "url": "https://github.com/mgifford/accessibility-skills/blob/main/docs/EVIDENCE_LEVELS.md",
+      "title": "Evidence levels for accessibility claims",
+      "position": "Defines the observation and remediation levels and the evidence each requires.",
+      "revision": "working tree 2026-12-09; replace with the merged commit"
+    },
+    {
+      "id": "src-as-mutation-report",
+      "url": "https://github.com/mgifford/accessibility-skills/tree/main/evals/results/dialog-mutation-2026-12-09",
+      "title": "Dialog focus: reverse-mutation evaluation",
+      "position": "Records the executed test, the three mutation conditions and the limitations.",
+      "revision": "working tree 2026-12-09; replace with the merged commit"
+    },
+    {
+      "id": "src-rat-method",
+      "url": "https://github.com/dcgoodwin2112/research-archive-template/blob/540083ad27bf6714876650100b4e146f596f823e/METHOD.md",
+      "title": "Research Archive Template: Method",
+      "position": "Separates source verification from claim verification and requires a different reader to check a point.",
+      "revision": "540083ad27bf6714876650100b4e146f596f823e"
+    }
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "Drafted the mutation evaluation and this candidate record; did not verify or approve it for publication",
+      "at": "2026-12-09"
+    }
+  ],
+  "needs_review": true
+}

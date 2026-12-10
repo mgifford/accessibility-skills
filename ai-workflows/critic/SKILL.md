@@ -15,6 +15,15 @@ The Critic's role is to:
 7. **Check enhanced accessibility** - Verify relevant baseline requirements, practical AAA improvements, and protection of existing strengths
 8. **Challenge minimum-compliance reasoning** - Reject "it passes, so it is good enough" when a safe improvement is available
 
+## Review Roles
+
+The same Critic can answer four different review questions: plan review,
+evidence review, plan-versus-diff review, and a cold read. Use one role when its
+question is the one that needs answering; do not run all four by default.
+
+See [Review Roles](./REVIEW_ROLES.md) for the briefs, the context each role
+should receive, the record fields, and the stop rule.
+
 ## When to Use
 
 Use the Critic for any accessibility finding:

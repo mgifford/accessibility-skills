@@ -25,6 +25,18 @@ maintained and how it relates to `ACCESSIBILITY.md`.
 - [Evaluating agent accessibility](./EVALUATING_AGENT_ACCESSIBILITY.md) —
   evaluation levels, comparative conditions, review scoring, rendered checks,
   and reporting limits.
+- [Evidence levels](./EVIDENCE_LEVELS.md) — observation and remediation levels,
+  required evidence, and the evaluation-record validator.
+- [Accessibility invariants](./ACCESSIBILITY_INVARIANTS.md) — illustrative
+  properties to preserve across a change, with scenario selection.
+- [Mutation evaluation](./MUTATION_EVALUATION.md) — the executed dialog
+  focus-restoration before/after/reverse-mutation result.
+- [Factorial experiment](./FACTORIAL_EXPERIMENT.md) — the separate 2×2
+  accessibility-guidance × executed-evidence design.
+- [Factorial pilot results](./FACTORIAL_PILOT_RESULTS.md) — the exploratory
+  dialog repair run, its discarded contaminated round, and its limits.
+- [External method review](./EXTERNAL_METHOD_REVIEW.md) — public capability
+  comparison, attribution and licensing boundaries.
 - [Evaluation gap analysis](./EVALUATION_GAP_ANALYSIS.md) — what exists, what
   needs correction, what is reusable, what is missing, and what should stay
   outside this repository (dated 2026-12-09).

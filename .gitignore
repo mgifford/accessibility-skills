@@ -19,3 +19,6 @@ evals/review/adjudications/*/decisions.local.json
 
 # Generated review evidence packs
 evals/review/adjudications/*/evidence/
+
+# Private collaboration material (never publish)
+.private/

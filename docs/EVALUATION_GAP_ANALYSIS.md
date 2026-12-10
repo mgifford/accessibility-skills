@@ -23,6 +23,16 @@ timeless plan. Re-verify revisions before relying on them.
 | CI | Deterministic checks and rendered checks | `.github/workflows/ci.yml` |
 | Repair lookup | Imports the canonical catalogue and `findRepairPatterns`; no copy | `scripts/repair-lookup.mjs` |
 
+### Added after the snapshot (2026-12-09, later phase)
+
+| Area | What exists | Evidence |
+|---|---|---|
+| Evidence-level vocabulary | Observation and remediation levels, required evidence, evaluation-record schema and validator | `docs/EVIDENCE_LEVELS.md`, `scripts/lib/evidence-levels.mjs`, `evals/evidence-record.schema.json` |
+| Accessibility invariants | Twelve illustrative invariants with scenario tags and verification methods | `docs/ACCESSIBILITY_INVARIANTS.md`, `evals/invariants.json` |
+| Reverse-mutation evaluation | Dialog focus fixture with three mutations, corrected and reverse-mutated conditions, executed report | `docs/MUTATION_EVALUATION.md`, `evals/results/dialog-mutation-2026-12-09/` |
+| Factorial experiment harness | Separate 2×2 conditions A–D, prompt hashes, repeats, resource fields, deterministic tests | `docs/FACTORIAL_EXPERIMENT.md`, `scripts/compare-evals.mjs` |
+| Review evidence level | Review prompt accepts `evidence.level`; parser warns on overclaim | `evals/review/prompt.md`, `tests/test-review-evidence-levels.mjs` |
+
 ## 2. Functionality requiring correction
 
 | Problem | Correction in this phase | Remaining |
@@ -90,8 +100,9 @@ replaced by a pinned `wcag-spine` lookup when an offline interface is available.
 12. Independent human decisions. The 70-item queue and validator exist, but
     0/70 findings are reviewed; precision remains `null`. A native zivtech
     workflow run is also still missing.
-13. The proposed Mistral Small experiment comparing control, skills,
-    deterministic evidence, and the combination.
+13. The proposed factorial experiment comparing control, skills,
+    executed-evidence workflow, and the combination. The harness now exists and
+    is deterministically tested; a live run remains outstanding.
 
 ## 5. Functionality that should remain outside this repository
 
