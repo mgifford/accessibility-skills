@@ -54,12 +54,27 @@
     </section>
   </main>
   <script>
-    document.getElementById('theme').addEventListener('click', () => {
+    (() => {
       const root = document.documentElement;
-      const dark = root.style.colorScheme === 'dark';
-      root.style.colorScheme = dark ? 'light' : 'dark';
-      document.getElementById('status').textContent = dark ? 'Light theme selected.' : 'Dark theme selected.';
-    });
+      const status = document.getElementById('status');
+      const themeButton = document.getElementById('theme');
+      function apply(theme, announce) {
+        root.style.colorScheme = theme;
+        themeButton.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+        if (announce) status.textContent = theme === 'dark' ? 'Dark theme selected.' : 'Light theme selected.';
+      }
+      try {
+        const stored = localStorage.getItem('engineering-theme');
+        if (stored === 'light' || stored === 'dark') apply(stored, false);
+      } catch {
+        // Storage may be unavailable; the explicit switch still works.
+      }
+      themeButton.addEventListener('click', () => {
+        const next = root.style.colorScheme === 'dark' ? 'light' : 'dark';
+        apply(next, true);
+        try { localStorage.setItem('engineering-theme', next); } catch { /* no persistence */ }
+      });
+    })();
   </script>
 </body>
 </html>

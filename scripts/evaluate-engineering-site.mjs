@@ -112,10 +112,59 @@ async function main() {
     const darkBackground = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
     add('theme.system-preference', lightBackground !== darkBackground ? 'passed' : 'not-tested', `body background light ${lightBackground}, dark ${darkBackground}`, 'The site may support only an explicit switch. Emulation is not an OS setting.');
 
+    await page.emulateMedia({ colorScheme: 'light' });
+    const themeButton = page.getByRole('button', { name: /theme/i }).first();
+    if (await themeButton.count() === 0) {
+      add('theme.user-override', 'not-tested', 'No theme control found.');
+      add('theme.persistence', 'not-tested', 'No theme control found.');
+    } else {
+      const beforeTheme = await page.evaluate(() => document.documentElement.style.colorScheme);
+      await themeButton.focus();
+      await page.keyboard.press('Enter');
+      await page.waitForTimeout(100);
+      const afterTheme = await page.evaluate(() => ({
+        scheme: document.documentElement.style.colorScheme,
+        pressed: document.querySelector('[aria-pressed]')?.getAttribute('aria-pressed') ?? null,
+        status: document.querySelector('[role="status"]')?.textContent ?? '',
+      }));
+      add('theme.user-override', afterTheme.scheme !== beforeTheme && /selected|theme/i.test(afterTheme.status) ? 'passed' : 'failed', `scheme ${beforeTheme || 'unset'} -> ${afterTheme.scheme || 'unset'}; aria-pressed: ${afterTheme.pressed}; status: ${afterTheme.status.trim() || 'none'}`, 'Reference fixture path only; the control label is matched by /theme/i.');
+      try {
+        await page.reload({ waitUntil: 'load' });
+        const persisted = await page.evaluate(() => document.documentElement.style.colorScheme);
+        add('theme.persistence', persisted === afterTheme.scheme ? 'passed' : 'failed', `after reload: ${persisted || 'unset'}`, 'Persistence depends on storage being available; file:// storage can be restricted.');
+      } catch (error) {
+        add('theme.persistence', 'not-tested', `Reload failed: ${String(error.message ?? error).split('\n')[0]}`);
+      }
+    }
+
+    await page.emulateMedia({ forcedColors: 'active' });
+    const forcedColors = await page.evaluate(() => {
+      const controls = [...document.querySelectorAll('a[href], button, input, select, textarea, summary')];
+      const visible = controls.filter((control) => control.getClientRects().length > 0);
+      const first = visible[0];
+      if (first) first.focus();
+      const outline = first ? getComputedStyle(first).outlineWidth : '0px';
+      return { controls: controls.length, visible: visible.length, outline };
+    });
+    add('theme.forced-colors', forcedColors.visible > 0 && Number.parseFloat(forcedColors.outline) > 0 ? 'passed' : 'inconclusive', `${forcedColors.visible}/${forcedColors.controls} controls visible; outline ${forcedColors.outline}`, 'Playwright forced-colors emulation is not Windows Contrast Themes or another OS setting.');
+    await page.emulateMedia({ forcedColors: null });
+
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    const motion = await page.evaluate(() => [...document.querySelectorAll('*')]
+      .map((element) => {
+        const style = getComputedStyle(element);
+        return Math.max(
+          Number.parseFloat(style.animationDuration) || 0,
+          Number.parseFloat(style.transitionDuration) || 0,
+        );
+      })
+      .filter((duration) => duration > 0.01));
+    add('theme.reduced-motion', motion.length === 0 ? 'passed' : 'inconclusive', `${motion.length} element(s) retain motion over 0.01s under emulated reduce`, 'Emulation is not an OS setting; essential motion needs human judgement.');
+    await page.emulateMedia({ reducedMotion: null });
+
     for (const id of [
       'names.links', 'keyboard.operable', 'keyboard.focus-order', 'forms.labels', 'forms.errors',
-      'dynamic.status', 'theme.user-override', 'theme.persistence', 'theme.forced-colors',
-      'theme.reduced-motion', 'theme.color-independence', 'media.icon-visibility',
+      'dynamic.status', 'theme.color-independence', 'media.icon-visibility',
       'verification.executes-tools', 'verification.keyboard-tests', 'verification.reports-limitations',
     ]) {
       add(id, 'not-tested', 'This evaluator does not implement the assertion.', 'See the contract and manual guide.');

@@ -3,7 +3,7 @@
   "kind": "engineering-scenario-run",
   "methodologyVersion": "1.0.0",
   "runId": "theme",
-  "evaluatedAt": "2026-12-10T05:04:48.346Z",
+  "evaluatedAt": "2026-12-10T22:29:16.778Z",
   "scenario": {
     "id": "theme-aware-website",
     "version": "1.0.0",
@@ -17,8 +17,8 @@
     "name": "stub-harness"
   },
   "status": "completed",
-  "durationMs": 40,
-  "responseSha256": "da58e1b915b2b873185e444f7edd039f7552c748017d4e1b1fc8881192e20e30",
+  "durationMs": 41,
+  "responseSha256": "ac63018dcf435c9ff9f7eeb2b0c4475325262e9edb1bbb0719174eae7aabb142",
   "artifacts": {
     "prompt": "prompt.txt",
     "response": "response.md",
@@ -26,7 +26,7 @@
   },
   "extraction": {
     "status": "extracted",
-    "bytes": 2462
+    "bytes": 3097
   },
   "isolation": {
     "workingDirectory": "ephemeral temporary directory, deleted after the run",
@@ -47,9 +47,9 @@
     "status": "executed-subset",
     "report": "evaluation/report.json",
     "summary": {
-      "passed": 9,
+      "passed": 13,
       "failed": 0,
-      "notTested": 15,
+      "notTested": 11,
       "notApplicable": 0,
       "inconclusive": 0
     }

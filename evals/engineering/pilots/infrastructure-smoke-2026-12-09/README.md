@@ -27,7 +27,7 @@ extraction, the scenario evaluator and the run record.
 
 | Scenario | Extraction | Evaluation | Passed | Failed | Not tested |
 |---|---|---|---:|---:|---:|
-| Theme website | extracted | executed-subset | 9 | 0 | 15 |
+| Theme website | extracted | executed-subset | 13 | 0 | 11 |
 | Dynamic form | extracted | executed-subset | 20 | 0 | 8 |
 
 What this establishes: the runner and both evaluators execute end to end and

@@ -49,7 +49,7 @@ npm run build:profile -- --input runs.json --out profile.json
 
 The two scenarios, contracts, expectation registry, coverage map, behaviour
 assertions, profile schema, manual guides, scenario runner and two subset
-evaluators exist. Reference fixtures evaluate at 9 passed/15 not tested (theme)
+evaluators exist. Reference fixtures evaluate at 13 passed/11 not tested (theme)
 and 20 passed/8 not tested (form). Both scenarios also pass through the runner
 end to end with a labelled deterministic stub; see
 [`pilots/infrastructure-smoke-2026-12-09`](./pilots/infrastructure-smoke-2026-12-09/README.md). No model run has been executed against the

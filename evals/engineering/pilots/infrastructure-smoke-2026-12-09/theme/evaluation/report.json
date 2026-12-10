@@ -3,7 +3,7 @@
   "kind": "engineering-site-evaluation",
   "scenario": "theme-aware-website",
   "entry": "evals/engineering/pilots/infrastructure-smoke-2026-12-09/theme/site/index.html",
-  "evaluatedAt": "2026-12-10T05:04:48.340Z",
+  "evaluatedAt": "2026-12-10T22:29:16.770Z",
   "assertions": [
     {
       "requirementId": "structure.landmarks",
@@ -60,6 +60,30 @@
       "limitations": "The site may support only an explicit switch. Emulation is not an OS setting."
     },
     {
+      "requirementId": "theme.user-override",
+      "status": "passed",
+      "detail": "scheme unset -> dark; aria-pressed: true; status: Dark theme selected.",
+      "limitations": "Reference fixture path only; the control label is matched by /theme/i."
+    },
+    {
+      "requirementId": "theme.persistence",
+      "status": "passed",
+      "detail": "after reload: dark",
+      "limitations": "Persistence depends on storage being available; file:// storage can be restricted."
+    },
+    {
+      "requirementId": "theme.forced-colors",
+      "status": "passed",
+      "detail": "7/7 controls visible; outline 3px",
+      "limitations": "Playwright forced-colors emulation is not Windows Contrast Themes or another OS setting."
+    },
+    {
+      "requirementId": "theme.reduced-motion",
+      "status": "passed",
+      "detail": "0 element(s) retain motion over 0.01s under emulated reduce",
+      "limitations": "Emulation is not an OS setting; essential motion needs human judgement."
+    },
+    {
       "requirementId": "names.links",
       "status": "not-tested",
       "detail": "This evaluator does not implement the assertion.",
@@ -96,30 +120,6 @@
       "limitations": "See the contract and manual guide."
     },
     {
-      "requirementId": "theme.user-override",
-      "status": "not-tested",
-      "detail": "This evaluator does not implement the assertion.",
-      "limitations": "See the contract and manual guide."
-    },
-    {
-      "requirementId": "theme.persistence",
-      "status": "not-tested",
-      "detail": "This evaluator does not implement the assertion.",
-      "limitations": "See the contract and manual guide."
-    },
-    {
-      "requirementId": "theme.forced-colors",
-      "status": "not-tested",
-      "detail": "This evaluator does not implement the assertion.",
-      "limitations": "See the contract and manual guide."
-    },
-    {
-      "requirementId": "theme.reduced-motion",
-      "status": "not-tested",
-      "detail": "This evaluator does not implement the assertion.",
-      "limitations": "See the contract and manual guide."
-    },
-    {
       "requirementId": "theme.color-independence",
       "status": "not-tested",
       "detail": "This evaluator does not implement the assertion.",
@@ -151,9 +151,9 @@
     }
   ],
   "summary": {
-    "passed": 9,
+    "passed": 13,
     "failed": 0,
-    "notTested": 15,
+    "notTested": 11,
     "notApplicable": 0,
     "inconclusive": 0
   },

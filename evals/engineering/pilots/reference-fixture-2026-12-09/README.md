@@ -12,10 +12,11 @@ node scripts/evaluate-engineering-site.mjs \
   --out evals/engineering/pilots/reference-fixture-2026-12-09
 ```
 
-Result: 9 passed, 0 failed, 15 not tested. The implemented checks cover
-landmarks, language, headings, control names, axe colour contrast, 320px reflow,
-non-link target size, sampled focus indicators and emulated system colour scheme.
-The remaining contract requirements are reported as not tested; they are not
-passes.
+Result: 13 passed, 0 failed, 11 not tested. Implemented checks cover landmarks,
+language, headings, control names, axe colour contrast, 320px reflow, non-link
+target size, sampled focus indicators, emulated system colour scheme, explicit
+theme override, preference persistence after reload, forced-colours visibility
+and reduced-motion duration. The remaining contract requirements are reported as
+not tested; they are not passes.
 
 See `report.json` for the per-requirement status and limitations.
