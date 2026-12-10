@@ -107,7 +107,20 @@ competing checklist.
 - `docs/EXTERNAL_METHOD_REVIEW.md`
 - Negative control response and test.
 
-## 5. Existing functionality retained
+## 5. Skill text: no change
+
+No `SKILL.md` was changed in this phase. The pilot found that all four conditions
+repaired the same defect and passed the same hidden test; the differences were in
+change size and evidence notes, not in a failure that a skill wording change
+would fix. The new workflow guidance lives in
+`prompts/EXECUTED_EVIDENCE_WORKFLOW.md` and the Critic role briefs, not as a new
+requirement repeated in every skill.
+
+A future skill change needs a task where the control fails, or a repeated
+behaviour difference across runs. Changing wording to raise a keyword score is
+not a reason to change a skill.
+
+## 6. Existing functionality retained
 
 - The A–E conditions, historical results and limitations.
 - Finding-level review scoring, the authoritative key, the adjudication queue.
@@ -117,7 +130,7 @@ competing checklist.
 - Existing rendered fixtures and the report site.
 - The rule that a clean axe scan is not conformance.
 
-## 6. Evaluation conditions
+## 7. Evaluation conditions
 
 ### Mutation evaluation
 
@@ -140,7 +153,7 @@ Three mutations: focus not restored, dialog unnamed, non-modal dialog.
 
 One task, one model, one run per condition, one browser. This is exploratory.
 
-## 7. Actual test results
+## 8. Actual test results
 
 - `npm test`: exit 0; all deterministic suites passed (run after the final code
   changes).
@@ -195,7 +208,7 @@ independent confirmation.
 The starting fixture is defective by injection, not a historical product
 regression.
 
-## 8. Mutation outcomes
+## 9. Mutation outcomes
 
 | Mutation | Original | Corrected | Reintroduced |
 |---|---|---|---|
@@ -207,7 +220,7 @@ Detection requires exit 1, no setup error, every expected check id failed, and n
 unexpected check failed. The same replacement is used for the original and the
 reintroduced defect; the artifacts differ by header comments and hashes.
 
-## 9. Resource consumption
+## 10. Resource consumption
 
 - Model calls for the deterministic tests: 0.
 - Live factorial pilot: 8 subagent sessions (4 contaminated, 4 clean); 8 sessions
@@ -220,7 +233,7 @@ reintroduced defect; the artifacts differ by header comments and hashes.
   macOS Darwin 27.2.0.
 - Model: `deepseek-flash`; version not independently pinned.
 
-## 10. Known limitations
+## 11. Known limitations
 
 - The factorial pilot is one task, one run per condition, one model, one browser.
   It does not establish an effect.
@@ -236,7 +249,7 @@ reintroduced defect; the artifacts differ by header comments and hashes.
 - No Open Scans, Drupal Core Lab or WCAG Spine integration was executed in this
   phase; only references and existing contracts were reviewed.
 
-## 11. Unexecuted tests
+## 12. Unexecuted tests
 
 - Live factorial repeats and a second task.
 - A live factorial review task with invented-finding measurement.
@@ -250,7 +263,7 @@ reintroduced defect; the artifacts differ by header comments and hashes.
 - Human review of the 70-item adjudication queue (still 0/70).
 - Independent human review of this phase's evidence.
 
-## 12. Functionality deliberately omitted
+## 13. Functionality deliberately omitted
 
 - Four new reviewer skills (role briefs added to the Critic instead).
 - A universal cross-repository evidence schema.
@@ -261,7 +274,7 @@ reintroduced defect; the artifacts differ by header comments and hashes.
 - Copying private prompts, reviewer instructions, templates or records.
 - A blanket AAA conformance target.
 
-## 13. Potential upstream contributions
+## 14. Potential upstream contributions
 
 Offered for discussion only:
 
@@ -277,7 +290,7 @@ Offered for discussion only:
 
 No issue, pull request, comment, or commit was sent to Dan's repositories.
 
-## 14. Decisions requiring human approval
+## 15. Decisions requiring human approval
 
 1. Push the branch and open a pull request (not done).
 2. Publish or submit the OLN candidate records (currently pending).
@@ -291,7 +304,7 @@ No issue, pull request, comment, or commit was sent to Dan's repositories.
 7. Obtain human review of the evidence and, separately, assistive-technology
    review before stronger accessibility claims.
 
-## 15. Local commits
+## 16. Local commits
 
 | Commit | Subject |
 |---|---|
@@ -304,11 +317,12 @@ No issue, pull request, comment, or commit was sent to Dan's repositories.
 | `c718a2a` | docs: record independent evidence review |
 | `e42fa2a` | test: record published factorial evidence sizes |
 | `e42adf5` | docs: link the collaboration handover and final test counts |
+| `dd0b4f7` | docs: finalize collaboration commit list |
 
 The exact hashes are in `git log` on
 `feat/executed-evidence-collaboration`. Nothing has been pushed.
 
-## 16. Where the private document is
+## 17. Where the private document is
 
 `.private/dan-goodwin-accessibility-collaboration.md`
 
