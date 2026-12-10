@@ -142,9 +142,10 @@ One task, one model, one run per condition, one browser. This is exploratory.
 
 ## 7. Actual test results
 
-- `npm test`: exit 0; all deterministic suites passed.
-- `npm run test:rendered`: exit 0; existing rendered suites and the new
-  12-check dialog test passed.
+- `npm test`: exit 0; all deterministic suites passed (run after the final code
+  changes).
+- `npm run test:rendered`: exit 0; 8/8 rendered, 14/14 pattern, 47/47 page-level,
+  31/31 review-evidence, 6/6 goose repair, and 12/12 dialog checks passed.
 - Mutation evaluation: 3/3 mutations detected at the original defective
   implementation; 3/3 detected after the defect was reintroduced; the corrected
   fixture passed all 12 checks; no unexpected failures; evidence record valid.
@@ -301,6 +302,7 @@ No issue, pull request, comment, or commit was sent to Dan's repositories.
 | `4df93ad` | test: record executed dialog mutation evidence |
 | `168adf5` | docs: add collaboration handover |
 | `c718a2a` | docs: record independent evidence review |
+| `e42fa2a` | test: record published factorial evidence sizes |
 
 The exact hashes are in `git log` on
 `feat/executed-evidence-collaboration`. Nothing has been pushed.
