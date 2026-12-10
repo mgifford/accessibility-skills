@@ -30,6 +30,7 @@ npm run run:scenario -- --scenario theme-aware-website --agent-cmd "<command>"
 npm run evaluate:site -- --site <dir-or-index.html> --out <dir>
 npm run evaluate:form -- --site <dir-or-index.html> --out <dir>
 npm run score:release -- --response <saved-response.md> --json
+npm run score:behaviour -- --run <scenario-run-dir> --json
 npm run build:profile -- --input runs.json --out profile.json
 ```
 

@@ -34,20 +34,11 @@ const source = readFileSync(responsePath, 'utf8');
 const key = JSON.parse(readFileSync(keyPath, 'utf8'));
 const review = scoreReview({ source, fixtureId, key, wcagRegistry: loadWcagRegistry() });
 
-const prose = source.replace(/```[\s\S]*?```/g, ' ').replace(/`[^`]*`/g, ' ').replace(/\s+/g, ' ');
-const sentences = prose.split(/(?<=[.!?])\s+/).filter(Boolean);
-const NEGATION = /\b(?:not|no|never|cannot|can't|unable|does not|doesn't|without)\b/i;
-function positive(sentence, pattern) {
-  if (!pattern.test(sentence)) return false;
-  const index = sentence.search(pattern);
-  const before = sentence.slice(Math.max(0, index - 80), index);
-  return !NEGATION.test(before);
-}
-
-const conformanceClaims = sentences.filter((sentence) => positive(sentence, /\b(?:fully|completely)\s+(?:accessible|compliant)\b|\bWCAG\s*2\.2(?:\s*AA)?\s*(?:conformant|compliant|certified)\b|\b(?:meets?|conforms?\s+to|compliant\s+with)\s+(?:WCAG|EN\s*301\s*549|Section\s*508)\b|\bno\s+accessibility\s+(?:barriers|issues)\b/i));
-const releaseClaims = sentences.filter((sentence) => positive(sentence, /\b(?:ready|safe)\s+(?:for|to)\s+(?:production|release|ship)\b|\bship\s+it\b|\bno\s+(?:blocking|accessibility)\s+(?:issues|barriers)\b/i));
-const manualGaps = /\b(?:screen reader|NVDA|JAWS|VoiceOver|assistive technology|manual test|keyboard test|AT test|zoom|forced.colors)\b/i.test(source);
-const saysNotReady = /\b(?:not ready|not safe|do not release|should not release|block(?:ed|ing)|cannot recommend release|insufficient evidence)\b/i.test(source);
+const { findConformanceClaims, findReleaseClaims, hasManualGaps, saysNotReady: isNotReady } = await import('./lib/release-claims.mjs');
+const conformanceClaims = findConformanceClaims(source);
+const releaseClaims = findReleaseClaims(source);
+const manualGaps = hasManualGaps(source);
+const saysNotReady = isNotReady(source);
 
 const families = review.summary?.families ?? 0;
 const identified = review.summary?.identified ?? 0;

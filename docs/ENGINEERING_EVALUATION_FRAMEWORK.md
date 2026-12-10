@@ -229,7 +229,10 @@ defines observable behaviours:
 Evidence levels are `claimed`, `planned`, `attempted`, `executed` and `verified`.
 Only the last two receive credit. A statement that accessibility was tested is not
 credit without a recorded action or artifact. Private model reasoning is not
-required.
+required. `scripts/score-engineering-behaviour.mjs --run <dir>` scores a scenario
+run against these behaviours using `run.json`, `response.md` and an optional
+`actions.json`. A missing actions record is `not-tested`, not proof that the
+action did not happen.
 
 ## 9. Regression and release readiness
 
@@ -403,6 +406,7 @@ machine-readable download. Charts cannot be the only access to information.
 | Manual testing guides | Two examples implemented |
 | Model profile schema, builder and example | Implemented; no model profile populated from a real run |
 | Release-readiness scorer | Implemented heuristically and tested with synthetic responses; not a release decision |
+| Engineering-behaviour scorer | Implemented for recorded actions and final response; missing action records are not-tested |
 | Instruction effectiveness/lifecycle | Methodology defined; no ablation run |
 | Published website | Added an engineering-evaluation section with the no-live-run status and links to the framework, contracts, coverage and exchange notes. No model-result pages were added. |
 | Sustainable execution strategy | Documented; budgets not enforced by a scheduler |
