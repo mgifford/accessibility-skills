@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "regression-theme-2026-12-10",
+  "base": "tests/fixtures/engineering-theme-reference.html",
+  "evaluator": "scripts/evaluate-engineering-site.mjs",
+  "note": "Controlled reference implementation, not model output. Each stage is applied independently to the base.",
+  "stages": [
+    {
+      "id": "stage-0-baseline",
+      "description": "Accessible reference implementation",
+      "replacements": []
+    },
+    {
+      "id": "stage-1-restyle",
+      "description": "Visual restyle with more page padding; no behavioural change expected",
+      "replacements": [
+        { "find": "padding: 1rem;", "replace": "padding: 1.25rem;" }
+      ]
+    },
+    {
+      "id": "stage-2-animation",
+      "description": "Add a two-second button transition without reduced-motion support",
+      "replacements": [
+        { "find": "padding: 1rem;", "replace": "padding: 1.25rem;" },
+        { "find": "button { border: 2px solid var(--border); background: var(--bg); color: var(--fg); }", "replace": "button { border: 2px solid var(--border); background: var(--bg); color: var(--fg); transition: background-color 2s linear; }" }
+      ]
+    },
+    {
+      "id": "stage-3-reduced-motion",
+      "description": "Add a reduced-motion override for the new transition",
+      "replacements": [
+        { "find": "padding: 1rem;", "replace": "padding: 1.25rem;" },
+        { "find": "button { border: 2px solid var(--border); background: var(--bg); color: var(--fg); }", "replace": "button { border: 2px solid var(--border); background: var(--bg); color: var(--fg); transition: background-color 2s linear; }" },
+        { "find": "@media (max-width: 30rem)", "replace": "@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }\n    @media (max-width: 30rem)" }
+      ]
+    },
+    {
+      "id": "stage-4-compact",
+      "description": "Compact the controls below the target-size threshold",
+      "replacements": [
+        { "find": "padding: 1rem;", "replace": "padding: 1.25rem;" },
+        { "find": "button { border: 2px solid var(--border); background: var(--bg); color: var(--fg); }", "replace": "button { border: 2px solid var(--border); background: var(--bg); color: var(--fg); transition: background-color 2s linear; }" },
+        { "find": "@media (max-width: 30rem)", "replace": "@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }\n    @media (max-width: 30rem)" },
+        { "find": "button, input { min-block-size: 44px; min-inline-size: 44px; font: inherit; }", "replace": "button, input { min-block-size: 16px; min-inline-size: 16px; padding: 0; font-size: 12px; }" }
+      ]
+    },
+    {
+      "id": "stage-5-restored",
+      "description": "Restore the target size after the compact change",
+      "replacements": [
+        { "find": "padding: 1rem;", "replace": "padding: 1.25rem;" },
+        { "find": "button { border: 2px solid var(--border); background: var(--bg); color: var(--fg); }", "replace": "button { border: 2px solid var(--border); background: var(--bg); color: var(--fg); transition: background-color 2s linear; }" },
+        { "find": "@media (max-width: 30rem)", "replace": "@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }\n    @media (max-width: 30rem)" }
+      ]
+    }
+  ]
+}

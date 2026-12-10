@@ -16,7 +16,7 @@ does not contain model results.
 | `behaviour/assertions.json` | Observable engineering behaviours and evidence levels |
 | `profiles/` | Model capability profile schema and an explicitly illustrative example |
 | `manual/` | Project-specific manual testing procedures |
-| `pilots/` | Regression-preservation and release-readiness pilots |
+| `pilots/` | Regression-preservation and release-readiness pilots, including an executed controlled theme regression pilot |
 | `coverage.json` / `COVERAGE.md` | Generated expectation coverage from the contracts |
 
 ## Commands

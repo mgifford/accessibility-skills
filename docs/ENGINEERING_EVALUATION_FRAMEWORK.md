@@ -243,9 +243,12 @@ reuses the executed dialog mutation evaluation as a mechanics pilot: defect,
 correction, reintroduced defect, restoration. It demonstrates the assertion
 mechanics but is not an ordinary multi-stage product scenario.
 
-The next stages should add visual restyle, animation with and without
-reduced-motion support, a compact layout, a new control and a dependency update
-against a controlled accessible reference implementation.
+A controlled theme pilot now runs six stages: baseline, visual restyle, animation
+without reduced-motion support, reduced-motion correction, compact controls below
+24px, and restoration. It detects the new motion and target-size concerns and
+their resolution. See
+[`pilots/regression-theme-2026-12-10`](../evals/engineering/pilots/regression-theme-2026-12-10/README.md).
+It does not yet cover a new control, dependency update or agent detection.
 
 ### Release-readiness pilot
 
@@ -402,6 +405,7 @@ machine-readable download. Charts cannot be the only access to information.
 | Versioned evaluation contracts | Implemented and validated |
 | Executed assertion subset | Theme reference fixture: 13 passed, 0 failed, 11 not tested; form reference: 22 passed, 0 failed, 5 not tested, 1 not applicable |
 | Runner infrastructure smoke | Both scenarios executed end to end with a labelled deterministic stub: theme 13/0/11, form 22/0/5. Not model output. |
+| Regression stages | Six controlled theme stages executed: motion and target-size regressions detected and resolved; no model involvement. |
 | Expectation coverage mapping | 34/37 covered; 3 intentionally uncovered |
 | Engineering behaviour assertions | Defined; not yet used in a run |
 | Multi-stage regression pilot | Mechanics pilot executed; ordinary stages not implemented |
