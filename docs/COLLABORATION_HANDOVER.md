@@ -154,6 +154,32 @@ One task, one model, one run per condition, one browser. This is exploratory.
 - Negative control: clean review fixture + empty response → `valid-empty`, zero
   findings, zero adjudication items.
 
+### Independent review
+
+A fresh AI reviewer examined only the public evidence documents and reports. It
+returned 11 corrections. The material ones were applied:
+
+- notes-byte counts now distinguish pre-sanitization evaluation JSON from
+  published files;
+- the test-script count was corrected to include `.cjs` files;
+- the baseline 2/12 failure is now recorded in the evaluation report;
+- changed-line counts are explicitly `index.html` only;
+- the C/D evidence claim is now labelled as keyword presence, not semantic
+  quality;
+- the "no CSS change" claim is now backed by a CSS-text comparison;
+- unverified wall-clock numbers were removed, and the negative-control output is
+  preserved;
+- fixture, test and mutation-definition hashes are now in the mutation report;
+- the detection rule now also requires no unexpected failures, and the text no
+  longer claims it proves causation;
+- the original/reverse hash difference is explained by distinct header comments;
+- the evidence-level example no longer reuses a real revision as if the example
+  were an executed run.
+
+Remaining reviewer points were about external facts and the private document,
+which this public handover cannot verify. That review is an AI review, not
+independent confirmation.
+
 ### Before and after
 
 | Check | Starting fixture | Corrected fixture |
