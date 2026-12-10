@@ -7,6 +7,9 @@ not a leaderboard.
 - Schema: [`model-profile.schema.json`](./model-profile.schema.json)
 - Illustrative shape: [`example-model.json`](./example-model.json) (marked
   `illustrative: true`; all counts are zero and must not be cited as a finding)
+- One exploratory live profile:
+  [`live-deepseek-flash-theme-2026-12-10.json`](./live-deepseek-flash-theme-2026-12-10.json)
+  (one baseline theme run; no repeats, no comparison, not a model ranking)
 
 Build a profile from normalized run records:
 
@@ -35,5 +38,6 @@ Input shape:
 ```
 
 Statuses are `passed`, `failed`, `not-tested`, `not-applicable`, `inconclusive`
-and `execution-error`. A profile count is not a statistical estimate. No profile
-has been populated from a real run in this phase.
+and `execution-error`. A profile count is not a statistical estimate. The live
+profile is one run: it describes observed behaviour in that run, not the model
+family or a general capability.

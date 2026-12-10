@@ -4,7 +4,7 @@
 // checks that scenarios, expectations and assertions are internally consistent
 // and that a coverage report can be generated from them.
 
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
@@ -340,9 +340,12 @@ export function validateEngineering(root = ENGINEERING_ROOT) {
   if (existsSync(behaviourPath)) {
     issues.push(...validateBehaviour(readJson(behaviourPath), loaded.expectations).map((entry) => ({ ...entry, path: `behaviour: ${entry.path}` })));
   }
-  const profilePath = path.join(root, 'profiles', 'example-model.json');
-  if (existsSync(profilePath)) {
-    issues.push(...validateProfile(loaded.profile).map((entry) => ({ ...entry, path: `example-model: ${entry.path}` })));
+  const profileDir = path.join(root, 'profiles');
+  if (existsSync(profileDir)) {
+    for (const name of readdirSync(profileDir).filter((file) => file.endsWith('.json') && file !== 'model-profile.schema.json')) {
+      const profile = readJson(path.join(profileDir, name));
+      issues.push(...validateProfile(profile).map((entry) => ({ ...entry, path: `${name}: ${entry.path}` })));
+    }
   }
   return { issues, loaded, coverage };
 }
