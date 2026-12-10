@@ -82,10 +82,15 @@ the maintainer records the review decision.
 
 ## Pull Requests
 
-All changes go to GitHub through a pull request. Do not commit directly to
-`main` and do not push to `main`; create a feature branch, push the branch, and
-open a pull request. The maintainer reviews and merges the pull request. Keep
-one topic per pull request so unrelated work is not mixed in.
+**Push only to a feature branch and open a pull request against `main`. Never
+push commits directly to `main`, and never merge your own pull request.** This
+applies to every future change, including documentation, evaluation data,
+fixtures and generated reports.
+
+Create a feature branch, push the branch, and open a pull request. The maintainer
+reviews and merges the pull request. Keep one topic per pull request so unrelated
+work is not mixed in. If a change is already on local `main`, move it to a new
+branch before pushing; do not reconcile it by pushing `main`.
 
 ## Contributing
 
