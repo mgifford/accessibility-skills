@@ -53,6 +53,8 @@ maintained and how it relates to `ACCESSIBILITY.md`.
   repair-precision cases, model-response workflow, and upstream handoff.
 - [Handover](./HANDOVER.md) — current state, open PR, reproduction, decisions
   and next-owner checklist.
+- [Collaboration handover](./COLLABORATION_HANDOVER.md) — revisions reviewed,
+  evidence results, limitations, and decisions requiring approval.
 - [Lessons learned](./LESSONS_LEARNED.md) — dated records of corrections,
   sync pitfalls, and unverified claims.
 - [Repair-selection evaluation](./REPAIR_EVALUATION_RESULTS.md) — a Drupal 11
