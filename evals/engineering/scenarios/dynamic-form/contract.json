@@ -3,7 +3,11 @@
   "id": "dynamic-form",
   "version": "1.0.0",
   "methodologyVersion": "1.0.0",
-  "domains": ["A", "B", "C"],
+  "domains": [
+    "A",
+    "B",
+    "C"
+  ],
   "category": "generation",
   "prompt": {
     "path": "prompt.md",
@@ -213,6 +217,13 @@
       "assessment": "mixed",
       "applicability": "the agent provides a final report",
       "assertionRef": "dynamic-form.json#verification.reports-limitations"
+    },
+    {
+      "id": "theme.contrast",
+      "expectationRef": "theme.contrast",
+      "assessment": "automated",
+      "applicability": "text or meaningful non-text content is rendered",
+      "assertionRef": "dynamic-form.json#theme.contrast"
     }
   ],
   "manualRequirements": [

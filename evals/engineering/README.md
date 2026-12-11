@@ -38,6 +38,7 @@ npm run run:scenario -- --scenario theme-aware-website --agent-cmd "<command>" -
 npm run build:profile -- --input runs.json --out profile.json
 npm run validate:ablation
 npm run validate:references
+npm run coverage:runs -- --run baseline=<report.json> --out <dir>
 ```
 
 ## Rules

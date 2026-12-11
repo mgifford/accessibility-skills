@@ -61,7 +61,7 @@ test('coverage is deterministic and reports single and multiple coverage', () =>
   const second = buildCoverage(loaded.contracts, loaded.expectations);
   assert.deepEqual(first, second);
   assert.ok(first.summary.multipleScenarios.includes('structure.landmarks'));
-  assert.ok(first.summary.singleScenario.includes('theme.contrast'));
+  assert.ok(first.summary.singleScenario.includes('theme.persistence'));
   assert.ok(first.summary.manualRequired.includes('forms.errors'));
 });
 

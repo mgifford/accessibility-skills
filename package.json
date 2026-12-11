@@ -106,7 +106,8 @@
     "test:references": "node tests/test-evidence-references.mjs",
     "check:keyboard": "node scripts/check-page-keyboard.mjs",
     "check:axe": "node scripts/check-page-axe.mjs",
-    "test:page-keyboard": "node tests/test-page-keyboard.mjs"
+    "test:page-keyboard": "node tests/test-page-keyboard.mjs",
+    "coverage:runs": "node scripts/coverage-by-run.mjs"
   },
   "dependencies": {
     "@axe-core/playwright": "^4.10.2",

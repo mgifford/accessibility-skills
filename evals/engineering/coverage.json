@@ -331,9 +331,10 @@
         "automated"
       ],
       "scenarios": [
+        "dynamic-form",
         "theme-aware-website"
       ],
-      "coverage": "single"
+      "coverage": "multiple"
     },
     "theme.forced-colors": {
       "title": "Forced-colors and system-colour resilience",
@@ -482,7 +483,6 @@
       "keyboard.no-trap",
       "media.icon-visibility",
       "names.links",
-      "theme.contrast",
       "theme.forced-colors",
       "theme.persistence",
       "theme.reduced-motion",
@@ -501,6 +501,7 @@
       "structure.landmarks",
       "structure.language",
       "theme.color-independence",
+      "theme.contrast",
       "theme.reflow",
       "theme.target-size",
       "verification.executes-tools",

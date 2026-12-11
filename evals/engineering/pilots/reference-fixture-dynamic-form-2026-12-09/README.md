@@ -12,7 +12,7 @@ node scripts/evaluate-engineering-form.mjs \
   --out evals/engineering/pilots/reference-fixture-dynamic-form-2026-12-09
 ```
 
-Result: 23 passed, 0 failed, 3 not tested, 2 not applicable. Implemented checks cover landmarks,
+Result: 23 passed, 0 failed, 3 not tested, 1 not applicable. Implemented checks cover landmarks,
 language, headings, control names, field labels, fieldset legends, unique field
 ids, visible step progress, live regions, first-step error handling, 320px
 reflow, target size, axe colour contrast, sampled focus indicators and tab

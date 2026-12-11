@@ -3,7 +3,7 @@
   "kind": "engineering-form-evaluation",
   "scenario": "dynamic-form",
   "entry": "tests/fixtures/engineering-form-reference.html",
-  "evaluatedAt": "2026-12-11T15:51:04.098Z",
+  "evaluatedAt": "2026-12-11T16:06:45.376Z",
   "assertions": [
     {
       "requirementId": "structure.landmarks",
@@ -28,12 +28,6 @@
       "status": "passed",
       "detail": "5/5 visible controls have an accessible name",
       "limitations": "Chromium ariaSnapshot, not a screen reader."
-    },
-    {
-      "requirementId": "names.links",
-      "status": "not-applicable",
-      "detail": "0/0 links have an accessible name",
-      "limitations": "Purpose in context is not judged by this check."
     },
     {
       "requirementId": "forms.labels",
@@ -178,7 +172,7 @@
     "passed": 23,
     "failed": 0,
     "notTested": 3,
-    "notApplicable": 2,
+    "notApplicable": 1,
     "inconclusive": 0
   },
   "limitations": [

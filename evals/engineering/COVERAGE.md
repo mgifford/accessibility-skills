@@ -7,8 +7,8 @@ Generated from 2 scenario contracts. Coverage is not evidence of successful impl
 - Expectations: 37
 - Covered by at least one scenario: 34
 - Uncovered: 3
-- Covered by one scenario: 18
-- Covered by several scenarios: 16
+- Covered by one scenario: 17
+- Covered by several scenarios: 17
 
 | Expectation | Level | Default assessment | Scenarios | Coverage |
 |---|---|---|---|---|
@@ -38,7 +38,7 @@ Generated from 2 scenario contracts. Coverage is not evidence of successful impl
 | structure.landmarks | normative-AA | automated | dynamic-form, theme-aware-website | multiple |
 | structure.language | normative-AA | automated | dynamic-form, theme-aware-website | multiple |
 | theme.color-independence | normative-AA | mixed | dynamic-form, theme-aware-website | multiple |
-| theme.contrast | normative-AA | automated | theme-aware-website | single |
+| theme.contrast | normative-AA | automated | dynamic-form, theme-aware-website | multiple |
 | theme.forced-colors | best-practice | mixed | theme-aware-website | single |
 | theme.persistence | preference | automated | theme-aware-website | single |
 | theme.reduced-motion | normative-AA | mixed | theme-aware-website | single |

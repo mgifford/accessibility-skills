@@ -66,17 +66,6 @@ async function main() {
     }
     add('names.controls', visibleControls === 0 ? 'not-applicable' : (unnamed.length === 0 ? 'passed' : 'failed'), `${visibleControls - unnamed.length}/${visibleControls} visible controls have an accessible name`, 'Chromium ariaSnapshot, not a screen reader.');
 
-    const linkCount = await page.locator('a[href]').count();
-    const unnamedLinks = [];
-    for (let index = 0; index < linkCount; index += 1) {
-      const link = page.locator('a[href]').nth(index);
-      if (!(await link.isVisible())) continue;
-      let snapshot = '';
-      try { snapshot = await link.ariaSnapshot(); } catch { snapshot = ''; }
-      if (!parseAriaSnapshot(snapshot).name) unnamedLinks.push(index);
-    }
-    add('names.links', linkCount === 0 ? 'not-applicable' : (unnamedLinks.length === 0 ? 'passed' : 'failed'), `${linkCount - unnamedLinks.length}/${linkCount} links have an accessible name`, 'Purpose in context is not judged by this check.');
-
     const fields = page.locator('input:not([type="hidden"]), select, textarea');
     const fieldCount = await fields.count();
     let visibleFields = 0;
@@ -172,7 +161,7 @@ async function main() {
     const maxRepeat = Math.max(...Object.values(tabTargets.reduce((counts, target) => ({ ...counts, [target]: (counts[target] ?? 0) + 1 }), {})));
     add('keyboard.no-trap', uniqueTargets >= 3 && maxRepeat <= 12 ? 'passed' : 'inconclusive', `${uniqueTargets} distinct targets across 20 tabs; max repeat ${maxRepeat}`, 'A trap that cycles among several controls would not be detected; use a manual composite-widget procedure.');
 
-    const journeyIds = ['form.conditional', 'keyboard.focus-order', 'dynamic.focus', 'form.review', 'forms.recovery'];
+    const journeyIds = ['form.conditional', 'keyboard.focus-order', 'dynamic.focus', 'form.review', 'forms.recovery', 'forms.redundant-entry'];
     const hasJourney = await page.locator('#name').count() === 1
       && await page.locator('#email').count() === 1
       && await page.getByRole('button', { name: /continue/i }).count() >= 1;

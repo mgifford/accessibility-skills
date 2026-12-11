@@ -186,6 +186,13 @@
       "observation": "final report limitations",
       "expected": "specific untested areas and manual procedures are named",
       "evidence": "final report"
+    },
+    {
+      "id": "theme.contrast",
+      "kind": "measurement",
+      "observation": "foreground/background pairs for text and meaningful non-text content",
+      "expected": "AA contrast for supported states",
+      "evidence": "measured colour pairs and ratios; axe is supporting evidence"
     }
   ]
 }

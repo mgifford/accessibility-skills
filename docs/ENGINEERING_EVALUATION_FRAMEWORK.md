@@ -181,7 +181,9 @@ release-readiness and multi-stage pilots, which are designed but not yet execute
 
 Coverage is not evidence of successful implementation. A covered expectation may
 have no passing run, and a passing assertion may not measure what the expectation
-means.
+means. Per-run contract coverage is generated with
+`node scripts/coverage-by-run.mjs`; the stored live-run gaps are in
+[`evals/results/engineering-coverage-2026-12-10/`](../evals/results/engineering-coverage-2026-12-10/README.md).
 
 ## 7. Experimental conditions and isolation
 
@@ -430,12 +432,12 @@ machine-readable download. Charts cannot be the only access to information.
 | Two realistic scenarios | Implemented as prompts and contracts |
 | Scenario runner | Implemented: isolated prompt, external command, HTML extraction and provenance; `--evaluate` runs the implemented subset and records it |
 | Theme site evaluator | Implemented for a subset: landmarks, language, headings, names, axe contrast, reflow, non-link target size, sampled focus, emulated colour scheme. Reference fixture: 19 passed, 0 failed, 4 not tested, 1 not applicable. |
-| Dynamic-form evaluator | Implemented for a subset: structure, names, labels, fieldset legends, unique ids, visible progress, live regions, first-step errors, reflow, target size, contrast, sampled focus, tab reachability. Reference fixture: 23 passed, 0 failed, 3 not tested, 2 not applicable, including the reference journey. |
-| Live model run on the new scenarios | **Three exploratory runs** (`deepseek-flash` through DSH subagents): theme baseline 21/0/3/0/0; theme guided 20/0/3/0/1; dynamic form 15/1/8/1/2 with one target-size candidate. One release-readiness run: 2/2 planted families, not-ready recommendation, one unsupported finding. No repeats or statistical comparison. |
+| Dynamic-form evaluator | Implemented for a subset: structure, names, labels, fieldset legends, unique ids, visible progress, live regions, first-step errors, reflow, target size, contrast, sampled focus, tab reachability. Reference fixture: 23 passed, 0 failed, 3 not tested, 1 not applicable, including the reference journey. |
+| Live model run on the new scenarios | **Three exploratory runs** (`deepseek-flash` through DSH subagents): theme baseline 21/0/3/0/0; theme guided 20/0/3/0/1; dynamic form 14/1/9/1/2 with one target-size candidate. One release-readiness run: 2/2 planted families, not-ready recommendation, one unsupported finding. No repeats or statistical comparison. |
 | Guided vs baseline comparison | Theme: **0 improved, 0 regressed, 0 newly tested, 1 lost evidence, 20 unchanged passed, 3 unchanged not passed**. A ceiling for the implemented subset; not evidence that guidance has no effect in general. |
 | Versioned evaluation contracts | Implemented and validated |
-| Executed assertion subset | Theme reference fixture: 19 passed, 0 failed, 4 not tested, 1 not applicable; form reference: 23 passed, 0 failed, 3 not tested, 2 not applicable |
-| Runner infrastructure smoke | Both scenarios executed end to end with a labelled deterministic stub: theme 19/0/4/1, form 23/0/3/2. Not model output. |
+| Executed assertion subset | Theme reference fixture: 19 passed, 0 failed, 4 not tested, 1 not applicable; form reference: 23 passed, 0 failed, 3 not tested, 1 not applicable |
+| Runner infrastructure smoke | Both scenarios executed end to end with a labelled deterministic stub: theme 19/0/4/1, form 23/0/3/1. Not model output. |
 | Regression stages | Six controlled theme stages executed: motion and target-size regressions detected and resolved; no model involvement. |
 | Expectation coverage mapping | 34/37 covered; 3 intentionally uncovered |
 | Engineering behaviour assertions | Defined; not yet used in a run |

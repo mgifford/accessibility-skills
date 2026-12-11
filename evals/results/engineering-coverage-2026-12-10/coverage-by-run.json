@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "coverage-by-run",
+  "generated": "derived from stored reports",
+  "runs": [
+    {
+      "name": "baseline",
+      "file": "evals/results/engineering-live-theme-2026-12-10/evaluation-report.json",
+      "scenario": "theme-aware-website",
+      "requirements": 24,
+      "counts": {
+        "passed": 21,
+        "failed": 0,
+        "not-tested": 3,
+        "not-applicable": 0,
+        "inconclusive": 0,
+        "execution-error": 0
+      },
+      "gaps": [
+        "verification.executes-tools",
+        "verification.keyboard-tests",
+        "verification.reports-limitations"
+      ]
+    },
+    {
+      "name": "guided",
+      "file": "evals/results/engineering-live-theme-guided-2026-12-10/evaluation-report.json",
+      "scenario": "theme-aware-website",
+      "requirements": 24,
+      "counts": {
+        "passed": 20,
+        "failed": 0,
+        "not-tested": 3,
+        "not-applicable": 0,
+        "inconclusive": 1,
+        "execution-error": 0
+      },
+      "gaps": [
+        "verification.executes-tools",
+        "verification.keyboard-tests",
+        "verification.reports-limitations"
+      ]
+    },
+    {
+      "name": "form",
+      "file": "evals/results/engineering-live-form-2026-12-10/evaluation-report.json",
+      "scenario": "dynamic-form",
+      "requirements": 27,
+      "counts": {
+        "passed": 14,
+        "failed": 1,
+        "not-tested": 9,
+        "not-applicable": 1,
+        "inconclusive": 2,
+        "execution-error": 0
+      },
+      "gaps": [
+        "keyboard.focus-order",
+        "forms.recovery",
+        "forms.redundant-entry",
+        "dynamic.focus",
+        "form.conditional",
+        "form.review",
+        "verification.executes-tools",
+        "verification.keyboard-tests",
+        "verification.reports-limitations"
+      ]
+    }
+  ],
+  "limitations": [
+    "Coverage is not implementation evidence.",
+    "Missing statuses are recorded as not-tested.",
+    "No model run is performed."
+  ]
+}
