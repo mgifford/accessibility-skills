@@ -19,7 +19,9 @@ conformance claim.
 On the implemented subset, the guided run passed `form.progress` and
 `theme.color-independence`, which the baseline recorded as inconclusive. The
 other 15 passing requirements were unchanged. This is a two-requirement
-difference in one run, not a general guidance effect.
+difference in one run, not a general guidance effect. The guided repeat
+(`engineering-live-form-guided-2-2026-12-10`) recorded 15 passed and did not
+reproduce either improvement.
 
 ## Limitations
 

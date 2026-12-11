@@ -90,6 +90,31 @@
         "verification.keyboard-tests",
         "verification.reports-limitations"
       ]
+    },
+    {
+      "name": "form-guided-repeat",
+      "file": "evals/results/engineering-live-form-guided-2-2026-12-10/evaluation-report.json",
+      "scenario": "dynamic-form",
+      "requirements": 27,
+      "counts": {
+        "passed": 15,
+        "failed": 0,
+        "not-tested": 9,
+        "not-applicable": 1,
+        "inconclusive": 2,
+        "execution-error": 0
+      },
+      "gaps": [
+        "keyboard.focus-order",
+        "forms.recovery",
+        "forms.redundant-entry",
+        "dynamic.focus",
+        "form.conditional",
+        "form.review",
+        "verification.executes-tools",
+        "verification.keyboard-tests",
+        "verification.reports-limitations"
+      ]
     }
   ],
   "limitations": [

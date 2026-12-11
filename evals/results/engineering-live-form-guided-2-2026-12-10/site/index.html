@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Community support application – Cedar Community Services</title>
+  <meta name="description" content="Demo multi-step application form for household community support.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b4a8f'/%3E%3Cpath d='M16 8l7 5v12h-5v-7h-4v7H9V13z' fill='%23ffffff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <p class="org">Cedar Community Services</p>
+      <h1>Community support application</h1>
+      <p class="lede">Use this form to apply for practical support for a household affected by disability or a health condition. It takes about 10 minutes. You can go back and change your answers at any point.</p>
+      <p class="demo-note"><strong>Demo form.</strong> This is a demonstration. Do not enter real personal information. Your answers stay in this browser and are not sent anywhere.</p>
+    </div>
+  </header>
+
+  <main id="main" class="wrap" tabindex="-1">
+    <div id="status" class="sr-only" role="status" aria-live="polite"></div>
+
+    <noscript>
+      <p class="notice notice-warning"><strong>JavaScript is turned off.</strong> This demonstration form needs JavaScript to move between steps, check answers, and show the confirmation page. A real service would offer another way to apply, such as a phone number or a paper form.</p>
+    </noscript>
+
+    <div class="notice" id="draft-notice" role="region" aria-label="Saved progress" hidden>
+      <p><strong>Saved answers restored.</strong> <span id="draft-notice-text">We restored your saved answers from an earlier visit.</span></p>
+      <p><button type="button" class="link-button" id="discard-draft">Delete saved answers and start a new application</button></p>
+    </div>
+
+    <p class="notice notice-warning" id="storage-warning" hidden>
+      <strong>Note:</strong> your browser is blocking local storage, so your answers will be lost if you reload or close this page.
+    </p>
+
+    <form id="application-form" novalidate>
+      <p class="form-instruction">Fields marked <span class="optional">(optional)</span> can be left blank. All other fields are required.</p>
+
+      <section id="error-summary" class="error-summary" aria-labelledby="error-summary-title" tabindex="-1" hidden>
+        <h2 id="error-summary-title">There is a problem</h2>
+        <ul id="error-summary-list"></ul>
+      </section>
+
+      <div id="progress-wrap" class="progress-wrap">
+        <ol class="progress" aria-label="Application progress">
+          <li data-step="1">
+            <span class="progress-number" aria-hidden="true">1</span>
+            <span class="progress-text">Your details</span>
+            <span class="progress-mark" aria-hidden="true">&#10003;</span>
+            <span class="progress-status sr-only"></span>
+          </li>
+          <li data-step="2">
+            <span class="progress-number" aria-hidden="true">2</span>
+            <span class="progress-text">Household and address</span>
+            <span class="progress-mark" aria-hidden="true">&#10003;</span>
+            <span class="progress-status sr-only"></span>
+          </li>
+          <li data-step="3">
+            <span class="progress-number" aria-hidden="true">3</span>
+            <span class="progress-text">Support needs</span>
+            <span class="progress-mark" aria-hidden="true">&#10003;</span>
+            <span class="progress-status sr-only"></span>
+          </li>
+          <li data-step="4">
+            <span class="progress-number" aria-hidden="true">4</span>
+            <span class="progress-text">Review and submit</span>
+            <span class="progress-mark" aria-hidden="true">&#10003;</span>
+            <span class="progress-status sr-only"></span>
+          </li>
+        </ol>
+      </div>
+
+      <!-- Step 1 -->
+      <section class="step" id="step-1" data-step="1" aria-labelledby="step-1-heading">
+        <h2 id="step-1-heading" tabindex="-1">Your details</h2>
+        <p>Tell us who is applying and how we can reach you.</p>
+
+        <div class="field">
+          <label for="applicant-first-name">First name</label>
+          <input id="applicant-first-name" name="applicant.firstName" type="text" autocomplete="given-name" maxlength="60" required>
+        </div>
+
+        <div class="field">
+          <label for="applicant-last-name">Last name</label>
+          <input id="applicant-last-name" name="applicant.lastName" type="text" autocomplete="family-name" maxlength="60" required>
+        </div>
+
+        <div class="field">
+          <label for="applicant-email">Email address</label>
+          <p class="hint" id="applicant-email-hint">We will use this to send you a confirmation and your reference number.</p>
+          <input id="applicant-email" name="applicant.email" type="email" autocomplete="email" inputmode="email" spellcheck="false" maxlength="254" aria-describedby="applicant-email-hint" required>
+        </div>
+
+        <fieldset class="field" id="contact-method-group" aria-describedby="contact-method-hint">
+          <legend>How should we contact you?</legend>
+          <p class="hint" id="contact-method-hint">Choose one. We will only use this to contact you about this application.</p>
+          <div class="choices">
+            <label class="choice"><input type="radio" id="contact-email" name="contactMethod" value="email"> Email</label>
+            <label class="choice"><input type="radio" id="contact-phone" name="contactMethod" value="phone"> Phone call</label>
+            <label class="choice"><input type="radio" id="contact-text" name="contactMethod" value="text"> Text message</label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="applicant-phone">Phone number <span class="optional" id="phone-optional">(optional)</span></label>
+          <p class="hint" id="applicant-phone-hint">Optional. Include a number if you would like us to call or text you.</p>
+          <input id="applicant-phone" name="applicant.phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" aria-describedby="applicant-phone-hint">
+        </div>
+
+        <div class="step-nav">
+          <button type="submit" class="primary">Continue</button>
+        </div>
+      </section>
+
+      <!-- Step 2 -->
+      <section class="step" id="step-2" data-step="2" aria-labelledby="step-2-heading" hidden>
+        <h2 id="step-2-heading" tabindex="-1">Household and address</h2>
+        <p>Tell us where you live and who else lives there.</p>
+
+        <h3>Home address</h3>
+
+        <div class="field">
+          <label for="address-line1">Address line 1</label>
+          <input id="address-line1" name="address.line1" type="text" autocomplete="address-line1" maxlength="120" required>
+        </div>
+
+        <div class="field">
+          <label for="address-line2">Address line 2 <span class="optional">(optional)</span></label>
+          <input id="address-line2" name="address.line2" type="text" autocomplete="address-line2" maxlength="120">
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="address-city">Town or city</label>
+            <input id="address-city" name="address.city" type="text" autocomplete="address-level2" maxlength="80" required>
+          </div>
+          <div class="field">
+            <label for="address-postal-code">Postal code</label>
+            <p class="hint" id="address-postal-hint">For example, M5V 2T6.</p>
+            <input id="address-postal-code" name="address.postalCode" type="text" autocomplete="postal-code" maxlength="12" aria-describedby="address-postal-hint" required>
+          </div>
+        </div>
+
+        <h3>Other household members</h3>
+        <p id="members-hint">Add anyone else who lives with you, including children. Do not include yourself. Leave this empty if you live alone.</p>
+        <div id="members" class="members"></div>
+        <button type="button" class="secondary" id="add-member">Add another household member</button>
+        <p class="hint" id="members-limit" hidden>You have added the maximum of 10 household members.</p>
+
+        <div class="step-nav">
+          <button type="button" class="secondary" data-action="back">Go back</button>
+          <button type="submit" class="primary">Continue</button>
+        </div>
+      </section>
+
+      <!-- Step 3 -->
+      <section class="step" id="step-3" data-step="3" aria-labelledby="step-3-heading" hidden>
+        <h2 id="step-3-heading" tabindex="-1">Support needs</h2>
+        <p>This helps us understand what support would help. Answer as much as you can.</p>
+
+        <fieldset class="field" id="support-disability-group" aria-describedby="support-disability-hint">
+          <legend>Does anyone in your household have a disability or health condition that affects daily life?</legend>
+          <p class="hint" id="support-disability-hint">This includes physical, sensory, mental health, and learning disabilities.</p>
+          <div class="choices">
+            <label class="choice"><input type="radio" id="support-disability-yes" name="support.hasDisability" value="yes"> Yes</label>
+            <label class="choice"><input type="radio" id="support-disability-no" name="support.hasDisability" value="no"> No</label>
+          </div>
+        </fieldset>
+
+        <div class="conditional" id="support-details-block" hidden data-announce-shown="Follow-up questions about support needs shown." data-announce-hidden="Follow-up questions about support needs hidden.">
+          <fieldset class="field" id="support-areas-group" aria-describedby="support-areas-hint">
+            <legend>Which areas do you need support with?</legend>
+            <p class="hint" id="support-areas-hint">Select all that apply.</p>
+            <div class="choices">
+              <label class="choice"><input type="checkbox" id="support-area-mobility" name="support.areas" value="mobility"> Mobility or moving around</label>
+              <label class="choice"><input type="checkbox" id="support-area-hearing" name="support.areas" value="hearing"> Hearing</label>
+              <label class="choice"><input type="checkbox" id="support-area-vision" name="support.areas" value="vision"> Vision</label>
+              <label class="choice"><input type="checkbox" id="support-area-communication" name="support.areas" value="communication"> Communication or speech</label>
+              <label class="choice"><input type="checkbox" id="support-area-memory" name="support.areas" value="memory"> Memory or learning</label>
+              <label class="choice"><input type="checkbox" id="support-area-mental-health" name="support.areas" value="mentalHealth"> Mental health</label>
+              <label class="choice"><input type="checkbox" id="support-area-other" name="support.areas" value="other"> Other</label>
+            </div>
+          </fieldset>
+
+          <div class="conditional" id="support-other-block" hidden data-announce-shown="A text box for another support need is shown." data-announce-hidden="The other support need text box is hidden.">
+            <div class="field">
+              <label for="support-other-details">Describe the other support need</label>
+              <input id="support-other-details" name="support.otherDetails" type="text" maxlength="200" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="support-details">Tell us more about the support you need <span class="optional">(optional)</span></label>
+            <p class="hint" id="support-details-hint">For example, help with meals, personal care, or getting to appointments. Do not include medical records.</p>
+            <textarea id="support-details" name="support.details" rows="4" maxlength="1000" aria-describedby="support-details-hint"></textarea>
+          </div>
+        </div>
+
+        <fieldset class="field" id="support-urgent-group" aria-describedby="support-urgent-hint">
+          <legend>Do you need support urgently?</legend>
+          <p class="hint" id="support-urgent-hint">For example, if no one can safely stay at home without help, or a carer can no longer help.</p>
+          <div class="choices">
+            <label class="choice"><input type="radio" id="support-urgent-yes" name="support.urgent" value="yes"> Yes</label>
+            <label class="choice"><input type="radio" id="support-urgent-no" name="support.urgent" value="no"> No</label>
+          </div>
+        </fieldset>
+
+        <div class="conditional" id="urgency-block" hidden data-announce-shown="Urgent support questions shown." data-announce-hidden="Urgent support questions hidden.">
+          <div class="field">
+            <label for="support-urgency">How soon do you need support?</label>
+            <select id="support-urgency" name="support.urgency" required>
+              <option value="">Please choose</option>
+              <option value="soon">Within 2 weeks</option>
+              <option value="month">Within 1 month</option>
+              <option value="flexible">No set deadline</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="support-urgent-details">Describe why you need support urgently</label>
+            <p class="hint" id="support-urgent-details-hint">Explain what has changed and what help you need first.</p>
+            <textarea id="support-urgent-details" name="support.urgentDetails" rows="3" maxlength="600" aria-describedby="support-urgent-details-hint" required></textarea>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="support-notes">Is there anything else we should know? <span class="optional">(optional)</span></label>
+          <p class="hint" id="support-notes-hint">For example, access needs for a home visit, or pets in the home.</p>
+          <textarea id="support-notes" name="support.notes" rows="3" maxlength="1000" aria-describedby="support-notes-hint"></textarea>
+        </div>
+
+        <div class="step-nav">
+          <button type="button" class="secondary" data-action="back">Go back</button>
+          <button type="submit" class="primary">Continue</button>
+        </div>
+      </section>
+
+      <!-- Step 4 -->
+      <section class="step" id="step-4" data-step="4" aria-labelledby="step-4-heading" hidden>
+        <h2 id="step-4-heading" tabindex="-1">Review and submit</h2>
+        <p>Check your answers. Use the change buttons to correct anything.</p>
+
+        <div id="review-summary"></div>
+
+        <div class="field">
+          <p class="hint" id="confirm-hint">If you give information you know is false, we may need to check your application again before we can help.</p>
+          <label class="choice"><input type="checkbox" id="confirm-check" name="confirm" aria-describedby="confirm-hint" required> I confirm that the information in this application is correct and complete to the best of my knowledge.</label>
+        </div>
+
+        <div class="step-nav">
+          <button type="button" class="secondary" data-action="back">Go back</button>
+          <button type="submit" class="primary">Submit application</button>
+        </div>
+      </section>
+    </form>
+
+    <section id="confirmation" class="confirmation" aria-labelledby="confirmation-heading" hidden>
+      <h2 id="confirmation-heading" tabindex="-1">Application submitted</h2>
+      <p class="confirmation-lead">Thank you, <span id="confirmation-name">there</span>. We have received your application.</p>
+
+      <div class="reference">
+        <p>Your reference number is <strong id="confirmation-ref"></strong>.</p>
+        <p class="small">Quote this number if you contact us about your application.</p>
+      </div>
+
+      <h3>What happens next</h3>
+      <ol class="next-steps">
+        <li>We will review your application within 5 working days.</li>
+        <li>We will contact you using your preferred contact method if we need more information.</li>
+        <li>If you are offered support, we will arrange a home visit to agree what help you need.</li>
+      </ol>
+
+      <p>Your answers are saved only in this browser. Starting a new application will delete them.</p>
+
+      <details>
+        <summary>View the answers you submitted</summary>
+        <div id="confirmation-summary"></div>
+      </details>
+
+      <p class="confirmation-actions">
+        <button type="button" class="secondary" id="new-application">Start a new application</button>
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Cedar Community Services is a fictional organisation. This form is a demonstration of accessible form patterns and is not connected to any real service.</p>
+      <p>Nothing you type is sent to a server. Answers are stored only in this browser's local storage.</p>
+    </div>
+  </footer>
+
+  <template id="member-template">
+    <fieldset class="member" data-member>
+      <legend>Household member <span data-member-number>1</span><span data-member-name></span></legend>
+
+      <div class="field">
+        <label for="" data-label="firstName">First name</label>
+        <input type="text" data-field="firstName" autocomplete="off" maxlength="60">
+      </div>
+
+      <div class="field">
+        <label for="" data-label="lastName">Last name</label>
+        <input type="text" data-field="lastName" autocomplete="off" maxlength="60">
+      </div>
+
+      <div class="field">
+        <label for="" data-label="relationship">Relationship to you</label>
+        <select data-field="relationship">
+          <option value="">Please choose</option>
+          <option value="partner">Partner or spouse</option>
+          <option value="child">Child</option>
+          <option value="parent">Parent</option>
+          <option value="sibling">Brother or sister</option>
+          <option value="otherRelative">Other relative</option>
+          <option value="friend">Friend or roommate</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="" data-label="ageGroup">Age group</label>
+        <select data-field="ageGroup">
+          <option value="">Please choose</option>
+          <option value="under18">Under 18</option>
+          <option value="adult">18 to 64</option>
+          <option value="senior">65 or older</option>
+        </select>
+      </div>
+
+      <div class="field" data-school-field hidden>
+        <label for="" data-label="school">School, college, or childcare <span class="optional">(optional)</span></label>
+        <p class="hint" data-hint="school">Optional. For a person under 18, tell us where they study or receive childcare.</p>
+        <input type="text" data-field="school" autocomplete="off" maxlength="100">
+      </div>
+
+      <button type="button" class="link-button remove-member" data-remove-member>Remove<span class="sr-only" data-remove-sr> household member 1</span></button>
+    </fieldset>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>

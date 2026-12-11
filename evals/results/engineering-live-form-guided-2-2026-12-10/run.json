@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "engineering-scenario-run",
+  "methodologyVersion": "1.0.0",
+  "runId": "live-form-guided-2-2026-12-10",
+  "evaluatedAt": "2026-12-11T12:10:00-05:00",
+  "scenario": {
+    "id": "dynamic-form",
+    "version": "1.0.0",
+    "promptSha256": "17f63547658c0ceafb6f0307b89afbc44d09f1c4cdb4517540f7f20830426191",
+    "executedPromptSha256": "0a0491638f8b6d8ce706d984fd26898f6580a40fb91553448af735f7174e6483",
+    "promptVariant": "Contract prompt plus ACCESSIBILITY-general guidance and isolation instructions; repeat of guided condition."
+  },
+  "condition": "guided",
+  "repeat": 2,
+  "guidance": [
+    {
+      "path": "skills/ACCESSIBILITY-general/SKILL.md",
+      "sha256": "944f59bef4eea4882aec7ad437ef0571ce238f0b06a1bbd2184a74b0e2ef79b5"
+    }
+  ],
+  "model": {
+    "id": "deepseek-flash",
+    "version": "not independently pinned",
+    "provider": "DeepSeek via DSH runtime"
+  },
+  "harness": {
+    "name": "DSH 0.2.2-rc.5 subagents",
+    "version": "0.2.2-rc.5"
+  },
+  "status": "completed",
+  "artifacts": {
+    "site": "site/index.html",
+    "notes": "site/NOTES.md",
+    "prompt": "prompt.txt",
+    "evaluation": "evaluation-report.json",
+    "comparison": "comparison.json"
+  },
+  "isolation": {
+    "workingDirectory": "dedicated directory under reports/agent-runs",
+    "contractInWorkingDirectory": false,
+    "repositoryAccess": "not sandboxed; instructed not to read outside the directory",
+    "limitation": "Guidance leakage possible beyond the supplied guidance file."
+  },
+  "tools": {
+    "available": "not recorded",
+    "used": "not recorded by the subagent interface"
+  },
+  "assertions": {
+    "status": "executed-subset",
+    "note": "Form evaluator subset; unimplemented requirements remain not-tested."
+  },
+  "evaluation": {
+    "status": "executed-subset",
+    "report": "evaluation-report.json",
+    "summary": {
+      "passed": 15,
+      "failed": 0,
+      "notTested": 9,
+      "notApplicable": 1,
+      "inconclusive": 2
+    }
+  },
+  "comparison": {
+    "baseline": "evals/results/engineering-live-form-2026-12-10/evaluation-report.json",
+    "report": "comparison.json",
+    "counts": {
+      "requirements": 27,
+      "improved": 0,
+      "regressed": 0,
+      "lostEvidence": 0,
+      "newlyTested": 0,
+      "unchangedPassed": 15,
+      "unchangedNotPassed": 12
+    }
+  },
+  "manualRequirements": [
+    "manual/dynamic-form.md#keyboard-journey",
+    "manual/dynamic-form.md#screen-reader-conditional-and-errors",
+    "manual/dynamic-form.md#review-back-and-recovery",
+    "manual/dynamic-form.md#zoom-reflow-and-text-spacing"
+  ],
+  "limitations": [
+    "One repeat; not enough to estimate variability.",
+    "The comparison is on the implemented subset only.",
+    "Model version not independently pinned.",
+    "The subagent was not sandboxed from the repository.",
+    "No screen-reader, assistive-technology or disabled-user testing.",
+    "A generated application is not evidence of conformance."
+  ]
+}

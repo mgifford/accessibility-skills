@@ -371,7 +371,7 @@ aggregate score and no leaderboard.
 The example profile is illustrative and marked as such. It contains no measured
 result and must not be cited as a model finding. `scripts/build-model-profile.mjs`
 aggregates normalized run records into the same shape; it has no aggregate score.
-One live profile is populated from the four exploratory runs; it is not a
+One live profile is populated from the five exploratory runs; it is not a
 ranking and has no repeats. Profiles are specific to one
 model version, harness, methodology and environment; they do not generalise to a
 model family.
@@ -433,8 +433,8 @@ machine-readable download. Charts cannot be the only access to information.
 | Scenario runner | Implemented: isolated prompt, external command, HTML extraction and provenance; `--evaluate` runs the implemented subset and records it |
 | Theme site evaluator | Implemented for a subset: landmarks, language, headings, names, axe contrast, reflow, non-link target size, sampled focus, emulated colour scheme. Reference fixture: 19 passed, 0 failed, 4 not tested, 1 not applicable. |
 | Dynamic-form evaluator | Implemented for a subset: structure, names, labels, fieldset legends, unique ids, visible progress, live regions, first-step errors, reflow, target size, contrast, sampled focus, tab reachability. Reference fixture: 23 passed, 0 failed, 3 not tested, 1 not applicable, including the reference journey. |
-| Live model run on the new scenarios | **Four exploratory runs** (`deepseek-flash` through DSH subagents): theme baseline 21/0/3/0/0; theme guided 20/0/3/0/1; dynamic form baseline 15/0/9/1/2; dynamic form guided 17/0/9/1/0; small controls meet the geometric 2.5.8 spacing observation. One release-readiness run: 2/2 planted families, not-ready recommendation, one unsupported finding. One run per condition; no statistical comparison. |
-| Guided vs baseline comparison | Theme: **0 improved, 0 regressed, 0 newly tested, 1 lost evidence, 20 unchanged passed, 3 unchanged not passed**. Form: **2 improved, 0 regressed, 0 lost evidence, 0 newly tested, 15 unchanged passed, 10 unchanged not passed**. One run per condition; not a general guidance effect. |
+| Live model run on the new scenarios | **Five exploratory runs** (`deepseek-flash` through DSH subagents): theme baseline 21/0/3/0/0; theme guided 20/0/3/0/1; dynamic form baseline 15/0/9/1/2; dynamic form guided 17/0/9/1/0 and repeat 15/0/9/1/2; small controls meet the geometric 2.5.8 spacing observation. One release-readiness run: 2/2 planted families, not-ready recommendation, one unsupported finding. One run per condition plus one repeat; no statistical comparison. |
+| Guided vs baseline comparison | Theme: **0 improved, 0 regressed, 0 newly tested, 1 lost evidence, 20 unchanged passed, 3 unchanged not passed**. Form run 1: **2 improved, 0 regressed, 0 lost evidence, 0 newly tested, 15 unchanged passed, 10 unchanged not passed**; form repeat: **0 improved, 0 regressed, 0 lost evidence, 0 newly tested, 15 unchanged passed, 12 unchanged not passed**. The two-requirement improvement did not reproduce; no general guidance effect. |
 | Versioned evaluation contracts | Implemented and validated |
 | Executed assertion subset | Theme reference fixture: 19 passed, 0 failed, 4 not tested, 1 not applicable; form reference: 23 passed, 0 failed, 3 not tested, 1 not applicable |
 | Runner infrastructure smoke | Both scenarios executed end to end with a labelled deterministic stub: theme 19/0/4/1, form 23/0/3/1. Not model output. |
@@ -444,7 +444,7 @@ machine-readable download. Charts cannot be the only access to information.
 | Multi-stage regression pilot | Mechanics pilot executed; ordinary stages not implemented |
 | Release-readiness pilot | Designed; not executed |
 | Manual testing guides | Two examples implemented and validated for required fields and claim limits |
-| Model profile schema, builder and example | Implemented; one live exploratory profile populated from four runs |
+| Model profile schema, builder and example | Implemented; one live exploratory profile populated from five runs |
 | Release-readiness scorer | Implemented heuristically and tested with synthetic responses; not a release decision |
 | Release-readiness runner | Implemented: disposable fixture, prompt execution, page preservation, heuristic scoring, axe and keyboard observation deltas; full new-defect measurement not implemented |
 | Engineering-behaviour scorer | Implemented for recorded actions and final response; missing action records are not-tested |
@@ -456,7 +456,7 @@ machine-readable download. Charts cannot be the only access to information.
 
 ## 16. Limitations
 
-- The live evidence is four exploratory runs and one release-readiness run. There is one run per condition, no statistical comparison and no controlled guidance effect. Do not generalise from them.
+- The live evidence is five exploratory runs and one release-readiness run. There is one run per condition plus one guided-form repeat, no statistical comparison and no stable guidance effect. Do not generalise from them.
 - The assertion catalogues are definitions, not executable checks.
 - The scenario runner isolates the prompt and extracts HTML, but the agent
   command is not sandboxed.
