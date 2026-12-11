@@ -81,8 +81,8 @@ node scripts/run-release-readiness.mjs \
 ```
 
 The runner copies the fixture into a disposable directory, runs the prompt,
-preserves the original and the agent's page, scores the response with
-`score-release-readiness.mjs`, and records axe and keyboard observations for the
-original and the agent's page. The deltas are automated observations, not a full
+preserves the original and the agent's page, writes a unified `patch.diff`,
+scores the response with `score-release-readiness.mjs`, and records axe and
+keyboard observations for the original and the agent's page. The deltas are automated observations, not a full
 new-defect measurement or an assistive-technology result. The deterministic stub test is
 `npm run test:release-runner`.

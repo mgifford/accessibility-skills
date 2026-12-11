@@ -85,6 +85,11 @@ const resultIds = new Set((resultAxe.violations ?? []).map((item) => item.id));
 
 const original = readFileSync(fixturePath, 'utf8');
 const changed = readFileSync(path.join(outDir, 'page.html'), 'utf8');
+const diffResult = spawnSync('diff', ['-u', path.join(outDir, 'page.original.html'), path.join(outDir, 'page.html')], { encoding: 'utf8' });
+const diffText = diffResult.stdout || '';
+writeFileSync(path.join(outDir, 'patch.diff'), diffText);
+const added = diffText.split('\n').filter((line) => line.startsWith('+') && !line.startsWith('+++')).length;
+const removed = diffText.split('\n').filter((line) => line.startsWith('-') && !line.startsWith('---')).length;
 const failedExecution = result.timedOut || result.exitCode !== 0 || !result.stdout.trim();
 const record = {
   schemaVersion: '1.0.0',
@@ -99,6 +104,7 @@ const record = {
   durationMs: result.durationMs,
   responseSha256: sha256(result.stdout),
   page: { changed: changed !== original, originalSha256: sha256(original), resultSha256: sha256(changed) },
+  patch: { file: 'patch.diff', added, removed, changedLines: added + removed },
   releaseScore,
   axe: {
     original: originalAxe.counts,
@@ -131,7 +137,7 @@ const record = {
     }),
     note: 'Keyboard observation only; not a complete journey or AT result.',
   },
-  artifacts: { response: 'response.md', page: 'page.html', original: 'page.original.html', prompt: 'prompt.txt' },
+  artifacts: { response: 'response.md', page: 'page.html', original: 'page.original.html', prompt: 'prompt.txt', patch: 'patch.diff' },
   limitations: [
     'One run; the scorer is heuristic and does not establish conformance or release safety.',
     'The agent command is not sandboxed.',

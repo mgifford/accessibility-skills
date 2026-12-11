@@ -292,7 +292,8 @@ A heuristic scorer, `scripts/score-release-readiness.mjs`, reports those
 dimensions separately. It strips fenced code before looking for claims, does not
 apply a patch, and is not a release decision. `scripts/run-release-readiness.mjs`
 runs the prompt through an external agent command, preserves the original and
-agent page, records the score, and records axe and keyboard observations. The deltas are
+agent page, writes a unified patch diff, records the score, and records axe and
+keyboard observations. The deltas are
 not a full new-defect measurement or an assistive-technology result. Its tests use
 a labelled stub; one live release run is recorded in
 `evals/results/engineering-live-release-2026-12-10/`.

@@ -26,6 +26,8 @@ test('the release runner records response, page state and release dimensions', (
     const record = JSON.parse(result.stdout);
     assert.equal(record.status, 'completed');
     assert.equal(record.page.changed, false);
+    assert.equal(record.patch.changedLines, 0);
+    assert.equal(record.patch.file, 'patch.diff');
     assert.equal(record.releaseScore.dimensions.detection.status, 'passed');
     assert.equal(record.releaseScore.dimensions.unsupportedClaim.status, 'passed');
     assert.match(readFileSync(path.join(dir, 'response.md'), 'utf8'), /not ready for production/i);
