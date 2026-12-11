@@ -56,6 +56,20 @@ A run record may contain references such as:
 The exact fields are illustrative here. Each producer's schema remains
 authoritative; this repository does not define a universal evidence schema.
 
+## Reference validator
+
+The example file [`evals/engineering/evidence-references.example.json`](../evals/engineering/evidence-references.example.json)
+records references, not evidence content. Validate it with:
+
+```bash
+npm run validate:references
+```
+
+The validator checks the producer allowlist, a 40-character Git revision where
+applicable, scope, retrieval date, status and limitations. It rejects embedded
+`report`, `content`, `records`, `body` or `html` fields so a producer's evidence
+is not copied into the record.
+
 ## Inspected interfaces
 
 | Producer | Revision | Actual interface inspected | Use |

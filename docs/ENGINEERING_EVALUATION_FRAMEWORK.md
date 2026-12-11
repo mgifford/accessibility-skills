@@ -445,7 +445,7 @@ machine-readable download. Charts cannot be the only access to information.
 | Instruction effectiveness/lifecycle | Methodology and eight untested ablation groups defined; no ablation run |
 | Published website | Added an engineering-evaluation section with the no-live-run status and links to the framework, contracts, coverage and exchange notes. No model-result pages were added. |
 | Sustainable execution strategy | Documented; budgets not enforced by a scheduler |
-| Evidence exchange interfaces | Documented with actual revisions; not implemented |
+| Evidence exchange interfaces | Documented with actual revisions; reference-only example and validator implemented, no producer adapters |
 | ACCESSIBILITY.md recommendations | [Proposals](./ACCESSIBILITY_MD_RECOMMENDATIONS.md) |
 
 ## 16. Limitations

@@ -36,6 +36,7 @@ npm run run:release -- --agent-cmd "<command>" --out-dir <dir>
 npm run score:behaviour -- --run <scenario-run-dir> --json
 npm run build:profile -- --input runs.json --out profile.json
 npm run validate:ablation
+npm run validate:references
 ```
 
 ## Rules
