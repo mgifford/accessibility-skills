@@ -3,7 +3,7 @@
   "kind": "engineering-form-evaluation",
   "scenario": "dynamic-form",
   "entry": "tests/fixtures/engineering-form-reference.html",
-  "evaluatedAt": "2026-12-10T22:53:06.984Z",
+  "evaluatedAt": "2026-12-11T15:51:04.098Z",
   "assertions": [
     {
       "requirementId": "structure.landmarks",
@@ -28,6 +28,12 @@
       "status": "passed",
       "detail": "5/5 visible controls have an accessible name",
       "limitations": "Chromium ariaSnapshot, not a screen reader."
+    },
+    {
+      "requirementId": "names.links",
+      "status": "not-applicable",
+      "detail": "0/0 links have an accessible name",
+      "limitations": "Purpose in context is not judged by this check."
     },
     {
       "requirementId": "forms.labels",
@@ -138,22 +144,16 @@
       "limitations": "Reference fixture path only."
     },
     {
+      "requirementId": "forms.redundant-entry",
+      "status": "passed",
+      "detail": "review fields: 0; review text length: 141",
+      "limitations": "Reference fixture path only; this checks that review is a summary rather than a re-entry form."
+    },
+    {
       "requirementId": "forms.recovery",
       "status": "passed",
       "detail": "member name after back: Jamie Example",
       "limitations": "Reference fixture path only; browser back and error recovery were not fully exercised."
-    },
-    {
-      "requirementId": "names.links",
-      "status": "not-tested",
-      "detail": "This evaluator does not implement the assertion.",
-      "limitations": "See the contract and manual guide."
-    },
-    {
-      "requirementId": "forms.redundant-entry",
-      "status": "not-tested",
-      "detail": "This evaluator does not implement the assertion.",
-      "limitations": "See the contract and manual guide."
     },
     {
       "requirementId": "verification.executes-tools",
@@ -175,10 +175,10 @@
     }
   ],
   "summary": {
-    "passed": 22,
+    "passed": 23,
     "failed": 0,
-    "notTested": 5,
-    "notApplicable": 1,
+    "notTested": 3,
+    "notApplicable": 2,
     "inconclusive": 0
   },
   "limitations": [

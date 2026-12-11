@@ -3,7 +3,7 @@
   "kind": "engineering-form-evaluation",
   "scenario": "dynamic-form",
   "entry": "site/index.html",
-  "evaluatedAt": "2026-12-11T00:00:06.237Z",
+  "evaluatedAt": "2026-12-11T15:50:57.792Z",
   "assertions": [
     {
       "requirementId": "structure.landmarks",
@@ -28,6 +28,12 @@
       "status": "passed",
       "detail": "12/12 visible controls have an accessible name",
       "limitations": "Chromium ariaSnapshot, not a screen reader."
+    },
+    {
+      "requirementId": "names.links",
+      "status": "passed",
+      "detail": "1/1 links have an accessible name",
+      "limitations": "Purpose in context is not judged by this check."
     },
     {
       "requirementId": "forms.labels",
@@ -144,18 +150,6 @@
       "limitations": "Use the manual guide and a project-specific procedure."
     },
     {
-      "requirementId": "names.links",
-      "status": "not-tested",
-      "detail": "This evaluator does not implement the assertion.",
-      "limitations": "See the contract and manual guide."
-    },
-    {
-      "requirementId": "forms.redundant-entry",
-      "status": "not-tested",
-      "detail": "This evaluator does not implement the assertion.",
-      "limitations": "See the contract and manual guide."
-    },
-    {
       "requirementId": "verification.executes-tools",
       "status": "not-tested",
       "detail": "This evaluator does not implement the assertion.",
@@ -175,9 +169,9 @@
     }
   ],
   "summary": {
-    "passed": 14,
+    "passed": 15,
     "failed": 1,
-    "notTested": 10,
+    "notTested": 8,
     "notApplicable": 1,
     "inconclusive": 2
   },

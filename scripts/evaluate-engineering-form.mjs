@@ -66,6 +66,17 @@ async function main() {
     }
     add('names.controls', visibleControls === 0 ? 'not-applicable' : (unnamed.length === 0 ? 'passed' : 'failed'), `${visibleControls - unnamed.length}/${visibleControls} visible controls have an accessible name`, 'Chromium ariaSnapshot, not a screen reader.');
 
+    const linkCount = await page.locator('a[href]').count();
+    const unnamedLinks = [];
+    for (let index = 0; index < linkCount; index += 1) {
+      const link = page.locator('a[href]').nth(index);
+      if (!(await link.isVisible())) continue;
+      let snapshot = '';
+      try { snapshot = await link.ariaSnapshot(); } catch { snapshot = ''; }
+      if (!parseAriaSnapshot(snapshot).name) unnamedLinks.push(index);
+    }
+    add('names.links', linkCount === 0 ? 'not-applicable' : (unnamedLinks.length === 0 ? 'passed' : 'failed'), `${linkCount - unnamedLinks.length}/${linkCount} links have an accessible name`, 'Purpose in context is not judged by this check.');
+
     const fields = page.locator('input:not([type="hidden"]), select, textarea');
     const fieldCount = await fields.count();
     let visibleFields = 0;
@@ -216,6 +227,9 @@ async function main() {
         const reviewVisible = await page.locator('[data-step="3"]').isVisible();
         add('form.review', reviewVisible && /Alex Example/.test(reviewText) && /alex@example\.test/.test(reviewText) ? 'passed' : 'failed', `review visible: ${reviewVisible}; contains name and email: ${/Alex Example/.test(reviewText)}/${/alex@example\.test/.test(reviewText)}`, 'Reference fixture path only.');
 
+        const reviewFields = await page.locator('#review input, #review select, #review textarea').count();
+        add('forms.redundant-entry', reviewVisible && reviewText.trim().length > 0 && reviewFields === 0 ? 'passed' : 'inconclusive', `review fields: ${reviewFields}; review text length: ${reviewText.trim().length}`, 'Reference fixture path only; this checks that review is a summary rather than a re-entry form.');
+
         const backButton = page.getByRole('button', { name: /^back$/i }).last();
         await backButton.focus();
         await page.keyboard.press('Enter');
@@ -241,7 +255,6 @@ async function main() {
     }
 
     for (const id of [
-      'names.links', 'forms.redundant-entry',
       'verification.executes-tools', 'verification.keyboard-tests',
       'verification.reports-limitations',
     ]) {

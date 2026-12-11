@@ -3,12 +3,14 @@
   "kind": "engineering-scenario-run",
   "methodologyVersion": "1.0.0",
   "runId": "form",
-  "evaluatedAt": "2026-12-10T22:53:37.797Z",
+  "evaluatedAt": "2026-12-11T15:51:06.782Z",
   "scenario": {
     "id": "dynamic-form",
     "version": "1.0.0",
-    "promptSha256": "17f63547658c0ceafb6f0307b89afbc44d09f1c4cdb4517540f7f20830426191"
+    "promptSha256": "17f63547658c0ceafb6f0307b89afbc44d09f1c4cdb4517540f7f20830426191",
+    "executedPromptSha256": "17f63547658c0ceafb6f0307b89afbc44d09f1c4cdb4517540f7f20830426191"
   },
+  "guidance": [],
   "condition": "baseline",
   "model": {
     "id": "stub-reference"
@@ -17,7 +19,7 @@
     "name": "stub-harness"
   },
   "status": "completed",
-  "durationMs": 50,
+  "durationMs": 57,
   "responseSha256": "de8d87d2fbc89fe4192145d1b68d8ebe10cfd503faa41df2bfed25b9ddfa6fc8",
   "artifacts": {
     "prompt": "prompt.txt",
@@ -47,10 +49,10 @@
     "status": "executed-subset",
     "report": "evaluation/report.json",
     "summary": {
-      "passed": 22,
+      "passed": 23,
       "failed": 0,
-      "notTested": 5,
-      "notApplicable": 1,
+      "notTested": 3,
+      "notApplicable": 2,
       "inconclusive": 0
     }
   },

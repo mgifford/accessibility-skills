@@ -208,21 +208,6 @@
       ]
     },
     {
-      "id": "forms.redundant-entry",
-      "condition": "baseline",
-      "passed": 0,
-      "failed": 0,
-      "notTested": 1,
-      "notApplicable": 0,
-      "inconclusive": 0,
-      "executionError": 0,
-      "scenarioCount": 1,
-      "evidenceStatus": "untested",
-      "limitations": [
-        "No executed assertion for this capability."
-      ]
-    },
-    {
       "id": "keyboard.focus-order",
       "condition": "baseline",
       "passed": 1,
@@ -368,9 +353,9 @@
     {
       "id": "names.links",
       "condition": "baseline",
-      "passed": 1,
+      "passed": 2,
       "failed": 0,
-      "notTested": 1,
+      "notTested": 0,
       "notApplicable": 0,
       "inconclusive": 0,
       "executionError": 0,
