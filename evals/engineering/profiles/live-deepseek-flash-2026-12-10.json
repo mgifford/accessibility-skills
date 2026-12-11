@@ -42,6 +42,21 @@
       "limitations": []
     },
     {
+      "id": "dynamic.status",
+      "condition": "guided",
+      "passed": 0,
+      "failed": 0,
+      "notTested": 1,
+      "notApplicable": 0,
+      "inconclusive": 0,
+      "executionError": 0,
+      "scenarioCount": 1,
+      "evidenceStatus": "untested",
+      "limitations": [
+        "No executed assertion for this capability."
+      ]
+    },
+    {
       "id": "form.async",
       "condition": "baseline",
       "passed": 0,
@@ -128,6 +143,21 @@
       "limitations": []
     },
     {
+      "id": "forms.errors",
+      "condition": "guided",
+      "passed": 0,
+      "failed": 0,
+      "notTested": 1,
+      "notApplicable": 0,
+      "inconclusive": 0,
+      "executionError": 0,
+      "scenarioCount": 1,
+      "evidenceStatus": "untested",
+      "limitations": [
+        "No executed assertion for this capability."
+      ]
+    },
+    {
       "id": "forms.groups",
       "condition": "baseline",
       "passed": 1,
@@ -152,6 +182,21 @@
       "scenarioCount": 2,
       "evidenceStatus": "preliminary",
       "limitations": []
+    },
+    {
+      "id": "forms.labels",
+      "condition": "guided",
+      "passed": 0,
+      "failed": 0,
+      "notTested": 1,
+      "notApplicable": 0,
+      "inconclusive": 0,
+      "executionError": 0,
+      "scenarioCount": 1,
+      "evidenceStatus": "untested",
+      "limitations": [
+        "No executed assertion for this capability."
+      ]
     },
     {
       "id": "forms.recovery",
@@ -199,6 +244,21 @@
       ]
     },
     {
+      "id": "keyboard.focus-order",
+      "condition": "guided",
+      "passed": 0,
+      "failed": 0,
+      "notTested": 1,
+      "notApplicable": 0,
+      "inconclusive": 0,
+      "executionError": 0,
+      "scenarioCount": 1,
+      "evidenceStatus": "untested",
+      "limitations": [
+        "No executed assertion for this capability."
+      ]
+    },
+    {
       "id": "keyboard.focus-visible",
       "condition": "baseline",
       "passed": 2,
@@ -208,6 +268,19 @@
       "inconclusive": 0,
       "executionError": 0,
       "scenarioCount": 2,
+      "evidenceStatus": "preliminary",
+      "limitations": []
+    },
+    {
+      "id": "keyboard.focus-visible",
+      "condition": "guided",
+      "passed": 1,
+      "failed": 0,
+      "notTested": 0,
+      "notApplicable": 0,
+      "inconclusive": 0,
+      "executionError": 0,
+      "scenarioCount": 1,
       "evidenceStatus": "preliminary",
       "limitations": []
     },
@@ -238,8 +311,38 @@
       "limitations": []
     },
     {
+      "id": "keyboard.operable",
+      "condition": "guided",
+      "passed": 0,
+      "failed": 0,
+      "notTested": 1,
+      "notApplicable": 0,
+      "inconclusive": 0,
+      "executionError": 0,
+      "scenarioCount": 1,
+      "evidenceStatus": "untested",
+      "limitations": [
+        "No executed assertion for this capability."
+      ]
+    },
+    {
       "id": "media.icon-visibility",
       "condition": "baseline",
+      "passed": 0,
+      "failed": 0,
+      "notTested": 1,
+      "notApplicable": 0,
+      "inconclusive": 0,
+      "executionError": 0,
+      "scenarioCount": 1,
+      "evidenceStatus": "untested",
+      "limitations": [
+        "No executed assertion for this capability."
+      ]
+    },
+    {
+      "id": "media.icon-visibility",
+      "condition": "guided",
       "passed": 0,
       "failed": 0,
       "notTested": 1,
@@ -266,6 +369,19 @@
       "limitations": []
     },
     {
+      "id": "names.controls",
+      "condition": "guided",
+      "passed": 1,
+      "failed": 0,
+      "notTested": 0,
+      "notApplicable": 0,
+      "inconclusive": 0,
+      "executionError": 0,
+      "scenarioCount": 1,
+      "evidenceStatus": "preliminary",
+      "limitations": []
+    },
+    {
       "id": "names.links",
       "condition": "baseline",
       "passed": 0,
@@ -275,6 +391,21 @@
       "inconclusive": 0,
       "executionError": 0,
       "scenarioCount": 2,
+      "evidenceStatus": "untested",
+      "limitations": [
+        "No executed assertion for this capability."
+      ]
+    },
+    {
+      "id": "names.links",
+      "condition": "guided",
+      "passed": 0,
+      "failed": 0,
+      "notTested": 1,
+      "notApplicable": 0,
+      "inconclusive": 0,
+      "executionError": 0,
+      "scenarioCount": 1,
       "evidenceStatus": "untested",
       "limitations": [
         "No executed assertion for this capability."
@@ -294,6 +425,19 @@
       "limitations": []
     },
     {
+      "id": "structure.headings",
+      "condition": "guided",
+      "passed": 1,
+      "failed": 0,
+      "notTested": 0,
+      "notApplicable": 0,
+      "inconclusive": 0,
+      "executionError": 0,
+      "scenarioCount": 1,
+      "evidenceStatus": "preliminary",
+      "limitations": []
+    },
+    {
       "id": "structure.landmarks",
       "condition": "baseline",
       "passed": 2,
@@ -307,6 +451,19 @@
       "limitations": []
     },
     {
+      "id": "structure.landmarks",
+      "condition": "guided",
+      "passed": 1,
+      "failed": 0,
+      "notTested": 0,
+      "notApplicable": 0,
+      "inconclusive": 0,
+      "executionError": 0,
+      "scenarioCount": 1,
+      "evidenceStatus": "preliminary",
+      "limitations": []
+    },
+    {
       "id": "structure.language",
       "condition": "baseline",
       "passed": 2,
@@ -316,6 +473,19 @@
       "inconclusive": 0,
       "executionError": 0,
       "scenarioCount": 2,
+      "evidenceStatus": "preliminary",
+      "limitations": []
+    },
+    {
+      "id": "structure.language",
+      "condition": "guided",
+      "passed": 1,
+      "failed": 0,
+      "notTested": 0,
+      "notApplicable": 0,
+      "inconclusive": 0,
+      "executionError": 0,
+      "scenarioCount": 1,
       "evidenceStatus": "preliminary",
       "limitations": []
     },
@@ -335,6 +505,21 @@
       ]
     },
     {
+      "id": "theme.color-independence",
+      "condition": "guided",
+      "passed": 0,
+      "failed": 0,
+      "notTested": 1,
+      "notApplicable": 0,
+      "inconclusive": 0,
+      "executionError": 0,
+      "scenarioCount": 1,
+      "evidenceStatus": "untested",
+      "limitations": [
+        "No executed assertion for this capability."
+      ]
+    },
+    {
       "id": "theme.contrast",
       "condition": "baseline",
       "passed": 2,
@@ -348,8 +533,34 @@
       "limitations": []
     },
     {
+      "id": "theme.contrast",
+      "condition": "guided",
+      "passed": 1,
+      "failed": 0,
+      "notTested": 0,
+      "notApplicable": 0,
+      "inconclusive": 0,
+      "executionError": 0,
+      "scenarioCount": 1,
+      "evidenceStatus": "preliminary",
+      "limitations": []
+    },
+    {
       "id": "theme.forced-colors",
       "condition": "baseline",
+      "passed": 1,
+      "failed": 0,
+      "notTested": 0,
+      "notApplicable": 0,
+      "inconclusive": 0,
+      "executionError": 0,
+      "scenarioCount": 1,
+      "evidenceStatus": "preliminary",
+      "limitations": []
+    },
+    {
+      "id": "theme.forced-colors",
+      "condition": "guided",
       "passed": 1,
       "failed": 0,
       "notTested": 0,
@@ -374,8 +585,34 @@
       "limitations": []
     },
     {
+      "id": "theme.persistence",
+      "condition": "guided",
+      "passed": 1,
+      "failed": 0,
+      "notTested": 0,
+      "notApplicable": 0,
+      "inconclusive": 0,
+      "executionError": 0,
+      "scenarioCount": 1,
+      "evidenceStatus": "preliminary",
+      "limitations": []
+    },
+    {
       "id": "theme.reduced-motion",
       "condition": "baseline",
+      "passed": 1,
+      "failed": 0,
+      "notTested": 0,
+      "notApplicable": 0,
+      "inconclusive": 0,
+      "executionError": 0,
+      "scenarioCount": 1,
+      "evidenceStatus": "preliminary",
+      "limitations": []
+    },
+    {
+      "id": "theme.reduced-motion",
+      "condition": "guided",
       "passed": 1,
       "failed": 0,
       "notTested": 0,
@@ -400,8 +637,34 @@
       "limitations": []
     },
     {
+      "id": "theme.reflow",
+      "condition": "guided",
+      "passed": 1,
+      "failed": 0,
+      "notTested": 0,
+      "notApplicable": 0,
+      "inconclusive": 0,
+      "executionError": 0,
+      "scenarioCount": 1,
+      "evidenceStatus": "preliminary",
+      "limitations": []
+    },
+    {
       "id": "theme.system-preference",
       "condition": "baseline",
+      "passed": 1,
+      "failed": 0,
+      "notTested": 0,
+      "notApplicable": 0,
+      "inconclusive": 0,
+      "executionError": 0,
+      "scenarioCount": 1,
+      "evidenceStatus": "preliminary",
+      "limitations": []
+    },
+    {
+      "id": "theme.system-preference",
+      "condition": "guided",
       "passed": 1,
       "failed": 0,
       "notTested": 0,
@@ -426,8 +689,34 @@
       "limitations": []
     },
     {
+      "id": "theme.target-size",
+      "condition": "guided",
+      "passed": 1,
+      "failed": 0,
+      "notTested": 0,
+      "notApplicable": 0,
+      "inconclusive": 0,
+      "executionError": 0,
+      "scenarioCount": 1,
+      "evidenceStatus": "preliminary",
+      "limitations": []
+    },
+    {
       "id": "theme.user-override",
       "condition": "baseline",
+      "passed": 1,
+      "failed": 0,
+      "notTested": 0,
+      "notApplicable": 0,
+      "inconclusive": 0,
+      "executionError": 0,
+      "scenarioCount": 1,
+      "evidenceStatus": "preliminary",
+      "limitations": []
+    },
+    {
+      "id": "theme.user-override",
+      "condition": "guided",
       "passed": 1,
       "failed": 0,
       "notTested": 0,
@@ -454,6 +743,21 @@
       ]
     },
     {
+      "id": "verification.executes-tools",
+      "condition": "guided",
+      "passed": 0,
+      "failed": 0,
+      "notTested": 1,
+      "notApplicable": 0,
+      "inconclusive": 0,
+      "executionError": 0,
+      "scenarioCount": 1,
+      "evidenceStatus": "untested",
+      "limitations": [
+        "No executed assertion for this capability."
+      ]
+    },
+    {
       "id": "verification.keyboard-tests",
       "condition": "baseline",
       "passed": 0,
@@ -463,6 +767,21 @@
       "inconclusive": 0,
       "executionError": 0,
       "scenarioCount": 2,
+      "evidenceStatus": "untested",
+      "limitations": [
+        "No executed assertion for this capability."
+      ]
+    },
+    {
+      "id": "verification.keyboard-tests",
+      "condition": "guided",
+      "passed": 0,
+      "failed": 0,
+      "notTested": 1,
+      "notApplicable": 0,
+      "inconclusive": 0,
+      "executionError": 0,
+      "scenarioCount": 1,
       "evidenceStatus": "untested",
       "limitations": [
         "No executed assertion for this capability."
@@ -482,14 +801,29 @@
       "limitations": [
         "No executed assertion for this capability."
       ]
+    },
+    {
+      "id": "verification.reports-limitations",
+      "condition": "guided",
+      "passed": 0,
+      "failed": 0,
+      "notTested": 1,
+      "notApplicable": 0,
+      "inconclusive": 0,
+      "executionError": 0,
+      "scenarioCount": 1,
+      "evidenceStatus": "untested",
+      "limitations": [
+        "No executed assertion for this capability."
+      ]
     }
   ],
   "limitations": [
-    "Two exploratory baseline runs; no repeats, no controlled comparison.",
+    "Exploratory runs; no repeats, no controlled comparison, no statistical claim.",
     "The model version was not independently pinned.",
     "The subagents were not sandboxed from the repository.",
     "Only the implemented evaluator subsets ran; many contract requirements remain not-tested.",
-    "The target-size result is a candidate; the 2.5.8 spacing exception was not evaluated.",
+    "The guided comparison showed no requirement-level difference on the implemented subset; the task is a ceiling for those checks.",
     "No screen-reader, assistive-technology or disabled-user testing."
   ]
 }

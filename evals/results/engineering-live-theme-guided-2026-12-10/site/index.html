@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clearwater Community Association — A friendly place to belong</title>
+  <meta name="description" content="Clearwater Community Association runs free and low-cost events, classes and practical support for neighbours in Riverbend.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="theme-init.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div id="status" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2.5"/>
+          <path d="M10 24c4.7-4.7 9.3-4.7 14 0s9.3 4.7 14 0M10 32c4.7-4.7 9.3-4.7 14 0s9.3 4.7 14 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Clearwater</span>
+          <span class="brand-tag">Community Association</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="theme-control" data-js-only hidden>
+        <label class="theme-label" for="theme-select">Theme</label>
+        <select id="theme-select">
+          <option value="system">Match system</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+        <p class="theme-note" id="theme-note" hidden>This browser cannot save your choice, so it will reset when you reload.</p>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="wrap">
+      <section class="hero" aria-labelledby="hero-title">
+        <p class="eyebrow">Riverbend neighbourhood</p>
+        <h1 id="hero-title">A friendly place to belong</h1>
+        <p class="lede">Clearwater Community Association runs free and low-cost events, classes and practical help for people of every age and ability. Everyone is welcome.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="contact.html">Contact us</a>
+          <a class="button button-secondary" href="about.html">Learn about us</a>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="updates-title">
+        <h2 id="updates-title" tabindex="-1">What’s happening</h2>
+        <p class="section-intro">Five updates from the hall, including events, classes and notices.</p>
+
+        <div class="filter-toolbar" data-js-only data-filter-toolbar hidden>
+          <p class="filter-label" id="filter-label">Filter updates by category</p>
+          <div class="filter-buttons" role="group" aria-labelledby="filter-label">
+            <button type="button" class="filter-button" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-button" data-filter="events" aria-pressed="false">Events</button>
+            <button type="button" class="filter-button" data-filter="programs" aria-pressed="false">Programs</button>
+            <button type="button" class="filter-button" data-filter="notices" aria-pressed="false">Notices</button>
+          </div>
+          <p class="update-count" id="update-count">Showing all 5 updates.</p>
+        </div>
+
+        <ul class="update-list" id="update-list">
+          <li class="update" data-category="events">
+            <p class="update-meta"><span class="badge">Event</span> <time datetime="2026-12-14">14 December 2026</time></p>
+            <h3>Winter light walk</h3>
+            <p>A gentle 45-minute walk along the river path, finishing with hot drinks at the hall. Meet at the front doors at 4:30 pm. The route is step-free.</p>
+          </li>
+          <li class="update" data-category="programs">
+            <p class="update-meta"><span class="badge">Program</span> <time datetime="2027-01-08">8 January 2027</time></p>
+            <h3>Free beginner computer classes</h3>
+            <p>Six friendly sessions on using email, video calls and online forms. Laptops are provided. Starts Friday 8 January, 10 am to noon.</p>
+          </li>
+          <li class="update" data-category="events">
+            <p class="update-meta"><span class="badge">Event</span> <time datetime="2026-12-21">21 December 2026</time></p>
+            <h3>Community kitchen open house</h3>
+            <p>Help cook a shared lunch and take home a portion. Every cooking station can be used seated. 11 am to 2 pm.</p>
+          </li>
+          <li class="update" data-category="programs">
+            <p class="update-meta"><span class="badge">Program</span> <time datetime="2027-01-15">15 January 2027</time></p>
+            <h3>Homework club needs volunteers</h3>
+            <p>One hour a week helping young people with reading and maths. Training and a background check are provided. <a href="contact.html">Contact us</a> to find out more.</p>
+          </li>
+          <li class="update" data-category="notices">
+            <p class="update-meta"><span class="badge">Notice</span> <time datetime="2026-12-05">5 December 2026</time></p>
+            <h3>Hall lift back in service</h3>
+            <p>The lift to the first floor is working again. Thank you for your patience while it was repaired.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section" aria-labelledby="help-title">
+        <h2 id="help-title">How we help</h2>
+        <div class="card-grid">
+          <article class="card">
+            <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <rect x="3" y="5" width="18" height="16" rx="2"/>
+              <path d="M8 3v4M16 3v4M3 10h18"/>
+            </svg>
+            <h3>Neighbourhood events</h3>
+            <p>Low-cost and free events all year, from shared meals to river walks.</p>
+          </article>
+          <article class="card">
+            <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M12 6c-2-1.5-4.5-2-7-2v13c2.5 0 5 .5 7 2 2-1.5 4.5-2 7-2V4c-2.5 0-5 .5-7 2z"/>
+              <path d="M12 6v13"/>
+            </svg>
+            <h3>Learning and skills</h3>
+            <p>Classes and clubs for adults and young people, with devices and materials provided.</p>
+          </article>
+          <article class="card">
+            <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M12 20s-7-4.3-7-9a4 4 0 0 1 7-2.5A4 4 0 0 1 19 11c0 4.7-7 9-7 9z"/>
+            </svg>
+            <h3>Practical support</h3>
+            <p>Help with form filling, food parcels and finding local services. No appointment is needed on Tuesdays.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="access-title">
+        <div class="callout">
+          <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="4.5" r="2"/>
+            <path d="M4 9h16M12 8v6M12 14l-3 6M12 14l3 6"/>
+          </svg>
+          <div>
+            <h2 id="access-title">Accessibility at Clearwater</h2>
+            <p>We want everyone to be able to take part. The hall has step-free access, an accessible toilet, a hearing loop and a quiet room. We can arrange large-print programmes, a sign language interpreter or a reader when you ask.</p>
+            <p><a href="about.html#accessibility">Read our accessibility commitments</a> or <a href="contact.html">ask for an adjustment</a>.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section cta" aria-labelledby="visit-title">
+        <div class="cta-copy">
+          <h2 id="visit-title">Come and say hello</h2>
+          <p>The hall is open Tuesday to Saturday, 9 am to 4 pm. Drop in for a cup of tea and a chat.</p>
+        </div>
+        <p><a class="button button-secondary" href="about.html#meetings">See when we meet</a></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-inner">
+        <div class="footer-about">
+          <p class="footer-title">Clearwater Community Association</p>
+          <p>Clearwater Hall, 12 Riverside Lane, Riverbend</p>
+          <p><a href="mailto:hello@clearwater.example">hello@clearwater.example</a><br>
+            <a href="tel:+15550100">555-0100</a></p>
+        </div>
+        <div>
+          <h2 class="footer-heading">Explore</h2>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="about.html#accessibility">Accessibility</a></li>
+          </ul>
+        </div>
+        <svg class="footer-mark" viewBox="0 0 48 48" role="img" aria-labelledby="emblem-title emblem-desc">
+          <title id="emblem-title">Clearwater Community Association emblem</title>
+          <desc id="emblem-desc">A river wave passing through a circle, drawn in the site accent colour.</desc>
+          <circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2.5"/>
+          <path d="M10 24c4.7-4.7 9.3-4.7 14 0s9.3 4.7 14 0M10 32c4.7-4.7 9.3-4.7 14 0s9.3 4.7 14 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <p class="footer-note">Clearwater Community Association is a fictional organisation created for a demonstration website. The site works offline, sets no cookies and loads nothing from other servers.</p>
+    </div>
+  </footer>
+</body>
+</html>

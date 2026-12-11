@@ -53,9 +53,9 @@ their own licences. See [`NOTICE.md`](./NOTICE.md) for scope and attribution.
 The repository is adding realistic development scenarios, versioned evaluation
 contracts and expectation coverage under
 [`evals/engineering/`](../evals/engineering/README.md). The first two scenarios
-are a theme-aware website and a dynamic multi-part form. Two exploratory live
-baseline runs (theme and dynamic form) and one release-readiness review exist;
-there are no repeats and no controlled comparison. The runner and evaluators are also
+are a theme-aware website and a dynamic multi-part form. Three exploratory live
+runs (theme baseline, theme guided and dynamic form) and one release-readiness
+review exist; there are no repeats and no statistical comparison. The runner and evaluators are also
 validated with labelled reference fixtures. See
 [`docs/ENGINEERING_EVALUATION_FRAMEWORK.md`](../docs/ENGINEERING_EVALUATION_FRAMEWORK.md).
 

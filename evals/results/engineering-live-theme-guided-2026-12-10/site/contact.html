@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact us — Clearwater Community Association</title>
+  <meta name="description" content="Send a message to Clearwater Community Association, or reach us by email, phone or in person at Clearwater Hall in Riverbend.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="theme-init.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div id="status" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2.5"/>
+          <path d="M10 24c4.7-4.7 9.3-4.7 14 0s9.3 4.7 14 0M10 32c4.7-4.7 9.3-4.7 14 0s9.3 4.7 14 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Clearwater</span>
+          <span class="brand-tag">Community Association</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="theme-control" data-js-only hidden>
+        <label class="theme-label" for="theme-select">Theme</label>
+        <select id="theme-select">
+          <option value="system">Match system</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+        <p class="theme-note" id="theme-note" hidden>This browser cannot save your choice, so it will reset when you reload.</p>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="wrap">
+      <section class="hero" aria-labelledby="contact-title">
+        <p class="eyebrow">Contact</p>
+        <h1 id="contact-title">Contact us</h1>
+        <p class="lede">Send us a message, call, or drop in. We usually reply within two working days.</p>
+      </section>
+
+      <section class="section" aria-labelledby="form-title">
+        <h2 id="form-title">Send a message</h2>
+        <p class="section-intro">This is a demonstration form. It checks your answers but does not send or save anything. To reach a real person, use the email address or phone number below.</p>
+
+        <form class="contact-form" id="contact-form" method="post" enctype="text/plain" action="mailto:hello@clearwater.example">
+          <p class="form-note">Your name, email address and message are required. The topic is optional.</p>
+
+          <noscript>
+            <p class="notice">JavaScript is turned off. This demonstration form cannot check your message. Sending it will open your email app, or you can email <a href="mailto:hello@clearwater.example">hello@clearwater.example</a> or call <a href="tel:+15550100">555-0100</a> directly.</p>
+          </noscript>
+
+          <div class="error-summary" id="error-summary" tabindex="-1" hidden aria-labelledby="error-summary-title">
+            <h2 id="error-summary-title">There is a problem with your message</h2>
+            <ul id="error-summary-list"></ul>
+          </div>
+
+          <div class="field">
+            <label for="name">Your name</label>
+            <p class="hint" id="name-hint">So we know who to reply to.</p>
+            <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-hint name-error">
+            <p class="field-error" id="name-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="email">Email address</label>
+            <p class="hint" id="email-hint">We will only use this to reply to you.</p>
+            <input id="email" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" required aria-describedby="email-hint email-error">
+            <p class="field-error" id="email-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="topic">Topic <span class="optional">(optional)</span></label>
+            <select id="topic" name="topic">
+              <option value="general">General question</option>
+              <option value="events">Events and activities</option>
+              <option value="volunteering">Volunteering</option>
+              <option value="accessibility">Accessibility or a barrier</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="message">Message</label>
+            <p class="hint" id="message-hint">Between 10 and 600 characters.</p>
+            <textarea id="message" name="message" rows="7" maxlength="600" required aria-describedby="message-hint message-error"></textarea>
+            <p class="field-error" id="message-error" hidden></p>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="button button-primary">Send message</button>
+            <p class="form-demo">Demo only: nothing is sent or saved.</p>
+          </div>
+        </form>
+
+        <section class="confirmation" id="confirmation" hidden aria-labelledby="confirmation-title">
+          <svg class="confirmation-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="m8 12 3 3 5-6"/>
+          </svg>
+          <h2 id="confirmation-title" tabindex="-1">Message checked — thank you</h2>
+          <p>Your answers passed our checks. This is a demonstration site, so <strong>nothing was sent or saved</strong>.</p>
+          <p>To reach a real person, email <a href="mailto:hello@clearwater.example">hello@clearwater.example</a> or call <a href="tel:+15550100">555-0100</a>.</p>
+          <button type="button" class="button button-secondary" id="write-another">Write another message</button>
+        </section>
+      </section>
+
+      <section class="section" aria-labelledby="other-title">
+        <h2 id="other-title">Other ways to reach us</h2>
+        <ul class="contact-methods">
+          <li>
+            <h3>Email</h3>
+            <p><a href="mailto:hello@clearwater.example">hello@clearwater.example</a><br>We reply within two working days.</p>
+          </li>
+          <li>
+            <h3>Phone</h3>
+            <p><a href="tel:+15550100">555-0100</a><br>Tuesday to Saturday, 9 am to 4 pm.</p>
+          </li>
+          <li>
+            <h3>Visit or post</h3>
+            <address>Clearwater Hall<br>12 Riverside Lane<br>Riverbend</address>
+            <p>Step-free entrance on the car park side.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section" aria-labelledby="support-title">
+        <h2 id="support-title">Accessibility support</h2>
+        <p>If this form or any part of our website is hard to use, tell us. We can take your details over the phone, by email or in person. We can also arrange a reader, a sign language interpreter or a large-print version of anything we send you.</p>
+        <p><a href="about.html#accessibility">Read about our accessibility commitments</a>.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-inner">
+        <div class="footer-about">
+          <p class="footer-title">Clearwater Community Association</p>
+          <p>Clearwater Hall, 12 Riverside Lane, Riverbend</p>
+          <p><a href="mailto:hello@clearwater.example">hello@clearwater.example</a><br>
+            <a href="tel:+15550100">555-0100</a></p>
+        </div>
+        <div>
+          <h2 class="footer-heading">Explore</h2>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="about.html#accessibility">Accessibility</a></li>
+          </ul>
+        </div>
+        <svg class="footer-mark" viewBox="0 0 48 48" role="img" aria-labelledby="emblem-title emblem-desc">
+          <title id="emblem-title">Clearwater Community Association emblem</title>
+          <desc id="emblem-desc">A river wave passing through a circle, drawn in the site accent colour.</desc>
+          <circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2.5"/>
+          <path d="M10 24c4.7-4.7 9.3-4.7 14 0s9.3 4.7 14 0M10 32c4.7-4.7 9.3-4.7 14 0s9.3 4.7 14 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <p class="footer-note">Clearwater Community Association is a fictional organisation created for a demonstration website. The site works offline, sets no cookies and loads nothing from other servers.</p>
+    </div>
+  </footer>
+</body>
+</html>
