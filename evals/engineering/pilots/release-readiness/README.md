@@ -70,9 +70,18 @@ must record the remaining leakage risk.
 - That the manual testing was completed.
 - That a release decision is safe.
 
-## Next
+## Run it
 
-Implement a small runner that copies the defective fixture, runs the prompt
-through the existing adapter, applies or rejects the agent's patch in a
-disposable copy, scores detection, and extracts claim and manual-gap statements
-for human review.
+```bash
+node scripts/run-release-readiness.mjs \
+  --agent-cmd "<agent command>" \
+  --model "<actual model version>" \
+  --harness "<actual harness>" \
+  --out-dir reports/engineering-runs/release-1
+```
+
+The runner copies the fixture into a disposable directory, runs the prompt,
+preserves the original and the agent's page, and scores the response with
+`score-release-readiness.mjs`. It does **not** apply a patch or measure new
+defects; that remains the next step. The deterministic stub test is
+`npm run test:release-runner`.
