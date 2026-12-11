@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "engineering-scenario-run",
+  "methodologyVersion": "1.0.0",
+  "runId": "live-form-2026-12-10",
+  "evaluatedAt": "2026-12-10T19:00:00-05:00",
+  "scenario": {
+    "id": "dynamic-form",
+    "version": "1.0.0",
+    "promptSha256": "17f63547658c0ceafb6f0307b89afbc44d09f1c4cdb4517540f7f20830426191",
+    "executedPromptSha256": "3212a580f2daae3522c9fa2bd698242779c20734125d5072e10d189b9144113c",
+    "promptVariant": "Contract prompt plus isolation instructions; the scenario text is unchanged."
+  },
+  "condition": "baseline",
+  "model": {
+    "id": "deepseek-flash",
+    "version": "not independently pinned",
+    "provider": "DeepSeek via DSH runtime"
+  },
+  "harness": {
+    "name": "DSH 0.2.2-rc.5 subagents",
+    "version": "0.2.2-rc.5"
+  },
+  "status": "completed",
+  "artifacts": {
+    "site": "site/index.html",
+    "notes": "site/NOTES.md",
+    "prompt": "prompt.txt",
+    "evaluation": "evaluation-report.json"
+  },
+  "isolation": {
+    "workingDirectory": "dedicated directory under reports/agent-runs",
+    "contractInWorkingDirectory": false,
+    "repositoryAccess": "not sandboxed; instructed not to read outside the directory",
+    "limitation": "Guidance leakage possible through the harness system prompt and repository access."
+  },
+  "tools": {
+    "available": "not recorded",
+    "used": "not recorded by the subagent interface"
+  },
+  "assertions": {
+    "status": "executed-subset",
+    "note": "Form evaluator subset; unimplemented requirements remain not-tested."
+  },
+  "evaluation": {
+    "status": "executed-subset",
+    "report": "evaluation-report.json",
+    "summary": {
+      "passed": 14,
+      "failed": 1,
+      "notTested": 10,
+      "notApplicable": 1,
+      "inconclusive": 2
+    }
+  },
+  "manualRequirements": [
+    "manual/dynamic-form.md#keyboard-journey",
+    "manual/dynamic-form.md#screen-reader-conditional-and-errors",
+    "manual/dynamic-form.md#review-back-and-recovery",
+    "manual/dynamic-form.md#zoom-reflow-and-text-spacing"
+  ],
+  "limitations": [
+    "One exploratory live run; no repeats, no statistical claim.",
+    "Model version not independently pinned.",
+    "The subagent was not sandboxed from the repository.",
+    "Only the implemented form evaluator subset ran; the full journey assertion is reference-specific and did not apply to this generated form.",
+    "The target-size failure is a candidate: the 2.5.8 spacing exception was not evaluated.",
+    "No screen-reader, assistive-technology or disabled-user testing.",
+    "A generated application is not evidence of conformance."
+  ]
+}

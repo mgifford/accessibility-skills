@@ -8,8 +8,9 @@ not a leaderboard.
 - Illustrative shape: [`example-model.json`](./example-model.json) (marked
   `illustrative: true`; all counts are zero and must not be cited as a finding)
 - One exploratory live profile:
-  [`live-deepseek-flash-theme-2026-12-10.json`](./live-deepseek-flash-theme-2026-12-10.json)
-  (one baseline theme run; no repeats, no comparison, not a model ranking)
+  [`live-deepseek-flash-2026-12-10.json`](./live-deepseek-flash-2026-12-10.json)
+  (two baseline runs: theme and dynamic form; no repeats, no comparison, not a
+  model ranking)
 
 Build a profile from normalized run records:
 

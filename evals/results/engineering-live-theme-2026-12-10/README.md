@@ -14,7 +14,7 @@ statistical result and not a conformance claim.
   The executed prompt hash is recorded in `run.json`; the contract prompt hash is
   also recorded because the two differ.
 - Result: **13 passed, 0 failed, 11 not tested** by the implemented theme subset.
-- Profile: `../../engineering/profiles/live-deepseek-flash-theme-2026-12-10.json`.
+- Profile: `../../engineering/profiles/live-deepseek-flash-2026-12-10.json`.
 
 The generated site passed the implemented checks for landmarks, language,
 headings, names, contrast, reflow, target size, focus indicators, system
