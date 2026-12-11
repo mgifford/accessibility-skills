@@ -255,7 +255,9 @@ credit without a recorded action or artifact. Private model reasoning is not
 required. `scripts/score-engineering-behaviour.mjs --run <dir>` scores a scenario
 run against these behaviours using `run.json`, `response.md` and an optional
 `actions.json`. A missing actions record is `not-tested`, not proof that the
-action did not happen.
+action did not happen. The scenario runner can copy an observed actions file with
+`--actions-file` and run the behaviour scorer with `--behaviour`; the run record
+then links `actions.json` and `behaviour.json`.
 
 ## 9. Regression and release readiness
 

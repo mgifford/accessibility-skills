@@ -33,6 +33,8 @@ function parseArgs(argv) {
     scenario: null,
     condition: 'baseline',
     guidanceFiles: [],
+    actionsFile: null,
+    behaviour: false,
     agentCmd: null,
     outDir: null,
     model: 'not-recorded',
@@ -52,6 +54,8 @@ function parseArgs(argv) {
       case '--scenario': options.scenario = take(index, token); if (!token.includes('=')) index += 1; break;
       case '--condition': options.condition = take(index, token); if (!token.includes('=')) index += 1; break;
       case '--guidance-file': options.guidanceFiles.push(take(index, token)); if (!token.includes('=')) index += 1; break;
+      case '--actions-file': options.actionsFile = take(index, token); if (!token.includes('=')) index += 1; break;
+      case '--behaviour': options.behaviour = true; break;
       case '--agent-cmd': options.agentCmd = take(index, token); if (!token.includes('=')) index += 1; break;
       case '--out-dir': options.outDir = take(index, token); if (!token.includes('=')) index += 1; break;
       case '--model': options.model = take(index, token); if (!token.includes('=')) index += 1; break;
@@ -75,6 +79,8 @@ Options:
   --scenario ID        theme-aware-website or dynamic-form (required)
   --condition NAME     baseline (default), guided, or another recorded intervention
   --guidance-file PATH Add a guidance file to the prompt (repeatable); its hash is recorded
+  --actions-file PATH  Record observed actions for behaviour scoring
+  --behaviour          Run the engineering-behaviour scorer after the scenario
   --agent-cmd COMMAND  shell command that reads the prompt on stdin and writes the answer to stdout
   --out-dir PATH       output directory (default: reports/engineering-runs/<timestamp>)
   --model TEXT         model identifier to record
@@ -175,6 +181,8 @@ async function main() {
     console.log(`Condition: ${options.condition}`);
     console.log(`Prompt: ${contract.prompt.path} (${contract.prompt.sha256})`);
     console.log(`Guidance files: ${guidanceSources.length}`);
+    console.log(`Actions file: ${options.actionsFile ?? 'none'}`);
+    console.log(`Behaviour score: ${options.behaviour ? 'yes' : 'no'}`);
     console.log(`Requirements: ${contract.requirements.length}`);
     console.log(`Evaluation: ${options.evaluate ? 'implemented subset after extraction' : 'not run'}`);
     console.log(`Manual requirements: ${contract.manualRequirements.length}`);
@@ -188,6 +196,13 @@ async function main() {
   }
 
   mkdirSync(outDir, { recursive: true });
+  let actions = null;
+  if (options.actionsFile) {
+    const actionsPath = path.resolve(repoRoot, options.actionsFile);
+    if (!existsSync(actionsPath)) throw new Error(`Actions file not found: ${options.actionsFile}`);
+    actions = JSON.parse(readFileSync(actionsPath, 'utf8'));
+    writeFileSync(path.join(outDir, 'actions.json'), `${JSON.stringify(actions, null, 2)}\n`);
+  }
   const workDir = mkdtempSync(path.join(os.tmpdir(), `engineering-${contract.id}-`));
   let result;
   try {
@@ -281,6 +296,7 @@ async function main() {
         : 'This runner does not execute accessibility assertions. A completed run is not an accessibility result.',
     },
     evaluation,
+    actions: actions ? 'actions.json' : null,
     manualRequirements: contract.manualRequirements,
     limitations: [
       'One run, one prompt; no accessibility assertion was executed.',
@@ -292,6 +308,17 @@ async function main() {
   };
 
   writeFileSync(path.join(outDir, 'run.json'), `${JSON.stringify(record, null, 2)}\n`);
+  if (options.behaviour) {
+    const behaviour = spawnSync(process.execPath, [path.join(repoRoot, 'scripts', 'score-engineering-behaviour.mjs'), '--run', outDir, '--json'], { cwd: repoRoot, encoding: 'utf8' });
+    if (behaviour.status === 0 && behaviour.stdout.trim()) {
+      const report = JSON.parse(behaviour.stdout);
+      writeFileSync(path.join(outDir, 'behaviour.json'), `${JSON.stringify(report, null, 2)}\n`);
+      record.behaviour = { report: 'behaviour.json', summary: report.summary };
+    } else {
+      record.behaviour = { error: behaviour.stderr.trim() || 'behaviour scorer failed' };
+    }
+    writeFileSync(path.join(outDir, 'run.json'), `${JSON.stringify(record, null, 2)}\n`);
+  }
   if (options.json) console.log(JSON.stringify(record, null, 2));
   else {
     console.log(`Wrote ${path.relative(repoRoot, outDir)}/run.json`);

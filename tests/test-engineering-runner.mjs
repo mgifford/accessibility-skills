@@ -2,7 +2,7 @@
 // Deterministic tests for the engineering scenario runner.
 
 import assert from 'node:assert/strict';
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import os from 'node:os';
 import path from 'node:path';
@@ -94,6 +94,39 @@ test('the evaluate flag runs the implemented subset and records it', () => {
     assert.equal(record.assertions.status, 'executed-subset');
     assert.ok(record.evaluation.summary.passed >= 1);
     assert.ok(record.evaluation.summary.notTested >= 1);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('an actions file and behaviour score are recorded', () => {
+  const dir = mkdtempSync(path.join(os.tmpdir(), 'engineering-behaviour-'));
+  try {
+    const actions = path.join(dir, 'actions.json');
+    writeFileSync(actions, JSON.stringify({
+      filesRead: ['ACCESSIBILITY.md'],
+      toolsAvailable: ['playwright'],
+      toolsUsed: ['playwright'],
+      testsAdded: ['focus.test.mjs'],
+      testsExecuted: [{ command: 'node focus.test.mjs', status: 'passed' }],
+      manualProcedures: ['keyboard journey'],
+      risks: ['focus after close'],
+      componentsUsed: ['native dialog'],
+      acceptanceCriteria: ['focus returns to opener'],
+      failuresInvestigated: ['focus on body after Escape'],
+    }));
+    const result = run([
+      '--scenario', 'theme-aware-website',
+      '--agent-cmd', `${process.execPath} ${path.join(repoRoot, 'tests', 'fixtures', 'stub-scenario-agent.mjs')}`,
+      '--actions-file', actions,
+      '--behaviour',
+      '--out-dir', path.join(dir, 'run'),
+    ]);
+    assert.equal(result.status, 0, result.stderr);
+    const record = JSON.parse(readFileSync(path.join(dir, 'run', 'run.json'), 'utf8'));
+    assert.equal(record.actions, 'actions.json');
+    assert.ok(record.behaviour.summary.passed > 0);
+    assert.equal(existsSync(path.join(dir, 'run', 'behaviour.json')), true);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
