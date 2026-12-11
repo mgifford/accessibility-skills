@@ -4,7 +4,7 @@
   "generated": "derived from stored reports",
   "runs": [
     {
-      "name": "baseline",
+      "name": "theme-baseline",
       "file": "evals/results/engineering-live-theme-2026-12-10/evaluation-report.json",
       "scenario": "theme-aware-website",
       "requirements": 24,
@@ -23,7 +23,7 @@
       ]
     },
     {
-      "name": "guided",
+      "name": "theme-guided",
       "file": "evals/results/engineering-live-theme-guided-2026-12-10/evaluation-report.json",
       "scenario": "theme-aware-website",
       "requirements": 24,
@@ -42,7 +42,7 @@
       ]
     },
     {
-      "name": "form",
+      "name": "form-baseline",
       "file": "evals/results/engineering-live-form-2026-12-10/evaluation-report.json",
       "scenario": "dynamic-form",
       "requirements": 27,
@@ -52,6 +52,31 @@
         "not-tested": 9,
         "not-applicable": 1,
         "inconclusive": 2,
+        "execution-error": 0
+      },
+      "gaps": [
+        "keyboard.focus-order",
+        "forms.recovery",
+        "forms.redundant-entry",
+        "dynamic.focus",
+        "form.conditional",
+        "form.review",
+        "verification.executes-tools",
+        "verification.keyboard-tests",
+        "verification.reports-limitations"
+      ]
+    },
+    {
+      "name": "form-guided",
+      "file": "evals/results/engineering-live-form-guided-2026-12-10/evaluation-report.json",
+      "scenario": "dynamic-form",
+      "requirements": 27,
+      "counts": {
+        "passed": 17,
+        "failed": 0,
+        "not-tested": 9,
+        "not-applicable": 1,
+        "inconclusive": 0,
         "execution-error": 0
       },
       "gaps": [

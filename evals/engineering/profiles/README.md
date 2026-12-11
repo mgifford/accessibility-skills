@@ -9,7 +9,7 @@ not a leaderboard.
   `illustrative: true`; all counts are zero and must not be cited as a finding)
 - One exploratory live profile (published at `reports/site/profiles.html`):
   [`live-deepseek-flash-2026-12-10.json`](./live-deepseek-flash-2026-12-10.json)
-  (three exploratory runs: theme baseline, theme guided and dynamic-form baseline;
+  (four exploratory runs: theme baseline, theme guided, dynamic-form baseline and dynamic-form guided;
   no repeats, no statistical comparison, not a model ranking)
 
 Build a profile from normalized run records:

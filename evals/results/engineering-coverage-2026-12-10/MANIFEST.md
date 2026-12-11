@@ -4,6 +4,6 @@ Generated evidence; see README for scope and limitations.
 
 | File | SHA-256 | Bytes |
 |---|---|---:|
-| `README.md` | `1382a7d5ebc0b8ce03f6ac9cc5cac6f5fa4aa3f85bce3e2fdc485a74af92a957` | 1128 |
-| `coverage-by-run.json` | `0bb47d4c720b0371177afdb791cc43fb9b25539e6e49b955a01b4248f59acc5b` | 1996 |
-| `coverage-by-run.md` | `e57a9f8e48d3a430e91808cf4cf7a95f609842f66dc7960d28550b63bd9e91fe` | 773 |
+| `README.md` | `0c0b9bde01eee92093127a39c2304728a594881e4e85c656c9e05291441fb4f3` | 1127 |
+| `coverage-by-run.json` | `ebe2698c0cb004b46fa40811c2732bead87202d69b296a829229448d43e0aa61` | 2705 |
+| `coverage-by-run.md` | `a36902d96f570d3cdeb28562fb25012271db681f7539061fcce5bbbbca4a4401` | 1098 |

@@ -1,0 +1,1025 @@
+/* ============================================================
+   Community support application — demo styles
+   Baseline: WCAG 2.2 AA. Enhanced defaults: 7:1 body text,
+   44px pointer targets, visible unobscured focus, no motion
+   required, responds to reduced motion, forced colors and
+   prefers-contrast. Theme follows the operating system.
+   ============================================================ */
+
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #f4f7fb;
+  --surface-2: #eaf1f8;
+  --text: #1b1b1b;
+  --muted: #4d4d4d;
+  --border: #767676;
+  --border-strong: #4d4d4d;
+  --accent: #0b4f9c;
+  --accent-hover: #083a73;
+  --accent-soft: #e8f0fa;
+  --on-accent: #ffffff;
+  --error: #a3000f;
+  --error-bg: #fdf1f0;
+  --error-text: #8a000d;
+  --danger-bg: #a3000f;
+  --danger-text: #ffffff;
+  --success: #0f5c2e;
+  --success-bg: #eaf5ee;
+  --focus: #0b4f9c;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  --radius: 6px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #10151c;
+    --surface: #1a2430;
+    --surface-2: #22303e;
+    --text: #f2f5f8;
+    --muted: #c3ccd6;
+    --border: #94a3b3;
+    --border-strong: #c3ccd6;
+    --accent: #9ecbff;
+    --accent-hover: #c3e1ff;
+    --accent-soft: #1f3a5c;
+    --on-accent: #0b1a2b;
+    --error: #ffb4a9;
+    --error-bg: #3a1b1a;
+    --error-text: #ffb4a9;
+    --danger-bg: #ffb4a9;
+    --danger-text: #2a1210;
+    --success: #8ee0a8;
+    --success-bg: #17301f;
+    --focus: #9ecbff;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --border: #000000;
+    --border-strong: #000000;
+    --muted: #1b1b1b;
+    --accent: #00316b;
+    --accent-hover: #00234d;
+    --error: #6f000a;
+    --error-text: #6f000a;
+    --error-bg: #ffffff;
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #ffffff;
+  }
+}
+
+@media (prefers-color-scheme: dark) and (prefers-contrast: more) {
+  :root {
+    --border: #ffffff;
+    --border-strong: #ffffff;
+    --muted: #ffffff;
+    --accent: #cfe6ff;
+    --accent-hover: #e6f2ff;
+    --error: #ffd6d0;
+    --error-text: #ffd6d0;
+    --bg: #000000;
+    --surface: #000000;
+    --surface-2: #000000;
+  }
+}
+
+/* ---------- Base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.25;
+  color: var(--text);
+  overflow-wrap: break-word;
+}
+
+h1 {
+  font-size: clamp(1.75rem, 1.15rem + 2.4vw, 2.35rem);
+  margin: 0 0 0.75rem;
+}
+
+h2 {
+  font-size: clamp(1.35rem, 1.1rem + 1vw, 1.6rem);
+  margin: 0 0 0.75rem;
+}
+
+h3 {
+  font-size: 1.2rem;
+  margin: 0 0 0.5rem;
+}
+
+h4 {
+  font-size: 1.075rem;
+  margin: 0 0 0.35rem;
+}
+
+h5 {
+  font-size: 1rem;
+  margin: 0 0 0.35rem;
+}
+
+p {
+  margin: 0 0 1rem;
+  max-width: 68ch;
+}
+
+ul,
+ol {
+  max-width: 68ch;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 0.08em;
+}
+
+a:hover {
+  color: var(--accent-hover);
+  text-decoration-thickness: 0.14em;
+}
+
+/* ---------- Focus ---------- */
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Programmatically focused containers still show where focus went. */
+.error-summary:focus,
+.dialog:focus {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+main:focus {
+  outline: none;
+}
+
+/* ---------- Layout ---------- */
+
+.wrap {
+  width: 100%;
+  max-width: 48rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2rem);
+}
+
+main.wrap {
+  padding-block: 1.5rem 3rem;
+}
+
+.site-header {
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.site-header .wrap {
+  padding-block: 1rem;
+}
+
+.site-name {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.01em;
+}
+
+.site-subtitle {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  background-color: var(--surface);
+  margin-top: 2rem;
+}
+
+.site-footer .wrap {
+  padding-block: 1.25rem;
+}
+
+.site-footer p {
+  margin-bottom: 0.75rem;
+}
+
+.small {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+/* ---------- Skip link ---------- */
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 0;
+  z-index: 100;
+  display: inline-block;
+  padding: 0.75rem 1rem;
+  background-color: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 0 0 var(--radius) 0;
+}
+
+.skip-link:focus {
+  top: 0;
+  color: var(--on-accent);
+}
+
+/* ---------- Intro, notice ---------- */
+
+.lead {
+  font-size: 1.125rem;
+}
+
+.notice {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 6px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+}
+
+/* ---------- Progress ---------- */
+
+.progress {
+  margin: 1.5rem 0;
+}
+
+.progress-heading {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+  color: var(--muted);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.progress ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(9.5rem, 100%), 1fr));
+  gap: 0.5rem;
+}
+
+.progress li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    "indicator label"
+    "indicator status";
+  column-gap: 0.6rem;
+  align-items: center;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.65rem;
+  background-color: var(--bg);
+}
+
+.progress-indicator {
+  grid-area: indicator;
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.progress-label {
+  grid-area: label;
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.3;
+}
+
+.progress-status {
+  grid-area: status;
+  font-size: 0.875rem;
+  color: var(--muted);
+  line-height: 1.3;
+}
+
+.progress li[aria-current="step"] {
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+}
+
+.progress li[aria-current="step"] .progress-indicator {
+  border-color: var(--accent);
+  background-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.progress li.completed {
+  border-color: var(--success);
+}
+
+.progress li.completed .progress-indicator {
+  border-color: var(--success);
+  background-color: var(--success);
+  color: var(--bg);
+  font-size: 1.05rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  .progress li.completed .progress-indicator {
+    color: #06120a;
+  }
+}
+
+/* ---------- Steps ---------- */
+
+.step {
+  border-top: 2px solid var(--border);
+  padding-top: 1.25rem;
+  margin-top: 0.5rem;
+}
+
+.step:focus {
+  outline: none;
+}
+
+.step-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: space-between;
+  margin-top: 1.75rem;
+  border-top: 1px solid var(--border);
+  padding-top: 1.25rem;
+}
+
+.step-nav-end {
+  justify-content: flex-end;
+}
+
+/* ---------- Error summary ---------- */
+
+.error-summary {
+  border: 2px solid var(--error);
+  border-left-width: 8px;
+  background-color: var(--error-bg);
+  color: var(--text);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  margin: 0 0 1.5rem;
+}
+
+.error-summary h3 {
+  margin-bottom: 0.5rem;
+  color: var(--error-text);
+}
+
+.error-summary ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.error-summary li {
+  margin-bottom: 0.35rem;
+}
+
+.error-summary li:last-child {
+  margin-bottom: 0;
+}
+
+.error-summary a {
+  color: var(--error-text);
+  font-weight: 600;
+  text-decoration-thickness: 0.12em;
+}
+
+.error-summary a:hover {
+  color: var(--error-text);
+}
+
+/* ---------- Fields ---------- */
+
+.field {
+  margin: 0 0 1.5rem;
+}
+
+.field-group {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+legend {
+  padding: 0;
+  font-weight: 700;
+  font-size: 1.075rem;
+  line-height: 1.35;
+  margin-bottom: 0.35rem;
+  color: var(--text);
+}
+
+label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.required-tag {
+  font-weight: 400;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-bottom: 0.4rem;
+  max-width: 62ch;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+  gap: 0 1rem;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+select,
+textarea {
+  display: block;
+  width: 100%;
+  max-width: 32rem;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.7rem;
+  border: 2px solid var(--border);
+  border-radius: 4px;
+  background-color: var(--bg);
+  color: var(--text);
+  font: inherit;
+  line-height: 1.4;
+}
+
+textarea {
+  min-height: 6.5rem;
+  resize: vertical;
+}
+
+input[type="date"] {
+  max-width: 16rem;
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+  border-color: var(--border-strong);
+}
+
+input[aria-invalid="true"],
+select[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+  border-color: var(--error);
+  border-width: 3px;
+  background-color: var(--error-bg);
+}
+
+/* Error text is prefixed with the word "Error:" when shown, so the state is
+   never conveyed by colour alone. */
+.field-error {
+  color: var(--error-text);
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin: 0.4rem 0 0;
+  max-width: 62ch;
+}
+
+/* ---------- Choices ---------- */
+
+.choices {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 34rem;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  border: 2px solid var(--border);
+  border-radius: 4px;
+  background-color: var(--bg);
+  padding: 0.35rem 0.7rem;
+  min-height: 2.85rem;
+}
+
+.choice:hover {
+  border-color: var(--border-strong);
+  background-color: var(--surface);
+}
+
+.choice input[type="checkbox"],
+.choice input[type="radio"] {
+  flex: 0 0 auto;
+  width: 1.4rem;
+  height: 1.4rem;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.choice label {
+  flex: 1 1 auto;
+  margin: 0;
+  padding-block: 0.45rem;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+/* Focus ring on the whole choice row, not just the small control. */
+.choice:has(input:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@supports selector(:has(*)) {
+  .choice:has(input:focus-visible) input {
+    outline: none;
+  }
+}
+
+[aria-invalid="true"] + .choice,
+fieldset[aria-invalid="true"] .choice {
+  border-color: var(--error);
+}
+
+fieldset[aria-invalid="true"] {
+  border-left: 8px solid var(--error);
+  padding-left: 0.9rem;
+}
+
+/* ---------- Buttons ---------- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 2.85rem;
+  min-width: 2.85rem;
+  padding: 0.6rem 1.35rem;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  background-color: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+}
+
+.button:hover {
+  background-color: var(--accent-hover);
+  color: var(--on-accent);
+}
+
+.button.secondary {
+  background-color: var(--bg);
+  color: var(--accent);
+  border-color: var(--accent);
+  box-shadow: none;
+}
+
+.button.secondary:hover {
+  background-color: var(--accent-soft);
+  color: var(--accent-hover);
+}
+
+.button.danger {
+  background-color: var(--danger-bg);
+  color: var(--danger-text);
+}
+
+.button.danger:hover {
+  filter: brightness(0.92);
+}
+
+.button.small {
+  min-height: 2.75rem;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.95rem;
+}
+
+.button:disabled {
+  background-color: var(--surface-2);
+  color: var(--muted);
+  border-color: var(--border);
+  border-style: dashed;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.button:disabled:hover {
+  filter: none;
+  background-color: var(--surface-2);
+}
+
+/* ---------- Members ---------- */
+
+#members-container {
+  display: grid;
+  gap: 0;
+}
+
+.member {
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.1rem 0.25rem;
+  margin-bottom: 1.5rem;
+  background-color: var(--surface);
+}
+
+.member legend {
+  font-size: 1.15rem;
+  padding-inline: 0.35rem;
+}
+
+.member-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 0.75rem;
+}
+
+.member-actions .remove-member {
+  text-align: center;
+}
+
+.member .field {
+  margin-bottom: 1.1rem;
+}
+
+.member .field-row .field {
+  margin-bottom: 1.1rem;
+}
+
+.household-count {
+  font-weight: 700;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.6rem 0.9rem;
+  max-width: 40rem;
+}
+
+.add-member-row {
+  margin: 0.25rem 0 1rem;
+}
+
+.declaration .choice label {
+  font-weight: 400;
+}
+
+/* ---------- Review ---------- */
+
+.review-section {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.1rem;
+  margin-bottom: 1.25rem;
+  background-color: var(--surface);
+}
+
+.review-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.review-heading h3 {
+  margin: 0;
+}
+
+.review-change {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.review-dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(8rem, 13rem) minmax(0, 1fr);
+  gap: 0.35rem 1rem;
+}
+
+.review-dl dt {
+  font-weight: 700;
+  overflow-wrap: break-word;
+}
+
+.review-dl dd {
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+.review-member {
+  border-top: 1px solid var(--border);
+  padding-top: 0.9rem;
+  margin-top: 0.9rem;
+}
+
+.review-member:first-of-type {
+  border-top: 0;
+  padding-top: 0;
+  margin-top: 0.5rem;
+}
+
+.review-empty {
+  color: var(--muted);
+  margin: 0;
+}
+
+@media (max-width: 30rem) {
+  .review-dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.15rem;
+  }
+
+  .review-dl dd {
+    margin-bottom: 0.6rem;
+  }
+
+  .review-dl dt {
+    margin-top: 0.2rem;
+  }
+}
+
+/* ---------- Confirmation ---------- */
+
+.confirmation-banner {
+  border: 3px solid var(--success);
+  border-radius: var(--radius);
+  background-color: var(--success-bg);
+  padding: 1.15rem 1.35rem;
+  margin-bottom: 1.5rem;
+}
+
+.confirmation-banner h2 {
+  color: var(--success);
+}
+
+.confirmation-check {
+  font-weight: 700;
+}
+
+.reference {
+  font-size: 1.15rem;
+  margin-bottom: 0;
+}
+
+.reference strong {
+  font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+  font-size: 1.2rem;
+  letter-spacing: 0.04em;
+  overflow-wrap: break-word;
+}
+
+.confirmation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  padding-top: 1.25rem;
+}
+
+#confirmation-summary .review-section {
+  background-color: var(--surface);
+}
+
+/* ---------- Dialog ---------- */
+
+.dialog {
+  border: 2px solid var(--border-strong);
+  border-radius: var(--radius);
+  background-color: var(--bg);
+  color: var(--text);
+  padding: 1.25rem 1.5rem;
+  max-width: 32rem;
+  width: calc(100% - 2rem);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+
+.dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.65);
+}
+
+.dialog h2 {
+  margin-bottom: 0.5rem;
+}
+
+.dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+/* ---------- Utilities ---------- */
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* ---------- Forced colors / high contrast ---------- */
+
+@media (forced-colors: active) {
+  .button,
+  .choice,
+  input,
+  select,
+  textarea,
+  .progress li,
+  .review-section,
+  .member,
+  .dialog,
+  .notice,
+  .household-count {
+    border: 2px solid ButtonText;
+  }
+
+  .button {
+    forced-color-adjust: none;
+    background-color: ButtonFace;
+    color: ButtonText;
+  }
+
+  .button:hover {
+    background-color: Highlight;
+    color: HighlightText;
+  }
+
+  .progress li[aria-current="step"] {
+    border: 3px solid Highlight;
+  }
+
+  .progress li.completed .progress-indicator,
+  .progress li[aria-current="step"] .progress-indicator {
+    background-color: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
+  }
+
+  .error-summary {
+    border: 3px solid CanvasText;
+    border-left: 8px solid CanvasText;
+  }
+
+  .error-summary a,
+  .error-summary h3 {
+    color: LinkText;
+  }
+
+  :focus-visible {
+    outline: 3px solid Highlight;
+  }
+}
+
+/* ---------- Motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Print ---------- */
+
+@media print {
+  :root {
+    color-scheme: light;
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --text: #000000;
+    --muted: #000000;
+    --border: #000000;
+    --accent: #000000;
+    --error: #000000;
+    --error-bg: #ffffff;
+  }
+
+  body {
+    font-size: 11pt;
+    line-height: 1.45;
+  }
+
+  .skip-link,
+  .site-header,
+  .site-footer,
+  .progress,
+  #status-region,
+  .step-nav,
+  #add-member,
+  .member-actions,
+  .confirmation-actions,
+  .review-change,
+  .error-summary,
+  .notice {
+    display: none !important;
+  }
+
+  .wrap {
+    max-width: none;
+    padding-inline: 0;
+  }
+
+  main.wrap {
+    padding-block: 0;
+  }
+
+  .member,
+  .review-section,
+  .confirmation-banner,
+  .household-count {
+    border: 1px solid #000000;
+    background-color: #ffffff;
+    break-inside: avoid;
+  }
+
+  .confirmation-banner h2,
+  .confirmation-banner h2 .confirmation-check {
+    color: #000000;
+  }
+
+  :focus-visible,
+  .error-summary:focus,
+  .dialog:focus {
+    outline: none !important;
+  }
+
+  a {
+    color: #000000;
+    text-decoration: underline;
+  }
+
+  .review-section {
+    page-break-inside: avoid;
+  }
+}
