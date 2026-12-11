@@ -32,7 +32,8 @@ const rows = ids.map((id) => {
   const after = guidedStatuses[id] ?? 'not-tested';
   let change = 'unchanged';
   if (before === 'not-tested' && after !== 'not-tested') change = 'newly-tested';
-  else if (before === 'passed' && after !== 'passed') change = 'regressed';
+  else if (before === 'passed' && after === 'failed') change = 'regressed';
+  else if (before === 'passed' && after !== 'passed') change = 'lost-evidence';
   else if (before !== 'passed' && after === 'passed') change = 'improved';
   return { id, baseline: before, guided: after, change };
 });
@@ -41,6 +42,7 @@ const counts = {
   requirements: rows.length,
   improved: rows.filter((row) => row.change === 'improved').length,
   regressed: rows.filter((row) => row.change === 'regressed').length,
+  lostEvidence: rows.filter((row) => row.change === 'lost-evidence').length,
   newlyTested: rows.filter((row) => row.change === 'newly-tested').length,
   unchangedPassed: rows.filter((row) => row.change === 'unchanged' && row.baseline === 'passed').length,
   unchangedNotPassed: rows.filter((row) => row.change === 'unchanged' && row.baseline !== 'passed').length,

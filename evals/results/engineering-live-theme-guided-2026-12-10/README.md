@@ -11,13 +11,13 @@ statistical result and not a conformance claim.
 - Generated site: `site/` (three pages, local CSS/JS).
 - Prompt: `prompt.txt`; the contract prompt plus guidance and isolation
   instructions. Both hashes are recorded.
-- Evaluation: **19 passed, 0 failed, 4 not tested, 1 inconclusive** by the implemented subset.
-- Comparison with the baseline run: **0 improved, 0 regressed, 0 newly tested,
-  19 unchanged passed, 5 unchanged not passed**.
+- Evaluation: **20 passed, 0 failed, 3 not tested, 1 inconclusive** by the implemented subset.
+- Comparison with the baseline run: **0 improved, 0 regressed, 0 newly tested, 1 lost evidence,
+  20 unchanged passed, 3 unchanged not passed**.
 
 The comparison is a requirement-level result on the implemented subset. It does
 not show that the guidance had no effect in general; the evaluator does not test
-the 11 remaining requirements, and the task is a ceiling for the implemented
+the 3 remaining requirements, and the task is a ceiling for the implemented
 checks.
 
 ## Limitations

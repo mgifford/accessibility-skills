@@ -13,13 +13,13 @@ statistical result and not a conformance claim.
 - Prompt: `prompt.txt`; it is the scenario prompt plus isolation instructions.
   The executed prompt hash is recorded in `run.json`; the contract prompt hash is
   also recorded because the two differ.
-- Result: **19 passed, 0 failed, 4 not tested, 1 inconclusive** by the implemented theme subset.
+- Result: **21 passed, 0 failed, 3 not tested** by the implemented theme subset.
 - Profile: `../../engineering/profiles/live-deepseek-flash-2026-12-10.json`.
 
 The generated site passed the implemented checks for landmarks, language,
 headings, names, contrast, reflow, target size, focus indicators, system
 preference, explicit theme override, persistence after reload, forced-colours
-visibility and reduced-motion duration. The remaining 11 contract requirements
+visibility and reduced-motion duration. The remaining 3 contract requirements
 were not tested by the evaluator.
 
 ## Limitations

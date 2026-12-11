@@ -220,6 +220,8 @@ async function main() {
     let statusText = '';
     let totalSvg = 0;
     let badSvg = 0;
+    let formErrorChecked = false;
+    let formErrorPassed = false;
     for (const file of htmlFiles) {
       await page.goto(pathToFileURL(path.join(siteDir, file)).href, { waitUntil: 'load' });
       const fields = page.locator('input:not([type="hidden"]), select, textarea');
@@ -233,8 +235,23 @@ async function main() {
         if (!parseAriaSnapshot(snapshot).name) totalUnlabeledFields += 1;
       }
       totalLiveRegions += await page.locator('[role="status"], [role="alert"], [aria-live]').count();
+      const requiredFields = await page.locator('form [required]').count();
+      if (requiredFields > 0) {
+        const submit = page.locator('form button[type="submit"], form input[type="submit"], form button').first();
+        if (await submit.count() > 0) {
+          formErrorChecked = true;
+          try {
+            await submit.evaluate((node) => node.click());
+            await page.waitForTimeout(300);
+            const markers = await page.locator('[role="alert"]:visible, [aria-invalid="true"], [aria-describedby]').count();
+            if (markers > 0) formErrorPassed = true;
+          } catch {
+            // A navigation or blocked submit leaves this form unchecked for errors.
+          }
+        }
+      }
       if (!statusText) {
-        statusText = await page.locator('[role="status"]:visible').first().innerText().catch(() => '');
+        statusText = await page.locator('[role="status"]:visible, [role="alert"]:visible').first().innerText().catch(() => '');
       }
       const svgs = page.locator('svg');
       const svgCount = await svgs.count();
@@ -254,9 +271,10 @@ async function main() {
     add('dynamic.status', totalLiveRegions > 0 ? 'passed' : 'failed', `${totalLiveRegions} live/status region(s) across ${htmlFiles.length} HTML page(s)`, 'Presence is not announcement.');
     add('theme.color-independence', statusText.trim().length > 0 ? 'passed' : 'inconclusive', statusText.trim() ? `status text: ${statusText.trim().slice(0, 80)}` : 'no visible status text to inspect', 'Text alongside colour is necessary but not sufficient.');
     add('media.icon-visibility', totalSvg === 0 ? 'not-applicable' : (badSvg === 0 ? 'passed' : 'failed'), `${badSvg}/${totalSvg} visible SVG(s) lack aria-hidden or a named img role`, 'Decorative versus meaningful use needs human judgement.');
+    add('forms.errors', !formErrorChecked ? 'not-tested' : (formErrorPassed ? 'passed' : 'failed'), !formErrorChecked ? 'No form with required fields was found on the inspected pages.' : (formErrorPassed ? 'an invalid submit produced an alert, aria-invalid or describedby marker' : 'an invalid submit produced no alert or invalid marker'), 'Only one submit path per page; error content and timing were not judged.');
 
     for (const id of [
-      'forms.errors', 'verification.executes-tools', 'verification.keyboard-tests',
+      'verification.executes-tools', 'verification.keyboard-tests',
       'verification.reports-limitations',
     ]) {
       add(id, 'not-tested', 'This evaluator does not implement the assertion.', 'See the contract and manual guide.');

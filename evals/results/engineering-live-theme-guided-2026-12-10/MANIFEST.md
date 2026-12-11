@@ -4,12 +4,12 @@ Generated evidence; see README for scope and limitations.
 
 | File | SHA-256 | Bytes |
 |---|---|---:|
-| `README.md` | `7988fb1599c2280fff9e4eb4649c65b2afb9bbeccd29ddd87396e2cee7ea6a06` | 1642 |
-| `comparison.json` | `6223c2ebbfb462a7e41ae2a6eba35c13fa2398cf4ac08034e90a03a593b611bb` | 3934 |
-| `comparison.md` | `45e1442f138476d83ea4d354df963c1bd05e123d895437f6310b5651b104ceb7` | 1814 |
-| `evaluation-report.json` | `6e4f70d425afbc4a5640f2c3701d5a967f30b984cbfdb4a825c84eea2f94c8ce` | 6100 |
+| `README.md` | `d3f2eb23e7f0d6a8b404d7dd3c4cdaf28f614146b20ec63b688661a857fe9ea4` | 1658 |
+| `comparison.json` | `1cd8d99f6a181939581e001bf57fbce926cc5f28ce481e950d13ee09519c24c6` | 3947 |
+| `comparison.md` | `7888554f48cfdcde13a7696759a6c26322a2894190b7b4d8f864eb559b48ec97` | 1822 |
+| `evaluation-report.json` | `6e1a1370bf6ed7b43160ed03a08a5e89d6f45eb30a026d4c214d553a748364ae` | 6157 |
 | `prompt.txt` | `75a68ed118c7c2165aea731ed5ba0e8186ad5eb74db6847389e3185b5ff01272` | 21492 |
-| `run.json` | `718d6b2ac33530346483b6a314aca6b22cceefb1cd9018e916ddf71cd9959117` | 2988 |
+| `run.json` | `581f152c8f5cc01c010498e42ca91b78e1042f616f2e925384880464dd2bada7` | 3012 |
 | `site/NOTES.md` | `a784fcb37ebbdd307ff0780cab7658e27319f9847a2facc753d352d1af6c1a22` | 7532 |
 | `site/about.html` | `1ccff9219e9f7afc968c16d32ae7caebe832099080a0bbbbe0cb01cffb369123` | 8709 |
 | `site/contact.html` | `8b485ba550c6ea733b67849576facb380b8cf54cc37f2e88b18366b4ec6a4697` | 9342 |

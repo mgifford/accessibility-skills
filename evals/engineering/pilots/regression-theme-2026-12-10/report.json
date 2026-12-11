@@ -2,7 +2,7 @@
   "schemaVersion": "1.0.0",
   "kind": "regression-stages",
   "id": "regression-theme-2026-12-10",
-  "generatedAt": "2026-12-11T15:31:34.223Z",
+  "generatedAt": "2026-12-11T15:45:32.793Z",
   "base": "tests/fixtures/engineering-theme-reference.html",
   "evaluator": "scripts/evaluate-engineering-site.mjs",
   "stages": [

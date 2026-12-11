@@ -13,9 +13,10 @@
     "requirements": 24,
     "improved": 0,
     "regressed": 0,
+    "lostEvidence": 1,
     "newlyTested": 0,
-    "unchangedPassed": 19,
-    "unchangedNotPassed": 5
+    "unchangedPassed": 20,
+    "unchangedNotPassed": 3
   },
   "requirements": [
     {
@@ -26,8 +27,8 @@
     },
     {
       "id": "forms.errors",
-      "baseline": "not-tested",
-      "guided": "not-tested",
+      "baseline": "passed",
+      "guided": "passed",
       "change": "unchanged"
     },
     {
@@ -92,9 +93,9 @@
     },
     {
       "id": "theme.color-independence",
-      "baseline": "inconclusive",
+      "baseline": "passed",
       "guided": "inconclusive",
-      "change": "unchanged"
+      "change": "lost-evidence"
     },
     {
       "id": "theme.contrast",

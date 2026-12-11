@@ -6,7 +6,7 @@ Guided: `evals/results/engineering-live-theme-guided-2026-12-10/evaluation-repor
 | Requirement | Baseline | Guided | Change |
 |---|---|---|---|
 | dynamic.status | passed | passed | unchanged |
-| forms.errors | not-tested | not-tested | unchanged |
+| forms.errors | passed | passed | unchanged |
 | forms.labels | passed | passed | unchanged |
 | keyboard.focus-order | passed | passed | unchanged |
 | keyboard.focus-visible | passed | passed | unchanged |
@@ -17,7 +17,7 @@ Guided: `evals/results/engineering-live-theme-guided-2026-12-10/evaluation-repor
 | structure.headings | passed | passed | unchanged |
 | structure.landmarks | passed | passed | unchanged |
 | structure.language | passed | passed | unchanged |
-| theme.color-independence | inconclusive | inconclusive | unchanged |
+| theme.color-independence | passed | inconclusive | lost-evidence |
 | theme.contrast | passed | passed | unchanged |
 | theme.forced-colors | passed | passed | unchanged |
 | theme.persistence | passed | passed | unchanged |
@@ -35,8 +35,9 @@ Guided: `evals/results/engineering-live-theme-guided-2026-12-10/evaluation-repor
 - requirements: 24
 - improved: 0
 - regressed: 0
+- lostEvidence: 1
 - newlyTested: 0
-- unchangedPassed: 19
-- unchangedNotPassed: 5
+- unchangedPassed: 20
+- unchangedNotPassed: 3
 
 No aggregate score. Not-tested is not a pass. This comparison does not establish causation.

@@ -3,7 +3,7 @@
   "kind": "engineering-site-evaluation",
   "scenario": "theme-aware-website",
   "entry": "evals/engineering/pilots/infrastructure-smoke-2026-12-09/theme/site/index.html",
-  "evaluatedAt": "2026-12-11T15:30:53.523Z",
+  "evaluatedAt": "2026-12-11T15:44:47.118Z",
   "assertions": [
     {
       "requirementId": "structure.landmarks",
@@ -128,8 +128,8 @@
     {
       "requirementId": "forms.errors",
       "status": "not-tested",
-      "detail": "This evaluator does not implement the assertion.",
-      "limitations": "See the contract and manual guide."
+      "detail": "No form with required fields was found on the inspected pages.",
+      "limitations": "Only one submit path per page; error content and timing were not judged."
     },
     {
       "requirementId": "verification.executes-tools",
