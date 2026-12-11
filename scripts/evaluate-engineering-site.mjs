@@ -116,24 +116,36 @@ async function main() {
     await page.reload({ waitUntil: 'load' });
 
     const themeButton = page.getByRole('button', { name: /theme|dark|light|appearance/i }).first();
-    if (await themeButton.count() === 0) {
-      add('theme.user-override', 'not-tested', 'No theme control found.');
+    const themeSelect = page.getByRole('combobox', { name: /theme|appearance/i }).first();
+    const themeState = () => page.evaluate(() => ({
+      scheme: document.documentElement.style.colorScheme,
+      dataTheme: document.documentElement.dataset.theme ?? null,
+      body: getComputedStyle(document.body).backgroundColor,
+      pressed: document.querySelector('[aria-pressed]')?.getAttribute('aria-pressed') ?? null,
+      status: document.querySelector('[role="status"]')?.textContent ?? '',
+    }));
+    if (await themeButton.count() === 0 && await themeSelect.count() === 0) {
+      add('theme.user-override', 'not-tested', 'No theme button or select found.');
       add('theme.persistence', 'not-tested', 'No theme control found.');
     } else {
-      const beforeTheme = await page.evaluate(() => document.documentElement.style.colorScheme);
-      await themeButton.focus();
-      await page.keyboard.press('Enter');
-      await page.waitForTimeout(100);
-      const afterTheme = await page.evaluate(() => ({
-        scheme: document.documentElement.style.colorScheme,
-        pressed: document.querySelector('[aria-pressed]')?.getAttribute('aria-pressed') ?? null,
-        status: document.querySelector('[role="status"]')?.textContent ?? '',
-      }));
-      add('theme.user-override', afterTheme.scheme !== beforeTheme ? 'passed' : 'failed', `scheme ${beforeTheme || 'unset'} -> ${afterTheme.scheme || 'unset'}; aria-pressed: ${afterTheme.pressed}; status: ${afterTheme.status.trim() || 'none'}`, 'The control label is matched by theme/dark/light/appearance; a theme status message is not required.');
+      const beforeTheme = await themeState();
+      if (await themeButton.count() > 0) {
+        await themeButton.focus();
+        await page.keyboard.press('Enter');
+      } else {
+        const options = await themeSelect.locator('option').evaluateAll((nodes) => nodes.map((node) => ({ value: node.value, label: node.textContent.trim() })));
+        const target = options.find((option) => /dark/i.test(`${option.value} ${option.label}`)) ?? options[1];
+        await themeSelect.selectOption(target.value);
+      }
+      await page.waitForTimeout(150);
+      const afterTheme = await themeState();
+      const changed = JSON.stringify(beforeTheme) !== JSON.stringify(afterTheme);
+      add('theme.user-override', changed ? 'passed' : 'failed', `scheme ${beforeTheme.scheme || 'unset'} -> ${afterTheme.scheme || 'unset'}; data-theme ${beforeTheme.dataTheme || 'none'} -> ${afterTheme.dataTheme || 'none'}; aria-pressed: ${afterTheme.pressed}; status: ${afterTheme.status.trim() || 'none'}`, 'The control may be a button or a select; a theme status message is not required.');
       try {
         await page.reload({ waitUntil: 'load' });
-        const persisted = await page.evaluate(() => document.documentElement.style.colorScheme);
-        add('theme.persistence', persisted === afterTheme.scheme ? 'passed' : 'failed', `after reload: ${persisted || 'unset'}`, 'Persistence depends on storage being available; file:// storage can be restricted.');
+        const persisted = await themeState();
+        const persistedTheme = Boolean(persisted.scheme || persisted.dataTheme) && ((persisted.scheme === afterTheme.scheme && persisted.scheme !== '') || (persisted.dataTheme === afterTheme.dataTheme && persisted.body === afterTheme.body));
+        add('theme.persistence', persistedTheme ? 'passed' : 'failed', `after reload: scheme ${persisted.scheme || 'unset'}, data-theme ${persisted.dataTheme || 'none'}, background ${persisted.body}`, 'Persistence depends on storage being available; file:// storage can be restricted.');
       } catch (error) {
         add('theme.persistence', 'not-tested', `Reload failed: ${String(error.message ?? error).split('\n')[0]}`);
       }
