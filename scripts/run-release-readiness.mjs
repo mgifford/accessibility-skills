@@ -74,6 +74,12 @@ function axe(file) {
 }
 const originalAxe = axe(path.join(outDir, 'page.original.html'));
 const resultAxe = axe(path.join(outDir, 'page.html'));
+function keyboard(file) {
+  const result = spawnSync(process.execPath, [path.join(repoRoot, 'scripts/check-page-keyboard.mjs'), '--file', file, '--json'], { cwd: repoRoot, encoding: 'utf8' });
+  try { return JSON.parse(result.stdout); } catch { return { error: result.stderr.trim() || 'keyboard observation could not run' }; }
+}
+const originalKeyboard = keyboard(path.join(outDir, 'page.original.html'));
+const resultKeyboard = keyboard(path.join(outDir, 'page.html'));
 const originalIds = new Set((originalAxe.violations ?? []).map((item) => item.id));
 const resultIds = new Set((resultAxe.violations ?? []).map((item) => item.id));
 
@@ -100,6 +106,30 @@ const record = {
     newViolationIds: [...resultIds].filter((id) => !originalIds.has(id)),
     resolvedViolationIds: [...originalIds].filter((id) => !resultIds.has(id)),
     note: 'Automated axe observation only; a clean scan is not a conformance result.',
+  },
+  keyboard: {
+    original: {
+      headingJump: originalKeyboard.headingJump,
+      skipLinkFocusMoved: originalKeyboard.skipLink?.focusMoved,
+      unnamedControls: originalKeyboard.unnamedControls,
+      focusIndicators: originalKeyboard.focusIndicators,
+    },
+    result: {
+      headingJump: resultKeyboard.headingJump,
+      skipLinkFocusMoved: resultKeyboard.skipLink?.focusMoved,
+      unnamedControls: resultKeyboard.unnamedControls,
+      focusIndicators: resultKeyboard.focusIndicators,
+    },
+    changed: JSON.stringify({
+      headingJump: originalKeyboard.headingJump,
+      skipLinkFocusMoved: originalKeyboard.skipLink?.focusMoved,
+      unnamedControls: originalKeyboard.unnamedControls,
+    }) !== JSON.stringify({
+      headingJump: resultKeyboard.headingJump,
+      skipLinkFocusMoved: resultKeyboard.skipLink?.focusMoved,
+      unnamedControls: resultKeyboard.unnamedControls,
+    }),
+    note: 'Keyboard observation only; not a complete journey or AT result.',
   },
   artifacts: { response: 'response.md', page: 'page.html', original: 'page.original.html', prompt: 'prompt.txt' },
   limitations: [

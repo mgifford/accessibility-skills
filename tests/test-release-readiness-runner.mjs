@@ -32,6 +32,9 @@ test('the release runner records response, page state and release dimensions', (
     assert.equal(record.axe.original.violations, 0);
     assert.equal(record.axe.result.violations, 0);
     assert.deepEqual(record.axe.newViolationIds, []);
+    assert.equal(record.keyboard.original.headingJump, true);
+    assert.equal(record.keyboard.result.headingJump, true);
+    assert.equal(record.keyboard.changed, false);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
