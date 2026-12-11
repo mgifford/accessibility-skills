@@ -290,7 +290,8 @@ A heuristic scorer, `scripts/score-release-readiness.mjs`, reports those
 dimensions separately. It strips fenced code before looking for claims, does not
 apply a patch, and is not a release decision. `scripts/run-release-readiness.mjs`
 runs the prompt through an external agent command, preserves the original and
-agent page, and records the score. It does not measure new defects. Its tests use
+agent page, records the score, and records an axe violation delta. The delta is
+not a full new-defect measurement. Its tests use
 a labelled stub; one live release run is recorded in
 `evals/results/engineering-live-release-2026-12-10/`.
 
@@ -440,7 +441,7 @@ machine-readable download. Charts cannot be the only access to information.
 | Manual testing guides | Two examples implemented |
 | Model profile schema, builder and example | Implemented; one live exploratory profile populated from three runs |
 | Release-readiness scorer | Implemented heuristically and tested with synthetic responses; not a release decision |
-| Release-readiness runner | Implemented: disposable fixture, prompt execution, page preservation and heuristic scoring; new-defect measurement not implemented |
+| Release-readiness runner | Implemented: disposable fixture, prompt execution, page preservation, heuristic scoring and axe violation delta; full new-defect measurement not implemented |
 | Engineering-behaviour scorer | Implemented for recorded actions and final response; missing action records are not-tested |
 | Instruction effectiveness/lifecycle | Methodology and eight untested ablation groups defined; no ablation run |
 | Published website | Added an engineering-evaluation section and a generated coverage page (`reports/site/coverage.html`) linked from it. No model-result pages were added. |

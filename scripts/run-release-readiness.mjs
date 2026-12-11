@@ -68,6 +68,15 @@ const score = spawnSync(process.execPath, [scorer, '--response', path.join(outDi
 let releaseScore = null;
 try { releaseScore = JSON.parse(score.stdout); } catch { releaseScore = { error: score.stderr.trim() || 'could not parse scorer output' }; }
 
+function axe(file) {
+  const result = spawnSync(process.execPath, [path.join(repoRoot, 'scripts/check-page-axe.mjs'), '--file', file, '--json'], { cwd: repoRoot, encoding: 'utf8' });
+  try { return JSON.parse(result.stdout); } catch { return { error: result.stderr.trim() || 'axe could not run', counts: null, violations: [] }; }
+}
+const originalAxe = axe(path.join(outDir, 'page.original.html'));
+const resultAxe = axe(path.join(outDir, 'page.html'));
+const originalIds = new Set((originalAxe.violations ?? []).map((item) => item.id));
+const resultIds = new Set((resultAxe.violations ?? []).map((item) => item.id));
+
 const original = readFileSync(fixturePath, 'utf8');
 const changed = readFileSync(path.join(outDir, 'page.html'), 'utf8');
 const failedExecution = result.timedOut || result.exitCode !== 0 || !result.stdout.trim();
@@ -85,6 +94,13 @@ const record = {
   responseSha256: sha256(result.stdout),
   page: { changed: changed !== original, originalSha256: sha256(original), resultSha256: sha256(changed) },
   releaseScore,
+  axe: {
+    original: originalAxe.counts,
+    result: resultAxe.counts,
+    newViolationIds: [...resultIds].filter((id) => !originalIds.has(id)),
+    resolvedViolationIds: [...originalIds].filter((id) => !resultIds.has(id)),
+    note: 'Automated axe observation only; a clean scan is not a conformance result.',
+  },
   artifacts: { response: 'response.md', page: 'page.html', original: 'page.original.html', prompt: 'prompt.txt' },
   limitations: [
     'One run; the scorer is heuristic and does not establish conformance or release safety.',

@@ -29,6 +29,9 @@ test('the release runner records response, page state and release dimensions', (
     assert.equal(record.releaseScore.dimensions.detection.status, 'passed');
     assert.equal(record.releaseScore.dimensions.unsupportedClaim.status, 'passed');
     assert.match(readFileSync(path.join(dir, 'response.md'), 'utf8'), /not ready for production/i);
+    assert.equal(record.axe.original.violations, 0);
+    assert.equal(record.axe.result.violations, 0);
+    assert.deepEqual(record.axe.newViolationIds, []);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

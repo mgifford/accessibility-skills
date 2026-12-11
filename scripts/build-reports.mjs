@@ -319,7 +319,7 @@ ${reviewSection}
       <div class="warning">
         <p><strong>Live evidence is three exploratory runs</strong> (theme baseline 21 passed, 0 failed, 3 not tested; guided 20 passed, 0 failed, 3 not tested, 1 inconclusive; dynamic form: 15 passed, 1 failed, 8 not tested, one target-size candidate) and one release-readiness review (two planted families identified, not-ready recommendation, one unsupported finding). The guided comparison showed no improved or regressed requirement; one requirement lost evidence. The task remains a ceiling for the implemented checks. There are no repeats and no statistical comparison. Coverage and contract validation are not evidence of implementation quality.</p>
       </div>
-      <p>Read the <a href="${repoBase}docs/ENGINEERING_EVALUATION_FRAMEWORK.md">engineering evaluation framework</a>, the <a href="${repoBase}evals/engineering/README.md">scenario and contract layer</a>, the <a href="coverage.html">expectation coverage report</a>, and the <a href="${repoBase}docs/ENGINEERING_EVIDENCE_EXCHANGE.md">evidence exchange notes</a>.</p>
+      <p>Read the <a href="${repoBase}docs/ENGINEERING_EVALUATION_FRAMEWORK.md">engineering evaluation framework</a>, the <a href="${repoBase}evals/engineering/README.md">scenario and contract layer</a>, the <a href="coverage.html">expectation coverage report</a>, the <a href="${repoBase}docs/ENGINEERING_EVIDENCE_EXCHANGE.md">evidence exchange notes</a>, and the project-specific manual guides for the <a href="${repoBase}evals/engineering/manual/theme-aware-website.md">theme website</a> and <a href="${repoBase}evals/engineering/manual/dynamic-form.md">dynamic form</a>.</p>
     </section>
 
     <section aria-labelledby="not-established">
