@@ -12,7 +12,7 @@ a conformance claim.
   review, confirmation; local CSS/JS; no dependencies).
 - Prompt: `prompt.txt`; the scenario prompt plus isolation instructions. Both
   hashes are recorded in `run.json`.
-- Evaluation: **15 passed, 0 failed, 9 not tested, 1 not applicable, 2
+- Evaluation: **20 passed, 0 failed, 4 not tested, 1 not applicable, 2
   inconclusive** by the implemented form subset.
 - Combined profile:
   `../../engineering/profiles/live-deepseek-flash-2026-12-10.json`.

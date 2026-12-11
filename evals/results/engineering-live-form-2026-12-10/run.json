@@ -46,9 +46,9 @@
     "status": "executed-subset",
     "report": "evaluation-report.json",
     "summary": {
-      "passed": 15,
+      "passed": 20,
       "failed": 0,
-      "notTested": 9,
+      "notTested": 4,
       "notApplicable": 1,
       "inconclusive": 2
     }

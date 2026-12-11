@@ -14,8 +14,8 @@ node scripts/coverage-by-run.mjs \
 |---|---:|---:|---:|---:|---:|---:|
 | Theme baseline | 24 | 21 | 0 | 3 | 0 | 0 |
 | Theme guided | 24 | 20 | 0 | 3 | 0 | 1 |
-| Form guided | 27 | 17 | 0 | 9 | 1 | 0 |
-| Form guided repeat | 27 | 15 | 0 | 9 | 1 | 2 |
+| Form guided | 27 | 20 | 0 | 4 | 1 | 2 |
+| Form guided repeat | 27 | 18 | 0 | 5 | 1 | 3 |
 
 Coverage means the requirement appears in the evaluation with a status. It is not
 implementation evidence. Missing statuses are recorded as `not-tested`.

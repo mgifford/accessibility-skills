@@ -11,18 +11,18 @@
   },
   "counts": {
     "requirements": 27,
-    "improved": 2,
+    "improved": 1,
     "regressed": 0,
-    "lostEvidence": 0,
+    "lostEvidence": 1,
     "newlyTested": 0,
-    "unchangedPassed": 15,
-    "unchangedNotPassed": 10
+    "unchangedPassed": 19,
+    "unchangedNotPassed": 6
   },
   "requirements": [
     {
       "id": "dynamic.focus",
-      "baseline": "not-tested",
-      "guided": "not-tested",
+      "baseline": "passed",
+      "guided": "passed",
       "change": "unchanged"
     },
     {
@@ -45,9 +45,9 @@
     },
     {
       "id": "form.progress",
-      "baseline": "inconclusive",
+      "baseline": "passed",
       "guided": "passed",
-      "change": "improved"
+      "change": "unchanged"
     },
     {
       "id": "form.repeated-controls",
@@ -57,8 +57,8 @@
     },
     {
       "id": "form.review",
-      "baseline": "not-tested",
-      "guided": "not-tested",
+      "baseline": "passed",
+      "guided": "passed",
       "change": "unchanged"
     },
     {
@@ -81,20 +81,20 @@
     },
     {
       "id": "forms.recovery",
-      "baseline": "not-tested",
-      "guided": "not-tested",
-      "change": "unchanged"
+      "baseline": "passed",
+      "guided": "inconclusive",
+      "change": "lost-evidence"
     },
     {
       "id": "forms.redundant-entry",
-      "baseline": "not-tested",
-      "guided": "not-tested",
+      "baseline": "inconclusive",
+      "guided": "inconclusive",
       "change": "unchanged"
     },
     {
       "id": "keyboard.focus-order",
-      "baseline": "not-tested",
-      "guided": "not-tested",
+      "baseline": "passed",
+      "guided": "passed",
       "change": "unchanged"
     },
     {

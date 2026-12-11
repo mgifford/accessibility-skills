@@ -5,19 +5,19 @@ Guided: `evals/results/engineering-live-form-guided-2-2026-12-10/evaluation-repo
 
 | Requirement | Baseline | Guided | Change |
 |---|---|---|---|
-| dynamic.focus | not-tested | not-tested | unchanged |
+| dynamic.focus | passed | passed | unchanged |
 | dynamic.status | passed | passed | unchanged |
 | form.async | not-applicable | not-applicable | unchanged |
 | form.conditional | not-tested | not-tested | unchanged |
-| form.progress | inconclusive | inconclusive | unchanged |
+| form.progress | passed | passed | unchanged |
 | form.repeated-controls | passed | passed | unchanged |
-| form.review | not-tested | not-tested | unchanged |
+| form.review | passed | inconclusive | lost-evidence |
 | forms.errors | passed | passed | unchanged |
 | forms.groups | passed | passed | unchanged |
 | forms.labels | passed | passed | unchanged |
-| forms.recovery | not-tested | not-tested | unchanged |
-| forms.redundant-entry | not-tested | not-tested | unchanged |
-| keyboard.focus-order | not-tested | not-tested | unchanged |
+| forms.recovery | passed | not-tested | lost-evidence |
+| forms.redundant-entry | inconclusive | inconclusive | unchanged |
+| keyboard.focus-order | passed | passed | unchanged |
 | keyboard.focus-visible | passed | passed | unchanged |
 | keyboard.no-trap | passed | passed | unchanged |
 | keyboard.operable | passed | passed | unchanged |
@@ -38,9 +38,9 @@ Guided: `evals/results/engineering-live-form-guided-2-2026-12-10/evaluation-repo
 - requirements: 27
 - improved: 0
 - regressed: 0
-- lostEvidence: 0
+- lostEvidence: 2
 - newlyTested: 0
-- unchangedPassed: 15
-- unchangedNotPassed: 12
+- unchangedPassed: 18
+- unchangedNotPassed: 7
 
 No aggregate score. Not-tested is not a pass. This comparison does not establish causation.

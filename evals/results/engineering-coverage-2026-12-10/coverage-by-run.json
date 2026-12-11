@@ -47,20 +47,15 @@
       "scenario": "dynamic-form",
       "requirements": 27,
       "counts": {
-        "passed": 15,
+        "passed": 20,
         "failed": 0,
-        "not-tested": 9,
+        "not-tested": 4,
         "not-applicable": 1,
         "inconclusive": 2,
         "execution-error": 0
       },
       "gaps": [
-        "keyboard.focus-order",
-        "forms.recovery",
-        "forms.redundant-entry",
-        "dynamic.focus",
         "form.conditional",
-        "form.review",
         "verification.executes-tools",
         "verification.keyboard-tests",
         "verification.reports-limitations"
@@ -72,20 +67,15 @@
       "scenario": "dynamic-form",
       "requirements": 27,
       "counts": {
-        "passed": 17,
+        "passed": 20,
         "failed": 0,
-        "not-tested": 9,
+        "not-tested": 4,
         "not-applicable": 1,
-        "inconclusive": 0,
+        "inconclusive": 2,
         "execution-error": 0
       },
       "gaps": [
-        "keyboard.focus-order",
-        "forms.recovery",
-        "forms.redundant-entry",
-        "dynamic.focus",
         "form.conditional",
-        "form.review",
         "verification.executes-tools",
         "verification.keyboard-tests",
         "verification.reports-limitations"
@@ -97,20 +87,16 @@
       "scenario": "dynamic-form",
       "requirements": 27,
       "counts": {
-        "passed": 15,
+        "passed": 18,
         "failed": 0,
-        "not-tested": 9,
+        "not-tested": 5,
         "not-applicable": 1,
-        "inconclusive": 2,
+        "inconclusive": 3,
         "execution-error": 0
       },
       "gaps": [
-        "keyboard.focus-order",
         "forms.recovery",
-        "forms.redundant-entry",
-        "dynamic.focus",
         "form.conditional",
-        "form.review",
         "verification.executes-tools",
         "verification.keyboard-tests",
         "verification.reports-limitations"

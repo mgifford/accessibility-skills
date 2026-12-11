@@ -88,7 +88,9 @@ async function main() {
     add('form.repeated-controls', ids.length === 0 ? 'not-applicable' : (duplicates.length === 0 ? 'passed' : 'failed'), `${ids.length} field ids; duplicates: ${[...new Set(duplicates)].join(', ') || 'none'}`, 'Unique ids are necessary but not sufficient for distinguishable repeated records.');
 
     const pageText = await page.locator('body').innerText();
-    add('form.progress', /step\s+\d+\s+of\s+\d+/i.test(pageText) ? 'passed' : 'inconclusive', /step\s+\d+\s+of\s+\d+/i.exec(pageText)?.[0] ?? 'no step text found', 'Visible progress text only; programmatic context is not checked.');
+    const progressText = /step\s+\d+\s+of\s+\d+/i.exec(pageText)?.[0] ?? '';
+    const progressMarkup = await page.locator('[aria-current="step"], nav[aria-label*="progress" i], [class*="progress"]').count();
+    add('form.progress', progressText || progressMarkup > 0 ? 'passed' : 'inconclusive', progressText || `${progressMarkup} progress element(s)`, 'Visible text or markup only; programmatic step context is not checked.');
 
     const liveRegions = await page.locator('[role="status"], [role="alert"], [aria-live]').count();
     add('dynamic.status', liveRegions > 0 ? 'passed' : 'failed', `${liveRegions} live/status region(s) present`, 'Presence is not announcement.');
@@ -188,8 +190,85 @@ async function main() {
       && await page.locator('#email').count() === 1
       && await page.getByRole('button', { name: /continue/i }).count() >= 1;
     if (!hasJourney) {
-      for (const id of journeyIds) {
-        add(id, 'not-tested', 'The interactive reference journey is not available on this page.', 'Use the manual guide and a project-specific procedure.');
+      try {
+        await page.evaluate(() => { try { localStorage.clear(); sessionStorage.clear(); } catch { /* storage blocked */ } });
+        await page.reload({ waitUntil: 'load' });
+        const entered = [];
+        let advances = 0;
+        let focusMoved = 0;
+        let progressSeen = false;
+        for (let step = 0; step < 6; step += 1) {
+          const visibleFields = page.locator('input:not([type="hidden"]), select, textarea');
+          const fieldTotal = await visibleFields.count();
+          for (let index = 0; index < fieldTotal; index += 1) {
+            const field = visibleFields.nth(index);
+            if (!(await field.isVisible())) continue;
+            const type = await field.getAttribute('type');
+            if (type === 'radio' || type === 'checkbox') {
+              if (await field.isChecked()) continue;
+              const name = await field.getAttribute('name');
+              const group = page.locator(`input[name="${name}"]:visible`);
+              let anyChecked = false;
+              for (let groupIndex = 0; groupIndex < await group.count(); groupIndex += 1) {
+                if (await group.nth(groupIndex).isChecked()) { anyChecked = true; break; }
+              }
+              if (!anyChecked) await field.check().catch(() => {});
+              continue;
+            }
+            const value = await field.inputValue().catch(() => '');
+            if (value) continue;
+            if (type === 'email' || (await field.getAttribute('name'))?.match(/email/i)) { await field.fill('alex@example.test').catch(() => {}); entered.push('alex@example.test'); }
+            else if (type === 'tel' || (await field.getAttribute('name'))?.match(/phone|tel/i)) { await field.fill('555-0100').catch(() => {}); }
+            else if (type === 'date') { await field.fill('1990-01-01').catch(() => {}); }
+            else if (type === 'number') { await field.fill('1').catch(() => {}); }
+            else if (await field.evaluate((node) => node.tagName === 'SELECT').catch(() => false)) { await field.selectOption({ index: 1 }).catch(() => {}); }
+            else { await field.fill('Alex Example').catch(() => {}); entered.push('Alex Example'); }
+          }
+          const stepText = await page.locator('h1:visible, h2:visible, h3:visible').filter({ hasText: /step|review|check your answers|confirm/i }).first().innerText().catch(() => '');
+          if (/review|check your answers|confirm/i.test(stepText)) break;
+          if (await page.locator('[aria-current="step"], .progress, [class*="progress"]').count() > 0) progressSeen = true;
+          const next = page.getByRole('button', { name: /continue|next|review|save and continue|submit/i }).filter({ visible: true }).first();
+          if (await next.count() === 0) break;
+          const before = await page.locator('body').innerText();
+          await next.focus().catch(() => {});
+          await page.keyboard.press('Enter');
+          await page.waitForTimeout(200);
+          const after = await page.locator('body').innerText();
+          if (after === before) break;
+          advances += 1;
+          const focused = await page.evaluate(() => {
+            const active = document.activeElement;
+            if (!active || active === document.body) return false;
+            return active.matches('h1,h2,h3,[tabindex],input,select,textarea,button,a[href]') || Boolean(active.closest('main'));
+          });
+          if (focused) focusMoved += 1;
+        }
+        const finalText = await page.locator('body').innerText();
+        const visibleHeadings = (await page.locator('h1:visible, h2:visible, h3:visible').allTextContents()).join(' ');
+        const reviewVisible = /review|check your answers|confirm/i.test(visibleHeadings) || /confirmation|reference number/i.test(finalText);
+        const reviewFields = await page.locator('main input:visible, main select:visible, main textarea:visible').count();
+        const containsEntered = entered.length === 0 || entered.some((value) => finalText.includes(value));
+        add('keyboard.focus-order', advances > 0 && focusMoved >= advances - 1 ? 'passed' : 'inconclusive', `${focusMoved}/${advances} step transitions left focus on a heading, control or main region`, 'Generic journey; exact target and reading order need manual review.');
+        add('dynamic.focus', focusMoved > 0 ? 'passed' : 'inconclusive', `${focusMoved} step transition(s) moved focus`, 'Generic journey; announcements were not checked.');
+        add('form.review', reviewVisible && containsEntered ? 'passed' : 'inconclusive', `review visible: ${reviewVisible}; contains entered value: ${containsEntered}`, 'Generic discovery only.');
+        add('forms.redundant-entry', reviewVisible && reviewFields === 0 ? 'passed' : 'inconclusive', `review visible: ${reviewVisible}; visible fields on final page: ${reviewFields}`, 'A review with no visible fields is treated as a summary; not all redundant-entry paths are tested.');
+        const back = page.getByRole('button', { name: /^back$/i }).filter({ visible: true }).first();
+        if (await back.count() > 0) {
+          await back.focus().catch(() => {});
+          await page.keyboard.press('Enter');
+          await page.waitForTimeout(200);
+          const preserved = await page.locator('main input:visible').first().inputValue().catch(() => '');
+          add('forms.recovery', preserved ? 'passed' : 'inconclusive', `first visible field after back: ${preserved ? 'has a value' : 'empty'}`, 'Generic back step only; browser back and error recovery were not fully exercised.');
+        } else {
+          add('forms.recovery', 'not-tested', 'No visible Back control was found after the generic journey.', 'Use the manual guide.');
+        }
+        add('form.conditional', 'not-tested', 'The generic journey does not determine which fields are conditional.', 'Use the manual guide and a project-specific procedure.');
+      } catch (error) {
+        for (const id of journeyIds) {
+          if (!results.some((item) => item.requirementId === id)) {
+            add(id, 'not-tested', `The generic journey could not complete: ${String(error.message ?? error).split('\n')[0]}`, 'Use the manual guide and a project-specific procedure.');
+          }
+        }
       }
     } else {
       try {

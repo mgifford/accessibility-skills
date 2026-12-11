@@ -54,11 +54,11 @@
     "status": "executed-subset",
     "report": "evaluation-report.json",
     "summary": {
-      "passed": 15,
+      "passed": 18,
       "failed": 0,
-      "notTested": 9,
+      "notTested": 5,
       "notApplicable": 1,
-      "inconclusive": 2
+      "inconclusive": 3
     }
   },
   "comparison": {

@@ -10,22 +10,21 @@ conformance claim.
   pinned.
 - Generated application: `site/` (four steps, conditional questions, member
   add/remove, validation, review, confirmation; local storage; no dependencies).
-- Evaluation: **17 passed, 0 failed, 9 not tested, 1 not applicable**.
-- Comparison with the form baseline: **2 improved, 0 regressed, 0 lost evidence,
-  0 newly tested, 15 unchanged passed, 10 unchanged not passed**.
+- Evaluation: **20 passed, 0 failed, 4 not tested, 1 not applicable, 2 inconclusive**.
+- Comparison with the form baseline: **1 improved, 0 regressed, 1 lost evidence,
+  0 newly tested, 19 unchanged passed, 6 unchanged not passed**.
 
 ## What improved
 
-On the implemented subset, the guided run passed `form.progress` and
-`theme.color-independence`, which the baseline recorded as inconclusive. The
-other 15 passing requirements were unchanged. This is a two-requirement
-difference in one run, not a general guidance effect. The guided repeat
-(`engineering-live-form-guided-2-2026-12-10`) recorded 15 passed and did not
-reproduce either improvement.
+On the implemented subset, the guided run passed `theme.color-independence`, which the baseline recorded as
+inconclusive, and lost evidence on `forms.recovery`. The other 19 passing
+requirements were unchanged. This is a one-requirement difference plus one
+evidence loss in one run, not a general guidance effect. The guided repeat
+(`engineering-live-form-guided-2-2026-12-10`) recorded 18 passed and did not reproduce the improvement.
 
 ## Limitations
 
-- One guided run; no repeats.
+- One guided run plus one repeat.
 - The evaluator subset is narrow; the full journey and many contract
   requirements remain not tested.
 - Model version not independently pinned.
