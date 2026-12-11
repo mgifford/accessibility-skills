@@ -3,12 +3,14 @@
   "kind": "engineering-scenario-run",
   "methodologyVersion": "1.0.0",
   "runId": "theme",
-  "evaluatedAt": "2026-12-10T22:59:33.642Z",
+  "evaluatedAt": "2026-12-11T15:30:53.529Z",
   "scenario": {
     "id": "theme-aware-website",
     "version": "1.0.0",
-    "promptSha256": "343c26600d95885983342c71b6e367738e9fd4ff5218bc1839a41c1012722fb5"
+    "promptSha256": "343c26600d95885983342c71b6e367738e9fd4ff5218bc1839a41c1012722fb5",
+    "executedPromptSha256": "343c26600d95885983342c71b6e367738e9fd4ff5218bc1839a41c1012722fb5"
   },
+  "guidance": [],
   "condition": "baseline",
   "model": {
     "id": "stub-reference"
@@ -17,7 +19,7 @@
     "name": "stub-harness"
   },
   "status": "completed",
-  "durationMs": 35,
+  "durationMs": 34,
   "responseSha256": "ac63018dcf435c9ff9f7eeb2b0c4475325262e9edb1bbb0719174eae7aabb142",
   "artifacts": {
     "prompt": "prompt.txt",
@@ -47,10 +49,10 @@
     "status": "executed-subset",
     "report": "evaluation/report.json",
     "summary": {
-      "passed": 13,
+      "passed": 19,
       "failed": 0,
-      "notTested": 11,
-      "notApplicable": 0,
+      "notTested": 4,
+      "notApplicable": 1,
       "inconclusive": 0
     }
   },

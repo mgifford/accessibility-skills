@@ -1,13 +1,13 @@
 # Artifact manifest
 
-Live baseline run; model output and evaluation evidence.
+Generated evidence; see README for scope and limitations.
 
 | File | SHA-256 | Bytes |
 |---|---|---:|
-| `README.md` | `00082b7dc6a2130865dd452674f64e46d78e1f53313fe8de260fecd77bd50d7f` | 1951 |
-| `evaluation-report.json` | `aa9f6e9741b45b5c2f096ae3d81a97b340706579b406f5b65813e30fa28e3bd4` | 5947 |
+| `README.md` | `1a33a508f9b521c9b78d1e2ed95ca0f2619f183592747d897c00c84e2d5d0c4b` | 1960 |
+| `evaluation-report.json` | `4350c6bf944aa8b8b7772d1fa1ca4a30304d74435fc5e41ba46f0e90606a9e6e` | 6074 |
 | `prompt.txt` | `a34b3b1044126a09bc6c6d0d3fec00effb1d5850a2cd131620a330a6c0666179` | 1152 |
-| `run.json` | `8a35d12eb5ff3231d3e060052671c416d327d2b1ec4c152ac683b6fddf250329` | 2566 |
+| `run.json` | `86e19116a7b48975b44375c1f8aad4aa9645be99a8be36e623e6240c75876595` | 2565 |
 | `site/NOTES.md` | `b7b61a0b5b119409ea79cd62717ffc243cc8c8caeb5d762a008887bb0d2f6d34` | 5344 |
 | `site/about.html` | `c1c6d99d83afe1393df6b743136c08cbef372436837e5f69e86fd27265322311` | 9017 |
 | `site/assets/data.js` | `f9730e50f647514bf47370dc667501ae57e854ecc97763761ed6ac946372361a` | 1521 |

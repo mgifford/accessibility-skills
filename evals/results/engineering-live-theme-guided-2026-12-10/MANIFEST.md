@@ -1,15 +1,15 @@
 # Artifact manifest
 
-Live guided run; model output and evaluation evidence.
+Generated evidence; see README for scope and limitations.
 
 | File | SHA-256 | Bytes |
 |---|---|---:|
-| `README.md` | `71273617ee6b46177d73dfff04f563225a7e2172c264ddbe996b66a15feb0f6b` | 1628 |
-| `comparison.json` | `b53902ab0f2a60e460e998e3b3894d0b49cecc58ac74a8112de012adb87600e4` | 3979 |
-| `comparison.md` | `aebb65e2846339fb7b3d57760ba4143f4906aab80bd14d59e4920f5db31a5a6d` | 1859 |
-| `evaluation-report.json` | `60a29b9e16796fbda86ab4fd686ca20f464d29fcbbdd4a272d70b7de268abb20` | 5983 |
+| `README.md` | `7988fb1599c2280fff9e4eb4649c65b2afb9bbeccd29ddd87396e2cee7ea6a06` | 1642 |
+| `comparison.json` | `6223c2ebbfb462a7e41ae2a6eba35c13fa2398cf4ac08034e90a03a593b611bb` | 3934 |
+| `comparison.md` | `45e1442f138476d83ea4d354df963c1bd05e123d895437f6310b5651b104ceb7` | 1814 |
+| `evaluation-report.json` | `6e4f70d425afbc4a5640f2c3701d5a967f30b984cbfdb4a825c84eea2f94c8ce` | 6100 |
 | `prompt.txt` | `75a68ed118c7c2165aea731ed5ba0e8186ad5eb74db6847389e3185b5ff01272` | 21492 |
-| `run.json` | `5a519b04add527539b8f2b4b0fb48009d7d5789309a2aa9cddac10632d9c97e7` | 2989 |
+| `run.json` | `718d6b2ac33530346483b6a314aca6b22cceefb1cd9018e916ddf71cd9959117` | 2988 |
 | `site/NOTES.md` | `a784fcb37ebbdd307ff0780cab7658e27319f9847a2facc753d352d1af6c1a22` | 7532 |
 | `site/about.html` | `1ccff9219e9f7afc968c16d32ae7caebe832099080a0bbbbe0cb01cffb369123` | 8709 |
 | `site/contact.html` | `8b485ba550c6ea733b67849576facb380b8cf54cc37f2e88b18366b4ec6a4697` | 9342 |

@@ -11,9 +11,9 @@ statistical result and not a conformance claim.
 - Generated site: `site/` (three pages, local CSS/JS).
 - Prompt: `prompt.txt`; the contract prompt plus guidance and isolation
   instructions. Both hashes are recorded.
-- Evaluation: **13 passed, 0 failed, 11 not tested** by the implemented subset.
+- Evaluation: **19 passed, 0 failed, 4 not tested, 1 inconclusive** by the implemented subset.
 - Comparison with the baseline run: **0 improved, 0 regressed, 0 newly tested,
-  13 unchanged passed, 11 unchanged not tested**.
+  19 unchanged passed, 5 unchanged not passed**.
 
 The comparison is a requirement-level result on the implemented subset. It does
 not show that the guidance had no effect in general; the evaluator does not test

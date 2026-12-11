@@ -14,14 +14,14 @@
     "improved": 0,
     "regressed": 0,
     "newlyTested": 0,
-    "unchangedPassed": 13,
-    "unchangedNotPassed": 11
+    "unchangedPassed": 19,
+    "unchangedNotPassed": 5
   },
   "requirements": [
     {
       "id": "dynamic.status",
-      "baseline": "not-tested",
-      "guided": "not-tested",
+      "baseline": "passed",
+      "guided": "passed",
       "change": "unchanged"
     },
     {
@@ -32,14 +32,14 @@
     },
     {
       "id": "forms.labels",
-      "baseline": "not-tested",
-      "guided": "not-tested",
+      "baseline": "passed",
+      "guided": "passed",
       "change": "unchanged"
     },
     {
       "id": "keyboard.focus-order",
-      "baseline": "not-tested",
-      "guided": "not-tested",
+      "baseline": "passed",
+      "guided": "passed",
       "change": "unchanged"
     },
     {
@@ -50,14 +50,14 @@
     },
     {
       "id": "keyboard.operable",
-      "baseline": "not-tested",
-      "guided": "not-tested",
+      "baseline": "passed",
+      "guided": "passed",
       "change": "unchanged"
     },
     {
       "id": "media.icon-visibility",
-      "baseline": "not-tested",
-      "guided": "not-tested",
+      "baseline": "passed",
+      "guided": "passed",
       "change": "unchanged"
     },
     {
@@ -68,8 +68,8 @@
     },
     {
       "id": "names.links",
-      "baseline": "not-tested",
-      "guided": "not-tested",
+      "baseline": "passed",
+      "guided": "passed",
       "change": "unchanged"
     },
     {
@@ -92,8 +92,8 @@
     },
     {
       "id": "theme.color-independence",
-      "baseline": "not-tested",
-      "guided": "not-tested",
+      "baseline": "inconclusive",
+      "guided": "inconclusive",
       "change": "unchanged"
     },
     {

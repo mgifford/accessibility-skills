@@ -26,8 +26,8 @@ function evaluate(site) {
 test('the reference fixture passes the implemented assertions and reports the rest as not-tested', () => {
   const report = evaluate(reference);
   assert.equal(report.summary.failed, 0);
-  assert.ok(report.summary.passed >= 8);
-  assert.ok(report.summary.notTested >= 10);
+  assert.ok(report.summary.passed >= 18);
+  assert.ok(report.summary.notTested >= 3);
   const ids = report.assertions.map((item) => item.requirementId);
   for (const id of ['structure.landmarks', 'structure.language', 'names.controls', 'theme.contrast', 'theme.reflow']) {
     assert.ok(ids.includes(id), id);

@@ -13,7 +13,7 @@ statistical result and not a conformance claim.
 - Prompt: `prompt.txt`; it is the scenario prompt plus isolation instructions.
   The executed prompt hash is recorded in `run.json`; the contract prompt hash is
   also recorded because the two differ.
-- Result: **13 passed, 0 failed, 11 not tested** by the implemented theme subset.
+- Result: **19 passed, 0 failed, 4 not tested, 1 inconclusive** by the implemented theme subset.
 - Profile: `../../engineering/profiles/live-deepseek-flash-2026-12-10.json`.
 
 The generated site passed the implemented checks for landmarks, language,

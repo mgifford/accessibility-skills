@@ -46,11 +46,11 @@
     "status": "executed-subset",
     "report": "evaluation-report.json",
     "summary": {
-      "passed": 13,
+      "passed": 19,
       "failed": 0,
-      "notTested": 11,
+      "notTested": 4,
       "notApplicable": 0,
-      "inconclusive": 0
+      "inconclusive": 1
     }
   },
   "manualRequirements": [

@@ -2,8 +2,8 @@
   "schemaVersion": "1.0.0",
   "kind": "engineering-site-evaluation",
   "scenario": "theme-aware-website",
-  "entry": "evals/results/engineering-live-theme-2026-12-10/site/index.html",
-  "evaluatedAt": "2026-12-10T22:59:13.081Z",
+  "entry": "site/index.html",
+  "evaluatedAt": "2026-12-11T15:30:44.686Z",
   "assertions": [
     {
       "requirementId": "structure.landmarks",
@@ -62,13 +62,13 @@
     {
       "requirementId": "theme.user-override",
       "status": "passed",
-      "detail": "scheme light -> dark; aria-pressed: true; status: none",
-      "limitations": "The control label is matched by theme/dark/light/appearance; a theme status message is not required."
+      "detail": "scheme light -> dark; data-theme light -> dark; aria-pressed: true; status: none",
+      "limitations": "The control may be a button or a select; a theme status message is not required."
     },
     {
       "requirementId": "theme.persistence",
       "status": "passed",
-      "detail": "after reload: dark",
+      "detail": "after reload: scheme dark, data-theme dark, background rgb(16, 21, 18)",
       "limitations": "Persistence depends on storage being available; file:// storage can be restricted."
     },
     {
@@ -85,48 +85,48 @@
     },
     {
       "requirementId": "names.links",
-      "status": "not-tested",
-      "detail": "This evaluator does not implement the assertion.",
-      "limitations": "See the contract and manual guide."
+      "status": "passed",
+      "detail": "13/13 links have an accessible name",
+      "limitations": "Purpose in context is not judged by this check."
     },
     {
       "requirementId": "keyboard.operable",
-      "status": "not-tested",
-      "detail": "This evaluator does not implement the assertion.",
-      "limitations": "See the contract and manual guide."
+      "status": "passed",
+      "detail": "12/12 tab steps kept focus on a control",
+      "limitations": "Reachability only; activation and the whole journey are not tested."
     },
     {
       "requirementId": "keyboard.focus-order",
-      "status": "not-tested",
-      "detail": "This evaluator does not implement the assertion.",
-      "limitations": "See the contract and manual guide."
+      "status": "passed",
+      "detail": "tab sequence 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12; wrap count 0",
+      "limitations": "DOM order comparison only; dynamic focus changes need manual review."
     },
     {
       "requirementId": "forms.labels",
-      "status": "not-tested",
-      "detail": "This evaluator does not implement the assertion.",
-      "limitations": "See the contract and manual guide."
-    },
-    {
-      "requirementId": "forms.errors",
-      "status": "not-tested",
-      "detail": "This evaluator does not implement the assertion.",
-      "limitations": "See the contract and manual guide."
+      "status": "passed",
+      "detail": "5/5 visible fields across 3 HTML page(s) have an accessible name",
+      "limitations": "All local HTML pages in the site directory were inspected."
     },
     {
       "requirementId": "dynamic.status",
-      "status": "not-tested",
-      "detail": "This evaluator does not implement the assertion.",
-      "limitations": "See the contract and manual guide."
+      "status": "passed",
+      "detail": "1 live/status region(s) across 3 HTML page(s)",
+      "limitations": "Presence is not announcement."
     },
     {
       "requirementId": "theme.color-independence",
-      "status": "not-tested",
-      "detail": "This evaluator does not implement the assertion.",
-      "limitations": "See the contract and manual guide."
+      "status": "inconclusive",
+      "detail": "no visible status text to inspect",
+      "limitations": "Text alongside colour is necessary but not sufficient."
     },
     {
       "requirementId": "media.icon-visibility",
+      "status": "passed",
+      "detail": "0/17 visible SVG(s) lack aria-hidden or a named img role",
+      "limitations": "Decorative versus meaningful use needs human judgement."
+    },
+    {
+      "requirementId": "forms.errors",
       "status": "not-tested",
       "detail": "This evaluator does not implement the assertion.",
       "limitations": "See the contract and manual guide."
@@ -151,11 +151,11 @@
     }
   ],
   "summary": {
-    "passed": 13,
+    "passed": 19,
     "failed": 0,
-    "notTested": 11,
+    "notTested": 4,
     "notApplicable": 0,
-    "inconclusive": 0
+    "inconclusive": 1
   },
   "limitations": [
     "Reference fixture or generated site only; one browser.",

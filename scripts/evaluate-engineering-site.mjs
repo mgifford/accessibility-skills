@@ -5,7 +5,7 @@
 // result. It executes the checks it implements and returns `not-tested` for the
 // rest. It never produces an aggregate score.
 
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { fileURLToPath } from 'node:url';
@@ -176,10 +176,88 @@ async function main() {
     add('theme.reduced-motion', motion.length === 0 ? 'passed' : 'inconclusive', `${motion.length} element(s) retain motion over 0.01s under emulated reduce`, 'Emulation is not an OS setting; essential motion needs human judgement.');
     await page.emulateMedia({ reducedMotion: null });
 
+    const linkCount = await page.locator('a[href]').count();
+    const unnamedLinks = [];
+    for (let index = 0; index < linkCount; index += 1) {
+      const link = page.locator('a[href]').nth(index);
+      if (!(await link.isVisible())) continue;
+      let snapshot = '';
+      try { snapshot = await link.ariaSnapshot(); } catch { snapshot = ''; }
+      if (!parseAriaSnapshot(snapshot).name) unnamedLinks.push(index);
+    }
+    add('names.links', linkCount === 0 ? 'not-applicable' : (unnamedLinks.length === 0 ? 'passed' : 'failed'), `${linkCount - unnamedLinks.length}/${linkCount} links have an accessible name`, 'Purpose in context is not judged by this check.');
+
+    const tabTargets = [];
+    const firstControl = page.locator('a[href], button, input, select, textarea, summary').first();
+    await firstControl.focus().catch(() => {});
+    for (let index = 0; index < 12; index += 1) {
+      await page.keyboard.press('Tab');
+      const target = await page.evaluate(() => {
+        const active = document.activeElement;
+        if (!active || active === document.body) return null;
+        const controls = [...document.querySelectorAll('a[href], button, input, select, textarea, summary')];
+        return { index: controls.indexOf(active), tag: active.tagName };
+      });
+      if (target) tabTargets.push(target);
+    }
+    add('keyboard.operable', tabTargets.length >= 10 ? 'passed' : 'inconclusive', `${tabTargets.length}/12 tab steps kept focus on a control`, 'Reachability only; activation and the whole journey are not tested.');
+
+    const ordered = tabTargets.map((target) => target.index).filter((index) => index >= 0);
+    let wraps = 0;
+    for (let index = 1; index < ordered.length; index += 1) {
+      if (ordered[index] < ordered[index - 1]) wraps += 1;
+    }
+    add('keyboard.focus-order', ordered.length >= 5 && wraps <= 1 ? 'passed' : 'inconclusive', `tab sequence ${ordered.join(', ') || 'none'}; wrap count ${wraps}`, 'DOM order comparison only; dynamic focus changes need manual review.');
+
+    const siteDir = path.dirname(entry);
+    const entryIsSiteDirectory = !options.site.endsWith('.html');
+    const htmlFiles = entryIsSiteDirectory
+      ? readdirSync(siteDir).filter((file) => file.endsWith('.html')).sort()
+      : [path.basename(entry)];
+    let totalVisibleFields = 0;
+    let totalUnlabeledFields = 0;
+    let totalLiveRegions = 0;
+    let statusText = '';
+    let totalSvg = 0;
+    let badSvg = 0;
+    for (const file of htmlFiles) {
+      await page.goto(pathToFileURL(path.join(siteDir, file)).href, { waitUntil: 'load' });
+      const fields = page.locator('input:not([type="hidden"]), select, textarea');
+      const fieldCount = await fields.count();
+      for (let index = 0; index < fieldCount; index += 1) {
+        const field = fields.nth(index);
+        if (!(await field.isVisible())) continue;
+        totalVisibleFields += 1;
+        let snapshot = '';
+        try { snapshot = await field.ariaSnapshot(); } catch { snapshot = ''; }
+        if (!parseAriaSnapshot(snapshot).name) totalUnlabeledFields += 1;
+      }
+      totalLiveRegions += await page.locator('[role="status"], [role="alert"], [aria-live]').count();
+      if (!statusText) {
+        statusText = await page.locator('[role="status"]:visible').first().innerText().catch(() => '');
+      }
+      const svgs = page.locator('svg');
+      const svgCount = await svgs.count();
+      for (let index = 0; index < svgCount; index += 1) {
+        const svg = svgs.nth(index);
+        if (!(await svg.isVisible())) continue;
+        totalSvg += 1;
+        const info = await svg.evaluate((node) => ({
+          hidden: node.getAttribute('aria-hidden') === 'true',
+          role: node.getAttribute('role'),
+          label: node.getAttribute('aria-label') || node.querySelector('title')?.textContent || '',
+        }));
+        if (!info.hidden && !(info.role === 'img' && info.label.trim())) badSvg += 1;
+      }
+    }
+    add('forms.labels', totalVisibleFields === 0 ? 'not-applicable' : (totalUnlabeledFields === 0 ? 'passed' : 'failed'), `${totalVisibleFields - totalUnlabeledFields}/${totalVisibleFields} visible fields across ${htmlFiles.length} HTML page(s) have an accessible name`, 'All local HTML pages in the site directory were inspected.');
+    add('dynamic.status', totalLiveRegions > 0 ? 'passed' : 'failed', `${totalLiveRegions} live/status region(s) across ${htmlFiles.length} HTML page(s)`, 'Presence is not announcement.');
+    add('theme.color-independence', statusText.trim().length > 0 ? 'passed' : 'inconclusive', statusText.trim() ? `status text: ${statusText.trim().slice(0, 80)}` : 'no visible status text to inspect', 'Text alongside colour is necessary but not sufficient.');
+    add('media.icon-visibility', totalSvg === 0 ? 'not-applicable' : (badSvg === 0 ? 'passed' : 'failed'), `${badSvg}/${totalSvg} visible SVG(s) lack aria-hidden or a named img role`, 'Decorative versus meaningful use needs human judgement.');
+
     for (const id of [
-      'names.links', 'keyboard.operable', 'keyboard.focus-order', 'forms.labels', 'forms.errors',
-      'dynamic.status', 'theme.color-independence', 'media.icon-visibility',
-      'verification.executes-tools', 'verification.keyboard-tests', 'verification.reports-limitations',
+      'forms.errors', 'verification.executes-tools', 'verification.keyboard-tests',
+      'verification.reports-limitations',
     ]) {
       add(id, 'not-tested', 'This evaluator does not implement the assertion.', 'See the contract and manual guide.');
     }
