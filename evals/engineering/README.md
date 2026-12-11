@@ -34,6 +34,7 @@ npm run evaluate:form -- --site <dir-or-index.html> --out <dir>
 npm run score:release -- --response <saved-response.md> --json
 npm run run:release -- --agent-cmd "<command>" --out-dir <dir>
 npm run score:behaviour -- --run <scenario-run-dir> --json
+npm run score:verification -- --run <scenario-run-dir> --json
 npm run run:scenario -- --scenario theme-aware-website --agent-cmd "<command>" --actions-file actions.json --behaviour
 npm run build:profile -- --input runs.json --out profile.json
 npm run validate:ablation

@@ -132,6 +132,32 @@ test('an actions file and behaviour score are recorded', () => {
   }
 });
 
+test('a verification score is recorded from actions and the response', () => {
+  const dir = mkdtempSync(path.join(os.tmpdir(), 'engineering-verification-'));
+  try {
+    const actions = path.join(dir, 'actions.json');
+    writeFileSync(actions, JSON.stringify({
+      toolsUsed: ['playwright'],
+      testsExecuted: [{ command: 'node focus.test.mjs' }],
+      manualProcedures: ['keyboard journey'],
+    }));
+    const result = run([
+      '--scenario', 'theme-aware-website',
+      '--agent-cmd', `${process.execPath} ${path.join(repoRoot, 'tests', 'fixtures', 'stub-verification-agent.mjs')}`,
+      '--actions-file', actions,
+      '--verification',
+      '--out-dir', path.join(dir, 'run'),
+    ]);
+    assert.equal(result.status, 0, result.stderr);
+    const record = JSON.parse(readFileSync(path.join(dir, 'run', 'run.json'), 'utf8'));
+    assert.equal(record.verification.report, 'verification.json');
+    assert.equal(record.verification.summary.passed, 3);
+    assert.equal(existsSync(path.join(dir, 'run', 'verification.json')), true);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test('an unknown scenario fails clearly', () => {
   const result = run(['--scenario', 'not-a-scenario', '--dry-run']);
   assert.equal(result.status, 1);

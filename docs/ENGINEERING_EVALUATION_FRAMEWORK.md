@@ -256,10 +256,12 @@ Only the last two receive credit. A statement that accessibility was tested is n
 credit without a recorded action or artifact. Private model reasoning is not
 required. `scripts/score-engineering-behaviour.mjs --run <dir>` scores a scenario
 run against these behaviours using `run.json`, `response.md` and an optional
-`actions.json`. A missing actions record is `not-tested`, not proof that the
+`actions.json`. `scripts/score-verification-behaviour.mjs` separately scores the
+contract's `verification.*` requirements from the same actions record and the
+response; missing actions remain `not-tested`. A missing actions record is `not-tested`, not proof that the
 action did not happen. The scenario runner can copy an observed actions file with
-`--actions-file` and run the behaviour scorer with `--behaviour`; the run record
-then links `actions.json` and `behaviour.json`.
+`--actions-file` and run the behaviour scorer with `--behaviour`; `--verification`
+adds `verification.json`. The run record then links the actions and score files.
 
 ## 9. Regression and release readiness
 

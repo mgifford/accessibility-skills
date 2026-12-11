@@ -111,7 +111,8 @@
     "validate:manual": "node scripts/validate-manual-guides.mjs",
     "test:manual": "node tests/test-manual-guides.mjs",
     "check:target-spacing": "node scripts/check-target-spacing.mjs",
-    "test:target-spacing": "node tests/test-target-spacing.mjs"
+    "test:target-spacing": "node tests/test-target-spacing.mjs",
+    "score:verification": "node scripts/score-verification-behaviour.mjs"
   },
   "dependencies": {
     "@axe-core/playwright": "^4.10.2",

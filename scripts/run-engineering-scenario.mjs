@@ -35,6 +35,7 @@ function parseArgs(argv) {
     guidanceFiles: [],
     actionsFile: null,
     behaviour: false,
+    verification: false,
     agentCmd: null,
     outDir: null,
     model: 'not-recorded',
@@ -56,6 +57,7 @@ function parseArgs(argv) {
       case '--guidance-file': options.guidanceFiles.push(take(index, token)); if (!token.includes('=')) index += 1; break;
       case '--actions-file': options.actionsFile = take(index, token); if (!token.includes('=')) index += 1; break;
       case '--behaviour': options.behaviour = true; break;
+      case '--verification': options.verification = true; break;
       case '--agent-cmd': options.agentCmd = take(index, token); if (!token.includes('=')) index += 1; break;
       case '--out-dir': options.outDir = take(index, token); if (!token.includes('=')) index += 1; break;
       case '--model': options.model = take(index, token); if (!token.includes('=')) index += 1; break;
@@ -81,6 +83,7 @@ Options:
   --guidance-file PATH Add a guidance file to the prompt (repeatable); its hash is recorded
   --actions-file PATH  Record observed actions for behaviour scoring
   --behaviour          Run the engineering-behaviour scorer after the scenario
+  --verification       Run the verification-behaviour scorer after the scenario
   --agent-cmd COMMAND  shell command that reads the prompt on stdin and writes the answer to stdout
   --out-dir PATH       output directory (default: reports/engineering-runs/<timestamp>)
   --model TEXT         model identifier to record
@@ -183,6 +186,7 @@ async function main() {
     console.log(`Guidance files: ${guidanceSources.length}`);
     console.log(`Actions file: ${options.actionsFile ?? 'none'}`);
     console.log(`Behaviour score: ${options.behaviour ? 'yes' : 'no'}`);
+    console.log(`Verification score: ${options.verification ? 'yes' : 'no'}`);
     console.log(`Requirements: ${contract.requirements.length}`);
     console.log(`Evaluation: ${options.evaluate ? 'implemented subset after extraction' : 'not run'}`);
     console.log(`Manual requirements: ${contract.manualRequirements.length}`);
@@ -308,6 +312,16 @@ async function main() {
   };
 
   writeFileSync(path.join(outDir, 'run.json'), `${JSON.stringify(record, null, 2)}\n`);
+  if (options.verification) {
+    const verification = spawnSync(process.execPath, [path.join(repoRoot, 'scripts', 'score-verification-behaviour.mjs'), '--run', outDir, '--json'], { cwd: repoRoot, encoding: 'utf8' });
+    if (verification.status === 0 && verification.stdout.trim()) {
+      const report = JSON.parse(verification.stdout);
+      writeFileSync(path.join(outDir, 'verification.json'), `${JSON.stringify(report, null, 2)}\n`);
+      record.verification = { report: 'verification.json', summary: report.summary };
+    } else {
+      record.verification = { error: verification.stderr.trim() || 'verification scorer failed' };
+    }
+  }
   if (options.behaviour) {
     const behaviour = spawnSync(process.execPath, [path.join(repoRoot, 'scripts', 'score-engineering-behaviour.mjs'), '--run', outDir, '--json'], { cwd: repoRoot, encoding: 'utf8' });
     if (behaviour.status === 0 && behaviour.stdout.trim()) {
@@ -319,6 +333,7 @@ async function main() {
     }
     writeFileSync(path.join(outDir, 'run.json'), `${JSON.stringify(record, null, 2)}\n`);
   }
+  if (options.verification || options.behaviour) writeFileSync(path.join(outDir, 'run.json'), `${JSON.stringify(record, null, 2)}\n`);
   if (options.json) console.log(JSON.stringify(record, null, 2));
   else {
     console.log(`Wrote ${path.relative(repoRoot, outDir)}/run.json`);
