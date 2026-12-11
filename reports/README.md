@@ -16,6 +16,7 @@ The static, no-JavaScript dashboard is
   labelled separately;
 - the human adjudication queue and its current reviewed/pending status;
 - the engineering expectation coverage page, generated from the contracts;
+- the model capability profile page, generated from the live profile;
 - the external Microsoft A11y LLM Eval as a benchmark not run here.
 
 GitHub Pages deploys it through

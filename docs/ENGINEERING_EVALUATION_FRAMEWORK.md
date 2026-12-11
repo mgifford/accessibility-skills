@@ -415,7 +415,7 @@ be generated only when there is data:
 - scenarios and contracts;
 - coverage report (published at `reports/site/coverage.html`, generated from the machine-readable map);
 - methodology and limitations;
-- model capability profiles;
+- model capability profiles (published at `reports/site/profiles.html`, generated from the live profile JSON);
 - instruction effectiveness;
 - regression and release readiness;
 - manual testing guides;
@@ -449,7 +449,7 @@ machine-readable download. Charts cannot be the only access to information.
 | Release-readiness runner | Implemented: disposable fixture, prompt execution, page preservation, heuristic scoring, axe and keyboard observation deltas; full new-defect measurement not implemented |
 | Engineering-behaviour scorer | Implemented for recorded actions and final response; missing action records are not-tested |
 | Instruction effectiveness/lifecycle | Methodology and eight untested ablation groups defined; no ablation run |
-| Published website | Added an engineering-evaluation section and a generated coverage page (`reports/site/coverage.html`) linked from it. No model-result pages were added. |
+| Published website | Added an engineering-evaluation section, a generated coverage page and a generated model-capability profile page, linked from the index. |
 | Sustainable execution strategy | Documented; budgets not enforced by a scheduler |
 | Evidence exchange interfaces | Documented with actual revisions; reference-only example and validator implemented, no producer adapters |
 | ACCESSIBILITY.md recommendations | [Proposals](./ACCESSIBILITY_MD_RECOMMENDATIONS.md) |

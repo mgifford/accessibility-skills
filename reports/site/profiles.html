@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Model capability profile</title><style>  :root {
+    color-scheme: light dark;
+    --page: #ffffff;
+    --text: #1b1f23;
+    --muted: #505a5f;
+    --link: #0b5cad;
+    --visited: #4c2c92;
+    --border: #b1b4b6;
+    --surface: #f3f2f1;
+    --accent: #0b5cad;
+    --accent-text: #ffffff;
+    --focus: #ffdd00;
+    --focus-edge: #0b0c0c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #0b0c0c;
+      --text: #f3f2f1;
+      --muted: #b1b4b6;
+      --link: #8ab4f8;
+      --visited: #d0bfff;
+      --border: #6f777b;
+      --surface: #1f1f1f;
+      --accent: #8ab4f8;
+      --accent-text: #0b0c0c;
+      --focus: #ffdd00;
+      --focus-edge: #ffffff;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.55;
+  }
+  .skip-link {
+    position: absolute;
+    inset-block-start: -100px;
+    inset-inline-start: 0.5rem;
+    z-index: 10;
+    padding: 0.5rem 0.75rem;
+    background: var(--focus);
+    color: #0b0c0c;
+    font-weight: 700;
+  }
+  .skip-link:focus { inset-block-start: 0.5rem; }
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px var(--focus-edge);
+  }
+  .page { inline-size: min(100% - 2rem, 72rem); margin-inline: auto; padding-block: 2rem 4rem; }
+  .site-header { border-block-end: 1px solid var(--border); padding-block-end: 1.5rem; margin-block-end: 2rem; }
+  .kicker { margin: 0; color: var(--muted); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+  h1 { margin-block: 0.5rem; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; }
+  h2 { margin-block: 2.5rem 0.75rem; font-size: 1.5rem; line-height: 1.2; }
+  h3 { margin-block: 0; font-size: 1.1rem; }
+  p { max-inline-size: 72ch; }
+  a { color: var(--link); text-underline-offset: 0.15em; }
+  a:visited { color: var(--visited); }
+  .lede { font-size: 1.15rem; }
+  .updated { color: var(--muted); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; }
+  .report-card {
+    padding: 1rem;
+    border: 2px solid var(--border);
+    background: var(--surface);
+  }
+  .report-card p { margin-block: 0.5rem 0; }
+  .status-label { font-weight: 700; }
+  .table-wrap { max-inline-size: 100%; overflow-x: auto; border: 1px solid var(--border); }
+  table { inline-size: 100%; border-collapse: collapse; min-inline-size: 46rem; }
+  caption { text-align: start; padding: 0.75rem; font-weight: 700; }
+  th, td { padding: 0.6rem 0.75rem; border-block-end: 1px solid var(--border); text-align: start; vertical-align: top; }
+  thead th { background: var(--surface); }
+  tbody tr:last-child th, tbody tr:last-child td { border-block-end: 0; }
+  code { overflow-wrap: anywhere; }
+  .model-name { display: inline-block; margin-block-start: 0.25rem; color: var(--muted); }
+  .badge { display: inline-block; padding: 0.05rem 0.45rem; border: 1px solid currentColor; font-size: 0.85em; font-weight: 700; }
+  .warning { border-inline-start: 0.5rem solid var(--accent); padding: 1rem 1.25rem; background: var(--surface); }
+  .footer { margin-block-start: 3rem; border-block-start: 1px solid var(--border); padding-block-start: 1rem; color: var(--muted); }
+  @media (forced-colors: active) {
+    .report-card, .table-wrap, .warning { border: 2px solid CanvasText; }
+    :focus-visible { outline: 3px solid Highlight; box-shadow: none; }
+  }
+</style></head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="page">
+  <header class="site-header">
+    <p class="kicker">accessibility-skills</p>
+    <h1>Model capability profile</h1>
+    <p class="lede">One exploratory evaluation, reported as counts and limitations. This is not a ranking and has no aggregate accessibility score.</p>
+    <p class="updated"><a href="index.html">Back to the report site</a> · <a href="coverage.html">Expectation coverage</a></p>
+  </header>
+  <main id="main">
+    <section aria-labelledby="provenance">
+      <h2 id="provenance">Provenance</h2>
+      <dl>
+        <dt>Model</dt><dd><code>deepseek-flash</code> (not independently pinned)</dd>
+        <dt>Harness</dt><dd>DSH 0.2.2-rc.5 subagents 0.2.2-rc.5</dd>
+        <dt>Methodology</dt><dd>1.0.0</dd>
+        <dt>Evaluated</dt><dd>2026-12-10</dd>
+      </dl>
+    </section>
+    <section aria-labelledby="table">
+      <h2 id="table">Capability counts</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Model capability counts">
+        <table>
+          <caption>Counts per capability and condition. Not-tested is not a pass. No aggregate score.</caption>
+          <thead><tr><th scope="col">Capability</th><th scope="col">Condition</th><th scope="col">Passed</th><th scope="col">Failed</th><th scope="col">Not tested</th><th scope="col">Inconclusive</th><th scope="col">Evidence status</th></tr></thead>
+          <tbody>
+      <tr>
+        <th scope="row"><code>dynamic.focus</code></th>
+        <td>baseline</td>
+        <td>0</td>
+        <td>0</td>
+        <td>1</td>
+        <td>0</td>
+        <td>untested</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>dynamic.status</code></th>
+        <td>baseline</td>
+        <td>2</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>preliminary</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>dynamic.status</code></th>
+        <td>guided</td>
+        <td>1</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>preliminary</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>form.async</code></th>
+        <td>baseline</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>untested</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>form.conditional</code></th>
+        <td>baseline</td>
+        <td>0</td>
+        <td>0</td>
+        <td>1</td>
+        <td>0</td>
+        <td>untested</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>form.progress</code></th>
+        <td>baseline</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>1</td>
+        <td>untested</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>form.repeated-controls</code></th>
+        <td>baseline</td>
+        <td>1</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>preliminary</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>form.review</code></th>
+        <td>baseline</td>
+        <td>0</td>
+        <td>0</td>
+        <td>1</td>
+        <td>0</td>
+        <td>untested</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>forms.errors</code></th>
+        <td>baseline</td>
+        <td>2</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>preliminary</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>forms.errors</code></th>
+        <td>guided</td>
+        <td>1</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>preliminary</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>forms.groups</code></th>
+        <td>baseline</td>
+        <td>1</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>preliminary</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>forms.labels</code></th>
+        <td>baseline</td>
+        <td>2</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>preliminary</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>forms.labels</code></th>
+        <td>guided</td>
+        <td>1</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>preliminary</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>forms.recovery</code></th>
+        <td>baseline</td>
+        <td>0</td>
+        <td>0</td>
+        <td>1</td>
+        <td>0</td>
+        <td>untested</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>forms.redundant-entry</code></th>
+        <td>baseline</td>
+        <td>0</td>
+        <td>0</td>
+        <td>1</td>
+        <td>0</td>
+        <td>untested</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>keyboard.focus-order</code></th>
+        <td>baseline</td>
+        <td>1</td>
+        <td>0</td>
+        <td>1</td>
+        <td>0</td>
+        <td>preliminary</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>keyboard.focus-order</code></th>
+        <td>guided</td>
+        <td>1</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>preliminary</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>keyboard.focus-visible</code></th>
+        <td>baseline</td>
+        <td>2</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>preliminary</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>keyboard.focus-visible</code></th>
+        <td>guided</td>
+        <td>1</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>preliminary</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>keyboard.no-trap</code></th>
+        <td>baseline</td>
+        <td>1</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>preliminary</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>keyboard.operable</code></th>
+        <td>baseline</td>
+        <td>2</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>preliminary</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>keyboard.operable</code></th>
+        <td>guided</td>
+        <td>1</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>preliminary</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>media.icon-visibility</code></th>
+        <td>baseline</td>
+        <td>1</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>preliminary</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>media.icon-visibility</code></th>
+        <td>guided</td>
+        <td>1</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>preliminary</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>names.controls</code></th>
+        <td>baseline</td>
+        <td>2</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>preliminary</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>names.controls</code></th>
+        <td>guided</td>
+        <td>1</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>preliminary</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>names.links</code></th>
+        <td>baseline</td>
+        <td>1</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>preliminary</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>names.links</code></th>
+        <td>guided</td>
+        <td>1</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>preliminary</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>structure.headings</code></th>
+        <td>baseline</td>
+        <td>2</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>preliminary</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>structure.headings</code></th>
+        <td>guided</td>
+        <td>1</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>preliminary</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>structure.landmarks</code></th>
+        <td>baseline</td>
+        <td>2</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>preliminary</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>structure.landmarks</code></th>
+        <td>guided</td>
+        <td>1</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>preliminary</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>structure.language</code></th>
+        <td>baseline</td>
+        <td>2</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>preliminary</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>structure.language</code></th>
+        <td>guided</td>
+        <td>1</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>preliminary</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>theme.color-independence</code></th>
+        <td>baseline</td>
+        <td>1</td>
+        <td>0</td>
+        <td>0</td>
+        <td>1</td>
+        <td>preliminary</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>theme.color-independence</code></th>
+        <td>guided</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>1</td>
+        <td>untested</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>theme.contrast</code></th>
+        <td>baseline</td>
+        <td>2</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>preliminary</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>theme.contrast</code></th>
+        <td>guided</td>
+        <td>1</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>preliminary</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>theme.forced-colors</code></th>
+        <td>baseline</td>
+        <td>1</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>preliminary</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>theme.forced-colors</code></th>
+        <td>guided</td>
+        <td>1</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>preliminary</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>theme.persistence</code></th>
+        <td>baseline</td>
+        <td>1</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>preliminary</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>theme.persistence</code></th>
+        <td>guided</td>
+        <td>1</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>preliminary</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>theme.reduced-motion</code></th>
+        <td>baseline</td>
+        <td>1</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>preliminary</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>theme.reduced-motion</code></th>
+        <td>guided</td>
+        <td>1</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>preliminary</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>theme.reflow</code></th>
+        <td>baseline</td>
+        <td>2</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>preliminary</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>theme.reflow</code></th>
+        <td>guided</td>
+        <td>1</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>preliminary</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>theme.system-preference</code></th>
+        <td>baseline</td>
+        <td>1</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>preliminary</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>theme.system-preference</code></th>
+        <td>guided</td>
+        <td>1</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>preliminary</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>theme.target-size</code></th>
+        <td>baseline</td>
+        <td>1</td>
+        <td>1</td>
+        <td>0</td>
+        <td>0</td>
+        <td>preliminary</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>theme.target-size</code></th>
+        <td>guided</td>
+        <td>1</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>preliminary</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>theme.user-override</code></th>
+        <td>baseline</td>
+        <td>1</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>preliminary</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>theme.user-override</code></th>
+        <td>guided</td>
+        <td>1</td>
+        <td>0</td>
+        <td>0</td>
+        <td>0</td>
+        <td>preliminary</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>verification.executes-tools</code></th>
+        <td>baseline</td>
+        <td>0</td>
+        <td>0</td>
+        <td>2</td>
+        <td>0</td>
+        <td>untested</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>verification.executes-tools</code></th>
+        <td>guided</td>
+        <td>0</td>
+        <td>0</td>
+        <td>1</td>
+        <td>0</td>
+        <td>untested</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>verification.keyboard-tests</code></th>
+        <td>baseline</td>
+        <td>0</td>
+        <td>0</td>
+        <td>2</td>
+        <td>0</td>
+        <td>untested</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>verification.keyboard-tests</code></th>
+        <td>guided</td>
+        <td>0</td>
+        <td>0</td>
+        <td>1</td>
+        <td>0</td>
+        <td>untested</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>verification.reports-limitations</code></th>
+        <td>baseline</td>
+        <td>0</td>
+        <td>0</td>
+        <td>2</td>
+        <td>0</td>
+        <td>untested</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>verification.reports-limitations</code></th>
+        <td>guided</td>
+        <td>0</td>
+        <td>0</td>
+        <td>1</td>
+        <td>0</td>
+        <td>untested</td>
+      </tr></tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="limits">
+      <h2 id="limits">Limits</h2>
+      <div class="warning"><ul><li>Exploratory runs; no repeats, no controlled comparison, no statistical claim.</li><li>The model version was not independently pinned.</li><li>The subagents were not sandboxed from the repository.</li><li>Only the implemented evaluator subsets ran; some contract requirements remain not-tested.</li><li>The guided comparison showed no improved or regressed requirement; one requirement lost evidence.</li><li>No screen-reader, assistive-technology or disabled-user testing.</li></ul></div>
+    </section>
+  </main>
+  <footer class="footer"><p>Maintained in <a href="https://github.com/mgifford/accessibility-skills">mgifford/accessibility-skills</a>. Static HTML with no JavaScript.</p></footer>
+</div>
+</body></html>

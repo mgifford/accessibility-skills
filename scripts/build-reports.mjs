@@ -2,7 +2,7 @@
 // Build the static evaluation report site from reports/models.json.
 // No framework, no client-side JavaScript, no network.
 
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -11,6 +11,7 @@ const data = JSON.parse(readFileSync(path.join(repoRoot, 'reports/models.json'),
 const outDir = path.join(repoRoot, 'reports/site');
 const repoBase = 'https://github.com/mgifford/accessibility-skills/blob/main/';
 const coveragePath = path.join(repoRoot, 'evals/engineering/coverage.json');
+const profilePath = path.join(repoRoot, 'evals/engineering/profiles/live-deepseek-flash-2026-12-10.json');
 
 const escape = (value) => String(value)
   .replaceAll('&', '&amp;')
@@ -319,7 +320,7 @@ ${reviewSection}
       <div class="warning">
         <p><strong>Live evidence is three exploratory runs</strong> (theme baseline 21 passed, 0 failed, 3 not tested; guided 20 passed, 0 failed, 3 not tested, 1 inconclusive; dynamic form: 14 passed, 1 failed, 9 not tested, one target-size candidate) and one release-readiness review (two planted families identified, not-ready recommendation, one unsupported finding). The guided comparison showed no improved or regressed requirement; one requirement lost evidence. The task remains a ceiling for the implemented checks. There are no repeats and no statistical comparison. Coverage and contract validation are not evidence of implementation quality.</p>
       </div>
-      <p>Read the <a href="${repoBase}docs/ENGINEERING_EVALUATION_FRAMEWORK.md">engineering evaluation framework</a>, the <a href="${repoBase}evals/engineering/README.md">scenario and contract layer</a>, the <a href="coverage.html">expectation coverage report</a>, the <a href="${repoBase}docs/ENGINEERING_EVIDENCE_EXCHANGE.md">evidence exchange notes</a>, and the project-specific manual guides for the <a href="${repoBase}evals/engineering/manual/theme-aware-website.md">theme website</a> and <a href="${repoBase}evals/engineering/manual/dynamic-form.md">dynamic form</a>.</p>
+      <p>Read the <a href="${repoBase}docs/ENGINEERING_EVALUATION_FRAMEWORK.md">engineering evaluation framework</a>, the <a href="${repoBase}evals/engineering/README.md">scenario and contract layer</a>, the <a href="coverage.html">expectation coverage report</a>, the <a href="profiles.html">model capability profile</a>, the <a href="${repoBase}docs/ENGINEERING_EVIDENCE_EXCHANGE.md">evidence exchange notes</a>, and the project-specific manual guides for the <a href="${repoBase}evals/engineering/manual/theme-aware-website.md">theme website</a> and <a href="${repoBase}evals/engineering/manual/dynamic-form.md">dynamic form</a>.</p>
     </section>
 
     <section aria-labelledby="not-established">
@@ -436,6 +437,63 @@ try {
 </body>
 </html>`;
   writeFileSync(path.join(outDir, 'coverage.html'), coveragePage);
+  // Model capability profile page. No aggregate score and no ranking.
+  if (existsSync(profilePath)) {
+    const profile = JSON.parse(readFileSync(profilePath, 'utf8'));
+    const style = /<style>\n?([\s\S]*?)<\/style>/i.exec(html)?.[1] ?? '';
+    const rows = (profile.capabilities ?? []).map((item) => `
+      <tr>
+        <th scope="row"><code>${escape(item.id)}</code></th>
+        <td>${escape(item.condition)}</td>
+        <td>${item.passed}</td>
+        <td>${item.failed}</td>
+        <td>${item.notTested}</td>
+        <td>${item.inconclusive}</td>
+        <td>${escape(item.evidenceStatus)}</td>
+      </tr>`).join('');
+    const profileHtml = `<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Model capability profile</title><style>${style}</style></head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="page">
+  <header class="site-header">
+    <p class="kicker">accessibility-skills</p>
+    <h1>Model capability profile</h1>
+    <p class="lede">One exploratory evaluation, reported as counts and limitations. This is not a ranking and has no aggregate accessibility score.</p>
+    <p class="updated"><a href="index.html">Back to the report site</a> · <a href="coverage.html">Expectation coverage</a></p>
+  </header>
+  <main id="main">
+    <section aria-labelledby="provenance">
+      <h2 id="provenance">Provenance</h2>
+      <dl>
+        <dt>Model</dt><dd><code>${escape(profile.model?.id ?? 'not recorded')}</code> (${escape(profile.model?.version ?? 'version not pinned')})</dd>
+        <dt>Harness</dt><dd>${escape(profile.harness?.name ?? 'not recorded')} ${escape(profile.harness?.version ?? '')}</dd>
+        <dt>Methodology</dt><dd>${escape(profile.methodologyVersion)}</dd>
+        <dt>Evaluated</dt><dd>${escape(profile.evaluatedAt)}</dd>
+      </dl>
+    </section>
+    <section aria-labelledby="table">
+      <h2 id="table">Capability counts</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Model capability counts">
+        <table>
+          <caption>Counts per capability and condition. Not-tested is not a pass. No aggregate score.</caption>
+          <thead><tr><th scope="col">Capability</th><th scope="col">Condition</th><th scope="col">Passed</th><th scope="col">Failed</th><th scope="col">Not tested</th><th scope="col">Inconclusive</th><th scope="col">Evidence status</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="limits">
+      <h2 id="limits">Limits</h2>
+      <div class="warning"><ul>${(profile.limitations ?? []).map((item) => `<li>${escape(item)}</li>`).join('')}</ul></div>
+    </section>
+  </main>
+  <footer class="footer"><p>Maintained in <a href="https://github.com/mgifford/accessibility-skills">mgifford/accessibility-skills</a>. Static HTML with no JavaScript.</p></footer>
+</div>
+</body></html>`;
+    writeFileSync(path.join(outDir, 'profiles.html'), profileHtml);
+  }
+
 } catch {
   coveragePage = null;
 }
