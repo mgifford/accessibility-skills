@@ -443,7 +443,7 @@ machine-readable download. Charts cannot be the only access to information.
 | Engineering behaviour assertions | Defined; not yet used in a run |
 | Multi-stage regression pilot | Mechanics pilot executed; ordinary stages not implemented |
 | Release-readiness pilot | Designed; not executed |
-| Manual testing guides | Two examples implemented |
+| Manual testing guides | Two examples implemented and validated for required fields and claim limits |
 | Model profile schema, builder and example | Implemented; one live exploratory profile populated from three runs |
 | Release-readiness scorer | Implemented heuristically and tested with synthetic responses; not a release decision |
 | Release-readiness runner | Implemented: disposable fixture, prompt execution, page preservation, heuristic scoring, axe and keyboard observation deltas; full new-defect measurement not implemented |
