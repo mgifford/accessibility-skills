@@ -433,8 +433,8 @@ machine-readable download. Charts cannot be the only access to information.
 | Repository assessment and architecture | This document |
 | Two realistic scenarios | Implemented as prompts and contracts |
 | Scenario runner | Implemented: isolated prompt, external command, HTML extraction and provenance; `--evaluate` runs the implemented subset and records it |
-| Theme site evaluator | Implemented for a subset: landmarks, language, headings, names, axe contrast, reflow, non-link target size, sampled focus, emulated colour scheme. Reference fixture: 19 passed, 0 failed, 4 not tested, 1 not applicable. |
-| Dynamic-form evaluator | Implemented for a subset: structure, names, labels, fieldset legends, unique ids, visible progress, live regions, first-step errors, reflow, target size, contrast, sampled focus, tab reachability. Reference fixture: 23 passed, 0 failed, 3 not tested, 1 not applicable, including the reference journey. |
+| Theme site evaluator | Implemented for a subset across all local HTML pages: landmarks, language, headings, link/control names, labels, live regions, axe contrast, reflow, target size and spacing, forms errors, keyboard reachability/order, sampled focus, emulated colour scheme. Reference fixture: 19 passed, 0 failed, 4 not tested, 1 not applicable. |
+| Dynamic-form evaluator | Implemented for a subset: structure, names, labels, fieldset legends, unique ids, visible progress, live regions, errors, reflow, target size and spacing, contrast, focus, tab reachability, reference journey and a discovery-based journey for generated forms. Reference fixture: 23 passed, 0 failed, 3 not tested, 1 not applicable. |
 | Live model run on the new scenarios | **Five exploratory runs** (`deepseek-flash` through DSH subagents): theme baseline 21/0/3/0/0; theme guided 20/0/3/0/1; dynamic form baseline 20/0/4/1/2; dynamic form guided 20/0/4/1/2 and repeat 18/0/5/1/3; small controls meet the geometric 2.5.8 spacing observation. One release-readiness run: 2/2 planted families, not-ready recommendation, one unsupported finding. One run per condition plus one repeat; no statistical comparison. |
 | Guided vs baseline comparison | Theme: **0 improved, 0 regressed, 0 newly tested, 1 lost evidence, 20 unchanged passed, 3 unchanged not passed**. Form run 1: **1 improved, 0 regressed, 1 lost evidence, 0 newly tested, 19 unchanged passed, 6 unchanged not passed**; form repeat: **0 improved, 0 regressed, 2 lost evidence, 0 newly tested, 18 unchanged passed, 7 unchanged not passed**. No stable guidance effect. |
 | Versioned evaluation contracts | Implemented and validated |
@@ -442,16 +442,16 @@ machine-readable download. Charts cannot be the only access to information.
 | Runner infrastructure smoke | Both scenarios executed end to end with a labelled deterministic stub: theme 19/0/4/1, form 23/0/3/1. Not model output. |
 | Regression stages | Six controlled theme stages executed: motion and target-size regressions detected and resolved; no model involvement. |
 | Expectation coverage mapping | 34/37 covered; 3 intentionally uncovered |
-| Engineering behaviour assertions | Defined; not yet used in a run |
+| Engineering behaviour assertions | Defined and scored by a tested scorer; no live run supplied an actions record |
 | Multi-stage regression pilot | Mechanics pilot executed; ordinary stages not implemented |
-| Release-readiness pilot | Designed; not executed |
+| Release-readiness pilot | One live review run executed: 2/2 planted families, not-ready recommendation, one unsupported finding; runner and synthetic tests added |
 | Manual testing guides | Two examples implemented and validated for required fields and claim limits |
 | Model profile schema, builder and example | Implemented; one live exploratory profile populated from five runs |
 | Release-readiness scorer | Implemented heuristically and tested with synthetic responses; not a release decision |
 | Release-readiness runner | Implemented: disposable fixture, prompt execution, page preservation, heuristic scoring, axe and keyboard observation deltas; full new-defect measurement not implemented |
 | Engineering-behaviour scorer | Implemented for recorded actions and final response; missing action records are not-tested |
-| Instruction effectiveness/lifecycle | Methodology and eight untested ablation groups defined; no ablation run |
-| Published website | Added an engineering-evaluation section, a generated coverage page and a generated model-capability profile page, linked from the index. |
+| Instruction effectiveness/lifecycle | Methodology, eight ablation groups and lifecycle vocabulary defined; no ablation run executed |
+| Published website | Engineering-evaluation section plus generated coverage and model-profile pages, linked from the index and covered by page-level checks. |
 | Sustainable execution strategy | Documented; budgets not enforced by a scheduler |
 | Evidence exchange interfaces | Documented with actual revisions; reference-only example and validator implemented, no producer adapters |
 | ACCESSIBILITY.md recommendations | [Proposals](./ACCESSIBILITY_MD_RECOMMENDATIONS.md) |
@@ -471,6 +471,7 @@ machine-readable download. Charts cannot be the only access to information.
 - Coverage is not implementation evidence.
 - No manual, assistive-technology or disabled-user testing has been performed.
 - The model profile example is illustrative only.
-- Guidance-effectiveness and ablation experiments are not implemented.
-- The website does not yet publish the new layer.
+- Guidance-effectiveness and ablation experiments are defined but not executed.
+- Producer adapters are not implemented; evidence exchange is reference-only.
+- The published website reports coverage and the model profile, not every raw evaluation artifact.
 - Cross-project integration is documented, not implemented.
