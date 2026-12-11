@@ -17,6 +17,7 @@ does not contain model results.
 | `profiles/` | Model capability profile schema and an explicitly illustrative example |
 | `manual/` | Project-specific manual testing procedures |
 | `pilots/` | Regression-preservation and release-readiness pilots, including an executed controlled theme regression pilot |
+| `experiments/` | Defined, untested guidance-ablation groups and their lifecycle status |
 | `coverage.json` / `COVERAGE.md` | Generated expectation coverage from the contracts |
 
 ## Commands
@@ -34,6 +35,7 @@ npm run score:release -- --response <saved-response.md> --json
 npm run run:release -- --agent-cmd "<command>" --out-dir <dir>
 npm run score:behaviour -- --run <scenario-run-dir> --json
 npm run build:profile -- --input runs.json --out profile.json
+npm run validate:ablation
 ```
 
 ## Rules

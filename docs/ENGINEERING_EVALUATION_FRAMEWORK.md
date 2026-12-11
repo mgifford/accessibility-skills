@@ -227,6 +227,15 @@ must record that limitation.
 [`behaviour/assertions.json`](../evals/engineering/behaviour/assertions.json)
 defines observable behaviours:
 
+The lifecycle vocabulary is in the methodology. Eight coherent instruction
+groups are defined for future ablation in
+[`experiments/guidance-ablation.json`](../evals/engineering/experiments/guidance-ablation.json):
+forced colours, reduced motion, native controls, focus management, manual
+testing, regression prevention, upstream-first and release accountability. All
+are marked `untested`; no ablation run exists.
+
+The behaviour list is:
+
 - identifies risks;
 - discovers guidance;
 - reuses accessible components;
@@ -433,7 +442,7 @@ machine-readable download. Charts cannot be the only access to information.
 | Release-readiness scorer | Implemented heuristically and tested with synthetic responses; not a release decision |
 | Release-readiness runner | Implemented: disposable fixture, prompt execution, page preservation and heuristic scoring; new-defect measurement not implemented |
 | Engineering-behaviour scorer | Implemented for recorded actions and final response; missing action records are not-tested |
-| Instruction effectiveness/lifecycle | Methodology defined; no ablation run |
+| Instruction effectiveness/lifecycle | Methodology and eight untested ablation groups defined; no ablation run |
 | Published website | Added an engineering-evaluation section with the no-live-run status and links to the framework, contracts, coverage and exchange notes. No model-result pages were added. |
 | Sustainable execution strategy | Documented; budgets not enforced by a scheduler |
 | Evidence exchange interfaces | Documented with actual revisions; not implemented |
