@@ -118,6 +118,8 @@ async function main() {
     add('theme.reflow', reflow.scrollWidth <= reflow.clientWidth + 1 ? 'passed' : 'failed', `320px scrollWidth ${reflow.scrollWidth}, clientWidth ${reflow.clientWidth}`);
     await page.setViewportSize({ width: 1024, height: 900 });
 
+    await page.evaluate(() => { try { localStorage.clear(); sessionStorage.clear(); } catch { /* storage blocked */ } });
+    await page.reload({ waitUntil: 'load' });
     const targetControls = page.locator('button, input, select, textarea, summary');
     const targetCount = await targetControls.count();
     const targetFailures = [];
@@ -125,7 +127,27 @@ async function main() {
       const box = await targetControls.nth(index).boundingBox();
       if (box && (box.width < 24 || box.height < 24)) targetFailures.push(`${index}:${box.width}x${box.height}`);
     }
-    add('theme.target-size', targetCount === 0 ? 'not-applicable' : (targetFailures.length === 0 ? 'passed' : 'failed'), targetFailures.length === 0 ? `${targetCount} controls are at least 24x24` : `below 24px: ${targetFailures.join(', ')}`, 'The 2.5.8 spacing exception is not fully evaluated.');
+    const spacing = await page.evaluate(() => {
+      const nodes = [...document.querySelectorAll('button, input:not([type="hidden"]), select, textarea, summary')].filter((node) => node.getClientRects().length > 0);
+      const boxes = nodes.map((node, index) => {
+        const rect = node.getBoundingClientRect();
+        return { index, x: rect.x, y: rect.y, width: rect.width, height: rect.height };
+      });
+      const small = boxes.filter((box) => box.width < 24 || box.height < 24);
+      const failures = [];
+      for (const box of small) {
+        const cx = box.x + box.width / 2;
+        const cy = box.y + box.height / 2;
+        for (const other of boxes) {
+          if (other.index === box.index) continue;
+          const nx = Math.max(other.x, Math.min(cx, other.x + other.width));
+          const ny = Math.max(other.y, Math.min(cy, other.y + other.height));
+          if (Math.hypot(cx - nx, cy - ny) < 12) { failures.push(box.index); break; }
+        }
+      }
+      return { small: small.length, failures, pass: small.length === 0 || failures.length === 0 };
+    });
+    add('theme.target-size', targetCount === 0 ? 'not-applicable' : ((targetFailures.length === 0 || spacing.pass) ? 'passed' : 'failed'), targetFailures.length === 0 ? `${targetCount} controls are at least 24x24` : `small targets: ${targetFailures.join(', ')}; spacing exception ${spacing.pass ? 'met' : 'not met'}`, 'Geometric spacing observation at one viewport; not proof for every state or zoom.');
 
     const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
     const contrast = axe.violations.filter((violation) => violation.id === 'color-contrast');

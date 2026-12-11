@@ -12,17 +12,17 @@ a conformance claim.
   review, confirmation; local CSS/JS; no dependencies).
 - Prompt: `prompt.txt`; the scenario prompt plus isolation instructions. Both
   hashes are recorded in `run.json`.
-- Evaluation: **14 passed, 1 failed, 9 not tested, 1 not applicable, 2
+- Evaluation: **15 passed, 0 failed, 9 not tested, 1 not applicable, 2
   inconclusive** by the implemented form subset.
 - Combined profile:
   `../../engineering/profiles/live-deepseek-flash-2026-12-10.json`.
 
-## The one failure
+## Target size
 
-`theme.target-size` reports several controls at roughly 22.4 × 22.4 CSS pixels,
-below the 24 × 24 baseline. This is a **candidate** finding: the evaluator does
-not evaluate the 2.5.8 spacing exception, which can make a smaller target
-conform. A human must inspect the spacing before calling it a failure.
+Several controls are roughly 22.4 × 22.4 CSS pixels. The geometric 2.5.8 spacing
+observation finds no intersection of a 24px-diameter circle with another target,
+so the evaluator records this as passing with the spacing exception. That is a
+one-viewport geometric observation, not proof for every state or zoom level.
 
 ## Inconclusive or not tested
 

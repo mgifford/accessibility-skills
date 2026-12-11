@@ -3,7 +3,7 @@
   "kind": "engineering-form-evaluation",
   "scenario": "dynamic-form",
   "entry": "site/index.html",
-  "evaluatedAt": "2026-12-11T16:06:37.290Z",
+  "evaluatedAt": "2026-12-11T16:35:28.401Z",
   "assertions": [
     {
       "requirementId": "structure.landmarks",
@@ -85,9 +85,9 @@
     },
     {
       "requirementId": "theme.target-size",
-      "status": "failed",
-      "detail": "below 24px: 5:22.390625x22.390625, 6:22.390625x22.390625, 7:22.390625x22.390625, 9:22.390625x22.390625, 10:22.390625x22.390625",
-      "limitations": "The 2.5.8 spacing exception is not fully evaluated."
+      "status": "passed",
+      "detail": "small targets: 5:22.390625x22.390625, 6:22.390625x22.390625, 7:22.390625x22.390625, 9:22.390625x22.390625, 10:22.390625x22.390625; spacing exception met",
+      "limitations": "Geometric spacing observation at one viewport; not proof for every state or zoom."
     },
     {
       "requirementId": "theme.contrast",
@@ -104,13 +104,13 @@
     {
       "requirementId": "keyboard.operable",
       "status": "passed",
-      "detail": "12 of 12 tab steps kept focus on a control",
+      "detail": "11 of 12 tab steps kept focus on a control",
       "limitations": "Reachability only; activation and the full journey are not tested."
     },
     {
       "requirementId": "keyboard.no-trap",
       "status": "passed",
-      "detail": "10 distinct targets across 20 tabs; max repeat 7",
+      "detail": "9 distinct targets across 20 tabs; max repeat 8",
       "limitations": "A trap that cycles among several controls would not be detected; use a manual composite-widget procedure."
     },
     {
@@ -169,8 +169,8 @@
     }
   ],
   "summary": {
-    "passed": 14,
-    "failed": 1,
+    "passed": 15,
+    "failed": 0,
     "notTested": 9,
     "notApplicable": 1,
     "inconclusive": 2

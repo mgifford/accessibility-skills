@@ -656,8 +656,8 @@
     {
       "id": "theme.target-size",
       "condition": "baseline",
-      "passed": 1,
-      "failed": 1,
+      "passed": 2,
+      "failed": 0,
       "notTested": 0,
       "notApplicable": 0,
       "inconclusive": 0,

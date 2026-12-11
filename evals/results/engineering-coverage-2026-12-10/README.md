@@ -14,7 +14,7 @@ node scripts/coverage-by-run.mjs \
 |---|---:|---:|---:|---:|---:|---:|
 | Theme baseline | 24 | 21 | 0 | 3 | 0 | 0 |
 | Theme guided | 24 | 20 | 0 | 3 | 0 | 1 |
-| Dynamic form | 27 | 14 | 1 | 9 | 1 | 2 |
+| Dynamic form | 27 | 15 | 0 | 9 | 1 | 2 |
 
 Coverage means the requirement appears in the evaluation with a status. It is not
 implementation evidence. Missing statuses are recorded as `not-tested`.
