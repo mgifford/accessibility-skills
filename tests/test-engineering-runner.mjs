@@ -57,6 +57,28 @@ test('the stub run records provenance, extracts HTML, and leaves assertions unru
   }
 });
 
+test('guidance files are included and hashed without changing the contract prompt hash', () => {
+  const dir = mkdtempSync(path.join(os.tmpdir(), 'engineering-guidance-'));
+  try {
+    const result = run([
+      '--scenario', 'theme-aware-website',
+      '--agent-cmd', `${process.execPath} ${path.join(repoRoot, 'tests', 'fixtures', 'stub-scenario-agent.mjs')}`,
+      '--guidance-file', 'skills/ACCESSIBILITY-general/SKILL.md',
+      '--out-dir', dir,
+    ]);
+    assert.equal(result.status, 0, result.stderr);
+    const record = JSON.parse(readFileSync(path.join(dir, 'run.json'), 'utf8'));
+    assert.equal(record.guidance.length, 1);
+    assert.match(record.guidance[0].sha256, /^[a-f0-9]{64}$/);
+    assert.notEqual(record.scenario.executedPromptSha256, record.scenario.promptSha256);
+    const prompt = readFileSync(path.join(dir, 'prompt.txt'), 'utf8');
+    assert.match(prompt, /ACCESSIBILITY-general/);
+    assert.match(prompt, /Theme-aware community website/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test('the evaluate flag runs the implemented subset and records it', () => {
   const dir = mkdtempSync(path.join(os.tmpdir(), 'engineering-eval-'));
   try {

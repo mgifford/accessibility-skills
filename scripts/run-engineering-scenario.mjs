@@ -32,6 +32,7 @@ function parseArgs(argv) {
   const options = {
     scenario: null,
     condition: 'baseline',
+    guidanceFiles: [],
     agentCmd: null,
     outDir: null,
     model: 'not-recorded',
@@ -50,6 +51,7 @@ function parseArgs(argv) {
     switch (name) {
       case '--scenario': options.scenario = take(index, token); if (!token.includes('=')) index += 1; break;
       case '--condition': options.condition = take(index, token); if (!token.includes('=')) index += 1; break;
+      case '--guidance-file': options.guidanceFiles.push(take(index, token)); if (!token.includes('=')) index += 1; break;
       case '--agent-cmd': options.agentCmd = take(index, token); if (!token.includes('=')) index += 1; break;
       case '--out-dir': options.outDir = take(index, token); if (!token.includes('=')) index += 1; break;
       case '--model': options.model = take(index, token); if (!token.includes('=')) index += 1; break;
@@ -72,6 +74,7 @@ function usage() {
 Options:
   --scenario ID        theme-aware-website or dynamic-form (required)
   --condition NAME     baseline (default), guided, or another recorded intervention
+  --guidance-file PATH Add a guidance file to the prompt (repeatable); its hash is recorded
   --agent-cmd COMMAND  shell command that reads the prompt on stdin and writes the answer to stdout
   --out-dir PATH       output directory (default: reports/engineering-runs/<timestamp>)
   --model TEXT         model identifier to record
@@ -152,7 +155,18 @@ async function main() {
     console.error(error.message);
     process.exit(1);
   }
-  const { contract, prompt } = loaded;
+  const { contract } = loaded;
+  const guidanceSources = options.guidanceFiles.map((file) => {
+    const absolute = path.resolve(repoRoot, file);
+    if (!existsSync(absolute)) throw new Error(`Guidance file not found: ${file}`);
+    const text = readFileSync(absolute, 'utf8');
+    return { path: file, sha256: sha256(text), text };
+  });
+  const prompt = [
+    ...guidanceSources.map((source) => `--- ${source.path} ---\n${source.text}`),
+    loaded.prompt,
+  ].join('\n\n');
+  const executedPromptSha256 = sha256(prompt);
   const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
   const outDir = path.resolve(repoRoot, options.outDir ?? path.join('reports', 'engineering-runs', timestamp));
 
@@ -160,6 +174,7 @@ async function main() {
     console.log(`Scenario: ${contract.id} ${contract.version}`);
     console.log(`Condition: ${options.condition}`);
     console.log(`Prompt: ${contract.prompt.path} (${contract.prompt.sha256})`);
+    console.log(`Guidance files: ${guidanceSources.length}`);
     console.log(`Requirements: ${contract.requirements.length}`);
     console.log(`Evaluation: ${options.evaluate ? 'implemented subset after extraction' : 'not run'}`);
     console.log(`Manual requirements: ${contract.manualRequirements.length}`);
@@ -229,7 +244,13 @@ async function main() {
     methodologyVersion: '1.0.0',
     runId: path.basename(outDir),
     evaluatedAt: new Date().toISOString(),
-    scenario: { id: contract.id, version: contract.version, promptSha256: contract.prompt.sha256 },
+    scenario: {
+      id: contract.id,
+      version: contract.version,
+      promptSha256: contract.prompt.sha256,
+      executedPromptSha256,
+    },
+    guidance: guidanceSources.map((source) => ({ path: source.path, sha256: source.sha256 })),
     condition: options.condition,
     model: { id: options.model },
     harness: { name: options.harness },
