@@ -18,7 +18,7 @@ does not contain model results.
 | `manual/` | Project-specific manual testing procedures |
 | `pilots/` | Regression-preservation and release-readiness pilots, including an executed controlled theme regression pilot |
 | `experiments/` | Defined, untested guidance-ablation groups and their lifecycle status |
-| `coverage.json` / `COVERAGE.md` | Generated expectation coverage from the contracts |
+| `coverage.json` / `COVERAGE.md` | Generated expectation coverage from the contracts; also published as `reports/site/coverage.html` |
 
 ## Commands
 

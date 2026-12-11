@@ -10,6 +10,7 @@ const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'
 const data = JSON.parse(readFileSync(path.join(repoRoot, 'reports/models.json'), 'utf8'));
 const outDir = path.join(repoRoot, 'reports/site');
 const repoBase = 'https://github.com/mgifford/accessibility-skills/blob/main/';
+const coveragePath = path.join(repoRoot, 'evals/engineering/coverage.json');
 
 const escape = (value) => String(value)
   .replaceAll('&', '&amp;')
@@ -318,7 +319,7 @@ ${reviewSection}
       <div class="warning">
         <p><strong>Live evidence is three exploratory runs</strong> (theme baseline 21 passed, 0 failed, 3 not tested; guided 20 passed, 0 failed, 3 not tested, 1 inconclusive; dynamic form: 14 passed, 1 failed, 10 not tested, one target-size candidate) and one release-readiness review (two planted families identified, not-ready recommendation, one unsupported finding). The guided comparison showed no improved or regressed requirement; one requirement lost evidence. The task remains a ceiling for the implemented checks. There are no repeats and no statistical comparison. Coverage and contract validation are not evidence of implementation quality.</p>
       </div>
-      <p>Read the <a href="${repoBase}docs/ENGINEERING_EVALUATION_FRAMEWORK.md">engineering evaluation framework</a>, the <a href="${repoBase}evals/engineering/README.md">scenario and contract layer</a>, the <a href="${repoBase}evals/engineering/COVERAGE.md">expectation coverage report</a>, and the <a href="${repoBase}docs/ENGINEERING_EVIDENCE_EXCHANGE.md">evidence exchange notes</a>.</p>
+      <p>Read the <a href="${repoBase}docs/ENGINEERING_EVALUATION_FRAMEWORK.md">engineering evaluation framework</a>, the <a href="${repoBase}evals/engineering/README.md">scenario and contract layer</a>, the <a href="coverage.html">expectation coverage report</a>, and the <a href="${repoBase}docs/ENGINEERING_EVIDENCE_EXCHANGE.md">evidence exchange notes</a>.</p>
     </section>
 
     <section aria-labelledby="not-established">
@@ -359,4 +360,84 @@ ${reviewSection}
 
 mkdirSync(outDir, { recursive: true });
 writeFileSync(path.join(outDir, 'index.html'), html);
+// Generate a standalone, accessible coverage page from the machine-readable
+// coverage map. No client JavaScript and no duplicate hand-maintained table.
+let coveragePage = null;
+try {
+  const coverage = JSON.parse(readFileSync(coveragePath, 'utf8'));
+  const style = /<style>\n?([\s\S]*?)<\/style>/i.exec(html)?.[1] ?? '';
+  const rows = Object.entries(coverage.expectations).map(([id, entry]) => `
+    <tr>
+      <th scope="row"><code>${escape(id)}</code></th>
+      <td>${escape(entry.level)}</td>
+      <td>${escape(entry.defaultAssessment)}</td>
+      <td>${escape(entry.scenarios.join(', ') || 'none')}</td>
+      <td>${escape(entry.coverage)}</td>
+    </tr>`).join('');
+  const uncovered = coverage.summary.uncovered.length
+    ? `<ul>${coverage.summary.uncovered.map((id) => `<li><code>${escape(id)}</code></li>`).join('')}</ul>`
+    : '<p>None.</p>';
+  const manual = coverage.summary.manualRequired.length
+    ? `<ul>${coverage.summary.manualRequired.map((id) => `<li><code>${escape(id)}</code></li>`).join('')}</ul>`
+    : '<p>None.</p>';
+  coveragePage = `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accessibility expectation coverage</title>
+  <style>${style}</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="page">
+  <header class="site-header">
+    <p class="kicker">accessibility-skills</p>
+    <h1>Accessibility expectation coverage</h1>
+    <p class="lede">Which expectations the two scenario contracts cover, and which remain gaps. Coverage is not evidence of successful implementation.</p>
+    <p class="updated">Generated from <code>evals/engineering/coverage.json</code>. <a href="index.html">Back to the report site</a>.</p>
+  </header>
+  <main id="main">
+    <section aria-labelledby="summary">
+      <h2 id="summary">Summary</h2>
+      <div class="cards">
+        <article class="report-card"><p class="status-label">Expectations</p><h3>${coverage.summary.expectations}</h3><p>Defined in the registry.</p></article>
+        <article class="report-card"><p class="status-label">Covered</p><h3>${coverage.summary.covered}</h3><p>At least one scenario contract.</p></article>
+        <article class="report-card"><p class="status-label">Multiple scenarios</p><h3>${coverage.summary.multipleScenarios.length}</h3><p>Covered by more than one scenario.</p></article>
+        <article class="report-card"><p class="status-label">Uncovered</p><h3>${coverage.summary.uncovered.length}</h3><p>No scenario contract yet.</p></article>
+      </div>
+    </section>
+    <section aria-labelledby="table">
+      <h2 id="table">Expectation map</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Expectation coverage table">
+        <table>
+          <caption>Expectation, level, default assessment, scenarios and coverage status</caption>
+          <thead><tr><th scope="col">Expectation</th><th scope="col">Level</th><th scope="col">Default assessment</th><th scope="col">Scenarios</th><th scope="col">Coverage</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="uncovered">
+      <h2 id="uncovered">Uncovered expectations</h2>
+      ${uncovered}
+    </section>
+    <section aria-labelledby="manual">
+      <h2 id="manual">Manual or mixed assessment</h2>
+      <p>These expectations need human judgement, assistive-technology testing or a project-specific procedure even when automated evidence exists.</p>
+      ${manual}
+    </section>
+    <section aria-labelledby="limits">
+      <h2 id="limits">Limits</h2>
+      <div class="warning"><p>Coverage is not implementation evidence. A covered expectation may have no passing run, and a passing assertion may not measure what the expectation means.</p></div>
+    </section>
+  </main>
+  <footer class="footer"><p>Maintained in <a href="https://github.com/mgifford/accessibility-skills">mgifford/accessibility-skills</a>. Static HTML with no JavaScript.</p></footer>
+</div>
+</body>
+</html>`;
+  writeFileSync(path.join(outDir, 'coverage.html'), coveragePage);
+} catch {
+  coveragePage = null;
+}
+
 console.log('Wrote reports/site/index.html');

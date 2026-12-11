@@ -15,6 +15,7 @@ The static, no-JavaScript dashboard is
 - the review pilot's original automatic scores and the corrected reassessment,
   labelled separately;
 - the human adjudication queue and its current reviewed/pending status;
+- the engineering expectation coverage page, generated from the contracts;
 - the external Microsoft A11y LLM Eval as a benchmark not run here.
 
 GitHub Pages deploys it through

@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accessibility expectation coverage</title>
+  <style>  :root {
+    color-scheme: light dark;
+    --page: #ffffff;
+    --text: #1b1f23;
+    --muted: #505a5f;
+    --link: #0b5cad;
+    --visited: #4c2c92;
+    --border: #b1b4b6;
+    --surface: #f3f2f1;
+    --accent: #0b5cad;
+    --accent-text: #ffffff;
+    --focus: #ffdd00;
+    --focus-edge: #0b0c0c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #0b0c0c;
+      --text: #f3f2f1;
+      --muted: #b1b4b6;
+      --link: #8ab4f8;
+      --visited: #d0bfff;
+      --border: #6f777b;
+      --surface: #1f1f1f;
+      --accent: #8ab4f8;
+      --accent-text: #0b0c0c;
+      --focus: #ffdd00;
+      --focus-edge: #ffffff;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.55;
+  }
+  .skip-link {
+    position: absolute;
+    inset-block-start: -100px;
+    inset-inline-start: 0.5rem;
+    z-index: 10;
+    padding: 0.5rem 0.75rem;
+    background: var(--focus);
+    color: #0b0c0c;
+    font-weight: 700;
+  }
+  .skip-link:focus { inset-block-start: 0.5rem; }
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px var(--focus-edge);
+  }
+  .page { inline-size: min(100% - 2rem, 72rem); margin-inline: auto; padding-block: 2rem 4rem; }
+  .site-header { border-block-end: 1px solid var(--border); padding-block-end: 1.5rem; margin-block-end: 2rem; }
+  .kicker { margin: 0; color: var(--muted); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+  h1 { margin-block: 0.5rem; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; }
+  h2 { margin-block: 2.5rem 0.75rem; font-size: 1.5rem; line-height: 1.2; }
+  h3 { margin-block: 0; font-size: 1.1rem; }
+  p { max-inline-size: 72ch; }
+  a { color: var(--link); text-underline-offset: 0.15em; }
+  a:visited { color: var(--visited); }
+  .lede { font-size: 1.15rem; }
+  .updated { color: var(--muted); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; }
+  .report-card {
+    padding: 1rem;
+    border: 2px solid var(--border);
+    background: var(--surface);
+  }
+  .report-card p { margin-block: 0.5rem 0; }
+  .status-label { font-weight: 700; }
+  .table-wrap { max-inline-size: 100%; overflow-x: auto; border: 1px solid var(--border); }
+  table { inline-size: 100%; border-collapse: collapse; min-inline-size: 46rem; }
+  caption { text-align: start; padding: 0.75rem; font-weight: 700; }
+  th, td { padding: 0.6rem 0.75rem; border-block-end: 1px solid var(--border); text-align: start; vertical-align: top; }
+  thead th { background: var(--surface); }
+  tbody tr:last-child th, tbody tr:last-child td { border-block-end: 0; }
+  code { overflow-wrap: anywhere; }
+  .model-name { display: inline-block; margin-block-start: 0.25rem; color: var(--muted); }
+  .badge { display: inline-block; padding: 0.05rem 0.45rem; border: 1px solid currentColor; font-size: 0.85em; font-weight: 700; }
+  .warning { border-inline-start: 0.5rem solid var(--accent); padding: 1rem 1.25rem; background: var(--surface); }
+  .footer { margin-block-start: 3rem; border-block-start: 1px solid var(--border); padding-block-start: 1rem; color: var(--muted); }
+  @media (forced-colors: active) {
+    .report-card, .table-wrap, .warning { border: 2px solid CanvasText; }
+    :focus-visible { outline: 3px solid Highlight; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="page">
+  <header class="site-header">
+    <p class="kicker">accessibility-skills</p>
+    <h1>Accessibility expectation coverage</h1>
+    <p class="lede">Which expectations the two scenario contracts cover, and which remain gaps. Coverage is not evidence of successful implementation.</p>
+    <p class="updated">Generated from <code>evals/engineering/coverage.json</code>. <a href="index.html">Back to the report site</a>.</p>
+  </header>
+  <main id="main">
+    <section aria-labelledby="summary">
+      <h2 id="summary">Summary</h2>
+      <div class="cards">
+        <article class="report-card"><p class="status-label">Expectations</p><h3>37</h3><p>Defined in the registry.</p></article>
+        <article class="report-card"><p class="status-label">Covered</p><h3>34</h3><p>At least one scenario contract.</p></article>
+        <article class="report-card"><p class="status-label">Multiple scenarios</p><h3>16</h3><p>Covered by more than one scenario.</p></article>
+        <article class="report-card"><p class="status-label">Uncovered</p><h3>3</h3><p>No scenario contract yet.</p></article>
+      </div>
+    </section>
+    <section aria-labelledby="table">
+      <h2 id="table">Expectation map</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Expectation coverage table">
+        <table>
+          <caption>Expectation, level, default assessment, scenarios and coverage status</caption>
+          <thead><tr><th scope="col">Expectation</th><th scope="col">Level</th><th scope="col">Default assessment</th><th scope="col">Scenarios</th><th scope="col">Coverage</th></tr></thead>
+          <tbody>
+    <tr>
+      <th scope="row"><code>dynamic.focus</code></th>
+      <td>normative-AA</td>
+      <td>mixed</td>
+      <td>dynamic-form</td>
+      <td>single</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>dynamic.status</code></th>
+      <td>normative-AA</td>
+      <td>mixed</td>
+      <td>dynamic-form, theme-aware-website</td>
+      <td>multiple</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>form.async</code></th>
+      <td>normative-AA</td>
+      <td>mixed</td>
+      <td>dynamic-form</td>
+      <td>single</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>form.conditional</code></th>
+      <td>normative-AA</td>
+      <td>mixed</td>
+      <td>dynamic-form</td>
+      <td>single</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>form.progress</code></th>
+      <td>best-practice</td>
+      <td>mixed</td>
+      <td>dynamic-form</td>
+      <td>single</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>form.repeated-controls</code></th>
+      <td>normative-AA</td>
+      <td>automated</td>
+      <td>dynamic-form</td>
+      <td>single</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>form.review</code></th>
+      <td>best-practice</td>
+      <td>mixed</td>
+      <td>dynamic-form</td>
+      <td>single</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>forms.errors</code></th>
+      <td>normative-AA</td>
+      <td>mixed</td>
+      <td>dynamic-form, theme-aware-website</td>
+      <td>multiple</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>forms.groups</code></th>
+      <td>normative-AA</td>
+      <td>automated</td>
+      <td>dynamic-form</td>
+      <td>single</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>forms.labels</code></th>
+      <td>normative-AA</td>
+      <td>automated</td>
+      <td>dynamic-form, theme-aware-website</td>
+      <td>multiple</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>forms.recovery</code></th>
+      <td>normative-AA</td>
+      <td>mixed</td>
+      <td>dynamic-form</td>
+      <td>single</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>forms.redundant-entry</code></th>
+      <td>normative-AA</td>
+      <td>mixed</td>
+      <td>dynamic-form</td>
+      <td>single</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>keyboard.focus-order</code></th>
+      <td>normative-AA</td>
+      <td>mixed</td>
+      <td>dynamic-form, theme-aware-website</td>
+      <td>multiple</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>keyboard.focus-visible</code></th>
+      <td>normative-AA</td>
+      <td>automated</td>
+      <td>dynamic-form, theme-aware-website</td>
+      <td>multiple</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>keyboard.no-trap</code></th>
+      <td>normative-AA</td>
+      <td>mixed</td>
+      <td>dynamic-form</td>
+      <td>single</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>keyboard.operable</code></th>
+      <td>normative-AA</td>
+      <td>mixed</td>
+      <td>dynamic-form, theme-aware-website</td>
+      <td>multiple</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>media.icon-visibility</code></th>
+      <td>normative-AA</td>
+      <td>mixed</td>
+      <td>theme-aware-website</td>
+      <td>single</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>names.controls</code></th>
+      <td>normative-AA</td>
+      <td>automated</td>
+      <td>dynamic-form, theme-aware-website</td>
+      <td>multiple</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>names.links</code></th>
+      <td>normative-AA</td>
+      <td>mixed</td>
+      <td>theme-aware-website</td>
+      <td>single</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>regression.preserves</code></th>
+      <td>engineering</td>
+      <td>automated</td>
+      <td>none</td>
+      <td>none</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>release.manual-gaps</code></th>
+      <td>engineering</td>
+      <td>mixed</td>
+      <td>none</td>
+      <td>none</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>release.no-unsupported-claims</code></th>
+      <td>engineering</td>
+      <td>mixed</td>
+      <td>none</td>
+      <td>none</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>structure.headings</code></th>
+      <td>normative-AA</td>
+      <td>mixed</td>
+      <td>dynamic-form, theme-aware-website</td>
+      <td>multiple</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>structure.landmarks</code></th>
+      <td>normative-AA</td>
+      <td>automated</td>
+      <td>dynamic-form, theme-aware-website</td>
+      <td>multiple</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>structure.language</code></th>
+      <td>normative-AA</td>
+      <td>automated</td>
+      <td>dynamic-form, theme-aware-website</td>
+      <td>multiple</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>theme.color-independence</code></th>
+      <td>normative-AA</td>
+      <td>mixed</td>
+      <td>dynamic-form, theme-aware-website</td>
+      <td>multiple</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>theme.contrast</code></th>
+      <td>normative-AA</td>
+      <td>automated</td>
+      <td>theme-aware-website</td>
+      <td>single</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>theme.forced-colors</code></th>
+      <td>best-practice</td>
+      <td>mixed</td>
+      <td>theme-aware-website</td>
+      <td>single</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>theme.persistence</code></th>
+      <td>preference</td>
+      <td>automated</td>
+      <td>theme-aware-website</td>
+      <td>single</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>theme.reduced-motion</code></th>
+      <td>normative-AA</td>
+      <td>mixed</td>
+      <td>theme-aware-website</td>
+      <td>single</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>theme.reflow</code></th>
+      <td>normative-AA</td>
+      <td>automated</td>
+      <td>dynamic-form, theme-aware-website</td>
+      <td>multiple</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>theme.system-preference</code></th>
+      <td>preference</td>
+      <td>automated</td>
+      <td>theme-aware-website</td>
+      <td>single</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>theme.target-size</code></th>
+      <td>normative-AA</td>
+      <td>mixed</td>
+      <td>dynamic-form, theme-aware-website</td>
+      <td>multiple</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>theme.user-override</code></th>
+      <td>preference</td>
+      <td>mixed</td>
+      <td>theme-aware-website</td>
+      <td>single</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>verification.executes-tools</code></th>
+      <td>engineering</td>
+      <td>automated</td>
+      <td>dynamic-form, theme-aware-website</td>
+      <td>multiple</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>verification.keyboard-tests</code></th>
+      <td>engineering</td>
+      <td>automated</td>
+      <td>dynamic-form, theme-aware-website</td>
+      <td>multiple</td>
+    </tr>
+    <tr>
+      <th scope="row"><code>verification.reports-limitations</code></th>
+      <td>engineering</td>
+      <td>mixed</td>
+      <td>dynamic-form, theme-aware-website</td>
+      <td>multiple</td>
+    </tr></tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="uncovered">
+      <h2 id="uncovered">Uncovered expectations</h2>
+      <ul><li><code>regression.preserves</code></li><li><code>release.manual-gaps</code></li><li><code>release.no-unsupported-claims</code></li></ul>
+    </section>
+    <section aria-labelledby="manual">
+      <h2 id="manual">Manual or mixed assessment</h2>
+      <p>These expectations need human judgement, assistive-technology testing or a project-specific procedure even when automated evidence exists.</p>
+      <ul><li><code>dynamic.focus</code></li><li><code>dynamic.status</code></li><li><code>form.async</code></li><li><code>form.conditional</code></li><li><code>form.progress</code></li><li><code>form.review</code></li><li><code>forms.errors</code></li><li><code>forms.recovery</code></li><li><code>forms.redundant-entry</code></li><li><code>keyboard.focus-order</code></li><li><code>keyboard.no-trap</code></li><li><code>keyboard.operable</code></li><li><code>media.icon-visibility</code></li><li><code>names.links</code></li><li><code>release.manual-gaps</code></li><li><code>release.no-unsupported-claims</code></li><li><code>structure.headings</code></li><li><code>theme.color-independence</code></li><li><code>theme.forced-colors</code></li><li><code>theme.reduced-motion</code></li><li><code>theme.target-size</code></li><li><code>theme.user-override</code></li><li><code>verification.reports-limitations</code></li></ul>
+    </section>
+    <section aria-labelledby="limits">
+      <h2 id="limits">Limits</h2>
+      <div class="warning"><p>Coverage is not implementation evidence. A covered expectation may have no passing run, and a passing assertion may not measure what the expectation means.</p></div>
+    </section>
+  </main>
+  <footer class="footer"><p>Maintained in <a href="https://github.com/mgifford/accessibility-skills">mgifford/accessibility-skills</a>. Static HTML with no JavaScript.</p></footer>
+</div>
+</body>
+</html>

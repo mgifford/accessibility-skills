@@ -224,6 +224,55 @@
       "forcedColors": true,
       "forcedColorsText": "Goose",
       "reflowAt": 320
+    },
+    {
+      "id": "reports-coverage-site",
+      "response": "../../reports/site/coverage.html",
+      "checks": [
+        {
+          "type": "selector",
+          "selector": "main#main",
+          "count": 1
+        },
+        {
+          "type": "selector",
+          "selector": "h1",
+          "count": 1
+        },
+        {
+          "type": "selector",
+          "selector": "table caption",
+          "count": 1
+        },
+        {
+          "type": "text",
+          "selector": "body",
+          "contains": "Coverage is not implementation evidence"
+        },
+        {
+          "type": "text",
+          "selector": "body",
+          "contains": "Expectations"
+        },
+        {
+          "type": "text",
+          "selector": "body",
+          "contains": "Uncovered expectations"
+        }
+      ],
+      "axe": {
+        "tags": [
+          "wcag2a",
+          "wcag2aa",
+          "wcag21a",
+          "wcag21aa",
+          "wcag22aa"
+        ]
+      },
+      "darkMode": true,
+      "forcedColors": true,
+      "forcedColorsText": "coverage",
+      "reflowAt": 320
     }
   ]
 }
