@@ -47,31 +47,60 @@ The hidden Change text has two occurrences, so it has two pattern fingerprints
 and two occurrence fingerprints. The other issues have one occurrence each:
 19 issues, 20 occurrences.
 
-Regenerate with a local ACCESSIBILITY.md checkout:
+Regenerate with local checkouts:
 
 ```bash
 node scripts/fingerprint-planted-defects.mjs \
-  --issues /path/to/record-a-goose-sighting/docs/original-goose-issues.json \
+  --issues ../record-a-goose-sighting/docs/original-goose-issues.json \
   --source-file docs/original-goose-issues.json \
-  --repository-revision <record-a-goose-sighting-sha> \
-  --canonical /path/to/ACCESSIBILITY.md
+  --canonical ../ACCESSIBILITY.md
+```
+
+The script resolves the issues repository revision from the checkout
+automatically. Pass `--repository-revision <full-sha>` only when you need to
+override it. Do not paste `/path/to` or `<sha>` literally; zsh treats `<sha>` as
+input redirection.
+
+Verify the committed sidecar without writing:
+
+```bash
+node scripts/fingerprint-planted-defects.mjs \
+  --issues ../record-a-goose-sighting/docs/original-goose-issues.json \
+  --source-file docs/original-goose-issues.json \
+  --canonical ../ACCESSIBILITY.md --check
 ```
 
 The script imports the canonical `examples/fingerprints/fingerprint-core.mjs`.
-It does not maintain a second implementation. If the checkout is missing it
-fails clearly and writes nothing.
+It does not maintain a second implementation. If a checkout is missing it fails
+clearly and writes nothing.
+
+If the checkouts are not present:
+
+```bash
+gh repo clone mgifford/record-a-goose-sighting ../record-a-goose-sighting
+gh repo clone mgifford/ACCESSIBILITY.md ../ACCESSIBILITY.md
+```
 
 ## Evaluate engines
 
 ```bash
 node scripts/evaluate-planted-defects.mjs \
-  --issues /path/to/record-a-goose-sighting/docs/original-goose-issues.json \
-  --observations path/to/observations.json
+  --issues ../record-a-goose-sighting/docs/original-goose-issues.json \
+  --observations evals/labs/record-a-goose-sighting/observations.example.json
 ```
 
+The example observations produce:
+
+```text
+Planted: 19 · automatable: 4 · caught: 4 · missed: 0
+not automatable: 15 · signal missing: 0 · unexpected: 0 · unplanned: 1
+```
+
+Replace `--observations` with a real Open Scans artifact when one is available.
 The evaluator accepts an Open Scans `a11y-observation/1` artifact or a reduced
 object with an `observations` array. Only `failed` and `cantTell` observations
-are considered.
+are considered. The evaluator now rejects placeholder paths and missing files
+with a clear message.
 
 Statuses:
 

@@ -45,6 +45,28 @@ if (has('--help') || has('-h')) {
   process.exit(0);
 }
 
+function looksLikePlaceholder(value) {
+  return /(^|\/)path\/to(\/|$)|<[^>]+>/.test(String(value ?? ''));
+}
+
+function readJson(filePath, label) {
+  const resolved = path.resolve(repoRoot, filePath);
+  if (!existsSync(resolved)) {
+    console.error(`${label} not found: ${resolved}`);
+    if (looksLikePlaceholder(filePath)) {
+      console.error('This looks like the documentation placeholder. Replace it with a real checkout path.');
+    }
+    process.exit(2);
+  }
+  try {
+    return JSON.parse(readFileSync(resolved, 'utf8'));
+  } catch (error) {
+    console.error(`${label} is not valid JSON: ${resolved}`);
+    console.error(String(error.message ?? error).split('\n')[0]);
+    process.exit(2);
+  }
+}
+
 const issuesPath = arg('--issues');
 const observationsPath = arg('--observations');
 if (!issuesPath || !observationsPath) {
@@ -52,20 +74,30 @@ if (!issuesPath || !observationsPath) {
   console.error(usage());
   process.exit(2);
 }
-
-function readJson(filePath) {
-  return JSON.parse(readFileSync(path.resolve(repoRoot, filePath), 'utf8'));
+if (looksLikePlaceholder(issuesPath)) {
+  console.error(`--issues still contains a placeholder: ${issuesPath}`);
+  console.error('Use a real checkout path, for example ../record-a-goose-sighting/docs/original-goose-issues.json.');
+  process.exit(2);
+}
+if (looksLikePlaceholder(observationsPath)) {
+  console.error(`--observations still contains a placeholder: ${observationsPath}`);
+  console.error('Use a real observation file, for example evals/labs/record-a-goose-sighting/observations.example.json.');
+  process.exit(2);
 }
 
 const issuesBuffer = readFileSync(path.resolve(repoRoot, issuesPath));
 const issuesDocument = JSON.parse(issuesBuffer.toString('utf8'));
-const observations = readJson(observationsPath);
+const observations = readJson(observationsPath, '--observations');
 const fingerprintsPath = arg('--fingerprints', 'evals/labs/record-a-goose-sighting/fingerprints.json');
 const fingerprints = existsSync(path.resolve(repoRoot, fingerprintsPath))
-  ? readJson(fingerprintsPath)
+  ? readJson(fingerprintsPath, '--fingerprints')
   : null;
+if (has('--fingerprints') && !fingerprints) {
+  console.error(`--fingerprints not found: ${path.resolve(repoRoot, fingerprintsPath)}`);
+  process.exit(2);
+}
 const signalsPath = arg('--signals');
-const signals = signalsPath ? readJson(signalsPath) : [];
+const signals = signalsPath ? readJson(signalsPath, '--signals') : [];
 if (!Array.isArray(signals)) {
   console.error('--signals must contain a JSON array.');
   process.exit(2);
