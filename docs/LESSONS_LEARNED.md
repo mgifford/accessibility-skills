@@ -281,3 +281,47 @@ fixes.
   `docs/FACTORIAL_PILOT_RESULTS.md` were not part of the wrap-up. Cleanup should
   delete only verified-merged branches and prune refs, not someone else's
   working tree.
+
+## 2026-12-19: issue 66 — false passes from help text and negated notes
+
+**Scope:** follow-up to the merged engineering evaluation framework
+([PR #65](https://github.com/mgifford/accessibility-skills/pull/65)), after
+[issue #66](https://github.com/mgifford/accessibility-skills/issues/66) identified
+two ways the scorers could credit work that did not happen. Fixed in
+[PR #67](https://github.com/mgifford/accessibility-skills/pull/67).
+
+- **A present marker is not new feedback.** The theme `forms.errors` check
+  counted any `aria-describedby` element as an error marker. A form with help
+  text already linked therefore passed even when an invalid submit produced no
+  feedback. Snapshot alert text, `aria-invalid` state and described-by text
+  before and after submit; pass only on a new or changed signal. A positive
+  control whose feedback appears on submit must still pass.
+- **Negation is not evidence.** A keyword match on “keyboard” credited
+  `"keyboard testing was not run"` as a recorded keyboard test. Exclude negated
+  statements from positive action matching and apply the same interpretation in
+  both the verification scorer and the engineering-behaviour scorer.
+- **Always pair a negative control with a positive control.** A negative-only
+  check can be satisfied by making the scorer always fail. The issue-66 suite
+  tests both sides: help-only versus feedback-on-submit, and negated note versus
+  recorded keyboard action with an observed result.
+- **Read the linked issue before merging the PR.** PR #65 was merged before
+  issue #66 was read, so the correction required follow-up PR #67 and another
+  push instead of a pre-merge commit. Check linked issues and review comments
+  before merging; do not rely on the PR being the first place the concern
+  appears.
+- **Re-evaluate stored reports after changing a scorer.** Theme baseline/guided
+  and controlled-regression reports were checked after the fix; their summaries
+  did not change, so stored scores remained valid. If a summary changes,
+  regenerate the affected reports or mark them for rerun; do not silently keep
+  stale scores.
+- **Separate the deterministic controls from model evidence.** Issue-66 fixtures
+  are regression controls, not model runs. No model evaluation was rerun and no
+  ranking conclusion changed.
+
+### Related records
+
+- [Issue #66](https://github.com/mgifford/accessibility-skills/issues/66)
+- [PR #67](https://github.com/mgifford/accessibility-skills/pull/67)
+- [Control fixtures](../tests/fixtures/issue-66/)
+- [Regression controls](../tests/test-issue-66-false-passes.mjs)
+- [Engineering completion report](./ENGINEERING_EVALUATION_COMPLETION.md)
