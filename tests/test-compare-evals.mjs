@@ -116,6 +116,70 @@ function tempDir() {
   }
 }
 
+// The factorial experiment is separate from A-E and supplies different guidance.
+{
+  const dir = tempDir();
+  const echoA = path.join(dir, 'prompt-A.txt');
+  const echoB = path.join(dir, 'prompt-B.txt');
+  const echoC = path.join(dir, 'prompt-C.txt');
+  const echoD = path.join(dir, 'prompt-D.txt');
+  try {
+    const dry = run([
+      '--manifest', manifest, '--eval-id', '4', '--experiment', 'factorial',
+      '--repeat', '2', '--out-dir', path.join(dir, 'dry'), '--dry-run',
+    ]);
+    check('factorial dry run exits 0', dry.status === 0, `exit ${dry.status}`);
+    check('factorial dry run plans four conditions and two samples', /Planned 8 run/.test(dry.stdout), dry.stdout.slice(0, 160));
+    check('factorial dry run names the separate experiment', /2x2/.test(dry.stdout));
+
+    for (const [condition, file] of [['A', echoA], ['B', echoB], ['C', echoC], ['D', echoD]]) {
+      const result = run([
+        '--manifest', manifest, '--eval-id', '4', '--condition', condition,
+        '--experiment', 'factorial', '--skill', 'keyboard',
+        '--agent-cmd', 'node tests/fixtures/echo-agent.mjs',
+        '--out-dir', path.join(dir, `out-${condition}`), '--json',
+      ], { AGENT_ECHO_FILE: file });
+      check(`factorial condition ${condition} exits 0`, result.status === 0, `exit ${result.status}`);
+    }
+
+    const promptA = readFileSync(echoA, 'utf8');
+    const promptB = readFileSync(echoB, 'utf8');
+    const promptC = readFileSync(echoC, 'utf8');
+    const promptD = readFileSync(echoD, 'utf8');
+    check('condition A receives neither skills nor evidence workflow', !/ACCESSIBILITY-general/.test(promptA) && !/Executed-evidence workflow/.test(promptA));
+    check('condition B receives skills but not the evidence workflow', /ACCESSIBILITY-general/.test(promptB) && !/Executed-evidence workflow/.test(promptB));
+    check('condition C receives the evidence workflow but not skills', !/ACCESSIBILITY-general/.test(promptC) && /Executed-evidence workflow/.test(promptC));
+    check('condition D receives both', /ACCESSIBILITY-general/.test(promptD) && /Executed-evidence workflow/.test(promptD));
+
+    const report = JSON.parse(readFileSync(path.join(dir, 'out-D', 'report.json'), 'utf8'));
+    check('factorial report names the experiment', report.experiment?.id === 'factorial');
+    check('factorial report records the evidence workflow hash', /^[a-f0-9]{64}$/.test(report.evidenceWorkflow?.sha256 ?? ''));
+    check('factorial report records prompt guidance hashes', /^[a-f0-9]{64}$/.test(report.guidance?.D?.sha256 ?? ''));
+    check('factorial report records unavailable token usage honestly', report.runs[0]?.usage?.tokens === null);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+// Repeats are separate runs and separate response files.
+{
+  const dir = tempDir();
+  try {
+    const result = run([
+      '--manifest', manifest, '--eval-id', '4', '--condition', 'A',
+      '--experiment', 'factorial', '--repeat', '2',
+      '--agent-cmd', 'node tests/fixtures/echo-agent.mjs',
+      '--out-dir', dir, '--json',
+    ]);
+    check('repeat run exits 0', result.status === 0, `exit ${result.status}`);
+    check('repeat run records two runs', result.report?.runs.length === 2);
+    check('repeat run records sample numbers', result.report?.runs.map((item) => item.sample).join(',') === '1,2');
+    check('repeat run writes two response files', existsSync(path.join(dir, 'A-eval-4-r1.md')) && existsSync(path.join(dir, 'A-eval-4-r2.md')));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
 const failed = checks.filter((item) => !item.pass);
 for (const item of checks) {
   console.log(`${item.pass ? '✓' : '✗'} ${item.label}${item.detail ? ` (${item.detail})` : ''}`);

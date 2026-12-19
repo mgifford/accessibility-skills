@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "1.0.0",
+  "note": "Example references only. They are not fetched or verified by this repository, and the identifiers are placeholders.",
+  "references": [
+    {
+      "producer": "mgifford/open-scans",
+      "revision": "bda662dc322c929ed5f4c7d5820c5ede51676bda",
+      "artifactType": "a11y-observation/1",
+      "id": "record-observation-id",
+      "scope": "URL and page state recorded by the producer",
+      "retrievedAt": "2026-12-10",
+      "status": "referenced",
+      "limitations": ["Not reproduced here; the producer's engine and scope limits apply."]
+    },
+    {
+      "producer": "mgifford/wcag-spine",
+      "revision": "c3d771d1296ea9bd4f54c8c6efc3c1659af9039c",
+      "artifactType": "relationship-dataset/1.1.0",
+      "id": "record-entity-id",
+      "scope": "Expectation-to-entity mapping",
+      "retrievedAt": "2026-12-10",
+      "status": "referenced",
+      "limitations": ["Entity mapping has not been resolved against the evaluation expectation."]
+    },
+    {
+      "producer": "mgifford/design-system-lab",
+      "revision": "5ae55174a465533f294c999f181da47d514b2d75",
+      "artifactType": "fixture",
+      "id": "record-fixture-id",
+      "scope": "Component fixture and lab run state",
+      "retrievedAt": "2026-12-10",
+      "status": "referenced",
+      "limitations": ["Lab fixture is not the product under test."]
+    },
+    {
+      "producer": "mgifford/drupal-core-lab",
+      "revision": "528734178bdd528f4ea6acb40e3f46918219872d",
+      "artifactType": "experiment",
+      "id": "record-experiment-id",
+      "scope": "Drupal before/after comparison",
+      "retrievedAt": "2026-12-10",
+      "status": "referenced",
+      "limitations": ["Applies only to the recorded Drupal revision and environment."]
+    },
+    {
+      "producer": "mgifford/openacr-release-evidence",
+      "revision": "e2023ac52d3c58fba65ee509796d1b81005d98dc",
+      "artifactType": "release-evidence-report",
+      "id": "reports/drupal-core-11.4.12/summary.json",
+      "scope": "Release-scoped evidence report",
+      "retrievedAt": "2026-12-10",
+      "status": "referenced",
+      "limitations": ["Not an ACR or a conformance certificate."]
+    },
+    {
+      "producer": "mgifford/oln",
+      "revision": "record-the-oln-snapshot",
+      "artifactType": "record",
+      "id": "record-oln-record-id",
+      "scope": "Reviewed public learning record",
+      "retrievedAt": "2026-12-10",
+      "status": "referenced",
+      "limitations": ["OLN's review state and snapshot remain authoritative."]
+    }
+  ]
+}

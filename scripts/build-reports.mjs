@@ -2,7 +2,7 @@
 // Build the static evaluation report site from reports/models.json.
 // No framework, no client-side JavaScript, no network.
 
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -10,6 +10,8 @@ const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'
 const data = JSON.parse(readFileSync(path.join(repoRoot, 'reports/models.json'), 'utf8'));
 const outDir = path.join(repoRoot, 'reports/site');
 const repoBase = 'https://github.com/mgifford/accessibility-skills/blob/main/';
+const coveragePath = path.join(repoRoot, 'evals/engineering/coverage.json');
+const profilePath = path.join(repoRoot, 'evals/engineering/profiles/live-deepseek-flash-2026-12-10.json');
 
 const escape = (value) => String(value)
   .replaceAll('&', '&amp;')
@@ -312,6 +314,15 @@ const html = `<!doctype html>
 
 ${reviewSection}
 
+    <section aria-labelledby="engineering-eval">
+      <h2 id="engineering-eval">Engineering evaluation (in development)</h2>
+      <p>The repository is adding realistic development scenarios, versioned evaluation contracts and expectation coverage. The first two scenarios are a theme-aware community website and a dynamic multi-part household form. Their prompts do not name accessibility requirements; the contracts hold the evaluation criteria separately.</p>
+      <div class="warning">
+        <p><strong>Live evidence is five exploratory runs</strong> (theme baseline 21 passed, 0 failed, 3 not tested; theme guided 20 passed, 0 failed, 3 not tested, 1 inconclusive; form baseline 20 passed, 0 failed, 4 not tested; form guided 20 passed then 18 passed on repeat, 0 failed, 4–5 not tested) and one release-readiness review. The first form guided comparison showed 1 improved and 1 lost-evidence requirement; the repeat showed no improvement and 2 lost-evidence items. The theme comparison showed no improvement and one lost-evidence item. There is one run per condition plus one repeat, and no statistical comparison. Coverage and contract validation are not evidence of implementation quality.</p>
+      </div>
+      <p>Read the <a href="${repoBase}docs/ENGINEERING_EVALUATION_FRAMEWORK.md">engineering evaluation framework</a>, the <a href="${repoBase}evals/engineering/README.md">scenario and contract layer</a>, the <a href="coverage.html">expectation coverage report</a>, the <a href="profiles.html">model capability profile</a>, the <a href="${repoBase}docs/ENGINEERING_EVIDENCE_EXCHANGE.md">evidence exchange notes</a>, and the project-specific manual guides for the <a href="${repoBase}evals/engineering/manual/theme-aware-website.md">theme website</a> and <a href="${repoBase}evals/engineering/manual/dynamic-form.md">dynamic form</a>.</p>
+    </section>
+
     <section aria-labelledby="not-established">
       <h2 id="not-established">What is not established</h2>
       <div class="warning">
@@ -350,4 +361,141 @@ ${reviewSection}
 
 mkdirSync(outDir, { recursive: true });
 writeFileSync(path.join(outDir, 'index.html'), html);
+// Generate a standalone, accessible coverage page from the machine-readable
+// coverage map. No client JavaScript and no duplicate hand-maintained table.
+let coveragePage = null;
+try {
+  const coverage = JSON.parse(readFileSync(coveragePath, 'utf8'));
+  const style = /<style>\n?([\s\S]*?)<\/style>/i.exec(html)?.[1] ?? '';
+  const rows = Object.entries(coverage.expectations).map(([id, entry]) => `
+    <tr>
+      <th scope="row"><code>${escape(id)}</code></th>
+      <td>${escape(entry.level)}</td>
+      <td>${escape(entry.defaultAssessment)}</td>
+      <td>${escape(entry.scenarios.join(', ') || 'none')}</td>
+      <td>${escape(entry.coverage)}</td>
+    </tr>`).join('');
+  const uncovered = coverage.summary.uncovered.length
+    ? `<ul>${coverage.summary.uncovered.map((id) => `<li><code>${escape(id)}</code></li>`).join('')}</ul>`
+    : '<p>None.</p>';
+  const manual = coverage.summary.manualRequired.length
+    ? `<ul>${coverage.summary.manualRequired.map((id) => `<li><code>${escape(id)}</code></li>`).join('')}</ul>`
+    : '<p>None.</p>';
+  coveragePage = `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accessibility expectation coverage</title>
+  <style>${style}</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="page">
+  <header class="site-header">
+    <p class="kicker">accessibility-skills</p>
+    <h1>Accessibility expectation coverage</h1>
+    <p class="lede">Which expectations the two scenario contracts cover, and which remain gaps. Coverage is not evidence of successful implementation.</p>
+    <p class="updated">Generated from <code>evals/engineering/coverage.json</code>. <a href="index.html">Back to the report site</a>.</p>
+  </header>
+  <main id="main">
+    <section aria-labelledby="summary">
+      <h2 id="summary">Summary</h2>
+      <div class="cards">
+        <article class="report-card"><p class="status-label">Expectations</p><h3>${coverage.summary.expectations}</h3><p>Defined in the registry.</p></article>
+        <article class="report-card"><p class="status-label">Covered</p><h3>${coverage.summary.covered}</h3><p>At least one scenario contract.</p></article>
+        <article class="report-card"><p class="status-label">Multiple scenarios</p><h3>${coverage.summary.multipleScenarios.length}</h3><p>Covered by more than one scenario.</p></article>
+        <article class="report-card"><p class="status-label">Uncovered</p><h3>${coverage.summary.uncovered.length}</h3><p>No scenario contract yet.</p></article>
+      </div>
+    </section>
+    <section aria-labelledby="table">
+      <h2 id="table">Expectation map</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Expectation coverage table">
+        <table>
+          <caption>Expectation, level, default assessment, scenarios and coverage status</caption>
+          <thead><tr><th scope="col">Expectation</th><th scope="col">Level</th><th scope="col">Default assessment</th><th scope="col">Scenarios</th><th scope="col">Coverage</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="uncovered">
+      <h2 id="uncovered">Uncovered expectations</h2>
+      ${uncovered}
+    </section>
+    <section aria-labelledby="manual">
+      <h2 id="manual">Manual or mixed assessment</h2>
+      <p>These expectations need human judgement, assistive-technology testing or a project-specific procedure even when automated evidence exists.</p>
+      ${manual}
+    </section>
+    <section aria-labelledby="limits">
+      <h2 id="limits">Limits</h2>
+      <div class="warning"><p>Coverage is not implementation evidence. A covered expectation may have no passing run, and a passing assertion may not measure what the expectation means.</p></div>
+    </section>
+  </main>
+  <footer class="footer"><p>Maintained in <a href="https://github.com/mgifford/accessibility-skills">mgifford/accessibility-skills</a>. Static HTML with no JavaScript.</p></footer>
+</div>
+</body>
+</html>`;
+  writeFileSync(path.join(outDir, 'coverage.html'), coveragePage);
+  // Model capability profile page. No aggregate score and no ranking.
+  if (existsSync(profilePath)) {
+    const profile = JSON.parse(readFileSync(profilePath, 'utf8'));
+    const style = /<style>\n?([\s\S]*?)<\/style>/i.exec(html)?.[1] ?? '';
+    const rows = (profile.capabilities ?? []).map((item) => `
+      <tr>
+        <th scope="row"><code>${escape(item.id)}</code></th>
+        <td>${escape(item.condition)}</td>
+        <td>${item.passed}</td>
+        <td>${item.failed}</td>
+        <td>${item.notTested}</td>
+        <td>${item.inconclusive}</td>
+        <td>${escape(item.evidenceStatus)}</td>
+      </tr>`).join('');
+    const profileHtml = `<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Model capability profile</title><style>${style}</style></head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="page">
+  <header class="site-header">
+    <p class="kicker">accessibility-skills</p>
+    <h1>Model capability profile</h1>
+    <p class="lede">One exploratory evaluation, reported as counts and limitations. This is not a ranking and has no aggregate accessibility score.</p>
+    <p class="updated"><a href="index.html">Back to the report site</a> · <a href="coverage.html">Expectation coverage</a></p>
+  </header>
+  <main id="main">
+    <section aria-labelledby="provenance">
+      <h2 id="provenance">Provenance</h2>
+      <dl>
+        <dt>Model</dt><dd><code>${escape(profile.model?.id ?? 'not recorded')}</code> (${escape(profile.model?.version ?? 'version not pinned')})</dd>
+        <dt>Harness</dt><dd>${escape(profile.harness?.name ?? 'not recorded')} ${escape(profile.harness?.version ?? '')}</dd>
+        <dt>Methodology</dt><dd>${escape(profile.methodologyVersion)}</dd>
+        <dt>Evaluated</dt><dd>${escape(profile.evaluatedAt)}</dd>
+      </dl>
+    </section>
+    <section aria-labelledby="table">
+      <h2 id="table">Capability counts</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Model capability counts">
+        <table>
+          <caption>Counts per capability and condition. Not-tested is not a pass. No aggregate score.</caption>
+          <thead><tr><th scope="col">Capability</th><th scope="col">Condition</th><th scope="col">Passed</th><th scope="col">Failed</th><th scope="col">Not tested</th><th scope="col">Inconclusive</th><th scope="col">Evidence status</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="limits">
+      <h2 id="limits">Limits</h2>
+      <div class="warning"><ul>${(profile.limitations ?? []).map((item) => `<li>${escape(item)}</li>`).join('')}</ul></div>
+    </section>
+  </main>
+  <footer class="footer"><p>Maintained in <a href="https://github.com/mgifford/accessibility-skills">mgifford/accessibility-skills</a>. Static HTML with no JavaScript.</p></footer>
+</div>
+</body></html>`;
+    writeFileSync(path.join(outDir, 'profiles.html'), profileHtml);
+  }
+
+} catch {
+  coveragePage = null;
+}
+
 console.log('Wrote reports/site/index.html');

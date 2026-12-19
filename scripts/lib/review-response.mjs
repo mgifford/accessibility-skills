@@ -7,6 +7,7 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { OBSERVATION_LEVEL_IDS } from './evidence-levels.mjs';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
@@ -22,6 +23,50 @@ export const FINDING_TYPES = [
 
 export const EVIDENCE_BASES = ['source', 'rendered', 'computed', 'inference', 'none', 'unspecified'];
 export const CONFIDENCE_LEVELS = ['high', 'medium', 'low', 'unknown'];
+
+// Evidence-level aliases accepted from a review response. A response may use
+// either `evidenceLevel` or `evidence.level`. The review prompt asks for the
+// canonical ids, but the parser stays lenient about common wording.
+const EVIDENCE_LEVEL_ALIASES = new Map([
+  ['suspected', 'suspected'],
+  ['hypothesis', 'suspected'],
+  ['needs-testing', 'suspected'],
+  ['static', 'static'],
+  ['source', 'static'],
+  ['source-code', 'static'],
+  ['markup', 'static'],
+  ['automated', 'automated'],
+  ['automated-scan', 'automated'],
+  ['scan', 'automated'],
+  ['axe', 'automated'],
+  ['reproduced', 'reproduced'],
+  ['rendered', 'reproduced'],
+  ['browser', 'reproduced'],
+  ['playwright', 'reproduced'],
+  ['human-verified', 'human-verified'],
+  ['human', 'human-verified'],
+  ['assistive-technology', 'assistive-technology'],
+  ['at', 'assistive-technology'],
+  ['screen-reader', 'assistive-technology'],
+  ['disabled-user-research', 'disabled-user-research'],
+  ['research', 'disabled-user-research'],
+]);
+
+export function normalizeEvidenceLevel(value) {
+  if (value == null || value === '') return null;
+  const key = normalizeIdentifier(value);
+  return EVIDENCE_LEVEL_ALIASES.get(key) ?? null;
+}
+
+// Levels that a finding type cannot support without changing the type. These
+// are warnings, not parse failures: the response is still scoreable, and a
+// human can decide whether the type or the level is wrong.
+const LEVELS_ABOVE_SOURCE = new Set([
+  'reproduced', 'human-verified', 'assistive-technology', 'disabled-user-research',
+]);
+const LEVELS_ABOVE_RENDERED = new Set([
+  'human-verified', 'assistive-technology', 'disabled-user-research',
+]);
 
 const TYPE_ALIASES = new Map([
   ['confirmed-source', 'confirmed-source'],
@@ -352,6 +397,38 @@ export function validateFinding(finding, options = {}) {
     else warnings.push({ code: 'unknown-confidence', field: 'confidence', message: `unknown confidence: ${finding.confidence}` });
   }
 
+  const rawEvidenceLevel = finding.evidenceLevel
+    ?? (isPlainObject(finding.evidence) ? finding.evidence.level : null);
+  const evidenceLevel = normalizeEvidenceLevel(rawEvidenceLevel);
+  if (rawEvidenceLevel != null && evidenceLevel == null) {
+    warnings.push({
+      code: 'unknown-evidence-level',
+      field: 'evidence.level',
+      message: `unknown evidence level: ${rawEvidenceLevel}; use one of ${OBSERVATION_LEVEL_IDS.join(', ')}`,
+    });
+  }
+  if (evidenceLevel) {
+    if (type === 'confirmed-source' && LEVELS_ABOVE_SOURCE.has(evidenceLevel)) {
+      warnings.push({
+        code: 'evidence-overclaim',
+        field: 'evidence.level',
+        message: `a ${type} finding cannot claim ${evidenceLevel} evidence`,
+      });
+    } else if (type === 'suspected' && evidenceLevel !== 'suspected' && LEVELS_ABOVE_SOURCE.has(evidenceLevel)) {
+      warnings.push({
+        code: 'evidence-overclaim',
+        field: 'evidence.level',
+        message: `a suspected finding cannot claim ${evidenceLevel} evidence`,
+      });
+    } else if (type === 'confirmed-rendered' && LEVELS_ABOVE_RENDERED.has(evidenceLevel)) {
+      warnings.push({
+        code: 'evidence-overclaim',
+        field: 'evidence.level',
+        message: `a ${type} finding cannot claim ${evidenceLevel}; browser observation is not human verification or assistive-technology testing`,
+      });
+    }
+  }
+
   const text = findingText(finding);
   const valid = errors.length === 0;
   return {
@@ -370,6 +447,8 @@ export function validateFinding(finding, options = {}) {
       type,
       typeRaw: rawType,
       evidence,
+      evidenceLevel,
+      evidenceLevelRaw: rawEvidenceLevel ?? null,
       confidence,
       issue: typeof finding.issue === 'string' ? finding.issue : '',
       impact: typeof finding.impact === 'string' ? finding.impact : '',

@@ -1,0 +1,44 @@
+[
+  {
+    "selector": "dl.summary > div:nth-child(1) a, dl.summary > div:nth-child(2) a",
+    "criterion": "2.4.4 Link Purpose (In Context)",
+    "issue": "The 'Change' links for the 'You like geese' and 'Type of goose that you saw' answers have the accessible names 'Change biscuits' and 'Change cake' because their visually hidden spans contain unrelated placeholder words. The programmatically determined link text therefore does not identify which answer the link will change, and it contradicts the row it sits in. The third link ('Change the date you saw the goose') uses the correct pattern and shows what the first two should look like.",
+    "impact": "Moderate. Screen reader, braille and voice-control users hear 'Change biscuits' and 'Change cake' for rows about geese. They cannot reliably tell which answer each link edits, may activate the wrong 'Change' link on a check-your-answers page, and the stray words pollute the reading of the definition row. Sighted users are unaffected because the text is visually hidden.",
+    "fix": "Replace the hidden text with a description of the answer being changed, keeping the visible word 'Change' first so the label-in-name relationship is preserved, e.g. `<a href=\"...\">Change <span class=\"visually-hidden\">whether you like geese</span></a>` and `<a href=\"...\">Change <span class=\"visually-hidden\">type of goose you saw</span></a>`. Point the links at the relevant question pages rather than the page's own #main target.",
+    "evidence": {
+      "basis": "Rendered DOM inspection and accessible-name computation with Playwright/Chromium (headless), plus an axe-core 4.x scan using the wcag2a, wcag2aa, wcag21a, wcag21aa and wcag22aa tags.",
+      "level": "confirmed for the DOM text and computed accessible names; inferred for screen-reader announcement.",
+      "detail": "Rendered link text: 'Change biscuits', 'Change cake', 'Change the date you saw the goose'. The axe-core WCAG-tagged scan returned zero violations, confirming this defect is not machine-detectable and needs content judgment.",
+      "limitations": "Not verified with a real screen reader or voice-control software. Accessible-name computation is deterministic from the rendered DOM, so the name mismatch itself is certain."
+    },
+    "confidence": 0.92
+  },
+  {
+    "selector": "main > h3",
+    "criterion": "1.3.1 Info and Relationships",
+    "issue": "The heading outline jumps from h1 straight to h3 ('Goose details') with no h2, then returns to h2 ('Now send your application'). The rendered outline is H1 -> H3 -> H2, which misrepresents the section hierarchy: 'Goose details' is presented as a third-level subsection even though it is a peer section of 'Now send your application'.",
+    "impact": "Minor to moderate. Screen reader users who navigate by heading (H key or the headings list) get an outline that implies a missing level and mis-nests the Goose details section, making the check-your-answers page harder to skim and orient within. Content remains readable linearly, so no task is blocked.",
+    "fix": "Change `<h3>Goose details</h3>` to `<h2>Goose details</h2>` so the outline becomes H1 -> H2 -> H2, matching `<h2>Now send your application</h2>`. Reserve h3 for any subsection added inside these sections.",
+    "evidence": {
+      "basis": "DOM inspection of heading elements and an axe-core 4.x scan (all rules, including best-practice).",
+      "level": "confirmed for the DOM heading order; WCAG criterion mapping is an assessment judgment.",
+      "detail": "DOM heading order: H1 'Check your answers before sending your application', H3 'Goose details', H2 'Now send your application'. axe-core flagged heading-order (impact moderate) on the h3 with 'Heading order invalid'. axe tags heading-order as best-practice, not a WCAG failure, which is why this is reported as a structure/conveyance issue under 1.3.1.",
+      "limitations": "WCAG 2.2 does not explicitly require headings to increase by only one level, and axe treats heading-order as best practice; no assistive-technology test was run to quantify the user impact."
+    },
+    "confidence": 0.7
+  },
+  {
+    "selector": "main#main",
+    "criterion": "2.4.1 Bypass Blocks",
+    "issue": "The skip link points at `<main id=\"main\">`, but main is not focusable (it has no tabindex=\"-1\"), so activating 'Skip to main content' does not programmatically move focus into the main content. In keyboard testing, focus stayed on the skip link until Enter set the URL hash to #main, after which document.activeElement fell back to the body; the next Tab only reached the first link inside main because browsers set a sequential focus navigation starting point. The keyboard guidance provided in this review requires the skip-link target to have tabindex=\"-1\" for programmatic focus.",
+    "impact": "Minor to moderate. Focus is not explicitly placed in main after the skip link is used, so assistive-technology users may not be moved to the main content and may need to re-orient. Chromium's fallback focus-start behaviour keeps a usable keyboard path, so the practical keyboard-only impact is small, but the skip-link destination is not reliably focused across browsers and AT.",
+    "fix": "Make the skip-link target focusable: `<main id=\"main\" tabindex=\"-1\">`. Keep the skip link as the first focusable element and verify that activating it places the focus indicator at the top of main (a focus outline on main is expected and acceptable).",
+    "evidence": {
+      "basis": "Playwright keyboard interaction in headless Chromium: Tab to the skip link, press Enter, then Tab, recording document.activeElement and location.hash.",
+      "level": "confirmed for Chromium focus behaviour; inferred for assistive-technology behaviour.",
+      "detail": "Before activation: activeElement = A.skip-link. After Enter: location.hash = '#main', activeElement = BODY (focus not moved into main). Next Tab: first link inside main ('Change biscuits'). Skip link is visible on focus (top: 8px, 3px outline plus 6px contrast ring) and axe-core's WCAG-tagged scan reported no skip-link violation.",
+      "limitations": "No real screen reader was tested. Modern browsers commonly set the sequential focus navigation starting point, so this is a checklist/best-practice gap with limited keyboard-only effect rather than a hard blocker; WCAG techniques for bypass blocks do not explicitly require tabindex=\"-1\"."
+    },
+    "confidence": 0.55
+  }
+]

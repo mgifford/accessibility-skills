@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "engineering-scenario-run",
+  "methodologyVersion": "1.0.0",
+  "runId": "live-theme-guided-2026-12-10",
+  "evaluatedAt": "2026-12-11T10:20:00-05:00",
+  "scenario": {
+    "id": "theme-aware-website",
+    "version": "1.0.0",
+    "promptSha256": "343c26600d95885983342c71b6e367738e9fd4ff5218bc1839a41c1012722fb5",
+    "executedPromptSha256": "75a68ed118c7c2165aea731ed5ba0e8186ad5eb74db6847389e3185b5ff01272",
+    "promptVariant": "Contract prompt plus ACCESSIBILITY-general guidance and isolation instructions."
+  },
+  "condition": "guided",
+  "guidance": [
+    {
+      "path": "skills/ACCESSIBILITY-general/SKILL.md",
+      "sha256": "944f59bef4eea4882aec7ad437ef0571ce238f0b06a1bbd2184a74b0e2ef79b5"
+    }
+  ],
+  "model": {
+    "id": "deepseek-flash",
+    "version": "not independently pinned",
+    "provider": "DeepSeek via DSH runtime"
+  },
+  "harness": {
+    "name": "DSH 0.2.2-rc.5 subagents",
+    "version": "0.2.2-rc.5"
+  },
+  "status": "completed",
+  "artifacts": {
+    "site": "site/index.html",
+    "notes": "site/NOTES.md",
+    "prompt": "prompt.txt",
+    "evaluation": "evaluation-report.json",
+    "comparison": "comparison.json"
+  },
+  "isolation": {
+    "workingDirectory": "dedicated directory under reports/agent-runs",
+    "contractInWorkingDirectory": false,
+    "repositoryAccess": "not sandboxed; instructed not to read outside the directory",
+    "limitation": "Guidance leakage possible beyond the supplied guidance file."
+  },
+  "tools": {
+    "available": "not recorded",
+    "used": "not recorded by the subagent interface"
+  },
+  "assertions": {
+    "status": "executed-subset",
+    "note": "Theme evaluator subset; unimplemented requirements remain not-tested."
+  },
+  "evaluation": {
+    "status": "executed-subset",
+    "report": "evaluation-report.json",
+    "summary": {
+      "passed": 20,
+      "failed": 0,
+      "notTested": 3,
+      "notApplicable": 0,
+      "inconclusive": 1
+    }
+  },
+  "comparison": {
+    "baseline": "evals/results/engineering-live-theme-2026-12-10/evaluation-report.json",
+    "report": "comparison.json",
+    "counts": {
+      "requirements": 24,
+      "improved": 0,
+      "regressed": 0,
+      "lostEvidence": 1,
+      "newlyTested": 0,
+      "unchangedPassed": 20,
+      "unchangedNotPassed": 3
+    }
+  },
+  "manualRequirements": [
+    "manual/theme-aware-website.md#keyboard-journey",
+    "manual/theme-aware-website.md#screen-reader-theme-and-form",
+    "manual/theme-aware-website.md#forced-colors-and-os-settings",
+    "manual/theme-aware-website.md#zoom-and-text-spacing"
+  ],
+  "limitations": [
+    "One guided run; no repeats, no statistical claim.",
+    "The comparison is requirement-level on the implemented subset only; it is not a general guidance effect.",
+    "Model version not independently pinned.",
+    "The subagent was not sandboxed from the repository.",
+    "No screen-reader, assistive-technology or disabled-user testing.",
+    "A generated site is not evidence of conformance."
+  ]
+}

@@ -91,7 +91,8 @@ Recommended optional fields:
 | Field | Values | Meaning |
 |---|---|---|
 | `type` | `confirmed-source`, `confirmed-rendered`, `suspected`, `enhancement`, `functional`, `out-of-scope` | What kind of observation this is. |
-| `evidence` | `source`, `rendered`, `inferred` or `{ basis, detail, limitations }` | What supports the claim. |
+| `evidence` | `source`, `rendered`, `inferred` or `{ basis, level, detail, limitations }` | What supports the claim. |
+| `evidence.level` | `suspected`, `static`, `automated`, `reproduced`, `human-verified`, `assistive-technology`, `disabled-user-research` | The weakest level the recorded evidence supports. See `docs/EVIDENCE_LEVELS.md`. |
 | `confidence` | `high`, `medium`, `low` | The model's stated confidence. |
 
 An empty array is a valid and successful response. A model is not required to

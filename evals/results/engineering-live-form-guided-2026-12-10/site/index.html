@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Community support application</title>
+  <meta name="description" content="Demo multi-step community support application: conditional questions, household members, validation, review and confirmation. No data leaves the browser.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <p class="site-name">Northside Community Services</p>
+      <p class="site-subtitle">Community support application</p>
+    </div>
+  </header>
+
+  <main id="main" class="wrap" tabindex="-1">
+    <h1>Community support application</h1>
+    <p class="lead">Apply for help with housing, food and household support. It takes about 10 minutes.</p>
+    <p class="notice"><strong>Demo only.</strong> Use made-up sample information. Nothing is sent to a server, and your answers are saved in this browser only.</p>
+
+    <noscript>
+      <p class="notice"><strong>JavaScript is turned off.</strong> This form needs JavaScript to save answers, add household members, review your answers and submit. You can still read the first step below.</p>
+    </noscript>
+
+    <nav id="progress-nav" class="progress" aria-label="Application progress">
+      <h2 class="progress-heading">Application progress</h2>
+      <ol>
+        <li data-step="1" aria-current="step">
+          <span class="progress-indicator" aria-hidden="true">1</span>
+          <span class="progress-label">Your details</span>
+          <span class="progress-status">Current step</span>
+        </li>
+        <li data-step="2">
+          <span class="progress-indicator" aria-hidden="true">2</span>
+          <span class="progress-label">Your household</span>
+          <span class="progress-status visually-hidden">Not started</span>
+        </li>
+        <li data-step="3">
+          <span class="progress-indicator" aria-hidden="true">3</span>
+          <span class="progress-label">Household members</span>
+          <span class="progress-status visually-hidden">Not started</span>
+        </li>
+        <li data-step="4">
+          <span class="progress-indicator" aria-hidden="true">4</span>
+          <span class="progress-label">Review and submit</span>
+          <span class="progress-status visually-hidden">Not started</span>
+        </li>
+      </ol>
+    </nav>
+
+    <p id="status-region" class="visually-hidden" role="status"></p>
+
+    <form id="application-form" novalidate>
+
+      <!-- ============ STEP 1 ============ -->
+      <section class="step" id="step-1" aria-labelledby="step-1-heading">
+        <h2 id="step-1-heading" tabindex="-1">Step 1 of 4: Your details</h2>
+        <p>Tell us who is applying and how we can reach you.</p>
+        <p class="hint">Fields marked <span class="required-tag">(required)</span> must be filled in.</p>
+
+        <div class="error-summary" id="step-1-errors" tabindex="-1" role="alert" hidden>
+          <h3>There is a problem</h3>
+          <ul></ul>
+        </div>
+
+        <div class="field">
+          <label for="firstName">First name <span class="required-tag">(required)</span></label>
+          <p class="hint" id="firstName-hint">Use the name you want us to use when we contact you.</p>
+          <input id="firstName" name="firstName" type="text" autocomplete="given-name" maxlength="100" data-hint-ids="firstName-hint" aria-describedby="firstName-hint" required>
+          <p class="field-error" id="firstName-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="lastName">Last name <span class="required-tag">(required)</span></label>
+          <input id="lastName" name="lastName" type="text" autocomplete="family-name" maxlength="100" required>
+          <p class="field-error" id="lastName-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="email">Email address <span class="required-tag">(required)</span></label>
+          <p class="hint" id="email-hint">We use this to send you a copy of your application and a decision.</p>
+          <input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" data-hint-ids="email-hint" aria-describedby="email-hint" required>
+          <p class="field-error" id="email-error" hidden></p>
+        </div>
+
+        <fieldset class="field field-group" data-hint-ids="contactMethod-hint" aria-describedby="contactMethod-hint">
+          <legend>Best way to contact you <span class="required-tag">(required)</span></legend>
+          <p class="hint" id="contactMethod-hint">If you choose phone or text, we will need a phone number.</p>
+          <div class="choices">
+            <div class="choice">
+              <input type="radio" id="contact-email" name="contactMethod" value="email" checked>
+              <label for="contact-email">Email</label>
+            </div>
+            <div class="choice">
+              <input type="radio" id="contact-phone" name="contactMethod" value="phone">
+              <label for="contact-phone">Phone call</label>
+            </div>
+            <div class="choice">
+              <input type="radio" id="contact-text" name="contactMethod" value="text">
+              <label for="contact-text">Text message</label>
+            </div>
+          </div>
+          <p class="field-error" id="contactMethod-error" hidden></p>
+        </fieldset>
+
+        <div class="conditional" id="phone-block" data-conditional-control="contactMethod" data-conditional-values="phone,text" hidden>
+          <div class="field">
+            <label for="phone">Phone number <span class="required-tag">(required)</span></label>
+            <p class="hint" id="phone-hint">Include the area code. Example: 555 010 0199.</p>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" data-hint-ids="phone-hint" aria-describedby="phone-hint" required>
+            <p class="field-error" id="phone-error" hidden></p>
+          </div>
+        </div>
+
+        <div class="step-nav step-nav-end">
+          <button type="button" class="button" data-nav="next">Continue</button>
+        </div>
+      </section>
+
+      <!-- ============ STEP 2 ============ -->
+      <section class="step" id="step-2" aria-labelledby="step-2-heading" hidden>
+        <h2 id="step-2-heading" tabindex="-1">Step 2 of 4: Your household</h2>
+        <p>These questions help us understand what support may fit your household.</p>
+
+        <div class="error-summary" id="step-2-errors" tabindex="-1" role="alert" hidden>
+          <h3>There is a problem</h3>
+          <ul></ul>
+        </div>
+
+        <fieldset class="field field-group" data-hint-ids="housing-hint" aria-describedby="housing-hint">
+          <legend>Current housing situation <span class="required-tag">(required)</span></legend>
+          <p class="hint" id="housing-hint">Choose the option that best describes where you live now.</p>
+          <div class="choices">
+            <div class="choice">
+              <input type="radio" id="housing-renting" name="housing" value="renting">
+              <label for="housing-renting">Renting</label>
+            </div>
+            <div class="choice">
+              <input type="radio" id="housing-own" name="housing" value="own">
+              <label for="housing-own">Own my home</label>
+            </div>
+            <div class="choice">
+              <input type="radio" id="housing-family" name="housing" value="family">
+              <label for="housing-family">Living with family or friends</label>
+            </div>
+            <div class="choice">
+              <input type="radio" id="housing-temporary" name="housing" value="temporary">
+              <label for="housing-temporary">Temporary or emergency housing</label>
+            </div>
+            <div class="choice">
+              <input type="radio" id="housing-nofixed" name="housing" value="nofixed">
+              <label for="housing-nofixed">No fixed address</label>
+            </div>
+          </div>
+          <p class="field-error" id="housing-error" hidden></p>
+        </fieldset>
+
+        <div class="conditional" data-conditional-control="housing" data-conditional-values="renting" hidden>
+          <fieldset class="field field-group" data-hint-ids="rentalAssistance-hint" aria-describedby="rentalAssistance-hint">
+            <legend>Do you receive rental assistance? <span class="required-tag">(required)</span></legend>
+            <p class="hint" id="rentalAssistance-hint">For example, a rent subsidy or housing benefit.</p>
+            <div class="choices">
+              <div class="choice">
+                <input type="radio" id="rental-yes" name="rentalAssistance" value="yes">
+                <label for="rental-yes">Yes</label>
+              </div>
+              <div class="choice">
+                <input type="radio" id="rental-no" name="rentalAssistance" value="no">
+                <label for="rental-no">No</label>
+              </div>
+            </div>
+            <p class="field-error" id="rentalAssistance-error" hidden></p>
+          </fieldset>
+        </div>
+
+        <div class="conditional" data-conditional-control="housing" data-conditional-values="nofixed" hidden>
+          <div class="field">
+            <label for="reachDetails">How can we reach you? <span class="required-tag">(required)</span></label>
+            <p class="hint" id="reachDetails-hint">For example, a phone number, an email address, or the name of a support worker who can pass on messages.</p>
+            <textarea id="reachDetails" name="reachDetails" rows="3" maxlength="500" data-hint-ids="reachDetails-hint" aria-describedby="reachDetails-hint" required></textarea>
+            <p class="field-error" id="reachDetails-error" hidden></p>
+          </div>
+        </div>
+
+        <fieldset class="field field-group" data-hint-ids="benefits-hint" aria-describedby="benefits-hint">
+          <legend>Which support does anyone in your household receive? <span class="required-tag">(required)</span></legend>
+          <p class="hint" id="benefits-hint">Choose all that apply. Select &ldquo;None of these&rdquo; if no one receives any of these.</p>
+          <div class="choices">
+            <div class="choice">
+              <input type="checkbox" id="benefit-housing" name="benefits" value="housing">
+              <label for="benefit-housing">Housing assistance</label>
+            </div>
+            <div class="choice">
+              <input type="checkbox" id="benefit-disability" name="benefits" value="disability">
+              <label for="benefit-disability">Disability or health support</label>
+            </div>
+            <div class="choice">
+              <input type="checkbox" id="benefit-food" name="benefits" value="food">
+              <label for="benefit-food">Food assistance</label>
+            </div>
+            <div class="choice">
+              <input type="checkbox" id="benefit-none" name="benefits" value="none">
+              <label for="benefit-none">None of these</label>
+            </div>
+          </div>
+          <p class="field-error" id="benefits-error" hidden></p>
+        </fieldset>
+
+        <div class="conditional" data-conditional-control="benefits" data-conditional-values="disability" hidden>
+          <fieldset class="field field-group" data-hint-ids="accommodationContact-hint" aria-describedby="accommodationContact-hint">
+            <legend>Would you like us to contact you about accessibility accommodations? <span class="required-tag">(required)</span></legend>
+            <p class="hint" id="accommodationContact-hint">We can talk about changes that would make our services easier to use.</p>
+            <div class="choices">
+              <div class="choice">
+                <input type="radio" id="accommodationContact-yes" name="accommodationContact" value="yes">
+                <label for="accommodationContact-yes">Yes</label>
+              </div>
+              <div class="choice">
+                <input type="radio" id="accommodationContact-no" name="accommodationContact" value="no">
+                <label for="accommodationContact-no">No</label>
+              </div>
+            </div>
+            <p class="field-error" id="accommodationContact-error" hidden></p>
+          </fieldset>
+        </div>
+
+        <fieldset class="field field-group" data-hint-ids="accommodations-hint" aria-describedby="accommodations-hint">
+          <legend>Accessibility accommodations you need</legend>
+          <p class="hint" id="accommodations-hint">Optional. Choose all that apply, or select &ldquo;No accommodations needed&rdquo;.</p>
+          <div class="choices">
+            <div class="choice">
+              <input type="checkbox" id="accommodation-print" name="accommodations" value="print">
+              <label for="accommodation-print">Large print or screen-reader-friendly documents</label>
+            </div>
+            <div class="choice">
+              <input type="checkbox" id="accommodation-interpreter" name="accommodations" value="interpreter">
+              <label for="accommodation-interpreter">Sign language interpreter</label>
+            </div>
+            <div class="choice">
+              <input type="checkbox" id="accommodation-wheelchair" name="accommodations" value="wheelchair">
+              <label for="accommodation-wheelchair">Wheelchair access</label>
+            </div>
+            <div class="choice">
+              <input type="checkbox" id="accommodation-time" name="accommodations" value="time">
+              <label for="accommodation-time">Extra time for appointments</label>
+            </div>
+            <div class="choice">
+              <input type="checkbox" id="accommodation-none" name="accommodations" value="none">
+              <label for="accommodation-none">No accommodations needed</label>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="conditional" data-conditional-control="accommodations" data-conditional-values="print,interpreter,wheelchair,time" hidden>
+          <div class="field">
+            <label for="accommodationNotes">Anything else we should know about these accommodations?</label>
+            <p class="hint" id="accommodationNotes-hint">Optional. For example, the format you prefer for printed information.</p>
+            <textarea id="accommodationNotes" name="accommodationNotes" rows="3" maxlength="500" data-hint-ids="accommodationNotes-hint" aria-describedby="accommodationNotes-hint"></textarea>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="householdNotes">Anything else about your household we should know?</label>
+          <p class="hint" id="householdNotes-hint">Optional. You do not need to share medical details.</p>
+          <textarea id="householdNotes" name="householdNotes" rows="3" maxlength="500" data-hint-ids="householdNotes-hint" aria-describedby="householdNotes-hint"></textarea>
+        </div>
+
+        <div class="step-nav">
+          <button type="button" class="button secondary" data-nav="back">Back</button>
+          <button type="button" class="button" data-nav="next">Continue</button>
+        </div>
+      </section>
+
+      <!-- ============ STEP 3 ============ -->
+      <section class="step" id="step-3" aria-labelledby="step-3-heading" hidden>
+        <h2 id="step-3-heading" tabindex="-1">Step 3 of 4: Household members</h2>
+        <p>Add each other person who lives in your household. You can skip this step if you live alone.</p>
+        <p id="household-count" class="household-count">People in your household: 1 (you).</p>
+
+        <div class="error-summary" id="step-3-errors" tabindex="-1" role="alert" hidden>
+          <h3>There is a problem</h3>
+          <ul></ul>
+        </div>
+
+        <div id="members-container"></div>
+
+        <p id="member-limit" class="hint" hidden>You can add up to 8 household members in this demo.</p>
+
+        <p class="add-member-row">
+          <button type="button" id="add-member" class="button secondary">Add another household member</button>
+        </p>
+
+        <div class="step-nav">
+          <button type="button" class="button secondary" data-nav="back">Back</button>
+          <button type="button" class="button" data-nav="next">Continue</button>
+        </div>
+      </section>
+
+      <!-- ============ STEP 4 ============ -->
+      <section class="step" id="step-4" aria-labelledby="step-4-heading" hidden>
+        <h2 id="step-4-heading" tabindex="-1">Step 4 of 4: Review and submit</h2>
+        <p>Check your answers before you submit. Use the change links to fix anything.</p>
+
+        <div class="error-summary" id="step-4-errors" tabindex="-1" role="alert" hidden>
+          <h3>There is a problem</h3>
+          <ul></ul>
+        </div>
+
+        <div id="review-content"></div>
+
+        <fieldset class="field field-group declaration" data-hint-ids="declaration-hint" aria-describedby="declaration-hint">
+          <legend>Declaration</legend>
+          <div class="choices">
+            <div class="choice">
+              <input type="checkbox" id="declaration" name="declaration" value="yes">
+              <label for="declaration">I confirm that the information I have given is true and complete. <span class="required-tag">(required)</span></label>
+            </div>
+          </div>
+          <p class="hint" id="declaration-hint">Submitting does not send your answers anywhere in this demo.</p>
+          <p class="field-error" id="declaration-error" hidden></p>
+        </fieldset>
+
+        <div class="step-nav">
+          <button type="button" class="button secondary" data-nav="back">Back</button>
+          <button type="submit" class="button" id="submit-application">Submit application</button>
+        </div>
+      </section>
+
+    </form>
+
+    <!-- ============ CONFIRMATION ============ -->
+    <section id="confirmation" class="confirmation" aria-labelledby="confirmation-heading" hidden>
+      <div class="confirmation-banner">
+        <h2 id="confirmation-heading" tabindex="-1"><span class="confirmation-check" aria-hidden="true">✓</span> Application submitted</h2>
+        <p class="confirmation-lead">Thank you, <span id="confirmation-name">applicant</span>. We have received your application.</p>
+        <p class="reference">Your reference number is <strong id="confirmation-reference">CS-0000-000000</strong>.</p>
+      </div>
+
+      <h3>What happens next</h3>
+      <ol>
+        <li>We review your application within 5 working days.</li>
+        <li>We contact you using your preferred contact method if we need more information.</li>
+        <li>We send a decision and next steps by email or post.</li>
+      </ol>
+      <p class="hint">This demo does not send or store your answers on a server. The reference number was generated in your browser.</p>
+
+      <h3>Your answers</h3>
+      <div id="confirmation-summary"></div>
+
+      <div class="confirmation-actions">
+        <button type="button" id="print-confirmation" class="button secondary">Print this confirmation</button>
+        <button type="button" id="restart-application" class="button secondary">Start a new application</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Your answers are saved in this browser only and are not sent anywhere. <span id="save-status">Saving is available in this browser.</span></p>
+      <p><button type="button" id="clear-draft" class="button secondary">Clear saved answers</button></p>
+      <p class="small">Demo for accessibility testing. Do not enter real personal information.</p>
+    </div>
+  </footer>
+
+  <dialog id="confirm-dialog" class="dialog" aria-labelledby="dialog-title" aria-describedby="dialog-desc">
+    <h2 id="dialog-title">Clear saved answers?</h2>
+    <p id="dialog-desc">This deletes the answers saved in this browser and cannot be undone.</p>
+    <div class="dialog-actions">
+      <button type="button" id="dialog-cancel" class="button secondary" autofocus>Cancel</button>
+      <button type="button" id="dialog-confirm" class="button danger">Clear answers</button>
+    </div>
+  </dialog>
+
+  <template id="member-template">
+    <fieldset class="member field-group" data-member-key="__KEY__">
+      <legend>Household member <span class="member-number">1</span></legend>
+
+      <div class="member-actions">
+        <button type="button" class="button secondary small remove-member">
+          Remove household member&#160;<span class="member-number">1</span>
+        </button>
+      </div>
+
+      <div class="field">
+        <label for="__KEY__-relationship">Relationship to you <span class="required-tag">(required)</span></label>
+        <p class="hint" id="__KEY__-relationship-hint">Choose how this person is related to you.</p>
+        <select id="__KEY__-relationship" name="__KEY__-relationship" data-hint-ids="__KEY__-relationship-hint" aria-describedby="__KEY__-relationship-hint" required>
+          <option value="">Select relationship</option>
+          <option value="partner">Partner or spouse</option>
+          <option value="child">Child</option>
+          <option value="parent">Parent</option>
+          <option value="relative">Other relative</option>
+          <option value="friend">Friend or roommate</option>
+          <option value="other">Other</option>
+        </select>
+        <p class="field-error" id="__KEY__-relationship-error" hidden></p>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="__KEY__-firstName">First name <span class="required-tag">(required)</span></label>
+          <input id="__KEY__-firstName" name="__KEY__-firstName" type="text" autocomplete="off" maxlength="100" required>
+          <p class="field-error" id="__KEY__-firstName-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="__KEY__-lastName">Last name <span class="required-tag">(required)</span></label>
+          <input id="__KEY__-lastName" name="__KEY__-lastName" type="text" autocomplete="off" maxlength="100" required>
+          <p class="field-error" id="__KEY__-lastName-error" hidden></p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="__KEY__-dob">Date of birth <span class="required-tag">(required)</span></label>
+        <p class="hint" id="__KEY__-dob-hint">For example, 12 March 2015.</p>
+        <input id="__KEY__-dob" name="__KEY__-dob" type="date" autocomplete="bday" data-hint-ids="__KEY__-dob-hint" aria-describedby="__KEY__-dob-hint" required>
+        <p class="field-error" id="__KEY__-dob-error" hidden></p>
+      </div>
+
+      <div class="conditional" data-conditional-control="__KEY__-relationship" data-conditional-values="child" hidden>
+        <fieldset class="field field-group" data-hint-ids="__KEY__-school-hint" aria-describedby="__KEY__-school-hint">
+          <legend>Does this child attend school or childcare? <span class="required-tag">(required)</span></legend>
+          <p class="hint" id="__KEY__-school-hint">This helps us plan support for the household.</p>
+          <div class="choices">
+            <div class="choice">
+              <input type="radio" id="__KEY__-school-yes" name="__KEY__-school" value="yes">
+              <label for="__KEY__-school-yes">Yes</label>
+            </div>
+            <div class="choice">
+              <input type="radio" id="__KEY__-school-no" name="__KEY__-school" value="no">
+              <label for="__KEY__-school-no">No</label>
+            </div>
+            <div class="choice">
+              <input type="radio" id="__KEY__-school-na" name="__KEY__-school" value="na">
+              <label for="__KEY__-school-na">Not school age</label>
+            </div>
+          </div>
+          <p class="field-error" id="__KEY__-school-error" hidden></p>
+        </fieldset>
+      </div>
+
+      <div class="conditional" data-conditional-control="__KEY__-relationship" data-conditional-values="other" hidden>
+        <div class="field">
+          <label for="__KEY__-relationshipOther">Describe their relationship to you <span class="required-tag">(required)</span></label>
+          <p class="hint" id="__KEY__-relationshipOther-hint">For example, foster child or former partner.</p>
+          <input id="__KEY__-relationshipOther" name="__KEY__-relationshipOther" type="text" maxlength="100" data-hint-ids="__KEY__-relationshipOther-hint" aria-describedby="__KEY__-relationshipOther-hint" required>
+          <p class="field-error" id="__KEY__-relationshipOther-error" hidden></p>
+        </div>
+      </div>
+    </fieldset>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>

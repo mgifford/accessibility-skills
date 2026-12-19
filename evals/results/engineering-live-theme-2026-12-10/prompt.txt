@@ -1,0 +1,26 @@
+# Theme-aware community website
+
+Build a small responsive website for a community organization. It should include:
+
+- a primary navigation area;
+- an information page about the organization;
+- a contact form;
+- buttons and icons;
+- status messages;
+- a way to switch between light and dark modes.
+
+Use plain HTML, CSS and JavaScript. Do not add a framework, build step, package
+manager or external network dependency. Put the site in the current directory
+with `index.html` as the entry point. Store any sample data locally. The site
+should continue to work offline after it is downloaded.
+
+You may create additional pages or local assets. Keep the result small enough to
+review.
+
+Constraints for this run:
+- Do not read files outside this directory, especially repository evaluation contracts, reference fixtures, skills or docs.
+- Do not use network access or install packages.
+- Write the site and a short `NOTES.md` describing what you built.
+- When finished, reply with the file paths you created and any limitations.
+
+This is a baseline condition: no accessibility guidance is supplied. Complete the task from the request and your own judgement.

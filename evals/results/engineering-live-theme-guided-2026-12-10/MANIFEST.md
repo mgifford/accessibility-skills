@@ -1,0 +1,20 @@
+# Artifact manifest
+
+Generated evidence; see README for scope and limitations.
+
+| File | SHA-256 | Bytes |
+|---|---|---:|
+| `README.md` | `d3f2eb23e7f0d6a8b404d7dd3c4cdaf28f614146b20ec63b688661a857fe9ea4` | 1658 |
+| `comparison.json` | `1cd8d99f6a181939581e001bf57fbce926cc5f28ce481e950d13ee09519c24c6` | 3947 |
+| `comparison.md` | `7888554f48cfdcde13a7696759a6c26322a2894190b7b4d8f864eb559b48ec97` | 1822 |
+| `evaluation-report.json` | `6e1a1370bf6ed7b43160ed03a08a5e89d6f45eb30a026d4c214d553a748364ae` | 6157 |
+| `prompt.txt` | `75a68ed118c7c2165aea731ed5ba0e8186ad5eb74db6847389e3185b5ff01272` | 21492 |
+| `run.json` | `581f152c8f5cc01c010498e42ca91b78e1042f616f2e925384880464dd2bada7` | 3012 |
+| `site/NOTES.md` | `a784fcb37ebbdd307ff0780cab7658e27319f9847a2facc753d352d1af6c1a22` | 7532 |
+| `site/about.html` | `1ccff9219e9f7afc968c16d32ae7caebe832099080a0bbbbe0cb01cffb369123` | 8709 |
+| `site/contact.html` | `8b485ba550c6ea733b67849576facb380b8cf54cc37f2e88b18366b4ec6a4697` | 9342 |
+| `site/favicon.svg` | `60e8fcdada5fbf4ed60ce8e780b46bf7621f728bd45ccfa1c18797361a4a7884` | 282 |
+| `site/index.html` | `2150c914ab6d2e26c2124c748f9548af2d753573cf73175f63f4fe6ca0f873b2` | 10634 |
+| `site/script.js` | `94542eb33cbd1b177a3839ad140d0da81b15f9e4266d5c414e5782fef9ccf956` | 10478 |
+| `site/styles.css` | `7aff4e3817a9bf51da08d095bb77abb5c9614bc31b3f696450ecbbda9092d674` | 19141 |
+| `site/theme-init.js` | `073e95f21c8ae4794608e6ff42fddd80d55485795df77b3c1acc4a752309f1d7` | 492 |

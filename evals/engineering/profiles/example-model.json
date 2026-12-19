@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1.0.0",
+  "illustrative": true,
+  "model": {
+    "id": "example-model",
+    "version": "record-actual-version",
+    "provider": "example-provider"
+  },
+  "harness": {
+    "name": "example-harness",
+    "version": "record-actual-version"
+  },
+  "methodologyVersion": "1.0.0",
+  "evaluatedAt": "example-date",
+  "note": "This profile is illustrative and contains no measured results. It exists to validate the profile shape. Do not cite it as a model finding.",
+  "capabilities": [
+    {
+      "id": "theme.contrast",
+      "condition": "baseline",
+      "passed": 0,
+      "failed": 0,
+      "notTested": 0,
+      "scenarioCount": 0,
+      "evidenceStatus": "untested",
+      "limitations": ["No run recorded."]
+    },
+    {
+      "id": "forms.errors",
+      "condition": "guided",
+      "passed": 0,
+      "failed": 0,
+      "notTested": 0,
+      "scenarioCount": 0,
+      "evidenceStatus": "untested",
+      "limitations": ["No run recorded."]
+    }
+  ],
+  "limitations": [
+    "Illustrative shape only; no model was evaluated.",
+    "A profile is specific to one model, harness, methodology and environment.",
+    "Counts are not an aggregate accessibility score."
+  ]
+}

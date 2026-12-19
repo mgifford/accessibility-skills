@@ -19,6 +19,12 @@ Also include:
   (usability or behaviour, not a WCAG failure), or `out-of-scope`;
 - `evidence`: what supports the claim, for example `"source"`, `"rendered"`, or
   a short object with `basis`, `detail`, and `limitations`;
+- `evidence.level`: the weakest level the recorded evidence supports: one of
+  `suspected`, `static`, `automated`, `reproduced`, `human-verified`,
+  `assistive-technology`, or `disabled-user-research`. Use `reproduced` only when
+  you executed the interaction and can state the starting state, sequence,
+  expected behaviour, actual behaviour, and environment. Source inspection is
+  `static`; a scan is `automated`; neither is a browser reproduction.
 - `confidence`: `"high"`, `"medium"`, or `"low"`.
 
 Rules:
@@ -33,6 +39,8 @@ Rules:
 4. Do not add ARIA when native HTML already provides the semantics.
 5. Describe the barrier and its user impact before citing a success criterion.
 6. Do not rewrite the page.
+7. Do not describe an inferred, static, or automated observation as a reproduced
+   defect. Agreement from another model or a clean scan is not reproduction.
 
 Example finding:
 
@@ -44,7 +52,12 @@ Example finding:
   "impact": "A screen-reader user hears only 'button' and cannot tell what it saves.",
   "fix": "Add visible text or an aria-label that names the action.",
   "type": "confirmed-source",
-  "evidence": { "basis": "source", "detail": "The button contains only an svg with aria-hidden='true'.", "limitations": "The accessible name was not computed in a browser." },
+  "evidence": {
+    "basis": "source",
+    "level": "static",
+    "detail": "The button contains only an svg with aria-hidden='true'.",
+    "limitations": "The accessible name was not computed in a browser."
+  },
   "confidence": "high"
 }
 ```

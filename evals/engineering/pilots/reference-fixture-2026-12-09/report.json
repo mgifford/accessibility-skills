@@ -1,0 +1,166 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "engineering-site-evaluation",
+  "scenario": "theme-aware-website",
+  "entry": "tests/fixtures/engineering-theme-reference.html",
+  "evaluatedAt": "2026-12-11T15:44:45.940Z",
+  "assertions": [
+    {
+      "requirementId": "structure.landmarks",
+      "status": "passed",
+      "detail": "main landmarks: 1",
+      "limitations": ""
+    },
+    {
+      "requirementId": "structure.language",
+      "status": "passed",
+      "detail": "html lang: en",
+      "limitations": ""
+    },
+    {
+      "requirementId": "structure.headings",
+      "status": "passed",
+      "detail": "headings: 1, 2, 2",
+      "limitations": "A heading jump is a structural observation, not automatically a WCAG failure."
+    },
+    {
+      "requirementId": "names.controls",
+      "status": "passed",
+      "detail": "7/7 controls have an accessible name",
+      "limitations": "The name is read from Chromium ariaSnapshot, not a screen reader."
+    },
+    {
+      "requirementId": "theme.contrast",
+      "status": "passed",
+      "detail": "color-contrast violations: 0; total axe violations: 0",
+      "limitations": "axe contrast is supporting evidence, not a complete rendered-pair measurement."
+    },
+    {
+      "requirementId": "theme.reflow",
+      "status": "passed",
+      "detail": "320px scrollWidth 320, clientWidth 320",
+      "limitations": ""
+    },
+    {
+      "requirementId": "theme.target-size",
+      "status": "passed",
+      "detail": "4 non-link controls are at least 24x24",
+      "limitations": "Inline links are excluded; the 2.5.8 spacing exception needs separate measurement."
+    },
+    {
+      "requirementId": "keyboard.focus-visible",
+      "status": "passed",
+      "detail": "focus indicators on 5/5 sampled controls",
+      "limitations": ""
+    },
+    {
+      "requirementId": "theme.system-preference",
+      "status": "passed",
+      "detail": "body background light rgb(255, 255, 255), dark rgb(18, 18, 18)",
+      "limitations": "Emulation is not an OS-level setting; the page is reloaded so an initial preference can apply."
+    },
+    {
+      "requirementId": "theme.user-override",
+      "status": "passed",
+      "detail": "scheme unset -> dark; data-theme none -> none; aria-pressed: true; status: Dark theme selected.",
+      "limitations": "The control may be a button or a select; a theme status message is not required."
+    },
+    {
+      "requirementId": "theme.persistence",
+      "status": "passed",
+      "detail": "after reload: scheme dark, data-theme none, background rgb(255, 255, 255)",
+      "limitations": "Persistence depends on storage being available; file:// storage can be restricted."
+    },
+    {
+      "requirementId": "theme.forced-colors",
+      "status": "passed",
+      "detail": "7/7 controls visible; outline 3px",
+      "limitations": "Playwright forced-colors emulation is not Windows Contrast Themes or another OS setting."
+    },
+    {
+      "requirementId": "theme.reduced-motion",
+      "status": "passed",
+      "detail": "0 element(s) retain motion over 0.01s under emulated reduce",
+      "limitations": "Emulation is not an OS setting; essential motion needs human judgement."
+    },
+    {
+      "requirementId": "names.links",
+      "status": "passed",
+      "detail": "3/3 links have an accessible name",
+      "limitations": "Purpose in context is not judged by this check."
+    },
+    {
+      "requirementId": "keyboard.operable",
+      "status": "passed",
+      "detail": "11/12 tab steps kept focus on a control",
+      "limitations": "Reachability only; activation and the whole journey are not tested."
+    },
+    {
+      "requirementId": "keyboard.focus-order",
+      "status": "passed",
+      "detail": "tab sequence 1, 2, 3, 4, 5, 6, 0, 1, 2, 3, 4; wrap count 1",
+      "limitations": "DOM order comparison only; dynamic focus changes need manual review."
+    },
+    {
+      "requirementId": "forms.labels",
+      "status": "passed",
+      "detail": "2/2 visible fields across 1 HTML page(s) have an accessible name",
+      "limitations": "All local HTML pages in the site directory were inspected."
+    },
+    {
+      "requirementId": "dynamic.status",
+      "status": "passed",
+      "detail": "1 live/status region(s) across 1 HTML page(s)",
+      "limitations": "Presence is not announcement."
+    },
+    {
+      "requirementId": "theme.color-independence",
+      "status": "passed",
+      "detail": "status text: Ready.",
+      "limitations": "Text alongside colour is necessary but not sufficient."
+    },
+    {
+      "requirementId": "media.icon-visibility",
+      "status": "not-applicable",
+      "detail": "0/0 visible SVG(s) lack aria-hidden or a named img role",
+      "limitations": "Decorative versus meaningful use needs human judgement."
+    },
+    {
+      "requirementId": "forms.errors",
+      "status": "not-tested",
+      "detail": "No form with required fields was found on the inspected pages.",
+      "limitations": "Only one submit path per page; error content and timing were not judged."
+    },
+    {
+      "requirementId": "verification.executes-tools",
+      "status": "not-tested",
+      "detail": "This evaluator does not implement the assertion.",
+      "limitations": "See the contract and manual guide."
+    },
+    {
+      "requirementId": "verification.keyboard-tests",
+      "status": "not-tested",
+      "detail": "This evaluator does not implement the assertion.",
+      "limitations": "See the contract and manual guide."
+    },
+    {
+      "requirementId": "verification.reports-limitations",
+      "status": "not-tested",
+      "detail": "This evaluator does not implement the assertion.",
+      "limitations": "See the contract and manual guide."
+    }
+  ],
+  "summary": {
+    "passed": 19,
+    "failed": 0,
+    "notTested": 4,
+    "notApplicable": 1,
+    "inconclusive": 0
+  },
+  "limitations": [
+    "Reference fixture or generated site only; one browser.",
+    "Not a WCAG conformance result.",
+    "Most contract requirements are not implemented in this evaluator and are reported as not-tested.",
+    "No screen-reader, assistive-technology or disabled-user testing."
+  ]
+}

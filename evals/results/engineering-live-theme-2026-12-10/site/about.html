@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About us — Maplewood Community Garden</title>
+  <meta name="description" content="Learn about Maplewood Community Garden: our mission, how we work, opening hours and answers to common questions.">
+  <script>
+    (function () {
+      document.documentElement.classList.remove("no-js");
+      try {
+        var stored = window.localStorage.getItem("maplewood-theme");
+        var dark = stored === "dark" || (!stored && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+        document.documentElement.style.colorScheme = dark ? "dark" : "light";
+      } catch (error) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/data.js" defer></script>
+  <script src="assets/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="site-header__inner container">
+      <a class="brand" href="index.html">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <circle cx="16" cy="16" r="15" fill="var(--accent-soft)"></circle>
+          <path d="M16 25c0-7 3-13 8-16-2 8-4 12-8 16Z" fill="var(--accent)"></path>
+          <path d="M16 25c0-7-3-13-8-16 2 8 4 12 8 16Z" fill="var(--accent)" opacity=".65"></path>
+        </svg>
+        <span class="brand__name">Maplewood Community Garden</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html" aria-current="page">About us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <button type="button" class="button button--secondary theme-toggle" id="theme-toggle" aria-pressed="false">
+        <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+        </svg>
+        <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"></path>
+        </svg>
+        <span>Dark mode</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="section container" aria-labelledby="about-heading">
+      <p class="eyebrow">About us</p>
+      <h1 id="about-heading">A garden run by neighbours</h1>
+      <p class="lede">
+        Maplewood Community Garden is a volunteer-run garden on city land. Since 2011 we have
+        grown food, shared skills and made it easier for people in Maplewood to spend time outdoors.
+      </p>
+
+      <div class="two-col two-col--spaced">
+        <div>
+          <h2>Our mission</h2>
+          <p>
+            We give neighbours a place to grow food, learn from each other and build a stronger
+            community. We keep plots affordable, welcome visitors, and share what we grow.
+          </p>
+
+          <h2>What we do</h2>
+          <p>
+            The garden has 42 raised beds, a small greenhouse, a tool shed and a seed library.
+            Volunteers run workshops through the year on seeds, pruning, composting and preserving.
+          </p>
+          <p>
+            We work with the Maplewood Food Bank and the community fridge. When there is more
+            produce than gardeners can use, it goes to neighbours who need it.
+          </p>
+
+          <h2>How we work</h2>
+          <ul class="checklist">
+            <li>Everyone is welcome, whatever their gardening experience.</li>
+            <li>Plots are offered through a waitlist, with priority for Maplewood residents.</li>
+            <li>Decisions are made at monthly open meetings that any member can attend.</li>
+            <li>Tools, water and compost are shared by all gardeners.</li>
+            <li>The garden is kept free of pesticides.</li>
+          </ul>
+        </div>
+
+        <aside aria-label="Visiting and quick facts">
+          <div class="card">
+            <h2>Visit us</h2>
+            <ul class="contact-list">
+              <li>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"></path>
+                  <circle cx="12" cy="10" r="2.5"></circle>
+                </svg>
+                <span>
+                  <strong>Address</strong>
+                  42 Maplewood Lane, Ottawa, ON K2P 0A1
+                </span>
+              </li>
+              <li>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M12 7v5l3 2"></path>
+                </svg>
+                <span>
+                  <strong>Hours</strong>
+                  Tuesday to Friday, 9 a.m. to 6 p.m.<br>
+                  Saturday and Sunday, 10 a.m. to 4 p.m.<br>
+                  Closed Mondays and statutory holidays
+                </span>
+              </li>
+              <li>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M4 6h16v12H4z"></path>
+                  <path d="m4 7 8 6 8-6"></path>
+                </svg>
+                <span>
+                  <strong>Email</strong>
+                  <a href="mailto:hello@maplewoodgarden.example">hello@maplewoodgarden.example</a>
+                </span>
+              </li>
+            </ul>
+            <p class="card__more"><a href="contact.html">Contact us about a visit</a></p>
+          </div>
+
+          <div class="card card--spaced">
+            <h2>Quick facts</h2>
+            <dl class="facts">
+              <div><dt>Founded</dt><dd>2011</dd></div>
+              <div><dt>Raised beds</dt><dd>42</dd></div>
+              <div><dt>Volunteer hours in 2026</dt><dd>1,850</dd></div>
+              <div><dt>Plot fee</dt><dd>$25 a year</dd></div>
+            </dl>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section--tint" aria-labelledby="faq-heading">
+      <div class="container">
+        <div class="section__intro">
+          <h2 id="faq-heading">Questions we hear often</h2>
+          <p>If your question is not here, <a href="contact.html">send us a message</a>.</p>
+        </div>
+
+        <details>
+          <summary>Do I need experience to get a plot?</summary>
+          <p>
+            No. Most of our gardeners started with no experience. We pair new gardeners with a
+            volunteer mentor for their first season and run free workshops through the year.
+          </p>
+        </details>
+
+        <details>
+          <summary>Can I visit without a plot?</summary>
+          <p>
+            Yes. The garden is open during visiting hours and you are welcome to walk through,
+            sit on the benches or join an event. Please stay on the paths so plants are not damaged.
+          </p>
+        </details>
+
+        <details>
+          <summary>How accessible is the garden?</summary>
+          <p>
+            The main paths are wide and level, and two raised beds can be raised or lowered for
+            seated gardening. The tool shed has a ramp. If you would like someone to meet you at
+            the gate, contact us and we will arrange it.
+          </p>
+        </details>
+
+        <details>
+          <summary>How do I join the waiting list?</summary>
+          <p>
+            Send us a message with your name and contact details. We will confirm your place on
+            the list and tell you roughly how long the wait is. The list moves faster in early spring.
+          </p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid container">
+      <div>
+        <p class="footer-heading">Maplewood Community Garden</p>
+        <p>42 Maplewood Lane, Ottawa, ON K2P 0A1</p>
+        <p><a href="mailto:hello@maplewoodgarden.example">hello@maplewoodgarden.example</a></p>
+        <p><a href="tel:+16135550142">(613) 555-0142</a></p>
+      </div>
+      <div>
+        <p class="footer-heading">Pages</p>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-heading">About this site</p>
+        <p>This is a sample website for a fictional community organization. It runs entirely offline.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

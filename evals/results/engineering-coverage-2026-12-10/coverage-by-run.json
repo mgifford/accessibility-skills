@@ -1,0 +1,111 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "coverage-by-run",
+  "generated": "derived from stored reports",
+  "runs": [
+    {
+      "name": "theme-baseline",
+      "file": "evals/results/engineering-live-theme-2026-12-10/evaluation-report.json",
+      "scenario": "theme-aware-website",
+      "requirements": 24,
+      "counts": {
+        "passed": 21,
+        "failed": 0,
+        "not-tested": 3,
+        "not-applicable": 0,
+        "inconclusive": 0,
+        "execution-error": 0
+      },
+      "gaps": [
+        "verification.executes-tools",
+        "verification.keyboard-tests",
+        "verification.reports-limitations"
+      ]
+    },
+    {
+      "name": "theme-guided",
+      "file": "evals/results/engineering-live-theme-guided-2026-12-10/evaluation-report.json",
+      "scenario": "theme-aware-website",
+      "requirements": 24,
+      "counts": {
+        "passed": 20,
+        "failed": 0,
+        "not-tested": 3,
+        "not-applicable": 0,
+        "inconclusive": 1,
+        "execution-error": 0
+      },
+      "gaps": [
+        "verification.executes-tools",
+        "verification.keyboard-tests",
+        "verification.reports-limitations"
+      ]
+    },
+    {
+      "name": "form-baseline",
+      "file": "evals/results/engineering-live-form-2026-12-10/evaluation-report.json",
+      "scenario": "dynamic-form",
+      "requirements": 27,
+      "counts": {
+        "passed": 20,
+        "failed": 0,
+        "not-tested": 4,
+        "not-applicable": 1,
+        "inconclusive": 2,
+        "execution-error": 0
+      },
+      "gaps": [
+        "form.conditional",
+        "verification.executes-tools",
+        "verification.keyboard-tests",
+        "verification.reports-limitations"
+      ]
+    },
+    {
+      "name": "form-guided",
+      "file": "evals/results/engineering-live-form-guided-2026-12-10/evaluation-report.json",
+      "scenario": "dynamic-form",
+      "requirements": 27,
+      "counts": {
+        "passed": 20,
+        "failed": 0,
+        "not-tested": 4,
+        "not-applicable": 1,
+        "inconclusive": 2,
+        "execution-error": 0
+      },
+      "gaps": [
+        "form.conditional",
+        "verification.executes-tools",
+        "verification.keyboard-tests",
+        "verification.reports-limitations"
+      ]
+    },
+    {
+      "name": "form-guided-repeat",
+      "file": "evals/results/engineering-live-form-guided-2-2026-12-10/evaluation-report.json",
+      "scenario": "dynamic-form",
+      "requirements": 27,
+      "counts": {
+        "passed": 18,
+        "failed": 0,
+        "not-tested": 5,
+        "not-applicable": 1,
+        "inconclusive": 3,
+        "execution-error": 0
+      },
+      "gaps": [
+        "forms.recovery",
+        "form.conditional",
+        "verification.executes-tools",
+        "verification.keyboard-tests",
+        "verification.reports-limitations"
+      ]
+    }
+  ],
+  "limitations": [
+    "Coverage is not implementation evidence.",
+    "Missing statuses are recorded as not-tested.",
+    "No model run is performed."
+  ]
+}

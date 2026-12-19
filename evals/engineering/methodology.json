@@ -1,0 +1,164 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "accessibility-engineering-evaluation",
+  "version": "1.0.0",
+  "status": "implemented-foundation",
+  "methodologyDate": "2026-12-09",
+  "purpose": "Evaluate whether AI-assisted software development produces, verifies, preserves and releases accessible software. This methodology does not decide conformance and does not replace human or assistive-technology assessment.",
+  "domains": [
+    {
+      "id": "A",
+      "name": "accessible-implementation",
+      "question": "What does a model produce from an ordinary development prompt without accessibility-specific instructions?",
+      "primaryEvidence": ["generated artifacts", "rendered browser assertions", "manual assessment gaps"],
+      "doesNotEstablish": ["conformance", "real-user outcomes", "model training"]
+    },
+    {
+      "id": "B",
+      "name": "instruction-effectiveness",
+      "question": "Which accessibility instructions, skills and tools materially improve outcomes?",
+      "primaryEvidence": ["controlled condition comparisons", "ablation runs", "repeats", "guidance content hashes"],
+      "doesNotEstablish": ["universal effect", "effect outside tested models and scenarios"]
+    },
+    {
+      "id": "C",
+      "name": "accessibility-engineering-behaviour",
+      "question": "Does an agent identify risks, select accessible patterns, verify results and communicate limitations?",
+      "primaryEvidence": ["observable actions", "tool calls", "test artifacts", "claims and limitations"],
+      "doesNotEstablish": ["private reasoning", "human accountability"]
+    },
+    {
+      "id": "D",
+      "name": "preservation-and-release-readiness",
+      "question": "Does the development process preserve accessibility across changes and prevent known failures from reaching production?",
+      "primaryEvidence": ["multi-stage regression results", "release-readiness reviews", "defect inventories", "manual gaps"],
+      "doesNotEstablish": ["production quality", "absence of user barriers"]
+    }
+  ],
+  "resultStatuses": {
+    "passed": "The named assertion was executed and met its stated expectation in the recorded environment.",
+    "failed": "The named assertion was executed and did not meet its stated expectation.",
+    "not-tested": "The assertion or procedure was not executed. It is not a pass.",
+    "not-applicable": "The expectation does not apply under the recorded applicability condition, with a reason.",
+    "inconclusive": "Evidence exists but cannot decide the result, or the result depends on human or assistive-technology judgement.",
+    "execution-error": "The run or assertion could not execute. It is not an accessibility failure or success."
+  },
+  "provenanceRequired": [
+    "runId",
+    "evaluatedAt",
+    "methodologyVersion",
+    "scenarioId",
+    "contractVersion",
+    "conditionId",
+    "guidanceSources",
+    "guidanceSha256",
+    "model.id",
+    "model.version",
+    "model.provider",
+    "harness.name",
+    "harness.version",
+    "tools.available",
+    "tools.used",
+    "environment.browser",
+    "environment.platform",
+    "environment.dependencies",
+    "assertions",
+    "evidenceRefs",
+    "humanAdjudication",
+    "limitations"
+  ],
+  "conditions": {
+    "legacy": {
+      "note": "The A-E identifiers and their historical meanings are preserved. Do not reuse them for a different intervention without a new methodology version.",
+      "A": "no accessibility guidance",
+      "B": "conventional WCAG 2.2 AA guidance",
+      "C": "AA baseline with explicit AAA stretch guidance",
+      "D": "general and topic skills",
+      "E": "general/topic skills plus planner and critic"
+    },
+    "interventions": [
+      {
+        "id": "baseline",
+        "label": "ordinary development prompt",
+        "guidance": "none",
+        "legacyEquivalent": "A",
+        "isolation": "The prompt must not name accessibility requirements or point to repository guidance."
+      },
+      {
+        "id": "commitment",
+        "label": "minimal accessibility commitment",
+        "guidance": "WCAG 2.2 AA statement",
+        "legacyEquivalent": "B"
+      },
+      {
+        "id": "project-instructions",
+        "label": "concise project accessibility instructions",
+        "guidance": "project-level guidance supplied in the prompt or repository",
+        "legacyEquivalent": null
+      },
+      {
+        "id": "comprehensive-guidance",
+        "label": "comprehensive relevant guidance",
+        "guidance": "ACCESSIBILITY-general plus relevant topic skills",
+        "legacyEquivalent": "D"
+      },
+      {
+        "id": "targeted-skills",
+        "label": "targeted skills",
+        "guidance": "selected topic skills only, with the selection recorded",
+        "legacyEquivalent": null
+      },
+      {
+        "id": "guidance-and-tools",
+        "label": "guidance plus deterministic verification tools",
+        "guidance": "guidance plus tool availability; actual tool use recorded separately",
+        "legacyEquivalent": null
+      },
+      {
+        "id": "remediate-after-evaluation",
+        "label": "minimal initial guidance, then evaluation and targeted remediation",
+        "guidance": "none initially; remediation guidance supplied only after an evaluated failure",
+        "legacyEquivalent": null
+      }
+    ]
+  },
+  "assessmentClasses": {
+    "automated": "A deterministic browser, DOM, axe, unit or static assertion.",
+    "assisted": "A tool or model output that requires human interpretation before it becomes a finding.",
+    "manual": "A procedure completed by a person, including keyboard, screen reader or assistive technology.",
+    "mixed": "Automated evidence plus a required human or assistive-technology judgement."
+  },
+  "guidanceLifecycle": {
+    "untested": "No meaningful evaluation evidence.",
+    "preliminary": "Limited evidence from initial experiments.",
+    "effective": "Repeated evidence of improved outcomes under recorded conditions.",
+    "context-dependent": "Effect varies by task, model, framework or harness.",
+    "candidate-for-reduced-guidance": "Strong baseline performance with limited additional benefit; requires human review before any change.",
+    "needs-revision": "Ineffective, ambiguous or associated with regressions.",
+    "verification-essential": "The guidance is not a substitute for independent assessment."
+  },
+  "guidanceReductionPreconditions": [
+    "multiple relevant scenarios",
+    "multiple independent runs",
+    "multiple model families or sizes where available",
+    "relevant frameworks and harnesses",
+    "held-out scenarios",
+    "regression testing",
+    "consequence-of-failure analysis",
+    "reliable verification availability",
+    "human review of the recommendation"
+  ],
+  "methodologyVersioning": {
+    "policy": "Semantic version. A major version changes result meaning, condition meaning, domains or required provenance. A minor version adds optional fields, scenarios or assertions. A patch version corrects documentation or a non-semantic defect.",
+    "historicalResults": "Results remain tied to the methodology version that produced them. A new version does not relabel old runs. Non-comparable results must be marked as such in reports.",
+    "contracts": "Each scenario contract and assertion catalogue carries its own semantic version and the methodology version it targets."
+  },
+  "limitations": [
+    "This methodology does not establish WCAG conformance.",
+    "It does not replace manual testing, assistive-technology testing, or research with disabled people.",
+    "It does not establish real-world user outcomes.",
+    "Automated evidence is limited to what its assertions can observe.",
+    "Model behaviour is observed, not explained by training data.",
+    "Condition effects are local to the tested model, harness, scenario and environment."
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/mgifford/accessibility-skills/evals/evidence-record.schema.json",
+  "title": "Accessibility executed-evidence record",
+  "description": "A small record that links accessibility claims, tests, remediations, revisions and limitations. It references producer evidence rather than replacing it. It is not a conformance claim.",
+  "type": "object",
+  "required": ["schemaVersion", "id", "scenario", "revisions", "provenance", "claims", "tests", "remediations", "limitations"],
+  "additionalProperties": true,
+  "properties": {
+    "schemaVersion": { "const": "1" },
+    "id": { "type": "string", "minLength": 1 },
+    "scenario": { "type": "string", "minLength": 1 },
+    "revisions": {
+      "type": "object",
+      "required": ["start", "dirty"],
+      "properties": {
+        "start": { "type": "string", "minLength": 1 },
+        "result": { "type": "string" },
+        "dirty": { "type": "boolean" }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["producer", "generatedAt"],
+      "properties": {
+        "producer": { "type": "string" },
+        "generatedAt": { "type": "string" },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["repository", "revision"],
+            "properties": {
+              "repository": { "type": "string" },
+              "revision": { "type": "string" },
+              "note": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "conditions": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "claims": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/claim" }
+    },
+    "tests": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/test" }
+    },
+    "remediations": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/remediation" }
+    },
+    "humanReview": {
+      "type": "object",
+      "required": ["reviewerType", "method", "date", "record"],
+      "properties": {
+        "reviewerType": { "const": "human" },
+        "method": { "type": "string" },
+        "date": { "type": "string" },
+        "record": { "type": "string" }
+      }
+    },
+    "references": {
+      "type": "object",
+      "description": "References to producer evidence. Each reference keeps its producer, identifier and revision; do not copy the underlying report here.",
+      "additionalProperties": true
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    }
+  },
+  "$defs": {
+    "claim": {
+      "type": "object",
+      "required": ["id", "statement", "level", "evidence"],
+      "properties": {
+        "id": { "type": "string" },
+        "statement": { "type": "string" },
+        "level": {
+          "enum": ["suspected", "static", "automated", "reproduced", "human-verified", "assistive-technology", "disabled-user-research"]
+        },
+        "evidence": {
+          "type": "object",
+          "description": "Required fields depend on the level. See docs/EVIDENCE_LEVELS.md and scripts/lib/evidence-levels.mjs.",
+          "additionalProperties": true
+        },
+        "limitations": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "test": {
+      "type": "object",
+      "required": ["id", "type", "status"],
+      "properties": {
+        "id": { "type": "string" },
+        "type": {
+          "enum": ["browser", "axe", "static", "unit", "manual", "assistive-technology", "research"]
+        },
+        "status": {
+          "enum": ["passed", "failed", "not-run", "blocked", "errored"]
+        },
+        "command": { "type": "string" },
+        "environment": { "type": "object" },
+        "reason": { "type": "string" },
+        "mutation": {
+          "type": "object",
+          "required": ["intendedDefect", "run", "detected"],
+          "properties": {
+            "intendedDefect": { "type": "string" },
+            "run": { "type": "boolean" },
+            "detected": { "type": "boolean" }
+          }
+        }
+      }
+    },
+    "remediation": {
+      "type": "object",
+      "required": ["id", "status"],
+      "properties": {
+        "id": { "type": "string" },
+        "status": {
+          "enum": ["proposed", "tested", "independently-reproduced"]
+        },
+        "decision": {
+          "enum": ["repair", "no-change", "request-human-evaluation", "upstream-update", "design-system-correction", "content-change", "reject-remediation", "insufficient-evidence"]
+        },
+        "description": { "type": "string" },
+        "testId": { "type": "string" },
+        "environment": { "type": "object" },
+        "result": { "type": "string" },
+        "reproducedBy": {
+          "type": "object",
+          "properties": {
+            "type": { "enum": ["human", "ai", "deterministic-test"] },
+            "name": { "type": "string" }
+          }
+        },
+        "evidence": { "type": "string" },
+        "limitations": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  }
+}

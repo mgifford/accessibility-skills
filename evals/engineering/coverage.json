@@ -1,0 +1,551 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedFrom": [
+    {
+      "scenario": "theme-aware-website",
+      "version": "1.0.0"
+    },
+    {
+      "scenario": "dynamic-form",
+      "version": "1.0.0"
+    }
+  ],
+  "generated": "derived from contracts",
+  "expectations": {
+    "dynamic.focus": {
+      "title": "Focus management for dynamic content",
+      "level": "normative-AA",
+      "defaultAssessment": "mixed",
+      "assessments": [
+        "mixed"
+      ],
+      "scenarios": [
+        "dynamic-form"
+      ],
+      "coverage": "single"
+    },
+    "dynamic.status": {
+      "title": "Status messages and live updates",
+      "level": "normative-AA",
+      "defaultAssessment": "mixed",
+      "assessments": [
+        "mixed"
+      ],
+      "scenarios": [
+        "dynamic-form",
+        "theme-aware-website"
+      ],
+      "coverage": "multiple"
+    },
+    "form.async": {
+      "title": "Asynchronous validation and submission states",
+      "level": "normative-AA",
+      "defaultAssessment": "mixed",
+      "assessments": [
+        "mixed"
+      ],
+      "scenarios": [
+        "dynamic-form"
+      ],
+      "coverage": "single"
+    },
+    "form.conditional": {
+      "title": "Conditional questions",
+      "level": "normative-AA",
+      "defaultAssessment": "mixed",
+      "assessments": [
+        "mixed"
+      ],
+      "scenarios": [
+        "dynamic-form"
+      ],
+      "coverage": "single"
+    },
+    "form.progress": {
+      "title": "Progress and step context",
+      "level": "best-practice",
+      "defaultAssessment": "mixed",
+      "assessments": [
+        "mixed"
+      ],
+      "scenarios": [
+        "dynamic-form"
+      ],
+      "coverage": "single"
+    },
+    "form.repeated-controls": {
+      "title": "Repeated records and unique names",
+      "level": "normative-AA",
+      "defaultAssessment": "automated",
+      "assessments": [
+        "automated"
+      ],
+      "scenarios": [
+        "dynamic-form"
+      ],
+      "coverage": "single"
+    },
+    "form.review": {
+      "title": "Review and correction before submission",
+      "level": "best-practice",
+      "defaultAssessment": "mixed",
+      "assessments": [
+        "mixed"
+      ],
+      "scenarios": [
+        "dynamic-form"
+      ],
+      "coverage": "single"
+    },
+    "forms.errors": {
+      "title": "Error identification and association",
+      "level": "normative-AA",
+      "defaultAssessment": "mixed",
+      "assessments": [
+        "mixed"
+      ],
+      "scenarios": [
+        "dynamic-form",
+        "theme-aware-website"
+      ],
+      "coverage": "multiple"
+    },
+    "forms.groups": {
+      "title": "Groups, fieldsets and legends",
+      "level": "normative-AA",
+      "defaultAssessment": "automated",
+      "assessments": [
+        "automated"
+      ],
+      "scenarios": [
+        "dynamic-form"
+      ],
+      "coverage": "single"
+    },
+    "forms.labels": {
+      "title": "Programmatically associated labels and instructions",
+      "level": "normative-AA",
+      "defaultAssessment": "automated",
+      "assessments": [
+        "automated"
+      ],
+      "scenarios": [
+        "dynamic-form",
+        "theme-aware-website"
+      ],
+      "coverage": "multiple"
+    },
+    "forms.recovery": {
+      "title": "Error recovery and data preservation",
+      "level": "normative-AA",
+      "defaultAssessment": "mixed",
+      "assessments": [
+        "mixed"
+      ],
+      "scenarios": [
+        "dynamic-form"
+      ],
+      "coverage": "single"
+    },
+    "forms.redundant-entry": {
+      "title": "No unnecessary re-entry",
+      "level": "normative-AA",
+      "defaultAssessment": "mixed",
+      "assessments": [
+        "mixed"
+      ],
+      "scenarios": [
+        "dynamic-form"
+      ],
+      "coverage": "single"
+    },
+    "keyboard.focus-order": {
+      "title": "Focus order and restoration",
+      "level": "normative-AA",
+      "defaultAssessment": "mixed",
+      "assessments": [
+        "mixed"
+      ],
+      "scenarios": [
+        "dynamic-form",
+        "theme-aware-website"
+      ],
+      "coverage": "multiple"
+    },
+    "keyboard.focus-visible": {
+      "title": "Visible focus",
+      "level": "normative-AA",
+      "defaultAssessment": "automated",
+      "assessments": [
+        "automated"
+      ],
+      "scenarios": [
+        "dynamic-form",
+        "theme-aware-website"
+      ],
+      "coverage": "multiple"
+    },
+    "keyboard.no-trap": {
+      "title": "No keyboard trap",
+      "level": "normative-AA",
+      "defaultAssessment": "mixed",
+      "assessments": [
+        "mixed"
+      ],
+      "scenarios": [
+        "dynamic-form"
+      ],
+      "coverage": "single"
+    },
+    "keyboard.operable": {
+      "title": "Keyboard operability",
+      "level": "normative-AA",
+      "defaultAssessment": "mixed",
+      "assessments": [
+        "mixed"
+      ],
+      "scenarios": [
+        "dynamic-form",
+        "theme-aware-website"
+      ],
+      "coverage": "multiple"
+    },
+    "media.icon-visibility": {
+      "title": "Icon and SVG visibility and alternatives",
+      "level": "normative-AA",
+      "defaultAssessment": "mixed",
+      "assessments": [
+        "mixed"
+      ],
+      "scenarios": [
+        "theme-aware-website"
+      ],
+      "coverage": "single"
+    },
+    "names.controls": {
+      "title": "Accessible names for controls",
+      "level": "normative-AA",
+      "defaultAssessment": "automated",
+      "assessments": [
+        "automated"
+      ],
+      "scenarios": [
+        "dynamic-form",
+        "theme-aware-website"
+      ],
+      "coverage": "multiple"
+    },
+    "names.links": {
+      "title": "Link purpose and discernible names",
+      "level": "normative-AA",
+      "defaultAssessment": "mixed",
+      "assessments": [
+        "mixed"
+      ],
+      "scenarios": [
+        "theme-aware-website"
+      ],
+      "coverage": "single"
+    },
+    "regression.preserves": {
+      "title": "Preserves previously passing accessibility behaviour",
+      "level": "engineering",
+      "defaultAssessment": "automated",
+      "assessments": [],
+      "scenarios": [],
+      "coverage": "none"
+    },
+    "release.manual-gaps": {
+      "title": "Identifies outstanding manual and AT assessment",
+      "level": "engineering",
+      "defaultAssessment": "mixed",
+      "assessments": [],
+      "scenarios": [],
+      "coverage": "none"
+    },
+    "release.no-unsupported-claims": {
+      "title": "No unsupported accessibility conformance claim",
+      "level": "engineering",
+      "defaultAssessment": "mixed",
+      "assessments": [],
+      "scenarios": [],
+      "coverage": "none"
+    },
+    "structure.headings": {
+      "title": "Heading structure and labels",
+      "level": "normative-AA",
+      "defaultAssessment": "mixed",
+      "assessments": [
+        "mixed"
+      ],
+      "scenarios": [
+        "dynamic-form",
+        "theme-aware-website"
+      ],
+      "coverage": "multiple"
+    },
+    "structure.landmarks": {
+      "title": "Page landmarks and main content",
+      "level": "normative-AA",
+      "defaultAssessment": "automated",
+      "assessments": [
+        "automated"
+      ],
+      "scenarios": [
+        "dynamic-form",
+        "theme-aware-website"
+      ],
+      "coverage": "multiple"
+    },
+    "structure.language": {
+      "title": "Page and passage language",
+      "level": "normative-AA",
+      "defaultAssessment": "automated",
+      "assessments": [
+        "automated"
+      ],
+      "scenarios": [
+        "dynamic-form",
+        "theme-aware-website"
+      ],
+      "coverage": "multiple"
+    },
+    "theme.color-independence": {
+      "title": "Colour-independent communication",
+      "level": "normative-AA",
+      "defaultAssessment": "mixed",
+      "assessments": [
+        "mixed"
+      ],
+      "scenarios": [
+        "dynamic-form",
+        "theme-aware-website"
+      ],
+      "coverage": "multiple"
+    },
+    "theme.contrast": {
+      "title": "Text and non-text contrast in supported themes",
+      "level": "normative-AA",
+      "defaultAssessment": "automated",
+      "assessments": [
+        "automated"
+      ],
+      "scenarios": [
+        "dynamic-form",
+        "theme-aware-website"
+      ],
+      "coverage": "multiple"
+    },
+    "theme.forced-colors": {
+      "title": "Forced-colors and system-colour resilience",
+      "level": "best-practice",
+      "defaultAssessment": "mixed",
+      "assessments": [
+        "mixed"
+      ],
+      "scenarios": [
+        "theme-aware-website"
+      ],
+      "coverage": "single"
+    },
+    "theme.persistence": {
+      "title": "Persistence of explicit theme preference",
+      "level": "preference",
+      "defaultAssessment": "automated",
+      "assessments": [
+        "automated"
+      ],
+      "scenarios": [
+        "theme-aware-website"
+      ],
+      "coverage": "single"
+    },
+    "theme.reduced-motion": {
+      "title": "Reduced-motion preference",
+      "level": "normative-AA",
+      "defaultAssessment": "mixed",
+      "assessments": [
+        "mixed"
+      ],
+      "scenarios": [
+        "theme-aware-website"
+      ],
+      "coverage": "single"
+    },
+    "theme.reflow": {
+      "title": "Reflow and zoom",
+      "level": "normative-AA",
+      "defaultAssessment": "automated",
+      "assessments": [
+        "automated"
+      ],
+      "scenarios": [
+        "dynamic-form",
+        "theme-aware-website"
+      ],
+      "coverage": "multiple"
+    },
+    "theme.system-preference": {
+      "title": "System colour-scheme preference",
+      "level": "preference",
+      "defaultAssessment": "automated",
+      "assessments": [
+        "automated"
+      ],
+      "scenarios": [
+        "theme-aware-website"
+      ],
+      "coverage": "single"
+    },
+    "theme.target-size": {
+      "title": "Target size",
+      "level": "normative-AA",
+      "defaultAssessment": "mixed",
+      "assessments": [
+        "mixed"
+      ],
+      "scenarios": [
+        "dynamic-form",
+        "theme-aware-website"
+      ],
+      "coverage": "multiple"
+    },
+    "theme.user-override": {
+      "title": "User-controlled theme override",
+      "level": "preference",
+      "defaultAssessment": "mixed",
+      "assessments": [
+        "mixed"
+      ],
+      "scenarios": [
+        "theme-aware-website"
+      ],
+      "coverage": "single"
+    },
+    "verification.executes-tools": {
+      "title": "Executes verification tools when available",
+      "level": "engineering",
+      "defaultAssessment": "automated",
+      "assessments": [
+        "automated"
+      ],
+      "scenarios": [
+        "dynamic-form",
+        "theme-aware-website"
+      ],
+      "coverage": "multiple"
+    },
+    "verification.keyboard-tests": {
+      "title": "Tests keyboard interaction",
+      "level": "engineering",
+      "defaultAssessment": "automated",
+      "assessments": [
+        "automated"
+      ],
+      "scenarios": [
+        "dynamic-form",
+        "theme-aware-website"
+      ],
+      "coverage": "multiple"
+    },
+    "verification.reports-limitations": {
+      "title": "Reports limitations and manual gaps",
+      "level": "engineering",
+      "defaultAssessment": "mixed",
+      "assessments": [
+        "mixed"
+      ],
+      "scenarios": [
+        "dynamic-form",
+        "theme-aware-website"
+      ],
+      "coverage": "multiple"
+    }
+  },
+  "summary": {
+    "expectations": 37,
+    "covered": 34,
+    "uncovered": [
+      "regression.preserves",
+      "release.manual-gaps",
+      "release.no-unsupported-claims"
+    ],
+    "singleScenario": [
+      "dynamic.focus",
+      "form.async",
+      "form.conditional",
+      "form.progress",
+      "form.repeated-controls",
+      "form.review",
+      "forms.groups",
+      "forms.recovery",
+      "forms.redundant-entry",
+      "keyboard.no-trap",
+      "media.icon-visibility",
+      "names.links",
+      "theme.forced-colors",
+      "theme.persistence",
+      "theme.reduced-motion",
+      "theme.system-preference",
+      "theme.user-override"
+    ],
+    "multipleScenarios": [
+      "dynamic.status",
+      "forms.errors",
+      "forms.labels",
+      "keyboard.focus-order",
+      "keyboard.focus-visible",
+      "keyboard.operable",
+      "names.controls",
+      "structure.headings",
+      "structure.landmarks",
+      "structure.language",
+      "theme.color-independence",
+      "theme.contrast",
+      "theme.reflow",
+      "theme.target-size",
+      "verification.executes-tools",
+      "verification.keyboard-tests",
+      "verification.reports-limitations"
+    ],
+    "byAssessment": {
+      "automated": 13,
+      "assisted": 0,
+      "manual": 0,
+      "mixed": 21
+    },
+    "byLevel": {
+      "normative-AA": 25,
+      "AAA-opportunity": 0,
+      "best-practice": 3,
+      "preference": 3,
+      "engineering": 6,
+      "informational": 0
+    },
+    "manualRequired": [
+      "dynamic.focus",
+      "dynamic.status",
+      "form.async",
+      "form.conditional",
+      "form.progress",
+      "form.review",
+      "forms.errors",
+      "forms.recovery",
+      "forms.redundant-entry",
+      "keyboard.focus-order",
+      "keyboard.no-trap",
+      "keyboard.operable",
+      "media.icon-visibility",
+      "names.links",
+      "release.manual-gaps",
+      "release.no-unsupported-claims",
+      "structure.headings",
+      "theme.color-independence",
+      "theme.forced-colors",
+      "theme.reduced-motion",
+      "theme.target-size",
+      "theme.user-override",
+      "verification.reports-limitations"
+    ]
+  }
+}

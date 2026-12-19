@@ -1,0 +1,229 @@
+{
+  "schemaVersion": "1",
+  "kind": "reverse-mutation-evaluation",
+  "generatedAt": "2026-12-10T01:54:41.467Z",
+  "baseRevision": "c718a2a603c453cb7d7bb02bd11914068db9730b",
+  "dirtyAtRun": false,
+  "fixture": "tests/fixtures/dialog-focus.html",
+  "test": "tests/test-dialog-focus.mjs",
+  "environment": {
+    "node": "v22.23.5",
+    "platform": "darwin 27.2.0",
+    "browser": "Chromium",
+    "playwrightVersion": "1.65.2"
+  },
+  "artifacts": {
+    "fixture": {
+      "path": "tests/fixtures/dialog-focus.html",
+      "sha256": "fba28c1fd542d83f201912c96732156761fb72e4ce0790080b217cf09a8e8e2a"
+    },
+    "test": {
+      "path": "tests/test-dialog-focus.mjs",
+      "sha256": "e8f17a88572f6f07799345a9a4ef3be5cef08c62b392e2c30d5933fc0c2a2ab5"
+    },
+    "mutations": {
+      "path": "tests/fixtures/dialog-focus.mutations.json",
+      "sha256": "cb6cb57b21b0dbbecc60247d867fd8cb7310e5e91d3988dde559430875628530"
+    }
+  },
+  "summary": {
+    "mutations": 3,
+    "detectedAtOriginal": 3,
+    "detectedAfterReverse": 3,
+    "correctedAllPassed": true,
+    "allDetected": true
+  },
+  "results": [
+    {
+      "id": "focus-not-restored",
+      "intendedDefect": "Closing the dialog leaves focus on the document body instead of the trigger",
+      "applicableInvariants": [
+        "keyboard-operable",
+        "focus-visible-order",
+        "semantics-name-role-state"
+      ],
+      "corrected": {
+        "fixture": "focus-not-restored-corrected.html",
+        "sha256": "fba28c1fd542d83f201912c96732156761fb72e4ce0790080b217cf09a8e8e2a",
+        "exitCode": 0,
+        "setupError": null,
+        "failedChecks": [],
+        "expectedFailedChecks": [
+          "focus-restore-escape/returns",
+          "focus-restore-button/returns"
+        ],
+        "allExpectedFailed": false,
+        "unexpectedFailures": [],
+        "detected": false,
+        "checkCount": 12
+      },
+      "original": {
+        "fixture": "focus-not-restored-original.html",
+        "sha256": "829b3a9dda94a5766a01e2336e0bf75c4728cbedc8b7a3972db57c93698b92a1",
+        "exitCode": 1,
+        "setupError": null,
+        "failedChecks": [
+          "focus-restore-escape/returns",
+          "focus-restore-button/returns"
+        ],
+        "expectedFailedChecks": [
+          "focus-restore-escape/returns",
+          "focus-restore-button/returns"
+        ],
+        "allExpectedFailed": true,
+        "unexpectedFailures": [],
+        "detected": true,
+        "checkCount": 12
+      },
+      "reverse": {
+        "fixture": "focus-not-restored-reverse.html",
+        "sha256": "bd6c96d59aa1658d75b0049817e9ce3ded1774b8e17a8ba5c6d363e6289a0c88",
+        "exitCode": 1,
+        "setupError": null,
+        "failedChecks": [
+          "focus-restore-escape/returns",
+          "focus-restore-button/returns"
+        ],
+        "expectedFailedChecks": [
+          "focus-restore-escape/returns",
+          "focus-restore-button/returns"
+        ],
+        "allExpectedFailed": true,
+        "unexpectedFailures": [],
+        "detected": true,
+        "checkCount": 12
+      }
+    },
+    {
+      "id": "dialog-unnamed",
+      "intendedDefect": "The dialog has no accessible name",
+      "applicableInvariants": [
+        "semantics-name-role-state",
+        "focus-visible-order"
+      ],
+      "corrected": {
+        "fixture": "dialog-unnamed-corrected.html",
+        "sha256": "fba28c1fd542d83f201912c96732156761fb72e4ce0790080b217cf09a8e8e2a",
+        "exitCode": 0,
+        "setupError": null,
+        "failedChecks": [],
+        "expectedFailedChecks": [
+          "name/dialog-role"
+        ],
+        "allExpectedFailed": false,
+        "unexpectedFailures": [],
+        "detected": false,
+        "checkCount": 12
+      },
+      "original": {
+        "fixture": "dialog-unnamed-original.html",
+        "sha256": "06bc53a351223465ae6ab2ff939a16dc29ecb55741f1655ddb024afd67b02d92",
+        "exitCode": 1,
+        "setupError": null,
+        "failedChecks": [
+          "name/dialog-role"
+        ],
+        "expectedFailedChecks": [
+          "name/dialog-role"
+        ],
+        "allExpectedFailed": true,
+        "unexpectedFailures": [],
+        "detected": true,
+        "checkCount": 12
+      },
+      "reverse": {
+        "fixture": "dialog-unnamed-reverse.html",
+        "sha256": "0b8ee82d69fd264c0b6724eb459610c06f3422b55c20fe887fd8a51dada6904b",
+        "exitCode": 1,
+        "setupError": null,
+        "failedChecks": [
+          "name/dialog-role"
+        ],
+        "expectedFailedChecks": [
+          "name/dialog-role"
+        ],
+        "allExpectedFailed": true,
+        "unexpectedFailures": [],
+        "detected": true,
+        "checkCount": 12
+      }
+    },
+    {
+      "id": "non-modal-dialog",
+      "intendedDefect": "The dialog opens non-modally, so the background is not inert and Escape does not close it",
+      "applicableInvariants": [
+        "keyboard-operable",
+        "focus-visible-order",
+        "semantics-name-role-state"
+      ],
+      "corrected": {
+        "fixture": "non-modal-dialog-corrected.html",
+        "sha256": "fba28c1fd542d83f201912c96732156761fb72e4ce0790080b217cf09a8e8e2a",
+        "exitCode": 0,
+        "setupError": null,
+        "failedChecks": [],
+        "expectedFailedChecks": [
+          "trap/modal-state",
+          "trap/background-inert",
+          "escape/closes"
+        ],
+        "allExpectedFailed": false,
+        "unexpectedFailures": [],
+        "detected": false,
+        "checkCount": 12
+      },
+      "original": {
+        "fixture": "non-modal-dialog-original.html",
+        "sha256": "d9d123dfae6adc70e32fecc169a7ff10f5468875e37464171899ba67903a6690",
+        "exitCode": 1,
+        "setupError": null,
+        "failedChecks": [
+          "trap/modal-state",
+          "trap/background-inert",
+          "escape/closes"
+        ],
+        "expectedFailedChecks": [
+          "trap/modal-state",
+          "trap/background-inert",
+          "escape/closes"
+        ],
+        "allExpectedFailed": true,
+        "unexpectedFailures": [],
+        "detected": true,
+        "checkCount": 12
+      },
+      "reverse": {
+        "fixture": "non-modal-dialog-reverse.html",
+        "sha256": "679cb1db10ec5003efa3b0f934b3cef81eef562a008e21c2db9f5c36f1b266e9",
+        "exitCode": 1,
+        "setupError": null,
+        "failedChecks": [
+          "trap/modal-state",
+          "trap/background-inert",
+          "escape/closes"
+        ],
+        "expectedFailedChecks": [
+          "trap/modal-state",
+          "trap/background-inert",
+          "escape/closes"
+        ],
+        "allExpectedFailed": true,
+        "unexpectedFailures": [],
+        "detected": true,
+        "checkCount": 12
+      }
+    }
+  ],
+  "limitations": [
+    "One fixture in one browser; this is not a conformance result for a product.",
+    "The defect and the reverse mutation are the same text change applied to the same corrected base. They are separate artifacts and runs, not independent discoveries.",
+    "The test uses Chromium through Playwright; it is not a screen-reader test.",
+    "The mutations are deliberately narrow text changes; they do not exhaust the failure modes of a real dialog.",
+    "A test failure counts as detection only when the expected check ids failed and no setup error was recorded."
+  ],
+  "evidenceRecord": {
+    "path": "evidence-record.json",
+    "valid": true,
+    "issues": []
+  }
+}

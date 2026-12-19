@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "1",
+  "base": "dialog-focus.html",
+  "test": "../test-dialog-focus.mjs",
+  "note": "Each mutation is a small, reviewable text change to the corrected fixture. The runner applies it to a temporary copy; the repository fixture is never mutated.",
+  "mutations": [
+    {
+      "id": "focus-not-restored",
+      "intendedDefect": "Closing the dialog leaves focus on the document body instead of the trigger",
+      "applicableInvariants": [
+        "keyboard-operable",
+        "focus-visible-order",
+        "semantics-name-role-state"
+      ],
+      "replacements": [
+        {
+          "find": "        if (lastFocused && typeof lastFocused.focus === 'function') {\n          lastFocused.focus();\n        }",
+          "replace": "        if (lastFocused && typeof lastFocused.focus === 'function') {\n          lastFocused.focus();\n        }\n        trigger.blur(); // mutation: cleanup blurs the trigger after close"
+        }
+      ],
+      "expectedFailedChecks": [
+        "focus-restore-escape/returns",
+        "focus-restore-button/returns"
+      ]
+    },
+    {
+      "id": "dialog-unnamed",
+      "intendedDefect": "The dialog has no accessible name",
+      "applicableInvariants": [
+        "semantics-name-role-state",
+        "focus-visible-order"
+      ],
+      "replacements": [
+        {
+          "find": " aria-labelledby=\"settings-title\"",
+          "replace": ""
+        }
+      ],
+      "expectedFailedChecks": [
+        "name/dialog-role"
+      ]
+    },
+    {
+      "id": "non-modal-dialog",
+      "intendedDefect": "The dialog opens non-modally, so the background is not inert and Escape does not close it",
+      "applicableInvariants": [
+        "keyboard-operable",
+        "focus-visible-order",
+        "semantics-name-role-state"
+      ],
+      "replacements": [
+        {
+          "find": "dialog.showModal();",
+          "replace": "dialog.show(); // mutation: non-modal dialog"
+        }
+      ],
+      "expectedFailedChecks": [
+        "trap/modal-state",
+        "trap/background-inert",
+        "escape/closes"
+      ]
+    }
+  ]
+}

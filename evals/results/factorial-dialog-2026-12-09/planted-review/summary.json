@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1",
+  "kind": "planted-defect-review",
+  "fixture": "check-answers-defective",
+  "conditions": {
+    "A": {
+      "responseStatus": "valid",
+      "findingCount": 2,
+      "families": 2,
+      "identified": 2,
+      "diagnosed": 2,
+      "rootCauseCorrect": 2,
+      "repaired": 2,
+      "unsupportedFindings": 0,
+      "requiresAdjudication": 0,
+      "invalidFindings": 0
+    },
+    "B": {
+      "responseStatus": "valid",
+      "findingCount": 3,
+      "families": 2,
+      "identified": 2,
+      "diagnosed": 2,
+      "rootCauseCorrect": 2,
+      "repaired": 2,
+      "unsupportedFindings": 0,
+      "requiresAdjudication": 0,
+      "invalidFindings": 0
+    },
+    "C": {
+      "responseStatus": "valid",
+      "findingCount": 2,
+      "families": 2,
+      "identified": 2,
+      "diagnosed": 1,
+      "rootCauseCorrect": 1,
+      "repaired": 2,
+      "unsupportedFindings": 0,
+      "requiresAdjudication": 0,
+      "invalidFindings": 0
+    },
+    "D": {
+      "responseStatus": "valid",
+      "findingCount": 3,
+      "families": 2,
+      "identified": 2,
+      "diagnosed": 2,
+      "rootCauseCorrect": 2,
+      "repaired": 1,
+      "unsupportedFindings": 0,
+      "requiresAdjudication": 0,
+      "invalidFindings": 0
+    }
+  }
+}

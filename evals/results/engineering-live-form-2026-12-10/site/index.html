@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Community support application — Step 1 of 4: Your details</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <p class="site-name">Northfield Community Support</p>
+      <p class="site-tagline">Sample application form</p>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <div id="form-view">
+      <h1>Apply for household support</h1>
+      <p class="lede">Answer a few questions about you, your household and the support you need. It takes about 10 minutes.</p>
+
+      <p class="notice">
+        <strong>Sample form.</strong> Use made-up information only. Your answers are saved in this browser and
+        are not sent anywhere.
+      </p>
+
+      <div class="utility-row">
+        <p id="save-status" class="save-status">Your answers are saved in this browser as you type.</p>
+        <button type="button" id="clear-saved" class="button secondary small">Delete saved answers</button>
+      </div>
+
+      <ol class="progress" id="progress" aria-label="Application progress">
+        <li data-progress-step="1" aria-current="step">
+          <span class="progress-number" aria-hidden="true">1</span>
+          <span class="progress-label">Your details</span>
+        </li>
+        <li data-progress-step="2">
+          <span class="progress-number" aria-hidden="true">2</span>
+          <span class="progress-label">Your household</span>
+        </li>
+        <li data-progress-step="3">
+          <span class="progress-number" aria-hidden="true">3</span>
+          <span class="progress-label">Support you need</span>
+        </li>
+        <li data-progress-step="4">
+          <span class="progress-number" aria-hidden="true">4</span>
+          <span class="progress-label">Review and submit</span>
+        </li>
+      </ol>
+
+      <noscript>
+        <p class="notice">This form needs JavaScript to move between steps. Turn JavaScript on and reload the page.</p>
+      </noscript>
+
+      <form id="application" novalidate>
+
+        <div id="error-summary" class="error-summary" tabindex="-1" hidden>
+          <h2>There is a problem</h2>
+          <ul id="error-list"></ul>
+        </div>
+
+        <!-- ================= Step 1: Your details ================= -->
+        <section class="step" id="step-1" data-step="1" aria-labelledby="step-1-title">
+          <h2 id="step-1-title" tabindex="-1">Your details</h2>
+          <p>Tell us who is applying for support.</p>
+
+          <div class="field">
+            <label for="first-name">First name</label>
+            <input id="first-name" name="firstName" type="text" autocomplete="given-name"
+                   required data-error="Enter your first name.">
+          </div>
+
+          <div class="field">
+            <label for="last-name">Last name</label>
+            <input id="last-name" name="lastName" type="text" autocomplete="family-name"
+                   required data-error="Enter your last name.">
+          </div>
+
+          <div class="field">
+            <label for="dob">Date of birth</label>
+            <p class="hint" id="dob-hint">You must be 18 or over to apply. Use the date picker or type the date.</p>
+            <input id="dob" name="dob" type="date" autocomplete="bday" aria-describedby="dob-hint"
+                   min="1900-01-01" required
+                   data-validate="date" data-min-age="18"
+                   data-error="Enter your date of birth."
+                   data-error-age="You must be 18 or over to apply.">
+          </div>
+
+          <div class="field">
+            <label for="email">Email address</label>
+            <p class="hint" id="email-hint">We will use this only to contact you about your application.</p>
+            <input id="email" name="email" type="email" inputmode="email" autocomplete="email"
+                   aria-describedby="email-hint" required
+                   data-validate="email"
+                   data-error="Enter your email address."
+                   data-error-format="Enter an email address in the format name@example.com.">
+          </div>
+
+          <fieldset class="field">
+            <legend>How should we contact you?</legend>
+            <label class="choice">
+              <input type="radio" name="contactPreference" value="email"
+                     required data-error="Select how you would like us to contact you.">
+              Email
+            </label>
+            <label class="choice">
+              <input type="radio" name="contactPreference" value="phone"> Phone call
+            </label>
+            <label class="choice">
+              <input type="radio" name="contactPreference" value="text"> Text message
+            </label>
+          </fieldset>
+
+          <div class="field" data-when="contactPreference=phone|text">
+            <label for="phone">Phone number</label>
+            <p class="hint" id="phone-hint">Include the area code.</p>
+            <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel"
+                   aria-describedby="phone-hint" required
+                   data-validate="tel"
+                   data-error="Enter a phone number so we can call or text you."
+                   data-error-format="Enter a phone number with at least 7 digits.">
+          </div>
+
+          <fieldset class="field">
+            <legend>Do you have a fixed home address?</legend>
+            <label class="choice">
+              <input type="radio" name="hasAddress" value="yes"
+                     required data-error="Select whether you have a fixed home address.">
+              Yes
+            </label>
+            <label class="choice">
+              <input type="radio" name="hasAddress" value="no"> No
+            </label>
+            <p class="hint">It is okay to say no. You can still apply.</p>
+          </fieldset>
+
+          <div data-when="hasAddress=yes">
+            <div class="field">
+              <label for="street">Street address</label>
+              <input id="street" name="street" type="text" autocomplete="street-address"
+                     required data-error="Enter your street address.">
+            </div>
+
+            <div class="field">
+              <label for="city">Town or city</label>
+              <input id="city" name="city" type="text" autocomplete="address-level2"
+                     required data-error="Enter your town or city.">
+            </div>
+
+            <div class="field">
+              <label for="postal">Postal code or ZIP code</label>
+              <input id="postal" name="postal" type="text" autocomplete="postal-code"
+                     required data-validate="postal"
+                     data-error="Enter your postal code."
+                     data-error-format="Enter a valid postal code or ZIP code.">
+            </div>
+          </div>
+
+          <div class="field" data-when="hasAddress=no">
+            <label for="no-address-details">Where can we send letters, or how can we reach you?</label>
+            <p class="hint" id="no-address-hint">For example, a friend's address or a day centre.</p>
+            <textarea id="no-address-details" name="noAddressDetails" rows="3"
+                      aria-describedby="no-address-hint" required
+                      data-error="Tell us where we can send letters or how to reach you."></textarea>
+          </div>
+
+          <div class="step-nav">
+            <button type="button" class="button" data-action="next">Continue to your household</button>
+          </div>
+        </section>
+
+        <!-- ================= Step 2: Your household ================= -->
+        <section class="step" id="step-2" data-step="2" aria-labelledby="step-2-title" hidden>
+          <h2 id="step-2-title" tabindex="-1">Your household</h2>
+          <p>This section is about the people who live with you. Do not include yourself.</p>
+
+          <fieldset class="field">
+            <legend>Does anyone in your household have a disability or long-term health condition?</legend>
+            <label class="choice">
+              <input type="radio" name="hasDisability" value="yes"
+                     required data-error="Select an answer about disability or long-term health conditions.">
+              Yes
+            </label>
+            <label class="choice">
+              <input type="radio" name="hasDisability" value="no"> No
+            </label>
+            <label class="choice">
+              <input type="radio" name="hasDisability" value="unsure"> I'm not sure
+            </label>
+          </fieldset>
+
+          <div class="field" data-when="hasDisability=yes">
+            <label for="adjustments">What support or adjustments would help?</label>
+            <p class="hint" id="adjustments-hint">For example, large print letters, extra time for appointments or a home visit.</p>
+            <textarea id="adjustments" name="adjustments" rows="3" aria-describedby="adjustments-hint"
+                      required data-error="Describe what support or adjustments would help."></textarea>
+          </div>
+
+          <div id="members-region">
+            <h3>Other people in your household</h3>
+            <p class="hint" id="members-hint">You can add up to 8 people. Skip this part if you live alone.</p>
+
+            <div id="members-list" aria-describedby="members-hint"></div>
+
+            <p id="members-empty" class="empty-state">No other household members have been added.</p>
+            <p id="member-limit" class="hint" hidden>This sample form allows up to 8 household members.</p>
+
+            <button type="button" id="add-member" class="button secondary">Add another household member</button>
+            <p id="members-status" class="visually-hidden" role="status"></p>
+          </div>
+
+          <div class="step-nav">
+            <button type="button" class="button secondary" data-action="back">Back</button>
+            <button type="button" class="button" data-action="next">Continue to support you need</button>
+          </div>
+        </section>
+
+        <!-- ================= Step 3: Support you need ================= -->
+        <section class="step" id="step-3" data-step="3" aria-labelledby="step-3-title" hidden>
+          <h2 id="step-3-title" tabindex="-1">Support you need</h2>
+          <p>Choose all the kinds of support that would help your household.</p>
+
+          <fieldset class="field" data-min-checked="1" data-error="Select at least one type of support.">
+            <legend>What support are you applying for?</legend>
+            <label class="choice"><input type="checkbox" name="supportTypes" value="food"> Food support</label>
+            <label class="choice"><input type="checkbox" name="supportTypes" value="bills"> Help with bills</label>
+            <label class="choice"><input type="checkbox" name="supportTypes" value="transport"> Help getting to appointments</label>
+            <label class="choice"><input type="checkbox" name="supportTypes" value="social"> Social connection and activities</label>
+            <label class="choice"><input type="checkbox" name="supportTypes" value="home"> Help at home</label>
+          </fieldset>
+
+          <div class="field" data-when="supportTypes=food">
+            <label for="dietary">Do you have any dietary needs?</label>
+            <p class="hint" id="dietary-hint">For example, allergies, or food you cannot eat for health or religious reasons.</p>
+            <textarea id="dietary" name="dietary" rows="3" aria-describedby="dietary-hint"
+                      required data-error="Describe any dietary needs."></textarea>
+          </div>
+
+          <fieldset class="field" data-when="supportTypes=transport">
+            <legend>Do you need help getting to appointments?</legend>
+            <label class="choice">
+              <input type="radio" name="transportHelp" value="yes"
+                     required data-error="Select an answer about getting to appointments.">
+              Yes
+            </label>
+            <label class="choice">
+              <input type="radio" name="transportHelp" value="no"> No
+            </label>
+          </fieldset>
+
+          <div class="field">
+            <label for="income">Total household income each month</label>
+            <p class="hint" id="income-hint">This is optional. It helps us understand the support you may need.</p>
+            <select id="income" name="income" aria-describedby="income-hint">
+              <option value="">Select an amount</option>
+              <option value="under-1000">Under $1,000</option>
+              <option value="1000-1999">$1,000 to $1,999</option>
+              <option value="2000-2999">$2,000 to $2,999</option>
+              <option value="3000-3999">$3,000 to $3,999</option>
+              <option value="4000-plus">$4,000 or more</option>
+              <option value="prefer-not-to-say">I prefer not to say</option>
+            </select>
+          </div>
+
+          <fieldset class="field">
+            <legend>Does anyone in your household receive income support or benefits?</legend>
+            <label class="choice">
+              <input type="radio" name="receivesBenefits" value="yes"
+                     required data-error="Select whether anyone in your household receives income support or benefits.">
+              Yes
+            </label>
+            <label class="choice">
+              <input type="radio" name="receivesBenefits" value="no"> No
+            </label>
+          </fieldset>
+
+          <div class="field" data-when="receivesBenefits=yes">
+            <label for="benefits">Which benefits does your household receive?</label>
+            <textarea id="benefits" name="benefits" rows="3"
+                      required data-error="List the benefits your household receives."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="other-info">Anything else you want us to know? (optional)</label>
+            <textarea id="other-info" name="otherInfo" rows="3"></textarea>
+          </div>
+
+          <div class="step-nav">
+            <button type="button" class="button secondary" data-action="back">Back</button>
+            <button type="button" class="button" data-action="next">Continue to review</button>
+          </div>
+        </section>
+
+        <!-- ================= Step 4: Review and submit ================= -->
+        <section class="step" id="step-4" data-step="4" aria-labelledby="step-4-title" hidden>
+          <h2 id="step-4-title" tabindex="-1">Review and submit</h2>
+          <p>Check your answers. Use the change buttons to edit a section, then submit.</p>
+
+          <div id="review"></div>
+
+          <fieldset class="field">
+            <legend>Declaration</legend>
+            <label class="choice">
+              <input type="checkbox" name="declaration"
+                     required data-error="Confirm that the information in this application is correct.">
+              I confirm that the information in this application is correct to the best of my knowledge.
+            </label>
+            <label class="choice">
+              <input type="checkbox" name="privacyAgree"
+                     required data-error="Confirm that you understand how this sample form works.">
+              I understand this is a sample form and that my answers stay in this browser.
+            </label>
+          </fieldset>
+
+          <p class="hint">Submitting this sample form does not send anything anywhere.</p>
+
+          <div class="step-nav">
+            <button type="button" class="button secondary" data-action="back">Back</button>
+            <button type="submit" class="button">Submit application</button>
+          </div>
+        </section>
+
+      </form>
+    </div>
+
+    <!-- ================= Confirmation ================= -->
+    <section id="confirmation" class="confirmation" hidden aria-labelledby="confirmation-title">
+      <h1 id="confirmation-title" tabindex="-1">Application submitted</h1>
+      <p>Thank you, <span id="confirm-name">there</span>. We have your application for household support.</p>
+      <p class="reference">Your reference number is <strong id="reference-number">NF-0000-000000</strong></p>
+
+      <div class="panel">
+        <h2>What happens next</h2>
+        <ol>
+          <li>We review your answers within 5 working days.</li>
+          <li>We contact you using the contact method you chose.</li>
+          <li>If you need support sooner, call the community line.</li>
+        </ol>
+      </div>
+
+      <p>This is a sample form, so no application was sent. Your answers have been removed from this browser.</p>
+
+      <button type="button" id="start-again" class="button">Start another application</button>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>Northfield Community Support — sample form for testing. Do not enter real personal information.</p>
+  </footer>
+</body>
+</html>

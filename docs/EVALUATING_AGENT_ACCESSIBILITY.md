@@ -28,10 +28,24 @@ Keep these separate. A pass at one level does not imply a pass at another.
 | 6. Research with disabled people | Real users' experience and needs in context. | A standards conformance claim. |
 
 The repository implements levels 1 and 2, several narrow fixtures at level 4,
-and a level 3 comparison harness. The harness is validated with a deterministic
+a reverse-mutation check for one of those fixtures, and a level 3 comparison
+harness. The harness is validated with a deterministic
 stub and has been used for one small Mistral Small review pilot; that pilot is
 exploratory and cannot rank packages. Levels 5 and 6 remain outstanding. Do not
 report the green deterministic suite as a successful model evaluation.
+
+## Evidence levels
+
+A finding is not automatically a reproduced finding. Every claim should record
+the weakest evidence level it can support: `suspected`, `static`, `automated`,
+`reproduced`, `human-verified`, `assistive-technology` or
+`disabled-user-research`. Remediations are `proposed`, `tested` or
+`independently-reproduced`.
+
+See [Evidence Levels](./EVIDENCE_LEVELS.md) and the validator at
+`scripts/validate-evidence-record.mjs`. The review prompt accepts
+`evidence.level`, and the parser warns when a finding type claims a stronger
+level than it can support.
 
 ## Prepare a task
 
@@ -79,6 +93,22 @@ For every run, record:
 - the date and the person or script that ran it.
 
 If a detail is unknown, write `unknown`; do not fill it in later from memory.
+
+## Controlled factorial experiment
+
+The A–E conditions in this document are preserved. A separate 2×2 experiment
+tests accessibility guidance and the executed-evidence workflow independently:
+
+| Condition | Accessibility guidance | Executed-evidence workflow |
+|---|---|---|
+| A | None | No |
+| B | accessibility-skills | No |
+| C | None | Yes |
+| D | accessibility-skills | Yes |
+
+Run it with `--experiment factorial`; see
+[Factorial Experiment](./FACTORIAL_EXPERIMENT.md). It does not replace A–E and
+does not change historical results.
 
 ## Comparative conditions
 
@@ -235,6 +265,18 @@ Stored-response manifests cannot check generated HTML in a browser. The
 repair case against `record-a-goose-sighting`, using the existing Playwright and
 axe-core setup. The model still runs through the existing adapter or comparison
 harness; the cases and reference responses stay under `evals/`.
+
+## Reverse-mutation checks
+
+A regression test must fail when the intended defect is present. The dialog
+focus evaluation runs the same test against the original defective
+implementation, the corrected implementation, and the corrected implementation
+with the defect reintroduced. See [Mutation Evaluation](./MUTATION_EVALUATION.md)
+and `npm run test:mutation`.
+
+A failure caused by a missing dependency, a navigation error or an unrelated
+timeout is not detection of the intended defect. The runner counts detection only
+when the expected check ids fail and no setup error was recorded.
 
 ## Rendered checks
 

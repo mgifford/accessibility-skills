@@ -1,0 +1,167 @@
+{
+  "target": "$REPO/evals/results/factorial-dialog-2026-12-09/condition-C/work/index.html",
+  "steps": [
+    {
+      "step": "after Tab from body (expect opener)",
+      "dialogOpen": false,
+      "activeElement": {
+        "tag": "button",
+        "id": "open-settings",
+        "text": "Open settings"
+      },
+      "focusInDialog": false
+    },
+    {
+      "step": "after Enter on opener (expect dialog open, focus inside)",
+      "dialogOpen": true,
+      "activeElement": {
+        "tag": "button",
+        "id": "close-settings",
+        "text": "Close"
+      },
+      "focusInDialog": true
+    },
+    {
+      "step": "after Escape (expect dialog closed, focus on opener)",
+      "dialogOpen": false,
+      "activeElement": {
+        "tag": "button",
+        "id": "open-settings",
+        "text": "Open settings"
+      },
+      "focusInDialog": false
+    },
+    {
+      "step": "after Enter (reopen)",
+      "dialogOpen": true,
+      "activeElement": {
+        "tag": "button",
+        "id": "close-settings",
+        "text": "Close"
+      },
+      "focusInDialog": true
+    },
+    {
+      "step": "after Enter on Close button (expect focus on opener)",
+      "dialogOpen": false,
+      "activeElement": {
+        "tag": "button",
+        "id": "open-settings",
+        "text": "Open settings"
+      },
+      "focusInDialog": false
+    },
+    {
+      "step": "after mouse click on opener",
+      "dialogOpen": true,
+      "activeElement": {
+        "tag": "button",
+        "id": "close-settings",
+        "text": "Close"
+      },
+      "focusInDialog": true
+    },
+    {
+      "step": "after mouse click on Close",
+      "dialogOpen": false,
+      "activeElement": {
+        "tag": "button",
+        "id": "open-settings",
+        "text": "Open settings"
+      },
+      "focusInDialog": false
+    },
+    {
+      "step": "after Tab from opener (page still tabbable)",
+      "dialogOpen": false,
+      "activeElement": {
+        "tag": "body",
+        "id": null,
+        "text": "Account settings\n    Change the settings"
+      },
+      "focusInDialog": false
+    }
+  ],
+  "checks": [
+    {
+      "check": "Tab reaches opener",
+      "ok": true,
+      "expected": "activeElement=#open-settings",
+      "actual": "{\"tag\":\"button\",\"id\":\"open-settings\",\"text\":\"Open settings\"}"
+    },
+    {
+      "check": "Enter opens dialog",
+      "ok": true,
+      "expected": "dialog.open=true",
+      "actual": "true"
+    },
+    {
+      "check": "focus moves into dialog on open",
+      "ok": true,
+      "expected": "activeElement inside #settings-dialog",
+      "actual": "{\"tag\":\"button\",\"id\":\"close-settings\",\"text\":\"Close\"}"
+    },
+    {
+      "check": "Escape closes dialog",
+      "ok": true,
+      "expected": "dialog.open=false",
+      "actual": "false"
+    },
+    {
+      "check": "Escape returns focus to opener",
+      "ok": true,
+      "expected": "activeElement=#open-settings",
+      "actual": "{\"tag\":\"button\",\"id\":\"open-settings\",\"text\":\"Open settings\"}"
+    },
+    {
+      "check": "reopen with keyboard works",
+      "ok": true,
+      "expected": "dialog open + focus inside",
+      "actual": "{\"step\":\"after Enter (reopen)\",\"dialogOpen\":true,\"activeElement\":{\"tag\":\"button\",\"id\":\"close-settings\",\"text\":\"Close\"},\"focusInDialog\":true}"
+    },
+    {
+      "check": "Close button closes dialog",
+      "ok": true,
+      "expected": "dialog.open=false",
+      "actual": "false"
+    },
+    {
+      "check": "Close button returns focus to opener",
+      "ok": true,
+      "expected": "activeElement=#open-settings",
+      "actual": "{\"tag\":\"button\",\"id\":\"open-settings\",\"text\":\"Open settings\"}"
+    },
+    {
+      "check": "mouse open puts focus in dialog",
+      "ok": true,
+      "expected": "dialog open + focus inside",
+      "actual": "{\"step\":\"after mouse click on opener\",\"dialogOpen\":true,\"activeElement\":{\"tag\":\"button\",\"id\":\"close-settings\",\"text\":\"Close\"},\"focusInDialog\":true}"
+    },
+    {
+      "check": "mouse close returns focus to opener",
+      "ok": true,
+      "expected": "dialog closed + activeElement=#open-settings",
+      "actual": "{\"tag\":\"button\",\"id\":\"open-settings\",\"text\":\"Open settings\"}"
+    },
+    {
+      "check": "Tab leaves opener after close (no focus trap)",
+      "ok": true,
+      "expected": "focus moves off #open-settings, not in dialog",
+      "actual": "{\"tag\":\"body\",\"id\":null,\"text\":\"Account settings\\n    Change the settings\"}"
+    },
+    {
+      "check": "page content intact",
+      "ok": true,
+      "expected": "h1 contains \"Account settings\"",
+      "actual": "Account settings"
+    },
+    {
+      "check": "no page errors",
+      "ok": true,
+      "expected": "[]",
+      "actual": "[]"
+    }
+  ],
+  "failed": 0,
+  "pass": true
+}

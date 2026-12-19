@@ -25,6 +25,21 @@ maintained and how it relates to `ACCESSIBILITY.md`.
 - [Evaluating agent accessibility](./EVALUATING_AGENT_ACCESSIBILITY.md) —
   evaluation levels, comparative conditions, review scoring, rendered checks,
   and reporting limits.
+- [Engineering evaluation framework](./ENGINEERING_EVALUATION_FRAMEWORK.md) — realistic scenarios, contracts, expectation coverage, behaviour and release evaluation.
+- [Engineering evidence exchange](./ENGINEERING_EVIDENCE_EXCHANGE.md) — reference-only interfaces to Open Scans, WCAG Spine, Design System Lab, Core Lab and OpenACR.
+- [ACCESSIBILITY.md recommendations](./ACCESSIBILITY_MD_RECOMMENDATIONS.md) — proposals for upstream review, not changes.
+- [Evidence levels](./EVIDENCE_LEVELS.md) — observation and remediation levels,
+  required evidence, and the evaluation-record validator.
+- [Accessibility invariants](./ACCESSIBILITY_INVARIANTS.md) — illustrative
+  properties to preserve across a change, with scenario selection.
+- [Mutation evaluation](./MUTATION_EVALUATION.md) — the executed dialog
+  focus-restoration before/after/reverse-mutation result.
+- [Factorial experiment](./FACTORIAL_EXPERIMENT.md) — the separate 2×2
+  accessibility-guidance × executed-evidence design.
+- [Factorial pilot results](./FACTORIAL_PILOT_RESULTS.md) — the exploratory
+  dialog repair run, its discarded contaminated round, and its limits.
+- [External method review](./EXTERNAL_METHOD_REVIEW.md) — public capability
+  comparison, attribution and licensing boundaries.
 - [Evaluation gap analysis](./EVALUATION_GAP_ANALYSIS.md) — what exists, what
   needs correction, what is reusable, what is missing, and what should stay
   outside this repository (dated 2026-12-09).
@@ -41,6 +56,8 @@ maintained and how it relates to `ACCESSIBILITY.md`.
   repair-precision cases, model-response workflow, and upstream handoff.
 - [Handover](./HANDOVER.md) — current state, open PR, reproduction, decisions
   and next-owner checklist.
+- [Collaboration handover](./COLLABORATION_HANDOVER.md) — revisions reviewed,
+  evidence results, limitations, and decisions requiring approval.
 - [Lessons learned](./LESSONS_LEARNED.md) — dated records of corrections,
   sync pitfalls, and unverified claims.
 - [Repair-selection evaluation](./REPAIR_EVALUATION_RESULTS.md) — a Drupal 11

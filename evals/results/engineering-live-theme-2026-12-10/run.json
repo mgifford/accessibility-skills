@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "engineering-scenario-run",
+  "methodologyVersion": "1.0.0",
+  "runId": "live-theme-2026-12-10",
+  "evaluatedAt": "2026-12-10T17:55:00-05:00",
+  "scenario": {
+    "id": "theme-aware-website",
+    "version": "1.0.0",
+    "promptSha256": "343c26600d95885983342c71b6e367738e9fd4ff5218bc1839a41c1012722fb5",
+    "executedPromptSha256": "a34b3b1044126a09bc6c6d0d3fec00effb1d5850a2cd131620a330a6c0666179",
+    "promptVariant": "Contract prompt plus isolation instructions; the scenario text is unchanged."
+  },
+  "condition": "baseline",
+  "model": {
+    "id": "deepseek-flash",
+    "version": "not independently pinned",
+    "provider": "DeepSeek via DSH runtime"
+  },
+  "harness": {
+    "name": "DSH 0.2.2-rc.5 subagents",
+    "version": "0.2.2-rc.5"
+  },
+  "status": "completed",
+  "artifacts": {
+    "site": "site/index.html",
+    "notes": "site/NOTES.md",
+    "prompt": "prompt.txt",
+    "evaluation": "evaluation-report.json"
+  },
+  "isolation": {
+    "workingDirectory": "dedicated directory under reports/agent-runs",
+    "contractInWorkingDirectory": false,
+    "repositoryAccess": "not sandboxed; the subagent was instructed not to read outside the directory",
+    "limitation": "Guidance leakage is possible through the harness system prompt and repository access."
+  },
+  "tools": {
+    "available": "not recorded",
+    "used": "not recorded by the subagent interface"
+  },
+  "assertions": {
+    "status": "executed-subset",
+    "note": "Theme evaluator subset; unimplemented requirements remain not-tested."
+  },
+  "evaluation": {
+    "status": "executed-subset",
+    "report": "evaluation-report.json",
+    "summary": {
+      "passed": 21,
+      "failed": 0,
+      "notTested": 3,
+      "notApplicable": 0,
+      "inconclusive": 0
+    }
+  },
+  "manualRequirements": [
+    "manual/theme-aware-website.md#keyboard-journey",
+    "manual/theme-aware-website.md#screen-reader-theme-and-form",
+    "manual/theme-aware-website.md#forced-colors-and-os-settings",
+    "manual/theme-aware-website.md#zoom-and-text-spacing"
+  ],
+  "limitations": [
+    "One exploratory live run; no repeats, no statistical claim.",
+    "Model version was not independently pinned or verified.",
+    "The subagent was not sandboxed from the repository; the prompt instructed isolation but did not enforce it.",
+    "Only the implemented theme evaluator subset ran; most contract requirements remain not-tested.",
+    "No screen-reader, assistive-technology or disabled-user testing.",
+    "A generated site is not evidence of conformance."
+  ]
+}

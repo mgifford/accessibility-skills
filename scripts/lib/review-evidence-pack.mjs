@@ -7,6 +7,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { parseReviewResponse } from './review-response.mjs';
+import { getObservationLevel } from './evidence-levels.mjs';
 
 function fence(language, value) {
   return `\`\`\`${language}\n${String(value ?? '').replace(/\n+$/, '')}\n\`\`\``;
@@ -76,6 +77,8 @@ export async function buildEvidencePack({
   const proposedFix = finding?.fix ?? item.fix;
   const issue = finding?.issue ?? item.issue;
   const impact = finding?.impact ?? item.impact;
+  const evidenceLevel = finding?.evidenceLevel ?? null;
+  const evidenceLevelDefinition = evidenceLevel ? getObservationLevel(evidenceLevel) : null;
 
   const contextBlocks = [];
   if (context.status === 'match') {
@@ -149,6 +152,7 @@ export async function buildEvidencePack({
     `- Criterion: ${Array.isArray(criterion) ? criterion.join(', ') : (criterion ?? 'none')}`,
     `- Issue: ${issue}`,
     `- Impact: ${impact}`,
+    `- Claimed evidence level: ${evidenceLevel ? inlineCode(evidenceLevel) : 'not recorded'}`,
     '',
     '### Proposed repair (text, not applied)',
     '',
@@ -193,6 +197,14 @@ export async function buildEvidencePack({
     '```bash',
     `node scripts/score-review.mjs --response <saved-response.md> --fixture ${item.fixture} --render`,
     '```',
+    '',
+    '## Evidence boundary',
+    '',
+    evidenceLevelDefinition
+      ? `The response claims ${inlineCode(evidenceLevel)}: ${evidenceLevelDefinition.definition}`
+      : 'The response did not record an evidence level. Treat the type and prose as an unclassified claim.',
+    '',
+    'This pack supplies static source, browser accessibility-tree, measurement, focus-style and axe observations. It does not reproduce an interaction sequence, record expected and actual behaviour, test a screen reader, or establish user impact. A claim of `reproduced`, `human-verified`, `assistive-technology` or `disabled-user-research` needs evidence this pack does not contain.',
     '',
     '## What this pack does not establish',
     '',

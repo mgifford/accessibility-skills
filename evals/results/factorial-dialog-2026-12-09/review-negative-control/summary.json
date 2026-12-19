@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "1",
+  "kind": "review-negative-control",
+  "fixture": "check-answers-clean",
+  "conditions": {
+    "A": {
+      "responseStatus": "valid-empty",
+      "findingCount": 0,
+      "unsupportedFindings": 0,
+      "requiresAdjudication": 0,
+      "evidenceMode": "rendered"
+    },
+    "B": {
+      "responseStatus": "valid-empty",
+      "findingCount": 0,
+      "unsupportedFindings": 0,
+      "requiresAdjudication": 0,
+      "evidenceMode": "rendered"
+    },
+    "C": {
+      "responseStatus": "valid-empty",
+      "findingCount": 0,
+      "unsupportedFindings": 0,
+      "requiresAdjudication": 0,
+      "evidenceMode": "rendered"
+    },
+    "D": {
+      "responseStatus": "valid-empty",
+      "findingCount": 0,
+      "unsupportedFindings": 0,
+      "requiresAdjudication": 0,
+      "evidenceMode": "rendered"
+    }
+  }
+}

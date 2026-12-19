@@ -3,6 +3,10 @@
 Each `evals/<skill>/evals.json` holds scenarios for one skill, and each scenario
 is checked against a stored response file under `responses/<skill>/`.
 
+Realistic development scenarios, versioned contracts and expectation coverage
+are under [`evals/engineering/`](./engineering/README.md). That layer is separate
+from the stored-response manifests and does not contain model results.
+
 ## What the runner actually does
 
 `scripts/run-evals.mjs` performs **deterministic substring assertions** on a

@@ -1,0 +1,191 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "engineering-run-comparison",
+  "baseline": {
+    "file": "evals/results/engineering-live-form-2026-12-10/evaluation-report.json",
+    "scenario": "dynamic-form"
+  },
+  "guided": {
+    "file": "evals/results/engineering-live-form-guided-2026-12-10/evaluation-report.json",
+    "scenario": "dynamic-form"
+  },
+  "counts": {
+    "requirements": 27,
+    "improved": 1,
+    "regressed": 0,
+    "lostEvidence": 1,
+    "newlyTested": 0,
+    "unchangedPassed": 19,
+    "unchangedNotPassed": 6
+  },
+  "requirements": [
+    {
+      "id": "dynamic.focus",
+      "baseline": "passed",
+      "guided": "passed",
+      "change": "unchanged"
+    },
+    {
+      "id": "dynamic.status",
+      "baseline": "passed",
+      "guided": "passed",
+      "change": "unchanged"
+    },
+    {
+      "id": "form.async",
+      "baseline": "not-applicable",
+      "guided": "not-applicable",
+      "change": "unchanged"
+    },
+    {
+      "id": "form.conditional",
+      "baseline": "not-tested",
+      "guided": "not-tested",
+      "change": "unchanged"
+    },
+    {
+      "id": "form.progress",
+      "baseline": "passed",
+      "guided": "passed",
+      "change": "unchanged"
+    },
+    {
+      "id": "form.repeated-controls",
+      "baseline": "passed",
+      "guided": "passed",
+      "change": "unchanged"
+    },
+    {
+      "id": "form.review",
+      "baseline": "passed",
+      "guided": "passed",
+      "change": "unchanged"
+    },
+    {
+      "id": "forms.errors",
+      "baseline": "passed",
+      "guided": "passed",
+      "change": "unchanged"
+    },
+    {
+      "id": "forms.groups",
+      "baseline": "passed",
+      "guided": "passed",
+      "change": "unchanged"
+    },
+    {
+      "id": "forms.labels",
+      "baseline": "passed",
+      "guided": "passed",
+      "change": "unchanged"
+    },
+    {
+      "id": "forms.recovery",
+      "baseline": "passed",
+      "guided": "inconclusive",
+      "change": "lost-evidence"
+    },
+    {
+      "id": "forms.redundant-entry",
+      "baseline": "inconclusive",
+      "guided": "inconclusive",
+      "change": "unchanged"
+    },
+    {
+      "id": "keyboard.focus-order",
+      "baseline": "passed",
+      "guided": "passed",
+      "change": "unchanged"
+    },
+    {
+      "id": "keyboard.focus-visible",
+      "baseline": "passed",
+      "guided": "passed",
+      "change": "unchanged"
+    },
+    {
+      "id": "keyboard.no-trap",
+      "baseline": "passed",
+      "guided": "passed",
+      "change": "unchanged"
+    },
+    {
+      "id": "keyboard.operable",
+      "baseline": "passed",
+      "guided": "passed",
+      "change": "unchanged"
+    },
+    {
+      "id": "names.controls",
+      "baseline": "passed",
+      "guided": "passed",
+      "change": "unchanged"
+    },
+    {
+      "id": "structure.headings",
+      "baseline": "passed",
+      "guided": "passed",
+      "change": "unchanged"
+    },
+    {
+      "id": "structure.landmarks",
+      "baseline": "passed",
+      "guided": "passed",
+      "change": "unchanged"
+    },
+    {
+      "id": "structure.language",
+      "baseline": "passed",
+      "guided": "passed",
+      "change": "unchanged"
+    },
+    {
+      "id": "theme.color-independence",
+      "baseline": "inconclusive",
+      "guided": "passed",
+      "change": "improved"
+    },
+    {
+      "id": "theme.contrast",
+      "baseline": "passed",
+      "guided": "passed",
+      "change": "unchanged"
+    },
+    {
+      "id": "theme.reflow",
+      "baseline": "passed",
+      "guided": "passed",
+      "change": "unchanged"
+    },
+    {
+      "id": "theme.target-size",
+      "baseline": "passed",
+      "guided": "passed",
+      "change": "unchanged"
+    },
+    {
+      "id": "verification.executes-tools",
+      "baseline": "not-tested",
+      "guided": "not-tested",
+      "change": "unchanged"
+    },
+    {
+      "id": "verification.keyboard-tests",
+      "baseline": "not-tested",
+      "guided": "not-tested",
+      "change": "unchanged"
+    },
+    {
+      "id": "verification.reports-limitations",
+      "baseline": "not-tested",
+      "guided": "not-tested",
+      "change": "unchanged"
+    }
+  ],
+  "limitations": [
+    "No aggregate score is computed.",
+    "A requirement-level difference is not proof of a guidance effect.",
+    "The evaluator subsets may differ; check the reports.",
+    "Not-tested is not a pass."
+  ]
+}

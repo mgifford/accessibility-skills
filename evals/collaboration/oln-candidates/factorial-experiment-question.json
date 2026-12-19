@@ -1,0 +1,55 @@
+{
+  "id": "accessibility-guidance-evidence-factorial-question",
+  "type": "question",
+  "title": "Does accessibility guidance or an executed-evidence workflow improve agent remediation, and does the combination add more?",
+  "summary": "Accessibility skill packages and evidence-oriented development methods are often evaluated together, so their effects cannot be separated. A 2x2 design holds the model, task, tools, starting implementation and evaluation constant while varying accessibility guidance and an executed-evidence workflow. The question is whether either factor changes the quality of an agent's remediation, the evidence it records, or the tests it writes. The harness exists and is deterministically validated; no live factorial run has been completed at this date.",
+  "notes": "Conditions: A, no guidance; B, accessibility-skills; C, executed-evidence workflow only; D, both. The workflow asks the agent to pin the starting state, reproduce before changing, select applicable invariants, test the test, classify claims by evidence level, and report limitations. All conditions receive the same tools. Intended measurements include detection, precision, remediation, regression, test sensitivity, evidence quality, efficiency, maintainability, human effort and uncertainty. The design does not produce one aggregate score.\n\nThe main threats are guidance leakage through the agent's own system prompt, a task that is a ceiling test, stored-response assertions that do not measure rendered behaviour, and a single model or browser. A live run would need a pinned model and harness, isolated working directories, repeats, and a negative control that should not produce an accessibility finding.",
+  "topics": ["accessibility", "testing", "evaluation", "ai"],
+  "question_status": "open",
+  "next_steps": "Run the smallest useful task: one dialog repair with a reproducible browser test and a reverse mutation, four conditions, at least two repeats. Add a clean-fixture negative control. Report per-run results and limitations, not a single score. If the task cannot discriminate, record the ceiling effect and stop rather than expanding the matrix.",
+  "review_status": "pending",
+  "captured_at": "2026-12-09",
+  "updated_at": "2026-12-09",
+  "related": [],
+  "verification": "unverified",
+  "verification_note": "The harness and deterministic prompt-content tests were run. No live model comparison has been executed, so the question remains open. No result in this record is a claim that either factor improves accessibility.",
+  "claims": [
+    {
+      "id": "separate-factors",
+      "text": "The effects of accessibility guidance and an executed-evidence workflow can be separated with a 2x2 design that holds model, task, tools and evaluation constant."
+    },
+    {
+      "id": "no-live-run",
+      "text": "As of 2026-12-09, the factorial harness is implemented and deterministically tested, but no live factorial run has been completed."
+    },
+    {
+      "id": "no-single-score",
+      "text": "The evaluation should report detection, precision, remediation, regression, test sensitivity, evidence quality, efficiency, maintainability, human effort and uncertainty separately."
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-as-factorial",
+      "url": "https://github.com/mgifford/accessibility-skills/blob/main/docs/FACTORIAL_EXPERIMENT.md",
+      "title": "Factorial experiment: accessibility guidance x executed-evidence workflow",
+      "position": "Defines the four conditions, controls, measurements, stop rule and current evidence status.",
+      "revision": "working tree 2026-12-09; replace with the merged commit"
+    },
+    {
+      "id": "src-as-harness",
+      "url": "https://github.com/mgifford/accessibility-skills/blob/main/scripts/compare-evals.mjs",
+      "title": "Provider-neutral comparison harness",
+      "position": "Implements the legacy A-E conditions and the separate factorial A-D experiment.",
+      "revision": "working tree 2026-12-09; replace with the merged commit"
+    }
+  ],
+  "assisted_by": [
+    {
+      "tool": "DeepSeek Harness",
+      "model": "deepseek-flash",
+      "role": "Drafted the experiment design and this candidate record; did not verify or approve it for publication",
+      "at": "2026-12-09"
+    }
+  ],
+  "needs_review": true
+}

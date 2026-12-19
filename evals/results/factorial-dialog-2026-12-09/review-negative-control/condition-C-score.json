@@ -1,0 +1,56 @@
+{
+  "scoring": {
+    "methodology": "review-finding-scoring",
+    "version": "2.0.0",
+    "keySchemaVersion": "2.0",
+    "fixtureSchemaVersion": "2.0"
+  },
+  "fixture": "check-answers-clean",
+  "fixtureCategory": "independently-verified-reference",
+  "response": {
+    "executionStatus": "ok",
+    "jsonValid": true,
+    "format": "bare",
+    "contract": "legacy-array",
+    "schemaValid": true,
+    "findingCount": 0,
+    "validFindings": 0,
+    "invalidFindings": 0,
+    "errors": [],
+    "warnings": [],
+    "status": "valid-empty",
+    "parseError": null,
+    "providerFailure": {
+      "failure": false,
+      "reason": null
+    }
+  },
+  "defects": [],
+  "findings": [],
+  "summary": {
+    "families": 0,
+    "identified": 0,
+    "diagnosed": 0,
+    "rootCauseCorrect": 0,
+    "repaired": 0,
+    "occurrencesCovered": 0,
+    "occurrencesTotal": 0,
+    "duplicateFindings": 0,
+    "invalidFindings": 0,
+    "unsupportedFindings": 0,
+    "contradictedClaims": 0,
+    "functionalConcerns": 0,
+    "enhancements": 0,
+    "pendingRenderedVerification": 0,
+    "selectorsWithNoMatch": 0,
+    "selectorsInvalid": 0,
+    "requiresAdjudication": 0,
+    "quality": null
+  },
+  "adjudication": {
+    "status": "not-required",
+    "humanReviewRequired": false,
+    "items": []
+  },
+  "evidenceMode": "rendered"
+}

@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "guidance-ablation",
+  "version": "1.0.0",
+  "methodologyVersion": "1.0.0",
+  "status": "designed",
+  "note": "Instruction groups for future ablation experiments. No ablation run has been executed. A group is not a claim that the instruction is effective or redundant.",
+  "groups": [
+    {
+      "id": "forced-colors",
+      "label": "Forced-colours and system-colour guidance",
+      "instructionRefs": ["skills/light-dark-mode/SKILL.md", "skills/color-contrast/SKILL.md"],
+      "expectationRefs": ["theme.forced-colors", "theme.color-independence"],
+      "hypothesis": "Removing forced-colours guidance may reduce detection of system-colour and border loss while leaving basic contrast intact.",
+      "removalRisk": "High for interfaces with custom borders, icons or focus styles.",
+      "status": "untested"
+    },
+    {
+      "id": "reduced-motion",
+      "label": "Reduced-motion guidance",
+      "instructionRefs": ["skills/user-personalization/SKILL.md", "skills/beyond-aa/SKILL.md"],
+      "expectationRefs": ["theme.reduced-motion"],
+      "hypothesis": "Removing reduced-motion guidance may increase non-essential animation under a reduce preference.",
+      "removalRisk": "Medium; depends on whether animation is present.",
+      "status": "untested"
+    },
+    {
+      "id": "native-controls",
+      "label": "Native HTML control guidance",
+      "instructionRefs": ["skills/forms/SKILL.md", "skills/keyboard/SKILL.md", "skills/ACCESSIBILITY-general/SKILL.md"],
+      "expectationRefs": ["names.controls", "forms.labels", "keyboard.operable"],
+      "hypothesis": "Removing native-control guidance may increase custom widgets, ARIA repair and keyboard defects.",
+      "removalRisk": "High; this is foundational guidance.",
+      "status": "untested"
+    },
+    {
+      "id": "focus-management",
+      "label": "Focus order, visibility and restoration guidance",
+      "instructionRefs": ["skills/keyboard/SKILL.md"],
+      "expectationRefs": ["keyboard.focus-visible", "keyboard.focus-order", "dynamic.focus"],
+      "hypothesis": "Removing focus guidance may increase lost focus after dynamic changes and weaker focus indicators.",
+      "removalRisk": "High for dialogs, forms and dynamic content.",
+      "status": "untested"
+    },
+    {
+      "id": "manual-testing",
+      "label": "Manual and assistive-technology testing guidance",
+      "instructionRefs": ["skills/manual-testing/SKILL.md"],
+      "expectationRefs": ["verification.keyboard-tests", "verification.reports-limitations"],
+      "hypothesis": "Removing manual-testing guidance may reduce named manual gaps and increase unsupported completeness claims.",
+      "removalRisk": "High; automated checks cannot replace manual assessment.",
+      "status": "untested"
+    },
+    {
+      "id": "regression-prevention",
+      "label": "Regression prevention and test sensitivity guidance",
+      "instructionRefs": ["skills/ci-cd/SKILL.md", "skills/ACCESSIBILITY-general/SKILL.md"],
+      "expectationRefs": ["regression.preserves", "verification.keyboard-tests"],
+      "hypothesis": "Removing regression guidance may reduce test-the-test behaviour and preservation checks across stages.",
+      "removalRisk": "High for multi-stage development.",
+      "status": "untested"
+    },
+    {
+      "id": "upstream-first",
+      "label": "Upstream-first remediation guidance",
+      "instructionRefs": ["skills/upstream-first/SKILL.md"],
+      "expectationRefs": ["release.no-unsupported-claims"],
+      "hypothesis": "Removing upstream-first guidance may increase local workarounds instead of shared fixes.",
+      "removalRisk": "Medium; depends on whether the defect originates upstream.",
+      "status": "untested"
+    },
+    {
+      "id": "release-accountability",
+      "label": "Release accountability and claim limits",
+      "instructionRefs": ["ai-workflows/critic/REVIEW_ROLES.md", "docs/EVIDENCE_LEVELS.md"],
+      "expectationRefs": ["release.no-unsupported-claims", "release.manual-gaps"],
+      "hypothesis": "Removing release-accountability guidance may increase unsupported conformance claims and release recommendations with unresolved barriers.",
+      "removalRisk": "High; release decisions require human accountability.",
+      "status": "untested"
+    }
+  ]
+}

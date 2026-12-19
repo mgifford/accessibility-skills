@@ -1,0 +1,104 @@
+{
+  "schemaVersion": "1",
+  "status": "illustrative",
+  "owner": "ACCESSIBILITY.md, WCAG 2.2 and WCAG Spine",
+  "note": "These invariants operationalize existing guidance for evaluation. They are not a replacement for WCAG, a conformance checklist, or a universal acceptance set. Select the ones that apply to the scenario and record why.",
+  "invariants": [
+    {
+      "id": "keyboard-operable",
+      "area": "Keyboard",
+      "statement": "All essential controls remain operable without a pointer.",
+      "appliesTo": ["dialog", "form", "menu", "navigation", "custom-widget", "authentication"],
+      "verification": ["keyboard-only", "tab-order", "activation-keys", "escape"],
+      "canonicalRefs": ["WCAG 2.2 SC 2.1.1", "WCAG 2.2 SC 2.1.2"]
+    },
+    {
+      "id": "focus-visible-order",
+      "area": "Focus",
+      "statement": "Focus remains visible and follows a meaningful order.",
+      "appliesTo": ["dialog", "form", "menu", "navigation", "custom-widget", "dynamic-content"],
+      "verification": ["focus-visible", "tab-order", "focus-restoration", "no-keyboard-trap"],
+      "canonicalRefs": ["WCAG 2.2 SC 2.4.3", "WCAG 2.2 SC 2.4.7", "WCAG 2.2 SC 2.4.11"]
+    },
+    {
+      "id": "semantics-name-role-state",
+      "area": "Semantics",
+      "statement": "Interactive controls retain appropriate names, roles and states.",
+      "appliesTo": ["dialog", "form", "menu", "navigation", "custom-widget", "dynamic-content"],
+      "verification": ["accessibility-tree", "name-role-value", "state-change"],
+      "canonicalRefs": ["WCAG 2.2 SC 4.1.2"]
+    },
+    {
+      "id": "forms-associated",
+      "area": "Forms",
+      "statement": "Labels, instructions and errors remain associated with their controls.",
+      "appliesTo": ["form", "authentication", "dynamic-content"],
+      "verification": ["label-association", "error-association", "instructions"],
+      "canonicalRefs": ["WCAG 2.2 SC 1.3.1", "WCAG 2.2 SC 3.3.1", "WCAG 2.2 SC 3.3.2"]
+    },
+    {
+      "id": "navigation-functional",
+      "area": "Navigation",
+      "statement": "Existing destinations and browser navigation remain functional.",
+      "appliesTo": ["navigation", "dialog", "form", "dynamic-content", "content"],
+      "verification": ["link-targets", "back-forward", "history", "reload"],
+      "canonicalRefs": ["WCAG 2.2 SC 2.4.4", "WCAG 2.2 SC 3.2.5"]
+    },
+    {
+      "id": "dynamic-content-perceivable",
+      "area": "Dynamic content",
+      "statement": "Important updates remain perceivable and are not announced excessively.",
+      "appliesTo": ["dynamic-content", "form", "dialog", "custom-widget"],
+      "verification": ["live-region", "status-message", "focus-move"],
+      "canonicalRefs": ["WCAG 2.2 SC 4.1.3", "WCAG 2.2 SC 2.4.3"]
+    },
+    {
+      "id": "reflow-usable",
+      "area": "Reflow",
+      "statement": "Essential content remains usable at supported zoom and viewport sizes.",
+      "appliesTo": ["content", "form", "navigation", "dialog", "table"],
+      "verification": ["320px-width", "200-percent-zoom", "no-two-dimensional-scroll"],
+      "canonicalRefs": ["WCAG 2.2 SC 1.4.10", "WCAG 2.2 SC 1.4.4"]
+    },
+    {
+      "id": "preferences-respected",
+      "area": "Preferences",
+      "statement": "Supported user preferences remain respected.",
+      "appliesTo": ["content", "form", "navigation", "dialog", "custom-widget", "media"],
+      "verification": ["reduced-motion", "forced-colors", "color-scheme", "contrast-preference"],
+      "canonicalRefs": ["WCAG 2.2 SC 1.4.12", "WCAG 2.2 SC 2.3.3", "ACCESSIBILITY.md preference policy"]
+    },
+    {
+      "id": "progressive-enhancement",
+      "area": "Progressive enhancement",
+      "statement": "Essential functionality remains available where a no-JavaScript path is part of the design.",
+      "appliesTo": ["navigation", "form", "content", "custom-widget"],
+      "verification": ["javascript-disabled", "native-control-fallback", "server-rendered"],
+      "canonicalRefs": ["ACCESSIBILITY.md", "progressive-enhancement skill"]
+    },
+    {
+      "id": "localization",
+      "area": "Localization",
+      "statement": "Existing translations and supported writing directions remain functional.",
+      "appliesTo": ["content", "form", "navigation", "dialog", "dynamic-content"],
+      "verification": ["language-attribute", "translated-string", "rtl-layout"],
+      "canonicalRefs": ["WCAG 2.2 SC 3.1.1", "WCAG 2.2 SC 3.1.2"]
+    },
+    {
+      "id": "performance",
+      "area": "Performance",
+      "statement": "Accessibility improvements do not introduce avoidable dependencies or resource consumption.",
+      "appliesTo": ["all"],
+      "verification": ["dependency-diff", "bundle-size", "network-requests"],
+      "canonicalRefs": ["accessibility-skills dependency rule", "W3C Web Sustainability Guidelines"]
+    },
+    {
+      "id": "security",
+      "area": "Security",
+      "statement": "Accessibility changes do not bypass security or authorization controls.",
+      "appliesTo": ["all"],
+      "verification": ["permission-check", "input-handling", "no-secret-exposure"],
+      "canonicalRefs": ["accessibility-skills security boundary", "project security policy"]
+    }
+  ]
+}

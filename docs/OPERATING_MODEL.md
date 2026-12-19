@@ -477,9 +477,25 @@ can fail.
 
 A small Playwright fixture can measure what a component actually does in a browser:
 target size, accessible name, keyboard activation, focus visibility, and forced
-colors. `npm run test:rendered` covers four fixtures: an enhanced button, a
-palette, focus geometry under sticky content, and form error recovery. It is
-evidence for those fixtures, not a conformance result for a product.
+colors. `npm run test:rendered` covers several fixtures: an enhanced button, a
+palette, focus geometry under sticky content, form error recovery, and a dialog
+focus regression. It is evidence for those fixtures, not a conformance result for
+a product.
+
+`npm run test:mutation` adds a reverse-mutation check for the dialog fixture: the
+same test must fail on the original defect and on the corrected implementation
+with the defect reintroduced. See [Mutation Evaluation](./MUTATION_EVALUATION.md).
+
+Evidence levels in [Evidence Levels](./EVIDENCE_LEVELS.md) keep a static,
+automated, reproduced, human-verified, assistive-technology or research claim
+from being collapsed into a single "verified" label. The review prompt accepts
+`evidence.level`; the evaluation-record validator rejects a claim whose recorded
+evidence cannot support its level.
+
+The separate factorial experiment in
+[Factorial Experiment](./FACTORIAL_EXPERIMENT.md) tests accessibility guidance
+and the executed-evidence workflow independently. It does not replace the A–E
+conditions or their historical results.
 
 ## 13. GitHub Actions responsibilities
 

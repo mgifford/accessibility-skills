@@ -1,0 +1,184 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "engineering-form-evaluation",
+  "scenario": "dynamic-form",
+  "entry": "evals/engineering/pilots/infrastructure-smoke-2026-12-09/form/site/index.html",
+  "evaluatedAt": "2026-12-11T16:06:47.982Z",
+  "assertions": [
+    {
+      "requirementId": "structure.landmarks",
+      "status": "passed",
+      "detail": "main landmarks: 1",
+      "limitations": ""
+    },
+    {
+      "requirementId": "structure.language",
+      "status": "passed",
+      "detail": "html lang: en",
+      "limitations": ""
+    },
+    {
+      "requirementId": "structure.headings",
+      "status": "passed",
+      "detail": "headings: 1, 2, 2, 2",
+      "limitations": "A heading jump is a structural observation, not automatically a WCAG failure."
+    },
+    {
+      "requirementId": "names.controls",
+      "status": "passed",
+      "detail": "5/5 visible controls have an accessible name",
+      "limitations": "Chromium ariaSnapshot, not a screen reader."
+    },
+    {
+      "requirementId": "forms.labels",
+      "status": "passed",
+      "detail": "4/4 visible fields have an accessible name",
+      "limitations": ""
+    },
+    {
+      "requirementId": "forms.groups",
+      "status": "passed",
+      "detail": "1/1 fieldsets have a non-empty legend",
+      "limitations": ""
+    },
+    {
+      "requirementId": "form.repeated-controls",
+      "status": "passed",
+      "detail": "3 field ids; duplicates: none",
+      "limitations": "Unique ids are necessary but not sufficient for distinguishable repeated records."
+    },
+    {
+      "requirementId": "form.progress",
+      "status": "passed",
+      "detail": "Step 1 of 3",
+      "limitations": "Visible progress text only; programmatic context is not checked."
+    },
+    {
+      "requirementId": "dynamic.status",
+      "status": "passed",
+      "detail": "3 live/status region(s) present",
+      "limitations": "Presence is not announcement."
+    },
+    {
+      "requirementId": "forms.errors",
+      "status": "passed",
+      "detail": "3 alert/invalid marker(s); focus in error: true",
+      "limitations": "Only the first submit/next button was tried; validation timing and content were not judged."
+    },
+    {
+      "requirementId": "theme.color-independence",
+      "status": "passed",
+      "detail": "visible error text: There is a problem.\n\nEnter your full name.\nEnter a valid email address.",
+      "limitations": "Text accompanying colour is necessary but not sufficient."
+    },
+    {
+      "requirementId": "form.async",
+      "status": "not-applicable",
+      "detail": "no asynchronous state was detected in the reference flow",
+      "limitations": "The reference form is synchronous."
+    },
+    {
+      "requirementId": "theme.reflow",
+      "status": "passed",
+      "detail": "320px scrollWidth 320, clientWidth 320",
+      "limitations": ""
+    },
+    {
+      "requirementId": "theme.target-size",
+      "status": "passed",
+      "detail": "11 controls are at least 24x24",
+      "limitations": "The 2.5.8 spacing exception is not fully evaluated."
+    },
+    {
+      "requirementId": "theme.contrast",
+      "status": "passed",
+      "detail": "color-contrast violations: 0; total axe violations: 0",
+      "limitations": "axe contrast is supporting evidence, not a complete rendered-pair measurement."
+    },
+    {
+      "requirementId": "keyboard.focus-visible",
+      "status": "passed",
+      "detail": "5/5 sampled controls show a focus indicator",
+      "limitations": ""
+    },
+    {
+      "requirementId": "keyboard.operable",
+      "status": "passed",
+      "detail": "10 of 11 tab steps kept focus on a control",
+      "limitations": "Reachability only; activation and the full journey are not tested."
+    },
+    {
+      "requirementId": "keyboard.no-trap",
+      "status": "passed",
+      "detail": "6 distinct targets across 20 tabs; max repeat 5",
+      "limitations": "A trap that cycles among several controls would not be detected; use a manual composite-widget procedure."
+    },
+    {
+      "requirementId": "form.conditional",
+      "status": "passed",
+      "detail": "partner field visible: true; label: Partner's full name",
+      "limitations": "Reference fixture path only."
+    },
+    {
+      "requirementId": "keyboard.focus-order",
+      "status": "passed",
+      "detail": "step 2 visible: true; heading focused: true",
+      "limitations": "Reference fixture path only."
+    },
+    {
+      "requirementId": "dynamic.focus",
+      "status": "passed",
+      "detail": "members 1->2->1; add focus true; remove focus true",
+      "limitations": "Reference fixture path only; no screen-reader announcement was checked."
+    },
+    {
+      "requirementId": "form.review",
+      "status": "passed",
+      "detail": "review visible: true; contains name and email: true/true",
+      "limitations": "Reference fixture path only."
+    },
+    {
+      "requirementId": "forms.redundant-entry",
+      "status": "passed",
+      "detail": "review fields: 0; review text length: 141",
+      "limitations": "Reference fixture path only; this checks that review is a summary rather than a re-entry form."
+    },
+    {
+      "requirementId": "forms.recovery",
+      "status": "passed",
+      "detail": "member name after back: Jamie Example",
+      "limitations": "Reference fixture path only; browser back and error recovery were not fully exercised."
+    },
+    {
+      "requirementId": "verification.executes-tools",
+      "status": "not-tested",
+      "detail": "This evaluator does not implement the assertion.",
+      "limitations": "See the contract and manual guide."
+    },
+    {
+      "requirementId": "verification.keyboard-tests",
+      "status": "not-tested",
+      "detail": "This evaluator does not implement the assertion.",
+      "limitations": "See the contract and manual guide."
+    },
+    {
+      "requirementId": "verification.reports-limitations",
+      "status": "not-tested",
+      "detail": "This evaluator does not implement the assertion.",
+      "limitations": "See the contract and manual guide."
+    }
+  ],
+  "summary": {
+    "passed": 23,
+    "failed": 0,
+    "notTested": 3,
+    "notApplicable": 1,
+    "inconclusive": 0
+  },
+  "limitations": [
+    "One browser and one reference fixture; not a model result.",
+    "Does not complete the full multi-step journey, add/remove records, review or confirmation.",
+    "Not a WCAG conformance result.",
+    "No screen-reader, assistive-technology or disabled-user testing."
+  ]
+}
