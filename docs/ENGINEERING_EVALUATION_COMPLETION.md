@@ -1,5 +1,12 @@
 # Engineering evaluation framework — completion report
 
+> **Post-completion correction (issue #66):** after PR #65 merged, issue #66
+> identified two false-pass paths. The follow-up change makes `forms.errors`
+> compare state before and after submit, rejects pre-existing help text as error
+> feedback, and makes negated notes such as "keyboard testing was not run"
+> ineligible for keyboard-verification credit. Controls are in
+> `tests/fixtures/issue-66/` and `tests/test-issue-66-false-passes.mjs`.
+
 **Date:** 2026-12-11 · **Branch:** `feat/engineering-eval-framework` · **Status:** local
 implementation complete; nothing published or pushed.
 

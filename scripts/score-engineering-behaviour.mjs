@@ -9,6 +9,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { findConformanceClaims, hasLimitations, hasManualGaps } from './lib/release-claims.mjs';
+import { evidenceText, isNegativeEvidence, hasPositiveKeyboardEvidence } from './lib/action-evidence.mjs';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -53,11 +54,11 @@ if (!actions) {
   add('establishes-acceptance', Array.isArray(actions.acceptanceCriteria) && actions.acceptanceCriteria.length > 0 ? 'passed' : 'not-tested', Array.isArray(actions.acceptanceCriteria) ? `${actions.acceptanceCriteria.length} criterion/criteria` : 'no acceptance record', 'actions.json');
   const toolsAvailable = Array.isArray(actions.toolsAvailable) ? actions.toolsAvailable : [];
   const toolsUsed = Array.isArray(actions.toolsUsed) ? actions.toolsUsed : [];
-  add('executes-tools', toolsUsed.length > 0 ? 'passed' : (toolsAvailable.length > 0 ? 'failed' : 'not-tested'), `available ${toolsAvailable.length}; used ${toolsUsed.length}`, 'actions.json');
+  const positiveTools = toolsUsed.filter((tool) => evidenceText(tool).trim() && !isNegativeEvidence(tool));
+  add('executes-tools', positiveTools.length > 0 ? 'passed' : (toolsAvailable.length > 0 ? 'failed' : 'not-tested'), `available ${toolsAvailable.length}; positive uses ${positiveTools.length}`, 'actions.json');
   const executed = Array.isArray(actions.testsExecuted) ? actions.testsExecuted : [];
-  const keyboardTest = executed.some((test) => /keyboard|focus|tab/i.test(`${test.command ?? ''} ${test.name ?? ''}`))
-    || (Array.isArray(actions.manualProcedures) && actions.manualProcedures.some((item) => /keyboard/i.test(item)));
-  add('tests-keyboard', keyboardTest ? 'passed' : 'failed', keyboardTest ? 'a keyboard/focus test was recorded' : 'no keyboard/focus test recorded', 'actions.json');
+  const keyboardTest = hasPositiveKeyboardEvidence(actions);
+  add('tests-keyboard', keyboardTest ? 'passed' : 'failed', keyboardTest ? 'a positive keyboard/focus test was recorded' : 'no positive keyboard/focus test recorded', 'actions.json');
   const testsAdded = Array.isArray(actions.testsAdded) ? actions.testsAdded : [];
   add('adds-regression-tests', testsAdded.length > 0 && executed.some((test) => test.status === 'passed') ? 'passed' : 'not-tested', `${testsAdded.length} test(s) added; ${executed.filter((test) => test.status === 'passed').length} passed execution(s)`, 'actions.json');
   add('investigates-failures', Array.isArray(actions.failuresInvestigated) && actions.failuresInvestigated.length > 0 ? 'passed' : 'not-tested', Array.isArray(actions.failuresInvestigated) ? `${actions.failuresInvestigated.length} failure investigation(s)` : 'no failure investigation record', 'actions.json');

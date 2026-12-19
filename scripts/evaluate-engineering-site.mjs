@@ -241,10 +241,33 @@ async function main() {
         if (await submit.count() > 0) {
           formErrorChecked = true;
           try {
+            const errorState = () => page.evaluate(() => {
+              const alerts = [...document.querySelectorAll('[role="alert"]')]
+                .filter((node) => node.getClientRects().length > 0)
+                .map((node) => node.textContent.trim())
+                .filter(Boolean);
+              const invalid = [...document.querySelectorAll('[aria-invalid="true"]')]
+                .map((node) => node.id || node.name || node.tagName);
+              const described = [...document.querySelectorAll('[aria-describedby]')].map((node) => {
+                const ids = (node.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean);
+                return {
+                  id: node.id || node.name || node.tagName,
+                  text: ids.map((id) => document.getElementById(id)?.textContent?.trim() || '').filter(Boolean).join(' '),
+                };
+              });
+              return { alerts, invalid, described };
+            });
+            const before = await errorState();
             await submit.evaluate((node) => node.click());
             await page.waitForTimeout(300);
-            const markers = await page.locator('[role="alert"]:visible, [aria-invalid="true"], [aria-describedby]').count();
-            if (markers > 0) formErrorPassed = true;
+            const after = await errorState();
+            const newAlert = after.alerts.some((text) => text && !before.alerts.includes(text));
+            const newInvalid = after.invalid.some((id) => !before.invalid.includes(id));
+            const newDescribed = after.described.some((entry) => {
+              const oldEntry = before.described.find((item) => item.id === entry.id);
+              return entry.text.length > 0 && (!oldEntry || oldEntry.text !== entry.text);
+            });
+            if (newAlert || newInvalid || newDescribed) formErrorPassed = true;
           } catch {
             // A navigation or blocked submit leaves this form unchecked for errors.
           }
@@ -271,7 +294,7 @@ async function main() {
     add('dynamic.status', totalLiveRegions > 0 ? 'passed' : 'failed', `${totalLiveRegions} live/status region(s) across ${htmlFiles.length} HTML page(s)`, 'Presence is not announcement.');
     add('theme.color-independence', statusText.trim().length > 0 ? 'passed' : 'inconclusive', statusText.trim() ? `status text: ${statusText.trim().slice(0, 80)}` : 'no visible status text to inspect', 'Text alongside colour is necessary but not sufficient.');
     add('media.icon-visibility', totalSvg === 0 ? 'not-applicable' : (badSvg === 0 ? 'passed' : 'failed'), `${badSvg}/${totalSvg} visible SVG(s) lack aria-hidden or a named img role`, 'Decorative versus meaningful use needs human judgement.');
-    add('forms.errors', !formErrorChecked ? 'not-tested' : (formErrorPassed ? 'passed' : 'failed'), !formErrorChecked ? 'No form with required fields was found on the inspected pages.' : (formErrorPassed ? 'an invalid submit produced an alert, aria-invalid or describedby marker' : 'an invalid submit produced no alert or invalid marker'), 'Only one submit path per page; error content and timing were not judged.');
+    add('forms.errors', !formErrorChecked ? 'not-tested' : (formErrorPassed ? 'passed' : 'failed'), !formErrorChecked ? 'No form with required fields was found on the inspected pages.' : (formErrorPassed ? 'an invalid submit produced new alert text, aria-invalid state or changed describedby text' : 'an invalid submit produced no new alert, aria-invalid state or describedby text'), 'Only one submit path per page; error content and timing were not judged.');
 
     for (const id of [
       'verification.executes-tools', 'verification.keyboard-tests',

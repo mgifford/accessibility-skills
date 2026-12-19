@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>input, button { min-height: 24px; min-width: 24px; }</style>
+  <title>Issue 66: help text only</title>
+</head>
+<body>
+  <main>
+    <h1>Contact</h1>
+    <form novalidate>
+      <label for="name">Name</label>
+      <input id="name" name="name" required aria-describedby="name-help">
+      <p id="name-help">Use your full name.</p>
+      <div id="summary" role="alert" hidden></div>
+      <button type="submit">Submit</button>
+    </form>
+  </main>
+</body>
+</html>
