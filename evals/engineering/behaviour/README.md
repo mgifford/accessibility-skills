@@ -26,3 +26,7 @@ Files it may read:
 
 A missing `actions.json` is not evidence that an action did not happen; those
 behaviours are `not-tested`. A claimed action without an artifact is not credit.
+Negated statements are absence of evidence, never positive evidence: for example
+`"keyboard testing was not run"` must not earn keyboard-verification credit.
+Regression controls for these cases live in `tests/fixtures/issue-66/` and
+`tests/test-issue-66-false-passes.mjs`.

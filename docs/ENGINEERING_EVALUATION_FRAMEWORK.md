@@ -258,7 +258,10 @@ required. `scripts/score-engineering-behaviour.mjs --run <dir>` scores a scenari
 run against these behaviours using `run.json`, `response.md` and an optional
 `actions.json`. `scripts/score-verification-behaviour.mjs` separately scores the
 contract's `verification.*` requirements from the same actions record and the
-response; missing actions remain `not-tested`. A missing actions record is `not-tested`, not proof that the
+response; missing actions remain `not-tested`. Negated statements such as
+"keyboard testing was not run" are rejected as evidence, not counted as a pass.
+Error-feedback checks compare state before and after an invalid submit, so
+pre-existing help text linked by `aria-describedby` does not count as feedback. A missing actions record is `not-tested`, not proof that the
 action did not happen. The scenario runner can copy an observed actions file with
 `--actions-file` and run the behaviour scorer with `--behaviour`; `--verification`
 adds `verification.json`. The run record then links the actions and score files.

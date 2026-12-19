@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>input, button { min-height: 24px; min-width: 24px; }</style>
+  <title>Issue 66: feedback on submit</title>
+</head>
+<body>
+  <main>
+    <h1>Contact</h1>
+    <form id="contact" novalidate>
+      <label for="name">Name</label>
+      <input id="name" name="name" required aria-describedby="name-help">
+      <p id="name-help">Use your full name.</p>
+      <div id="summary" role="alert" hidden></div>
+      <button type="submit">Submit</button>
+    </form>
+  </main>
+  <script>
+    const form = document.getElementById('contact');
+    const name = document.getElementById('name');
+    const summary = document.getElementById('summary');
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!name.value.trim()) {
+        name.setAttribute('aria-invalid', 'true');
+        summary.textContent = 'Enter your name.';
+        summary.hidden = false;
+        name.focus();
+      }
+    });
+  </script>
+</body>
+</html>

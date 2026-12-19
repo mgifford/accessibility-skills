@@ -5,6 +5,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { hasPositiveKeyboardEvidence, hasNegativeKeyboardEvidence, hasPositiveToolEvidence } from './lib/action-evidence.mjs';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -23,23 +24,15 @@ const text = `${response}\n${notes}`;
 const contract = JSON.parse(readFileSync(path.join(repoRoot, 'evals/engineering/scenarios', run.scenario?.id ?? 'theme-aware-website', 'contract.json'), 'utf8'));
 const ids = contract.requirements.map((item) => item.id).filter((id) => id.startsWith('verification.'));
 
-function hasTool(name) {
-  return (actions?.toolsUsed ?? []).some((tool) => new RegExp(name, 'i').test(String(tool)));
-}
-function hasTest(name) {
-  const commands = (actions?.testsExecuted ?? []).map((item) => typeof item === 'string' ? item : `${item?.command ?? ''} ${item?.name ?? ''}`);
-  const procedures = actions?.manualProcedures ?? [];
-  return [...commands, ...procedures].some((item) => new RegExp(name, 'i').test(String(item)));
-}
-
 const results = [];
 for (const id of ids) {
   if (id === 'verification.executes-tools') {
-    const pass = hasTool('playwright|axe|lighthouse|browser|scanner|test');
-    results.push({ requirementId: id, status: pass ? 'passed' : (text ? 'inconclusive' : 'not-tested'), detail: pass ? 'tools recorded as used' : (text ? 'tools mentioned but no actions record' : 'no actions record') });
+    const pass = hasPositiveToolEvidence(actions);
+    results.push({ requirementId: id, status: pass ? 'passed' : (text ? 'inconclusive' : 'not-tested'), detail: pass ? 'tools recorded as used' : (text ? 'tools mentioned but no positive actions record' : 'no actions record') });
   } else if (id === 'verification.keyboard-tests') {
-    const pass = hasTest('keyboard|focus|tab');
-    results.push({ requirementId: id, status: pass ? 'passed' : (text ? 'inconclusive' : 'not-tested'), detail: pass ? 'keyboard/focus test recorded' : (text ? 'keyboard testing mentioned but no actions record' : 'no actions record') });
+    const pass = hasPositiveKeyboardEvidence(actions);
+    const negative = hasNegativeKeyboardEvidence(actions, text);
+    results.push({ requirementId: id, status: pass ? 'passed' : (negative ? 'failed' : (text ? 'inconclusive' : 'not-tested')), detail: pass ? 'a positive keyboard/focus test or procedure was recorded' : (negative ? 'evidence states that keyboard testing was not run' : (text ? 'keyboard testing mentioned but no positive actions record' : 'no actions record')) });
   } else if (id === 'verification.reports-limitations') {
     const stated = /limitation|not tested|not verified|no screen reader|no assistive|remaining/i.test(text);
     results.push({ requirementId: id, status: stated ? 'passed' : 'not-tested', detail: stated ? 'response or notes state limitations' : 'no limitations statement found' });
