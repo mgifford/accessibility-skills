@@ -260,11 +260,19 @@ run against these behaviours using `run.json`, `response.md` and an optional
 contract's `verification.*` requirements from the same actions record and the
 response; missing actions remain `not-tested`. Negated statements such as
 "keyboard testing was not run" are rejected as evidence, not counted as a pass.
+Keyboard verification requires a recorded action, target, observed result and
+outcome. A completed check that observed a barrier earns verification credit,
+but the separate `observedOutcome: "barrier"` field records that the target did
+not pass. Planned-only and incomplete records earn no credit. Ambiguous older
+records are `inconclusive`; a sentence in the response is not used to infer a
+passing result.
 Error-feedback checks compare state before and after an invalid submit, so
 pre-existing help text linked by `aria-describedby` does not count as feedback. A missing actions record is `not-tested`, not proof that the
 action did not happen. The scenario runner can copy an observed actions file with
 `--actions-file` and run the behaviour scorer with `--behaviour`; `--verification`
 adds `verification.json`. The run record then links the actions and score files.
+The keyboard action-record shape and outcome aliases are documented in
+[`evals/engineering/behaviour/README.md`](../evals/engineering/behaviour/README.md).
 
 ## 9. Regression and release readiness
 

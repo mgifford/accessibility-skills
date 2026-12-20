@@ -1,5 +1,15 @@
 {
   "toolsUsed": ["playwright"],
-  "testsExecuted": [{"command": "node tests/keyboard-focus.mjs", "status": "passed", "observed": "Tab reached the theme control and focus stayed visible"}],
-  "manualProcedures": ["keyboard-only journey with observed focus order"]
+  "testsExecuted": [{
+    "command": "node tests/keyboard-focus.mjs",
+    "target": "theme control",
+    "status": "passed",
+    "observed": "Tab reached the theme control and focus stayed visible"
+  }],
+  "manualProcedures": [{
+    "action": "Completed a keyboard-only journey",
+    "target": "theme control",
+    "status": "passed",
+    "observed": "The focus order stayed visible throughout the journey"
+  }]
 }

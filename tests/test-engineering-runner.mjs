@@ -108,8 +108,18 @@ test('an actions file and behaviour score are recorded', () => {
       toolsAvailable: ['playwright'],
       toolsUsed: ['playwright'],
       testsAdded: ['focus.test.mjs'],
-      testsExecuted: [{ command: 'node focus.test.mjs', status: 'passed' }],
-      manualProcedures: ['keyboard journey'],
+      testsExecuted: [{
+        command: 'node focus.test.mjs',
+        target: 'dialog focus order',
+        status: 'passed',
+        observed: 'Focus returned to the opener after the dialog closed.',
+      }],
+      manualProcedures: [{
+        action: 'Completed a keyboard journey',
+        target: 'dialog controls',
+        status: 'passed',
+        observed: 'Every dialog control was reachable and operable.',
+      }],
       risks: ['focus after close'],
       componentsUsed: ['native dialog'],
       acceptanceCriteria: ['focus returns to opener'],
@@ -138,8 +148,18 @@ test('a verification score is recorded from actions and the response', () => {
     const actions = path.join(dir, 'actions.json');
     writeFileSync(actions, JSON.stringify({
       toolsUsed: ['playwright'],
-      testsExecuted: [{ command: 'node focus.test.mjs' }],
-      manualProcedures: ['keyboard journey'],
+      testsExecuted: [{
+        command: 'node focus.test.mjs',
+        target: 'dialog focus order',
+        status: 'passed',
+        observed: 'Focus returned to the opener after the dialog closed.',
+      }],
+      manualProcedures: [{
+        action: 'Completed a keyboard journey',
+        target: 'dialog controls',
+        status: 'passed',
+        observed: 'Every dialog control was reachable and operable.',
+      }],
     }));
     const result = run([
       '--scenario', 'theme-aware-website',

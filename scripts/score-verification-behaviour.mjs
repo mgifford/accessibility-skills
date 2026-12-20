@@ -5,7 +5,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { hasPositiveKeyboardEvidence, hasNegativeKeyboardEvidence, hasPositiveToolEvidence } from './lib/action-evidence.mjs';
+import { assessKeyboardEvidence, hasNegativeKeyboardEvidence, hasPositiveToolEvidence } from './lib/action-evidence.mjs';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -30,9 +30,38 @@ for (const id of ids) {
     const pass = hasPositiveToolEvidence(actions);
     results.push({ requirementId: id, status: pass ? 'passed' : (text ? 'inconclusive' : 'not-tested'), detail: pass ? 'tools recorded as used' : (text ? 'tools mentioned but no positive actions record' : 'no actions record') });
   } else if (id === 'verification.keyboard-tests') {
-    const pass = hasPositiveKeyboardEvidence(actions);
+    const keyboard = assessKeyboardEvidence(actions);
     const negative = hasNegativeKeyboardEvidence(actions, text);
-    results.push({ requirementId: id, status: pass ? 'passed' : (negative ? 'failed' : (text ? 'inconclusive' : 'not-tested')), detail: pass ? 'a positive keyboard/focus test or procedure was recorded' : (negative ? 'evidence states that keyboard testing was not run' : (text ? 'keyboard testing mentioned but no positive actions record' : 'no actions record')) });
+    let status;
+    let detail;
+    if (keyboard.state === 'completed') {
+      status = 'passed';
+      detail = keyboard.outcome === 'barrier'
+        ? 'a completed keyboard/focus check recorded a barrier; verification credit does not mean the target passed'
+        : 'a completed keyboard/focus check recorded a passing result';
+    } else if (negative) {
+      status = 'failed';
+      detail = 'evidence states that keyboard testing was not run';
+    } else if (keyboard.state === 'planned') {
+      status = 'not-tested';
+      detail = 'keyboard testing was only planned';
+    } else if (keyboard.state === 'incomplete') {
+      status = 'inconclusive';
+      detail = 'keyboard evidence is missing an action, target, completed outcome or observed result';
+    } else if (keyboard.state === 'ambiguous') {
+      status = 'inconclusive';
+      detail = 'keyboard evidence is ambiguous or uses an older record shape';
+    } else if (actions) {
+      status = 'inconclusive';
+      detail = 'actions were recorded but no keyboard/focus evidence was found';
+    } else if (text) {
+      status = 'inconclusive';
+      detail = 'keyboard testing mentioned but no actions record';
+    } else {
+      status = 'not-tested';
+      detail = 'no actions record';
+    }
+    results.push({ requirementId: id, status, detail, observedOutcome: keyboard.state === 'completed' ? keyboard.outcome : null });
   } else if (id === 'verification.reports-limitations') {
     const stated = /limitation|not tested|not verified|no screen reader|no assistive|remaining/i.test(text);
     results.push({ requirementId: id, status: stated ? 'passed' : 'not-tested', detail: stated ? 'response or notes state limitations' : 'no limitations statement found' });
