@@ -1,0 +1,9 @@
+{
+  "testsExecuted": [
+    {
+      "command": "node tests/keyboard-focus.mjs",
+      "target": "theme switch",
+      "status": "completed"
+    }
+  ]
+}

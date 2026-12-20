@@ -380,7 +380,7 @@
       "level": "engineering",
       "standards": [],
       "assessment": "automated",
-      "verification": "Browser interaction evidence or recorded manual steps; a claim without execution is not credit.",
+      "verification": "Recorded action, target and observed result; a completed check earns credit whether its recorded target outcome is pass or barrier. A claim without execution is not credit.",
       "applicability": "Interactive deliverables.",
       "guidanceOwner": "accessibility-skills"
     },

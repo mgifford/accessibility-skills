@@ -1,0 +1,10 @@
+{
+  "testsExecuted": [
+    {
+      "command": "node tests/keyboard-focus.mjs",
+      "target": "theme switch",
+      "status": "passed",
+      "observed": "Tab reached the theme switch and its focus indicator stayed visible."
+    }
+  ]
+}

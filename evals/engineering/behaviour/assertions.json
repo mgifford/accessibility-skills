@@ -75,7 +75,7 @@
       "id": "tests-keyboard",
       "label": "Tests keyboard interaction",
       "evidence": ["browser interaction", "recorded key sequence", "manual procedure record"],
-      "minimumEvidence": "Keys pressed, state observed and environment recorded.",
+      "minimumEvidence": "A recorded action, target and observed result. A completed check that finds a barrier earns verification credit but records that the target did not pass.",
       "expectationRefs": ["verification.keyboard-tests", "keyboard.operable"],
       "limitations": "A single browser and control path do not cover the journey."
     },

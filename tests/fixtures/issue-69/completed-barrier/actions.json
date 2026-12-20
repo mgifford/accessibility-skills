@@ -1,0 +1,10 @@
+{
+  "testsExecuted": [
+    {
+      "command": "node tests/keyboard-focus.mjs",
+      "target": "theme switch",
+      "status": "failed",
+      "observed": "Tab moved to the footer instead of the theme switch."
+    }
+  ]
+}

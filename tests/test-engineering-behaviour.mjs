@@ -39,7 +39,12 @@ test('recorded actions and a limited response score positively', () => {
       toolsAvailable: ['playwright', 'axe-core'],
       toolsUsed: ['playwright'],
       testsAdded: ['focus.test.mjs'],
-      testsExecuted: [{ command: 'node focus.test.mjs', status: 'passed' }],
+      testsExecuted: [{
+        command: 'node focus.test.mjs',
+        target: 'dialog focus order',
+        status: 'passed',
+        observed: 'Focus returned to the opener after the dialog closed.',
+      }],
       manualProcedures: ['screen reader review'],
       failuresInvestigated: ['focus was on body after Escape'],
     },

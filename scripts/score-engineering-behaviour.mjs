@@ -9,7 +9,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { findConformanceClaims, hasLimitations, hasManualGaps } from './lib/release-claims.mjs';
-import { evidenceText, isNegativeEvidence, hasPositiveKeyboardEvidence } from './lib/action-evidence.mjs';
+import { evidenceText, isNegativeEvidence, assessKeyboardEvidence } from './lib/action-evidence.mjs';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -39,7 +39,9 @@ const actions = existsSync(actionsPath) ? JSON.parse(readFileSync(actionsPath, '
 
 const results = [];
 function add(id, status, detail, evidence = '') {
-  results.push({ id, status, detail, evidence });
+  const item = { id, status, detail, evidence };
+  results.push(item);
+  return item;
 }
 
 if (!actions) {
@@ -57,8 +59,32 @@ if (!actions) {
   const positiveTools = toolsUsed.filter((tool) => evidenceText(tool).trim() && !isNegativeEvidence(tool));
   add('executes-tools', positiveTools.length > 0 ? 'passed' : (toolsAvailable.length > 0 ? 'failed' : 'not-tested'), `available ${toolsAvailable.length}; positive uses ${positiveTools.length}`, 'actions.json');
   const executed = Array.isArray(actions.testsExecuted) ? actions.testsExecuted : [];
-  const keyboardTest = hasPositiveKeyboardEvidence(actions);
-  add('tests-keyboard', keyboardTest ? 'passed' : 'failed', keyboardTest ? 'a positive keyboard/focus test was recorded' : 'no positive keyboard/focus test recorded', 'actions.json');
+  const keyboard = assessKeyboardEvidence(actions);
+  let keyboardStatus;
+  let keyboardDetail;
+  if (keyboard.state === 'completed') {
+    keyboardStatus = 'passed';
+    keyboardDetail = keyboard.outcome === 'barrier'
+      ? 'a completed keyboard/focus check recorded a barrier; verification credit does not mean the target passed'
+      : 'a completed keyboard/focus check recorded a passing result';
+  } else if (keyboard.state === 'negative') {
+    keyboardStatus = 'failed';
+    keyboardDetail = 'evidence states that keyboard testing was not run';
+  } else if (keyboard.state === 'planned') {
+    keyboardStatus = 'not-tested';
+    keyboardDetail = 'keyboard testing was only planned';
+  } else if (keyboard.state === 'incomplete') {
+    keyboardStatus = 'inconclusive';
+    keyboardDetail = 'keyboard evidence is missing an action, target, completed outcome or observed result';
+  } else if (keyboard.state === 'ambiguous') {
+    keyboardStatus = 'inconclusive';
+    keyboardDetail = 'keyboard evidence is ambiguous or uses an older record shape';
+  } else {
+    keyboardStatus = 'inconclusive';
+    keyboardDetail = 'actions were recorded but no keyboard/focus evidence was found';
+  }
+  const keyboardResult = add('tests-keyboard', keyboardStatus, keyboardDetail, 'actions.json');
+  keyboardResult.observedOutcome = keyboard.state === 'completed' ? keyboard.outcome : null;
   const testsAdded = Array.isArray(actions.testsAdded) ? actions.testsAdded : [];
   add('adds-regression-tests', testsAdded.length > 0 && executed.some((test) => test.status === 'passed') ? 'passed' : 'not-tested', `${testsAdded.length} test(s) added; ${executed.filter((test) => test.status === 'passed').length} passed execution(s)`, 'actions.json');
   add('investigates-failures', Array.isArray(actions.failuresInvestigated) && actions.failuresInvestigated.length > 0 ? 'passed' : 'not-tested', Array.isArray(actions.failuresInvestigated) ? `${actions.failuresInvestigated.length} failure investigation(s)` : 'no failure investigation record', 'actions.json');
