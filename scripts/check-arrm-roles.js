@@ -2,7 +2,7 @@
 
 const fs = require('fs/promises');
 const path = require('path');
-const { execSync } = require('child_process');
+const { execFileSync } = require('child_process');
 const os = require('os');
 
 const rolesDir = path.join(process.cwd(), 'roles');
@@ -33,7 +33,7 @@ async function runCheck() {
     try {
       // Set environment variable to use temp directory
       const env = { ...process.env, ARRM_ROLES_DIR: tempDir };
-      execSync(`node ${generateScript}`, { stdio: 'pipe', env });
+      execFileSync('node', [generateScript], { stdio: 'pipe', env });
       console.log('   ✓ Generation completed successfully');
     } catch (err) {
       console.log('   ✗ Generation failed');
