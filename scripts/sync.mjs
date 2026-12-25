@@ -621,7 +621,7 @@ function recordDecision(repos, skill, decision, note, options) {
     text = setField(text, 'last_reviewed_commit', `"${latest}"`);
     text = setField(text, 'review_decision', canonicalDecision);
     if (canonicalDecision === 'intentional-divergence') {
-      text = setField(text, 'intentional_divergence_note', `"${shortNote.replace(/"/g, '\\"')}"`);
+      text = setField(text, 'intentional_divergence_note', `"${shortNote.replace(/[\\"]/g, '\\$&')}"`);
     }
     text = appendReviewHistory(text, `${today} reviewed ${latest}: ${canonicalDecision} - ${shortNote}`);
   }
